@@ -13,8 +13,8 @@ description: >
   blindaje estricto Anti-AI Design (cero funcionalidades falsas y cero deriva visual),
   y optimización integral SEO, AEO, GEO y LLMO.
 version: 2.7.0
-author: Benjamin Murga
-repository: https://github.com/BenjaminMurga/WebAtelier
+author: solopez-pedro
+repository: https://github.com/solopez-pedro/WebAtelier
 triggers:
   - web-atelier
   - webatelier
@@ -55,9 +55,9 @@ triggers:
   - línea de tiempo del trabajo
 ---
 
-# SKILL: WebAtelier (Apple Design + WordPress + Anti-AI + 3D + Responsive Universal)
+# SKILL: WebAtelier (Optical Craft & Luminous Glass + WordPress + Anti-AI + 3D + Responsive Universal)
 
-> **Autor y Creador:** Benjamin Murga · [@BenjaminMurga](https://github.com/BenjaminMurga)  
+> **Mantenido por:** [@solopez-pedro](https://github.com/solopez-pedro) · **Repositorio:** [solopez-pedro/WebAtelier](https://github.com/solopez-pedro/WebAtelier)  
 > **Licencia:** MIT · **Versión:** 2.7.0
 
 ---

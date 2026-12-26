@@ -74,11 +74,10 @@ Para evitar ambigüedad en los nombres de personas, organizaciones o conceptos t
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Benjamin Murga",
-  "url": "https://github.com/BenjaminMurga",
+  "name": "WebAtelier",
+  "url": "https://solopez-pedro.github.io/WebAtelier/",
   "sameAs": [
-    "https://github.com/BenjaminMurga",
-    "https://www.linkedin.com/company/creawebchile"
+    "https://github.com/solopez-pedro/WebAtelier"
   ],
   "knowsAbout": [
     "Web Architecture",

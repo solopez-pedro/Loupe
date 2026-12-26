@@ -3,12 +3,12 @@
   "version": "2.7.0",
   "description": "WebAtelier: Professional digital atelier agent skill combining Apple Design, Optical Craft & Luminous Glass, Three.js 3D, Emil Kowalski UI Polish, Mobile-Native Touch, live number formatting and non-destructive placeholders, WordPress Block Themes, Anti-AI Guardrails, and SEO/AEO/GEO/LLMO.",
   "type": "module",
-  "author": "Benjamin Murga <benjamin.a.murga@gmail.com>",
+  "author": "solopez-pedro",
   "license": "MIT",
-  "homepage": "https://benjaminmurga.github.io/WebAtelier/",
+  "homepage": "https://solopez-pedro.github.io/WebAtelier/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BenjaminMurga/WebAtelier.git"
+    "url": "https://github.com/solopez-pedro/WebAtelier.git"
   },
   "scripts": {
     "audit:screen": "node scripts/audit-screen.js index.html",

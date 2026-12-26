@@ -7,7 +7,7 @@ if (!fs.existsSync(OUT_DIR)) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 }
 
-const URL = 'https://benjaminmurga.github.io/WebAtelier/';
+const URL = 'https://solopez-pedro.github.io/WebAtelier/';
 
 async function run() {
   console.log('🚀 Iniciando captura automatizada con Chromium...');

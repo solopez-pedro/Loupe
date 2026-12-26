@@ -7,7 +7,7 @@ import { execSync } from 'node:child_process';
 
 console.log('\n============================================================');
 console.log('  WebAtelier · Comprobando Actualizaciones desde GitHub');
-console.log('  Repositorio: https://github.com/BenjaminMurga/WebAtelier');
+console.log('  Repositorio: https://github.com/solopez-pedro/WebAtelier');
 console.log('============================================================\n');
 
 try {
@@ -20,5 +20,5 @@ try {
 } catch (err) {
   console.warn('\n[AVISO] No se pudo actualizar automáticamente mediante Git.');
   console.warn('Si descargaste la carpeta como archivo ZIP, para mantenerla sincronizada se recomienda clonarla con:');
-  console.warn('  git clone https://github.com/BenjaminMurga/WebAtelier.git\n');
+  console.warn('  git clone https://github.com/solopez-pedro/WebAtelier.git\n');
 }
