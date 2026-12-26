@@ -4,8 +4,16 @@
 Inspirado en el protocolo de control de calidad donde se contrasta el registro virtual contra la evidencia física real para detectar discrepancias:
 * **Prohibición de Inventar Métricas:** Queda prohibido inventar puntuaciones de Lighthouse, tiempos de milisegundos o porcentajes de aprobación no medidos.
 * **Separación de Estados:** La Skill debe clasificar sus resultados en dos columnas:
-  1. *Validaciones Estáticas Comprobadas:* Sintaxis, reglas CSS, ausencia de degradados, DOM semántico, enlaces válidos y esquemas JSON-LD.
+  1. *Validaciones Estáticas Comprobadas:* Sintaxis, reglas CSS, ausencia de degradados, DOM semántico, enlaces válidos, contraste matemático WCAG 2.2 AA (`npm run audit:wcag`), auditoría real de archivos HTML/CSS (`npm run audit:files`) y esquemas JSON-LD.
   2. *Mediciones Pendientes en Servidor Real:* LCP en red real, métricas con CDN activa y auditoría de rastreo en Google Search Console.
+
+### 1.1 Flujo Dual de Inspección Visual y Auditoría (Fases 8–10)
+WebAtelier adapta sus herramientas de verificación al entorno del agente sin rebajar criterios:
+* **En Google Antigravity (App, CLI, IDE y Remote Agents):**
+  * **Inspección visual multi-viewport:** delega en el **Browser subagent nativo** para abrir la vista previa en vivo, inspeccionar estilos computados (`getComputedStyle`), validar los 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar targets `>= 44×44px` y verificar foco `:focus-visible` sin requerir instalación local de Playwright.
+  * **Auditoría independiente:** invoca el subagente de solo lectura `webatelier-auditor` (o la skill `/web-atelier-audit`) antes de entregar, complementado por los hooks `PostToolUse` y `Stop` de `hooks.json`.
+* **En CI (GitHub Actions) y otros agentes (Claude Code, Cursor, Codex, Pi):**
+  * Ejecuta `npm run audit:files`, `npm run audit:wcag`, `npm test` y `node scripts/audit-screen.js <objetivo>` (Playwright headless cuando está instalado, o fallback estático).
 
 ---
 

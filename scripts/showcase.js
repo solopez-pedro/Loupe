@@ -1,10 +1,11 @@
 /**
- * WebAtelier v2.7.0 - Laboratorio Interactivo Optical Craft & Luminous Glass
+ * WebAtelier v2.8.0 - Laboratorio Interactivo Optical Craft & Luminous Glass
  * Controla cabecera/drawer/tema (paridad total con landing.js y news.js),
  * inspector de 4 capas Liquid Glass, auditor en vivo de iluminación física,
  * calculadora de radios concéntricos, centrado óptico y medidor WCAG 2.2 AA.
  */
 import { runAntiAiAndQualityAudit } from './anti-ai-dom-auditor.js';
+import { compositeOver, contrastRatio, parseCssColor } from './lib/wcag-contrast.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
@@ -394,60 +395,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================================================
   // 7. Lab 5 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
+  //    (Motor compartido con scripts/audit-wcag.js vía scripts/lib/wcag-contrast.js)
   // ==========================================================================
-  function parseColor(str) {
-    const clean = (str || '').trim();
-    const hexMatch = clean.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-    if (hexMatch) {
-      let h = hexMatch[1];
-      if (h.length === 3) h = h.split('').map((c) => c + c).join('');
-      return {
-        r: parseInt(h.slice(0, 2), 16),
-        g: parseInt(h.slice(2, 4), 16),
-        b: parseInt(h.slice(4, 6), 16),
-        a: 1
-      };
-    }
-    const rgbMatch = clean.match(/^rgba?\(([^)]+)\)$/i);
-    if (rgbMatch) {
-      const parts = rgbMatch[1].replace(/\//g, ' ').split(/[\s,]+/).filter(Boolean).map(Number);
-      if (parts.length >= 3 && !parts.some(Number.isNaN)) {
-        return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
-      }
-    }
-    return null;
-  }
-
-  function compositeOver(fg, bg) {
-    const a = fg.a ?? 1;
-    return {
-      r: fg.r * a + bg.r * (1 - a),
-      g: fg.g * a + bg.g * (1 - a),
-      b: fg.b * a + bg.b * (1 - a),
-      a: 1
-    };
-  }
-
-  function luminance(c) {
-    const toLin = (v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    };
-    return 0.2126 * toLin(c.r) + 0.7152 * toLin(c.g) + 0.0722 * toLin(c.b);
-  }
-
-  function contrastRatio(fg, bg) {
-    const l1 = luminance(fg);
-    const l2 = luminance(bg);
-    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-  }
-
   function updateWcagMeter() {
     const grid = document.getElementById('wcag-live-grid');
     if (!grid) return;
 
     const styles = getComputedStyle(document.documentElement);
-    const baseBg = parseColor(styles.getPropertyValue('--bg-main')) || { r: 244, g: 246, b: 250, a: 1 };
+    const baseBg = parseCssColor(styles.getPropertyValue('--bg-main')) || { r: 244, g: 246, b: 250, a: 1 };
 
     const pairs = [
       { id: 'wcag-obsidian', fgVar: '--control-active-text', bgVar: '--control-active-bg', threshold: 4.5 },
@@ -461,8 +416,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pairs.forEach((pair) => {
       const card = document.getElementById(pair.id);
       if (!card) return;
-      const rawFg = parseColor(styles.getPropertyValue(pair.fgVar));
-      const rawBg = parseColor(styles.getPropertyValue(pair.bgVar));
+      const rawFg = parseCssColor(styles.getPropertyValue(pair.fgVar));
+      const rawBg = parseCssColor(styles.getPropertyValue(pair.bgVar));
       if (!rawFg || !rawBg) return;
 
       const effectiveBg = rawBg.a < 1 ? compositeOver(rawBg, baseBg) : rawBg;

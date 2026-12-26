@@ -135,3 +135,19 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
   --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
   --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
+```
+
+---
+
+## PARTE C — Evolución v2.8.0 ("Antigravity Native & Automated Craft")
+
+- **Rama dedicada:** `feat/v2.8-antigravity-native`
+- **Compatibilidad:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents) + 100% paridad con Claude Code, Cursor, Codex y Pi.
+- **Componentes incorporados:**
+  1. **Plugin Nativo Multiproveedor y Autodescubrimiento:** `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/agents.json`, `rules/AGENTS.md` y paquete modular `skills/` (`web-atelier`, `web-atelier-audit`, `web-atelier-memory`), manteniendo `SKILL.md` optimizado (`< 24 KB`, `description <= 1024 chars` con negative triggers) en la raíz.
+  2. **Hooks de Ciclo de Vida (`hooks.json`):** `SessionStart` (`scripts/hooks/session-start.js`), `PostToolUse` en ediciones `.html`/`.css` (`scripts/hooks/post-tool-use.js`) y `Stop` con protección anti-bucle `continuationActive` (`scripts/hooks/stop-gate.js`).
+  3. **Subagente Auditor Independiente:** `agents/webatelier-auditor.md` (`subagent: true`, perfil solo lectura).
+  4. **Temas Adaptativos Oficiales (`/theme`):** `themes/webatelier-optical-light.json` (`#F4F6FA` / `#141518` / `#2563EB`) y `themes/webatelier-optical-dark.json` (`#0B0D12` / `#F4F6FA` / `#60A5FA`), ambos verificados WCAG 2.2 AA.
+  5. **Auditores CLI Cero-Dependencias:** `scripts/audit-files.js` (`npm run audit:files`), `scripts/audit-wcag.js` + `scripts/lib/wcag-contrast.js` (`npm run audit:wcag`), `scripts/validate-antigravity.js` (`npm run validate:antigravity`) e instalador multi-agente `scripts/install.js`.
+  6. **CSS Modern Baseline (2025/2026) y Dogfooding de Memoria:** Popover API + `<dialog>` + `@starting-style`, Anchor Positioning, Scroll-Driven Animations y `oklch()` con fallback sRGB en `references/optical-craft-and-lighting.md` (§6); memoria real poblada en `AGENTS.md`, `HANDOFF.md` y `docs/memory/`.
+

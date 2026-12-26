@@ -1093,7 +1093,8 @@ a.metric-chip {
   }
 }
 
-/* Estado: Maqueta Típica Generada por IA (aislado exclusivamente a .state-ai-bad) */
+/* webatelier-audit-ignore-start */
+/* Estado: Maqueta Típica Generada por IA (espécimen educativo aislado a .state-ai-bad) */
 .preview-card-display.state-ai-bad {
   background: #0f0c20;
   border-color: #6366f1;
@@ -1133,6 +1134,7 @@ a.metric-chip {
   display: inline-block;
   margin-top: 16px;
 }
+/* webatelier-audit-ignore-end */
 
 /* Estado: Estándar WebAtelier v2.7.0 (Optical Craft + Liquid Glass + Obsidian) */
 .preview-card-display.state-atelier-good {

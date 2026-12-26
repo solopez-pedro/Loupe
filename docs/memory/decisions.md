@@ -1,0 +1,25 @@
+# Decisiones Arquitectónicas (ADR Ligero)
+
+### ADR-001 · Arquetipo Optical Craft & Luminous Glass con Única Fuente de Tokens
+- **Fecha:** 2026-12-26
+- **Estado:** aceptada
+- **Contexto:** Las páginas del showcase necesitaban reflejar exactamente la filosofía de iluminación física de fuente única, Liquid Glass de 4 capas y cero deriva visual entre vistas.
+- **Decisión:** Consolidar todos los tokens claro/oscuro, radios concéntricos (`28px / 10px -> 18px`) y guardarraíles Anti-AI en `styles/anti-ai-reset-and-tokens.css` compartido por `index.html`, `showcase.html` y `news.html`.
+- **Consecuencias:** Cero deriva visual entre páginas; cualquier ajuste cromático se propaga automáticamente y puede auditarse de forma determinista.
+- **Alternativas descartadas:** Duplicar variables CSS por página o introducir un preprocesador/framework externo.
+
+### ADR-002 · Manifiesto `.antigravity-plugin/plugin.json` y Convivencia Multi-Proveedor
+- **Fecha:** 2026-12-26
+- **Estado:** aceptada
+- **Contexto:** WebAtelier debía soportar el ecosistema completo de Google Antigravity (plugins, hooks, subagentes, temas, Remote Agents) sin romper instalaciones existentes de Claude Code, Cursor, Codex o Pi que esperan `SKILL.md` en la raíz.
+- **Decisión:** Usar `.antigravity-plugin/plugin.json` + `.agents/skills.json` + `.agents/agents.json` junto con `skills/` (incluyendo `web-atelier`, `web-atelier-audit` y `web-atelier-memory`), manteniendo `SKILL.md` optimizado en la raíz del repositorio.
+- **Consecuencias:** Cero colisión con `.claude-plugin/` o `.cursor-plugin/`, autodescubrimiento en Antigravity App/CLI/Remote Agents y 100% retrocompatibilidad en clones directos.
+- **Alternativas descartadas:** Mover `SKILL.md` fuera de la raíz (rompería instalaciones de Claude Code y `~/.agents/skills/web-atelier`) o crear un segundo repositorio solo para Antigravity (generaría deriva).
+
+### ADR-003 · Motor Estático Compartido Cero-Dependencias para CLI, Navegador y Hooks
+- **Fecha:** 2026-12-26
+- **Estado:** aceptada
+- **Contexto:** El auditor DOM solo corría en navegador/mocks y la matemática WCAG vivía duplicada dentro de `scripts/showcase.js`, impidiendo validar archivos reales en CI y en hooks `PostToolUse`.
+- **Decisión:** Extraer el motor WCAG con composición alpha a `scripts/lib/wcag-contrast.js` (ESM puro) y añadir `auditCssSource`, `auditHtmlSource` y `auditCrossPageVisualDrift` a `scripts/anti-ai-dom-auditor.js`, consumidos por `scripts/audit-files.js`, `scripts/audit-wcag.js`, `scripts/hooks/post-tool-use.js` y `scripts/showcase.js`.
+- **Consecuencias:** Una sola fuente de verdad sin dependencias externas; tanto CI como los hooks de Antigravity ejecutan exactamente las mismas reglas en milisegundos.
+- **Alternativas descartadas:** Añadir dependencias pesadas como JSDOM/PostCSS/Stylelint que complicarían instalaciones ligeras de la Skill.

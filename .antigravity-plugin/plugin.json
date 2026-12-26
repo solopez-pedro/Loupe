@@ -1,0 +1,41 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "web-atelier",
+  "displayName": "WebAtelier",
+  "version": "2.8.0",
+  "description": "Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft & 4-layer Liquid Glass, strict Anti-AI guardrails, WCAG 2.2 AA contrast verification, universal responsive UX, WordPress FSE, Three.js 3D, and persistent repository memory.",
+  "author": {
+    "name": "solopez-pedro",
+    "url": "https://github.com/solopez-pedro"
+  },
+  "homepage": "https://solopez-pedro.github.io/WebAtelier/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solopez-pedro/WebAtelier.git"
+  },
+  "license": "MIT",
+  "category": "Frontend & Design",
+  "keywords": [
+    "web-atelier",
+    "optical-craft",
+    "luminous-glass",
+    "apple-design",
+    "anti-ai-design",
+    "wcag",
+    "wordpress",
+    "threejs",
+    "seo",
+    "aeo",
+    "geo"
+  ],
+  "suggestedPrompts": [
+    "Usa /web-atelier para diseñar una landing con Optical Craft y Liquid Glass (presenta DESIGN-SPEC.md antes de programar)",
+    "Usa /web-atelier-audit para auditar este sitio contra huellas Anti-AI, glow imposible, Dead UI y contraste WCAG 2.2 AA",
+    "Usa /web-atelier-memory para inicializar la memoria persistente (AGENTS.md, HANDOFF.md y docs/memory) en este proyecto"
+  ],
+  "skills": ["./skills"],
+  "rules": ["./rules"],
+  "agents": ["./agents"],
+  "hooks": ["hooks.json"],
+  "themes": ["./themes"]
+}

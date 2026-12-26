@@ -1,61 +1,38 @@
-# WebAtelier · Digital Studio Skill for Premium Web Architecture
+# WebAtelier · Digital Studio Skill & Antigravity Native Plugin for Premium Web Architecture
 
-> WebAtelier es una Skill profesional de grado de estudio de diseño para agentes de inteligencia artificial (Pi, Codex, Claude Code, Cursor, Gemini). Combina los principios visuales de Apple Design (Human Interface Guidelines), la arquitectura contemporánea de WordPress (Block Themes / FSE / Interactivity API), experiencias 3D en tiempo real con Three.js y WebGL/WebGPU, diseño adaptable universal (Móviles, PC y Smart TV 10-foot UI), blindaje estricto Anti-AI Design y optimización integral SEO, AEO, GEO y LLMO.
+> WebAtelier es una Skill y plugin nativo multiproveedor de grado de estudio de diseño para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft & Liquid Glass de 4 capas, CSS Modern Baseline (2025/2026), auditores CLI cero-dependencias (Anti-AI, Input UX, deriva visual y WCAG 2.2 AA), hooks de ciclo de vida, subagente auditor de solo lectura, WordPress FSE, Three.js 3D, diseño adaptable universal (Móvil, PC y Smart TV 10-foot UI) y SEO/AEO/GEO/LLMO.
 
-- Versión: 2.7.0 ("Optical Craft & Luminous Glass")
+- Versión: 2.8.0 ("Antigravity Native & Automated Craft")
 - Mantenido por: @solopez-pedro (https://github.com/solopez-pedro)
 - Licencia: MIT License
 - Repositorio: https://github.com/solopez-pedro/WebAtelier
 - Sitio Web: https://solopez-pedro.github.io/WebAtelier/
 - Laboratorio Optical Craft: https://solopez-pedro.github.io/WebAtelier/showcase.html
 
-## Pilares Fundamentales de WebAtelier
+## Pilares Fundamentales de WebAtelier v2.8.0
 
-1. **Brainstorming y Concepción Creativa:** Descubrimiento guiado de la identidad visual en 5 arquetipos oficiales (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury y **Luminous Atmospheric Glass**), desafío a los clichés de IA, clasificación en 3 caminos de ejecución (Spike, Bounded, Architectural) y aprobación obligatoria del usuario (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
-2. **Filosofía Apple HIG:** Claridad visual, deferencia hacia el contenido, profundidad espacial mediante Liquid Glass (`backdrop-filter: blur(20px–24px) saturate(165%)`), curvatura continua ($n=4$), radios concéntricos y física de resortes (*spring physics*).
-3. **Optical Craft, Iluminación Física y Luminous Glass (`references/optical-craft-and-lighting.md`):**
-   - **Fuente de luz única (arriba-izquierda / cenital suave):** Relieve convexo (borde especular `inset 0 1px 0` + sombra proyectada multi-stop) y cóncavo (sombra interior superior-izquierda + catch-light inferior-derecho), con prohibición estricta de halos neón / glow imposible.
-   - **Liquid Glass físico de 4 capas:** Superficie translúcida con `backdrop-filter: blur(20px–24px) saturate(165%)`, borde especular + hairline externo, velo de refracción óptica sutil y elevación multi-stop reservada a superficies flotantes y controles clave.
-   - **Alineación por carriles y Gestalt:** Ejes verticales consistentes (carril de ícono, etiqueta, valor y acción), ley de proximidad (`gap_interno < gap_externo`) y simetría estricta de espaciado.
-   - **Correcciones ópticas y anclas Obsidiana:** Radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), centrado óptico de íconos asimétricos (triángulo Play, flechas, chevrons) y pestañas/controles activos en negro obsidiana sólido (`#141518` con texto `#FFFFFF`, invertido en modo oscuro).
-4. **Blindaje Anti-AI Design:** Detección y erradicación estricta de las **28 huellas de IA** (degradados morado-azul en titulares, `background-clip: text`, halos neón imposibles sin desplazamiento direccional, vidrio indiscriminado sin jerarquía, palabras en cursiva solitaria, badges "AI-Powered", sopa de divs, vocabulario cliché, enlaces muertos `href="#"` / *Dead UI* y deriva visual entre páginas) (`references/anti-ai-design.md`).
-5. **Diseño Adaptable Universal (3 Dimensiones):**
-   - Móviles y tabletas (0–767px): Mobile-first, áreas táctiles de 44×44px, cero dependencia de hover y cabecera limpia con Menú Drawer accesible.
-   - PC y Laptops (1024–1440px+): CSS Grid dinámico (`repeat(auto-fit, minmax(280px, 1fr))`) y microinteracciones de puntero.
-   - Smart TV / 10-foot UI (1080p y 4K a 3 metros): Navegación obligatoria por cruceta D-Pad con foco `:focus-visible` aumentado (`outline: 4px solid var(--accent); transform: scale(1.03)`).
-6. **Diseño Móvil Nativo & UI Polish (Emil Kowalski Philosophy):**
-   - Altura de viewport dinámica (`100dvh`), soporte para Notch y Dynamic Island (`viewport-fit=cover`, `env(safe-area-inset-*)`), eliminación del destello gris (`-webkit-tap-highlight-color: transparent`) y prevención de zoom forzado en inputs (16px mínimo) (`references/mobile-native-touch.md`).
-   - Sombras ambientales por capas multi-stop, doble bisel concéntrico (*Double-Bezel Architecture*), arquitectura de botón anidado (*Button-in-Button Island*) y View Transitions API nativa (`references/ui-polish-interactions.md`).
-7. **Motor 3D Interactivo de Rendimiento Controlado:**
-   - WebGL 2.0 y WebGPU en tiempo real con Three.js, React Three Fiber (R3F) y Spline.
-   - Protocolo obligatorio de liberación de VRAM (`dispose()`) y pausa automática fuera de pantalla mediante `IntersectionObserver`.
-8. **WordPress Contemporáneo:** Block Themes nativos, configuración `theme.json` versión 3, WordPress Interactivity API y saneamiento estricto con `esc_html` y `wp_kses_post`.
-9. **SEO, AEO, GEO y LLMO:**
-   - Marcado Schema.org JSON-LD (NewsArticle, SoftwareApplication, Organization, FAQPage).
-   - Metodología *Citable-First*: respuestas directas en 2 a 4 oraciones al inicio de secciones.
-   - Encabezados conversacionales en formato de pregunta.
-   - Vinculación de entidades a Wikidata (`sameAs`) y fuentes oficiales verificables.
-   - Archivo canónico `llms.txt` y configuración permisiva de `robots.txt` para rastreadores de IA (`GPTBot`, `PerplexityBot`, `ClaudeBot`).
-10. **Contrato de Captura de Datos:**
-    - Formato numérico en vivo con separador de miles mientras se escribe (`2000` se muestra como `2.000` y `20000` como `20.000`), con separador derivado del locale del proyecto, cursor estable al editar y valor crudo enviado al servidor (`references/input-ux.md`).
-    - Prohibición de `type="number"` en campos monetarios y de cantidades.
-    - Restricción de dominio: un campo numérico rechaza letras, símbolos y espacios al teclear, pegar, arrastrar y autocompletar, con `inputmode="numeric"`, `pattern="[0-9]*"`, filtrado en `beforeinput` y validación en el servidor.
-    - Placeholders no destructivos: el ejemplo (`Ej.: 20.000`) es una pista de fondo que desaparece al escribir, nunca un `value` precargado que haya que borrar.
-11. **Memoria Persistente del Proyecto:**
-    - El agente olvida; el proyecto recuerda. `AGENTS.md` (contrato), `HANDOFF.md` append-only con seis campos fijos, `DESIGN-SPEC.md` y `docs/memory/` (decisiones con ADR ligero, inventario de componentes, glosario, preguntas abiertas y defectos conocidos) (`references/agent-memory.md`).
-    - Protocolo de lectura obligatoria antes de escribir código y de escritura antes de declarar terminado el trabajo.
-    - Reglas de higiene: append-only, sin secretos, sin código generado, ventana de 20 sesiones con archivo histórico.
-12. **Explicación Final en Lenguaje Simple:**
-    - Al terminar una tarea, el reporte a la persona se escribe como si fuera para alguien de diez años, pero completo: qué quedó listo, qué puede hacer ahora, cómo comprobarlo y qué falta (`references/plain-language-reporting.md`).
-    - Sin bloques de código, sin nombres de archivos, funciones o librerías, sin siglas sin desplegar y sin afirmar que algo está probado sin haberlo probado.
-    - El trabajo de varias etapas se cuenta como línea de tiempo (*antes → ahora → después* o recorrido numerado con acción y consecuencia visible).
-    - Dos públicos, dos registros: `HANDOFF.md` técnico para agentes, mensaje de respuesta simple para la persona.
+1. **Plugin Nativo de Google Antigravity + Paridad Multi-Agente:**
+   - Manifiesto `.antigravity-plugin/plugin.json` (sin colisionar con `.claude-plugin/` ni `.cursor-plugin/`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 24 KB`, `description <= 1024` chars con negative triggers) en la raíz para retrocompatibilidad total con Claude Code, Cursor, Codex y Pi.
+   - Tres skills modulares invocables por slash command: `/web-atelier` (10 fases completas), `/web-atelier-audit` (auditoría quirúrgica sin brainstorming) y `/web-atelier-memory` (memoria persistente y reporte simple).
+   - Hooks nativos en `hooks.json`: `SessionStart` (protocolo de lectura de memoria), `PostToolUse` (auditoría instantánea de `.html`/`.css`) y `Stop` (guardia de auditoría y `HANDOFF.md` con protección anti-bucle `continuationActive`).
+   - Subagente independiente de solo lectura (`agents/webatelier-auditor.md`) y temas adaptativos claro/oscuro (`themes/webatelier-optical-{light,dark}.json`) verificados WCAG 2.2 AA.
+2. **Brainstorming y Concepción Creativa:** Descubrimiento guiado en 5 arquetipos oficiales (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury y *Luminous Atmospheric Glass*), desafío anti-cliché y aprobación obligatoria (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
+3. **Optical Craft, Iluminación Física y CSS Modern Baseline (`references/optical-craft-and-lighting.md`):**
+   - Fuente de luz única arriba-izquierda (convexo vs. cóncavo), Liquid Glass físico de 4 capas, alineación por carriles Gestalt, radios concéntricos estrictos, centrado óptico de íconos asimétricos y ancla *Obsidian Ink* (`> 16:1`).
+   - CSS Modern Baseline (2025/2026) sin JS extra: Popover API + `<dialog>` + `@starting-style`, CSS Anchor Positioning, Scroll-Driven Animations (`animation-timeline: view()`) con `prefers-reduced-motion` y `oklch()` con fallback sRGB.
+4. **Blindaje Anti-AI Design & Auditores CLI Reales (`references/anti-ai-design.md`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
+   - Erradicación determinista de las 28 huellas de IA, halos neón imposibles, enlaces muertos `href="#"` (*Dead UI*), `input[type="number"]` monetario, `value` destructivo, `100vh` sin `100dvh`, `:hover` sin `@media (hover: hover)`, animaciones sin `prefers-reduced-motion` y deriva visual entre páginas.
+   - Verificación matemática de contraste WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`, compartido entre CLI y `showcase.html`).
+5. **Flujo Dual de Inspección Visual (Fases 8–10):** Browser subagent nativo de Antigravity para vista previa multi-viewport y estilos computados en vivo sin exigir Playwright local; `scripts/audit-screen.js` para CI y otros agentes.
+6. **Diseño Adaptable Universal (3 Dimensiones):** Móviles (`>= 44×44px`, `100dvh`, `safe-area-inset-*`, Drawer `< 880px`), PC/Laptop y Smart TV 10-foot UI (`:focus-visible` ampliado).
+7. **Motor 3D, WordPress FSE, Input UX, SEO/AEO/GEO/LLMO, Memoria Persistente y Reporte en Lenguaje Simple:** Three.js WebGL/WebGPU con `dispose()`, Block Themes + `theme.json` v3, formato de miles en vivo, `AGENTS.md` + `HANDOFF.md` + `docs/memory/` activos en el repo, y entrega final en lenguaje claro sin tecnicismos.
 
 ## Comandos Rápidos de Instalación y Auditoría
 
-- Clonar repositorio: `git clone https://github.com/solopez-pedro/WebAtelier.git`
-- Instalar en catálogo local de agentes: `cp -r WebAtelier ~/.agents/skills/web-atelier`
-- Instalar dependencias opcionales de Playwright: `npm install && npx playwright install chromium`
-- Auditar pantalla en 4 factores en tiempo real: `npm run audit:screen`
-- Auditar cualquier sitio web público: `node scripts/audit-screen.js https://misitio.com`
-- Ejecutar suite de pruebas Anti-AI: `npm test`
+- Instalar plugin en Antigravity (CLI): `agy plugin validate --strict ./WebAtelier && agy plugin install ./WebAtelier`
+- Instalador multi-agente sin dependencias: `node scripts/install.js --target antigravity|claude|cursor|all --scope global|project --init-memory`
+- Auditoría CLI real de archivos HTML/CSS y deriva: `npm run audit:files`
+- Verificación matemática WCAG 2.2 AA (claro, oscuro y temas): `npm run audit:wcag`
+- Validación de compatibilidad Antigravity Native: `npm run validate:antigravity`
+- Suite unitaria completa: `npm test`
+- Auditoría multi-viewport en pantalla: `npm run audit:screen`

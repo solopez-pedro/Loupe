@@ -2,7 +2,7 @@ name: Anti-AI & Skill Integrity Gate
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, feat/* ]
   pull_request:
     branches: [ main, master ]
 
@@ -22,6 +22,25 @@ jobs:
         run: |
           required_files=(
             "SKILL.md"
+            "AGENTS.md"
+            "HANDOFF.md"
+            "DESIGN-SPEC.md"
+            ".antigravity-plugin/plugin.json"
+            ".agents/skills.json"
+            ".agents/agents.json"
+            "hooks.json"
+            "rules/AGENTS.md"
+            "agents/webatelier-auditor.md"
+            "skills/web-atelier/SKILL.md"
+            "skills/web-atelier-audit/SKILL.md"
+            "skills/web-atelier-memory/SKILL.md"
+            "themes/webatelier-optical-light.json"
+            "themes/webatelier-optical-dark.json"
+            "docs/memory/decisions.md"
+            "docs/memory/components.md"
+            "docs/memory/glossary.md"
+            "docs/memory/open-questions.md"
+            "docs/memory/known-issues.md"
             "references/source-inventory.md"
             "references/apple-design.md"
             "references/design-brainstorming.md"
@@ -36,9 +55,20 @@ jobs:
             "references/accessibility-performance.md"
             "references/quality-assurance.md"
             "references/optical-craft-and-lighting.md"
+            "references/input-ux.md"
+            "references/agent-memory.md"
+            "references/plain-language-reporting.md"
             "configs/theme.json"
             "styles/anti-ai-reset-and-tokens.css"
             "scripts/anti-ai-dom-auditor.js"
+            "scripts/lib/wcag-contrast.js"
+            "scripts/audit-files.js"
+            "scripts/audit-wcag.js"
+            "scripts/validate-antigravity.js"
+            "scripts/install.js"
+            "scripts/hooks/session-start.js"
+            "scripts/hooks/post-tool-use.js"
+            "scripts/hooks/stop-gate.js"
             "showcase.html"
           )
           for file in "${required_files[@]}"; do
@@ -48,7 +78,7 @@ jobs:
             fi
           done
 
-      - name: Validate WordPress theme.json & Auditor JS Syntax
+      - name: Validate Syntax, WordPress theme.json & Unit Tests
         run: |
           npm run audit:syntax
           node --check scripts/landing.js
@@ -56,3 +86,12 @@ jobs:
           node --check scripts/showcase.js
           npm run validate:theme-json
           npm test
+
+      - name: Run Real HTML/CSS Anti-AI & Cross-Page Drift Audit
+        run: npm run audit:files
+
+      - name: Verify WCAG 2.2 AA Alpha-Composited Contrast (Tokens & Themes)
+        run: npm run audit:wcag
+
+      - name: Validate Antigravity Native Plugin, Skills, Subagent & Hooks
+        run: npm run validate:antigravity
