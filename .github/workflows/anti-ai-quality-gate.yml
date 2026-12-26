@@ -35,9 +35,11 @@ jobs:
             "references/design-system.md"
             "references/accessibility-performance.md"
             "references/quality-assurance.md"
+            "references/optical-craft-and-lighting.md"
             "configs/theme.json"
             "styles/anti-ai-reset-and-tokens.css"
             "scripts/anti-ai-dom-auditor.js"
+            "showcase.html"
           )
           for file in "${required_files[@]}"; do
             if [ ! -f "$file" ]; then
@@ -49,5 +51,8 @@ jobs:
       - name: Validate WordPress theme.json & Auditor JS Syntax
         run: |
           npm run audit:syntax
+          node --check scripts/landing.js
+          node --check scripts/news.js
+          node --check scripts/showcase.js
           npm run validate:theme-json
           npm test
