@@ -24,26 +24,32 @@ Apple basa la arquitectura de sus interfaces en tres principios rectores:
 
 ---
 
-## 3. Anatomía de la Sensación "Premium"
+## 3. Anatomía de la Sensación "Premium" (*Liquid Glass* Físico y Luz Única)
 
-* **Materiales y Translucidez (*Liquid Glass*):** Los controles de navegación y paneles flotantes se separan del contenido mediante capas traslúcidas que difuminan el fondo con *blur* y *vibrancy*, aportando profundidad sin restar legibilidad:
+* **Fórmula de *Liquid Glass* Físico en 4 Capas:** El vidrio de alta gama nunca se logra bajando `opacity` de forma plana. Todo panel flotante, barra de navegación, tarjeta Bento clave o control segmentado combina cuatro capas físicas obligatorias (ver `references/optical-craft-and-lighting.md`):
+  1. **Superficie translúcida con vibrancy:** `--bg-surface` junto a `backdrop-filter: var(--glass-blur)` (`blur(20px–24px) saturate(165%)`).
+  2. **Borde especular superior-izquierdo + hairline externo:** `--specular-rim` (`inset 0 1px 0` y `inset 1px 0 0`) combinado con `1px solid var(--border-hairline)`.
+  3. **Refracción y espesor óptico interno:** Velo direccional sutil (`linear-gradient(145deg, ...)`) o tinte cálido contenido (`--bg-surface-warm`, máximo 1 tarjeta protagonista por grilla Bento).
+  4. **Elevación multi-stop externa:** Sombra ambiental suave proyectada abajo-derecha (`--shadow-convex` o `--shadow-floating`) que separa el cristal del lienzo sin halos artificiales.
+
   ```css
   .apple-liquid-glass {
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--specular-rim), var(--shadow-convex);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .apple-liquid-glass {
-      background: rgba(29, 29, 31, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+  .apple-recessed-track {
+    background: var(--bg-surface-recessed);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-concave);
   }
   ```
-* **Uso Semántico y Moderado del Color:** A diferencia de interfaces recargadas con gradientes, Apple mantiene los fondos y estructuras en tonos estrictamente neutros, reservando el color de acento único (`var(--accent)`) exclusivamente para llamadas a la acción e interactividad activa.
-* **Adaptabilidad Total (Light & Dark Mode):** Los contrastes y sombras se recalculan dinámicamente según el esquema del usuario, garantizando legibilidad bajo cualquier condición de iluminación ambiental.
+* **Ley de Fuente de Luz Única (Arriba-Izquierda — Convexo vs. Cóncavo):** Toda la interfaz obedece a una única luz cenital arriba-izquierda. Los elementos **convexos** (botones, tarjetas, docks) capturan el brillo especular en su arista superior-izquierda y proyectan sombra neutra hacia abajo-derecha (`--shadow-convex`); las cavidades **cóncavas** (tracks de barras segmentadas, campos hundidos, diales) reciben sombra interior arriba-izquierda y un leve catch-light inferior-derecho (`--shadow-concave`). Queda prohibido cualquier glow neón que contradiga esta física.
+* **Ancla Interactiva *Obsidian Pill Active* y Acento Semántico:** Las acciones primarias y pestañas activas de controles segmentados utilizan negro obsidiana sólido con tinta blanca (`--control-active-bg` / `--control-active-text`, invertido a fondo `#f4f6fa` con texto `#141518` en modo oscuro) para anclar la mirada con máxima autoridad. El azul cobalto (`--accent`) se reserva a enlaces inline, métricas de tendencia y estados `:focus-visible`.
+* **Adaptabilidad Total (Light & Dark Mode):** Todos los tokens responden tanto a `@media (prefers-color-scheme: dark)` como a overrides manuales (`[data-theme="dark"]` / `[data-theme="light"]`), recalculando bordes especulares, sombras y contraste WCAG 2.2 AA sobre superficies translúcidas.
 
 ---
 
@@ -53,6 +59,7 @@ Apple basa la arquitectura de sus interfaces en tres principios rectores:
   * *Microinteracciones / Botones:* Rigidez 500, Amortiguación 35, Masa 0.8 $\rightarrow$ `cubic-bezier(0.2, 0, 0, 1)`.
   * *Módulos Bento / Despliegues:* Rigidez 300, Amortiguación 30, Masa 1.0 $\rightarrow$ `cubic-bezier(0.16, 1, 0.3, 1)`.
 * **Retroalimentación Inmediata a 60/120 fps:** Respuestas visuales activas (`:active`, `:focus-visible`) inmediatas sin retrasos ni cálculos que bloqueen el hilo principal.
-* **Curvatura Continua ($n=4$) y Radios Concéntricos:** Eliminación de bordes toscos aplicando la fórmula armónica para contenedores con elementos hijos:
-  $$R_{\text{interno}} = \max(0, \, R_{\text{externo}} - \text{Padding})$$
+* **Curvatura Continua ($n=4$) y Radios Concéntricos Estrictos:** Eliminación de bordes toscos aplicando la fórmula armónica obligatoria para tarjetas, sub-tarjetas, barras flotantes y pestañas activas (ver `references/optical-craft-and-lighting.md`):
+  $$R_{\text{interno}} = \max(4\text{px}, \, R_{\text{externo}} - \text{Padding})$$
+* **Centrado Óptico de Íconos Asimétricos:** Los glifos con masa visual desplazada (triángulo *Play*, flechas direccionales, chevrons dentro de botones circulares o cápsulas) no se alinean únicamente por su caja matemática; se compensan ópticamente (`translateX(1px)` a `2px` o ajuste de `padding-left`) para equilibrar el peso percibido.
 * **Grillas Bento Editoriales Asimétricas:** Organización del contenido en rejillas modulares de 12 columnas con expansiones proporcionales (8 columnas para el héroe, 4 para datos de soporte), evitando tarjetas idénticas repetidas en bloque.

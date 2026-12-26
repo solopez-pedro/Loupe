@@ -14,7 +14,8 @@
   <meta property="og:url" content="https://github.com/BenjaminMurga/WebAtelier" />
 
   <!-- Estilos Centrales de WebAtelier -->
-  <link rel="stylesheet" href="styles/landing.css?v=2.6.0" />
+  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.7.0" />
+  <link rel="stylesheet" href="styles/landing.css?v=2.7.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
@@ -48,10 +49,10 @@
     <div class="header-container">
       <a href="#main-content" class="brand-identity" aria-label="WebAtelier Inicio">
         <span>WebAtelier</span>
-        <span class="brand-badge">v2.6.0</span>
+        <span class="brand-badge">v2.7.0</span>
       </a>
 
-      <!-- Navegación Semántica de Escritorio (Visible >= 880px) -->
+      <!-- Navegación Semántica de Escritorio (Visible >= 1280px) -->
       <nav class="site-nav" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="#roles" class="nav-link">Roles</a></li>
@@ -67,7 +68,7 @@
         </ul>
       </nav>
 
-      <!-- Acciones de Escritorio (Visible >= 880px) -->
+      <!-- Acciones de Escritorio (Visible >= 1280px) -->
       <div class="header-actions-desktop">
         <div class="reading-controls" role="group" aria-label="Esquema de color">
           <button type="button" class="btn-toggle active" data-set-theme="auto" title="Automático">Auto</button>
@@ -80,7 +81,7 @@
         </a>
       </div>
 
-      <!-- Acciones Móviles Compactas (Visible < 880px) -->
+      <!-- Acciones Móviles Compactas (Visible < 1280px) -->
       <div class="header-actions-mobile">
         <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Alternar modo claro u oscuro" title="Alternar tema">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -202,7 +203,7 @@
             <a href="https://github.com/BenjaminMurga/WebAtelier" class="btn-island" target="_blank" rel="noopener noreferrer">
               <span class="btn-text">Obtener Skill en GitHub</span>
               <span class="btn-icon-bubble" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <svg class="optical-icon-arrow-ne" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
@@ -262,7 +263,7 @@
           </div>
           <h3 class="role-title">1. Director de Arte Digital</h3>
           <p class="role-desc">
-            Define la regla cromática 60-30-10, escalas tipográficas fluidas con <code>clamp()</code>, radios concéntricos ($n=4$) y composiciones asimétricas con masa visual.
+            Define la regla cromática 60-30-10, escalas tipográficas fluidas con <code>clamp()</code>, radios concéntricos (<em>n</em> = 4) y composiciones asimétricas con masa visual.
           </p>
         </article>
 
@@ -366,7 +367,7 @@
             </tr>
             <tr>
               <th scope="row">Maquetación</th>
-              <td class="col-ai" data-label="Diseño Típico IA">Filas mecánicas de 3 tarjetas idénticas (*three icon boxes*).</td>
+              <td class="col-ai" data-label="Diseño Típico IA">Filas mecánicas de 3 tarjetas idénticas (<em>three icon boxes</em>).</td>
               <td class="col-atelier" data-label="Estándar WebAtelier">Grillas Bento asimétricas con jerarquía editorial (8/4 columnas).</td>
             </tr>
             <tr>
@@ -386,7 +387,7 @@
             </tr>
             <tr>
               <th scope="row">Copywriting</th>
-              <td class="col-ai" data-label="Diseño Típico IA">Palabras cliché (*"seamless"*, *"elevate"*, *"solución integral"*).</td>
+              <td class="col-ai" data-label="Diseño Típico IA">Palabras cliché (<em>"seamless"</em>, <em>"elevate"</em>, <em>"solución integral"</em>).</td>
               <td class="col-atelier" data-label="Estándar WebAtelier">Redacción editorial precisa con datos reales y contexto verificable.</td>
             </tr>
             <tr>
@@ -396,7 +397,7 @@
             </tr>
             <tr>
               <th scope="row">Jerarquía y Componentes</th>
-              <td class="col-ai" data-label="Diseño Típico IA">Tarjetas anidadas (*cards inside cards*), eslóganes vacíos y parches superficiales que ocultan síntomas.</td>
+              <td class="col-ai" data-label="Diseño Típico IA">Tarjetas anidadas (<em>cards inside cards</em>), eslóganes vacíos y parches superficiales que ocultan síntomas.</td>
               <td class="col-atelier" data-label="Estándar WebAtelier">Cada elemento tiene una función clara. Corrección desde la raíz y contención sin rediseños invasivos.</td>
             </tr>
           </tbody>
@@ -546,7 +547,7 @@
           <span class="kpi-value accent">-82%</span>
           <span class="kpi-desc">Reducción de peso inicial: de 2.4 MB a menos de 190 KB gracias a CSS nativo y fachadas.</span>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card kpi-card--warm">
           <span class="kpi-value success">0 px</span>
           <span class="kpi-desc">Desbordamiento horizontal en móviles: probado con Playwright en 375px y 414px sin cortes.</span>
         </div>
@@ -566,7 +567,7 @@
 
       <div class="bento-grid">
         
-        <article class="bento-card bento-card--span8" id="filosofia">
+        <article class="bento-card bento-card--span8 bento-card--warm" id="filosofia">
           <div>
             <div class="bento-icon-wrapper" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -575,13 +576,13 @@
                 <line x1="12" y1="17" x2="12" y2="21"></line>
               </svg>
             </div>
-            <h3 class="bento-title">Filosofía Apple HIG &amp; WordPress Contemporáneo</h3>
+            <h3 class="bento-title">Apple HIG, Optical Craft &amp; Luminous Glass</h3>
             <p class="bento-desc">
-              Claridad visual absoluta donde el contenido es el protagonista. Implementación de Block Themes nativos en WordPress, configuración <code>theme.json</code> v3 y la <em>Interactivity API</em> para eliminar dependencias obsoletas y maquetar con radios concéntricos matemáticos ($n=4$).
+              Claridad visual con física real de luz: fuente única arriba-izquierda, <strong>Liquid Glass de 4 capas</strong>, radios concéntricos estrictos (<em>n</em> = 4) y ancla interactiva obsidiana. Implementado sobre HTML5 semántico y Block Themes de WordPress con <code>theme.json</code> v3 e <em>Interactivity API</em>.
             </p>
           </div>
           <div style="margin-top: var(--space-6); font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tertiary);">
-            Tokens Semánticos · Regla 60-30-10 · Cero colores hardcodeados
+            Luz Única Arriba-Izquierda · Vidrio 4 Capas · Ancla Obsidiana · Regla 60-30-10
           </div>
         </article>
 
@@ -631,7 +632,7 @@
             </div>
             <h3 class="bento-title">Blindaje Activo Anti-AI Design</h3>
             <p class="bento-desc">
-              Erradicación sistemática de huellas digitales de IA: cero etiquetas secundarias o descripciones innecesarias (el diseño y la distribución hablan por sí solos), cero degradados morado-azul en titulares, cero resplandores neón artificiales, cero tarjetas anidadas, cero insignias flotantes automatizadas, cero sopa de divs y erradicación del vocabulario cliché (*AI Slop*).
+              Erradicación sistemática de huellas digitales de IA: cero etiquetas secundarias o descripciones innecesarias (el diseño y la distribución hablan por sí solos), cero degradados morado-azul en titulares, cero resplandores neón artificiales, cero tarjetas anidadas, cero insignias flotantes automatizadas, cero sopa de divs y erradicación del vocabulario cliché (<em>AI Slop</em>).
             </p>
           </div>
           <div style="margin-top: var(--space-6); font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tertiary);">
@@ -646,7 +647,7 @@
     <section id="playground" class="section-wrapper section-centered" aria-labelledby="play-heading">
       <div class="section-header-centered">
         <div class="hero-kicker">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="optical-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polygon points="5 3 19 12 5 21 5 3"></polygon>
           </svg>
           Interactividad &amp; Pruebas Visuales
@@ -665,7 +666,7 @@
             Comparador Visual Anti-AI
           </button>
           <button type="button" class="playground-tab-btn" data-tab="tab-curvature" role="tab" aria-selected="false">
-            Curvatura Continua Squircle ($n=4$)
+            Curvatura Continua Squircle (<em>n</em> = 4)
           </button>
           <button type="button" class="playground-tab-btn" data-tab="tab-devices" role="tab" aria-selected="false">
             Universal Responsive (Mobile, PC, TV)
@@ -698,7 +699,7 @@
             </div>
 
             <div id="preview-notes-text" style="font-size: 0.88rem; color: var(--text-secondary); text-align: center; margin-top: var(--space-3); line-height: 1.4;">
-              <span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier:</span> Tipografía sólida con color de alto contraste, tracking negativo calibrado, iconografía vectorial SVG limpia y sombras por capas.
+              <span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier (v2.7.0):</span> Fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana, radios concéntricos estrictos y tipografía sólida de alto contraste.
             </div>
           </div>
         </div>
@@ -706,17 +707,17 @@
         <!-- Panel 2: Curvatura Continua Squircle -->
         <div class="playground-panel" id="tab-curvature" role="tabpanel">
           <div style="display: flex; flex-direction: column; gap: var(--space-4);">
-            <h3 style="font-size: 1.15rem; color: var(--text-primary);">Matemática de Radios Concéntricos ($R_{inner} = R_{outer} - \text{Padding}$)</h3>
+            <h3 style="font-size: 1.15rem; color: var(--text-primary);">Matemática de Radios Concéntricos (<code>R<sub>interno</sub> = max(4px, R<sub>externo</sub> − padding)</code>)</h3>
             <p style="font-size: 0.92rem; color: var(--text-secondary);">
-              El diseño de Apple no utiliza esquinas redondeadas estándar con saltos tangenciales bruscos. Aplica superelipses de Lamé ($n \approx 4$) y radios concéntricos exactos para que el contenedor exterior abrace armónicamente al elemento hijo interior:
+              El diseño de Apple no utiliza esquinas redondeadas estándar con saltos tangenciales bruscos. Aplica superelipses de Lamé (<em>n</em> ≈ 4) y radios concéntricos exactos para que el contenedor exterior abrace armónicamente al elemento hijo interior:
             </p>
-            <div style="background: var(--bg-surface); padding: var(--space-6); border-radius: 28px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);">
-              <div>
-                <strong style="color: var(--text-primary); font-size: 0.95rem;">Contenedor Exterior ($R_{outer} = 28\text{px}$)</strong>
-                <div style="font-size: 0.82rem; color: var(--text-tertiary); margin-top: 4px;">Padding interior = 16px</div>
+            <div style="background: var(--bg-surface); padding: var(--radius-card-pad, 10px); border-radius: var(--radius-outer, 28px); border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);">
+              <div style="padding: 8px 12px;">
+                <strong style="color: var(--text-primary); font-size: 0.95rem;">Contenedor Exterior (R<sub>externo</sub> = 28px)</strong>
+                <div style="font-size: 0.82rem; color: var(--text-tertiary); margin-top: 4px;">Padding interior = 10px</div>
               </div>
-              <div style="background: var(--bg-surface-elevated); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-hairline-strong); color: var(--accent); font-weight: 700; font-family: var(--font-mono); font-size: 0.85rem;">
-                Núcleo Interior ($R_{inner} = 12\text{px}$)
+              <div style="background: var(--bg-surface-elevated); padding: 14px 20px; border-radius: var(--radius-inner, 18px); border: 1px solid var(--border-hairline-strong); color: var(--accent); font-weight: 700; font-family: var(--font-mono); font-size: 0.85rem;">
+                Núcleo Interior (R<sub>interno</sub> = 18px)
               </div>
             </div>
           </div>
@@ -950,15 +951,15 @@
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
           </div>
-          <h3 class="role-title">High-End Visual Design</h3>
+          <h3 class="role-title">High-End Visual Design &amp; Optical Craft</h3>
           <p class="role-desc">
-            Arquitectura de doble bisel concéntrico (*Double-Bezel*), sombras ambientales por capas multi-stop (contacto, difusa y ambiental) y botones de isla con cápsulas de icono anidadas.
+            Arquitectura de doble bisel concéntrico (<em>Double-Bezel</em>), fuente de luz única arriba-izquierda (relieve convexo y cóncavo), Liquid Glass físico de 4 capas, centrado óptico de íconos asimétricos y botones de isla con cápsulas anidadas.
           </p>
         </article>
 
         <article class="role-card">
           <div class="role-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="optical-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
           </div>
@@ -1034,10 +1035,10 @@
         <article class="prompt-card">
           <div class="prompt-header">
             <span class="prompt-title">2. Auditoría y Desintoxicación Anti-AI</span>
-            <button type="button" class="terminal-copy-btn" data-copy="Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 26 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta scripts/audit-screen.js en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada.">Copiar Prompt</button>
+            <button type="button" class="terminal-copy-btn" data-copy="Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 28 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, halos neón imposibles, enlaces muertos, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta scripts/audit-screen.js en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada.">Copiar Prompt</button>
           </div>
           <div class="prompt-snippet-box">
-            "Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 26 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta scripts/audit-screen.js en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."
+            "Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 28 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, halos neón imposibles, enlaces muertos, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta scripts/audit-screen.js en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."
           </div>
         </article>
 
@@ -1089,7 +1090,7 @@
           </div>
           <h3 class="role-title">100% Markdown · Zero Black Boxes</h3>
           <p class="role-desc">
-            Todo el comportamiento del agente se rige por <code>SKILL.md</code> y 16 módulos en <code>references/</code>. Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
+            Todo el comportamiento del agente se rige por <code>SKILL.md</code> y 17 módulos en <code>references/</code>. Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
           </p>
         </article>
 
@@ -1102,7 +1103,7 @@
           </div>
           <h3 class="role-title">Deterministic Guardrails · Reglas Verificables</h3>
           <p class="role-desc">
-            Las 19 prohibiciones anti-slop (degradados en titulares, cursivas aisladas o elementos táctiles pequeños) están codificadas en reglas matemáticas y scripts de auditoría abiertos.
+            Las 28 huellas y prohibiciones anti-slop (degradados en titulares, halos neón imposibles, enlaces muertos, cursivas aisladas o elementos táctiles pequeños) están codificadas en reglas matemáticas y scripts de auditoría abiertos.
           </p>
         </article>
 
@@ -1206,7 +1207,7 @@
   </footer>
 
   <!-- 5. Motor Interactivo y 3D de la Landing Page -->
-  <script type="module" src="scripts/landing.js?v=2.6.0"></script>
+  <script type="module" src="scripts/landing.js?v=2.7.0"></script>
 
 </body>
 </html>

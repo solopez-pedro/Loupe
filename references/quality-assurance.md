@@ -13,16 +13,16 @@ Inspirado en el protocolo de control de calidad donde se contrasta el registro v
 
 | Dimensión | Criterio de Aprobación | Nivel de Riesgo si Falla |
 | :--- | :--- | :---: |
-| **1. Calidad Estética** | Espacio negativo calibrado, ausencia de ruidos y proporciones armónicas. | MEDIO |
+| **1. Calidad Estética** | Espacio negativo calibrado, ausencia de ruidos, proporciones armónicas, fuente de luz única coherente (arriba-izquierda, convexo vs. cóncavo), radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), alineación por carriles Gestalt y centrado óptico de íconos asimétricos (`references/optical-craft-and-lighting.md`). | MEDIO |
 | **2. Originalidad de Marca** | Identidad visual única; no parece clon de otra empresa o plantilla comercial. | ALTO |
-| **3. Cumplimiento Anti-AI** | Cero degradados en H1–H6, cero neón/glow, cero emojis como iconos, y cero etiquetas secundarias o descripciones innecesarias (el diseño habla por sí solo). | **CRITICAL_REJECT** |
+| **3. Cumplimiento Anti-AI** | Cero degradados en H1–H6, cero neón/glow imposible o iluminación contradictoria, cero vidrio plano basado solo en `opacity` (solo Liquid Glass físico de 4 capas y relieve direccional), cero emojis como iconos, y cero etiquetas secundarias o descripciones innecesarias (el diseño habla por sí solo). | **CRITICAL_REJECT** |
 | **4. Tipografía y Jerarquía** | Escala fluida con `clamp()`, colores sólidos y legibilidad editorial impecable. | ALTO |
-| **5. Usabilidad (UX)** | Interacciones naturales, divulgación progresiva para detalles secundarios, cero tarjetas anidadas sin función y 100% de textos localizados en español. | ALTO |
+| **5. Usabilidad (UX)** | Interacciones naturales, divulgación progresiva para detalles secundarios, cero tarjetas anidadas sin función, alineación por carriles Gestalt con jerarquía de entrada inmediata (< 1 s), targets táctiles $\ge 44\times44\text{px}$ con estados activos claros (*Obsidian Pill Active*) y 100% de textos localizados en español. | ALTO |
 | **6. Diseño Responsive** | Cero scroll horizontal no deseado y menú único sin duplicar listas en el DOM. | ALTO |
 | **7. Calidad de Animaciones** | Movimiento fluido a 60fps y respeto irrenunciable a `prefers-reduced-motion`. | ALTO |
 | **8. Integración 3D** | Liberación de memoria VRAM implementada (`dispose`), pausa fuera de pantalla y fallback estático. | ALTO |
 | **9. Rendimiento** | Cero iframes de vídeo rotos, uso de fachadas (*facade pattern*) y compresión WebP/AVIF. | ALTO |
-| **10. Accesibilidad** | Cumplimiento WCAG 2.2 AA, enlace de salto `skip-link` y cero enlaces `javascript:void(0)`. | **CRITICAL_REJECT** |
+| **10. Accesibilidad** | Cumplimiento WCAG 2.2 AA verificado incluso sobre superficies translúcidas / *Luminous Glass* ($\ge 4.5:1$ en texto, $\ge 3:1$ en controles), objetivos táctiles $\ge 44\times44\text{px}$, foco `:focus-visible` nítido (incluida 10-Foot UI), enlace de salto `skip-link` y cero enlaces `javascript:void(0)`. | **CRITICAL_REJECT** |
 | **11. SEO Semántico** | Jerarquía secuencial H1–H6 sin saltos, URLs canónicas y metadatos completos. | ALTO |
 | **12. AEO** | Encabezados en formato de pregunta, resumen ejecutivo verificado y tablas comparativas. | MEDIO |
 | **13. GEO** | Entidades enlazadas con Wikidata (`sameAs`), bibliografía con enlaces oficiales y autoría clara. | MEDIO |

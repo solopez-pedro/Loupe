@@ -21,11 +21,12 @@ Para no abrumar al usuario, la Skill formula **una única pregunta enfocada por 
 * ¿Quién es el visitante principal y qué acción debe completar con máxima fluidez?
 
 ### Dimensión B: Calibración de la Identidad Visual (Brand & Visual Vibe Probing)
-La Skill ayuda a definir el arquetipo estético del proyecto entre cuatro familias de diseño de alta gama:
+La Skill ayuda a definir el arquetipo estético del proyecto entre cinco familias de diseño de alta gama:
 1. **Minimalismo Apple (Cupertino Clean):** Superficies alabastro/obsidiana, materiales *Liquid Glass* (`backdrop-filter: blur()`), tipografía sólida con tracking calibrado y acento azul eléctrico o neutro.
 2. **Editorial Suizo (Swiss Typography):** Alto contraste tipográfico en blanco y negro, grillas geométricas estrictas, asimetría audaz y acento sólido de alto impacto (rojo internacional o cobalto).
 3. **Nordic Organic:** Paleta de tonos orgánicos hueso, pizarra y pino profundo, tipografías refinadas y atmósfera de serenidad funcional.
 4. **Lujo Cálido Contemporáneo (Warm Luxury):** Tonos crema, espresso y terracota sutil, combinando tipografía sans-serif moderna con detalles editoriales de altísima credibilidad.
+5. **Luminous Atmospheric Glass:** Lienzo alabastro con luz ambiental fría/cálida ultra-tenue, vidrio físico de 4 capas con borde especular superior-izquierdo, anclas interactivas en negro obsidiana sólido y datos en cápsulas suaves (ver `references/optical-craft-and-lighting.md`).
 
 ### Dimensión C: Nivel de Interactividad y 3D (Subordinación de Efectos)
 * ¿El producto exige un **configurador interactivo 360° en tiempo real** (e-commerce / producto físico)?
@@ -100,3 +101,4 @@ Antes de pedir la aprobación del usuario en el Camino Architectural, verifica m
 5. **Ambigüedades:** ¿Hay textos tipo "TBD" o "Lorem Ipsum" en la especificación? Remplázalos por propuestas editoriales concretas.
 6. **Pureza de Elementos y Cero Etiquetas Secundarias:** ¿Cada elemento cumple una función clara para el usuario? ¿Se han erradicado etiquetas secundarias, descripciones redundantes, eslóganes y tarjetas anidadas permitiendo que la distribución hable por sí sola? ¿Se reserva la explicación solo para casos obligatorios u operacionales mediante divulgación progresiva?
 7. **Costo de Rendimiento y Principios Fundamentales:** ¿Se confirma el objetivo real y se considera el costo de rendimiento en producción dentro de los criterios de aceptación?
+8. **Luz Única, Concentricidad y Contraste sobre Vidrio:** ¿Se declara una única fuente de luz direccional (arriba-izquierda por defecto, sin glow imposible), radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$) y contraste WCAG 2.2 AA ($\ge 4.5:1$ en texto y $\ge 3:1$ en controles) verificado sobre superficies translúcidas (ver `references/optical-craft-and-lighting.md`)?

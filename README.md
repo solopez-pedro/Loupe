@@ -13,7 +13,7 @@
 
 > **Live Website / Demo en Vivo:** **[https://benjaminmurga.github.io/WebAtelier/](https://benjaminmurga.github.io/WebAtelier/)**  
 > **Architect & Creator:** **Benjamin Murga** · [@BenjaminMurga](https://github.com/BenjaminMurga)  
-> **Version:** 2.6.0  
+> **Version:** 2.7.0  
 > **Repository:** [https://github.com/BenjaminMurga/WebAtelier](https://github.com/BenjaminMurga/WebAtelier)  
 > **Target:** Pi, Codex, Claude Code, Cursor, and Open Agent Ecosystems.
 
@@ -27,12 +27,12 @@
 
 ## English Overview 🇺🇸 / 🇬🇧
 
-**WebAtelier** is an enterprise-grade agent skill designed to conceptualize, design, develop, and audit premium digital experiences. Inspired by high-end architectural studios, it combines the visual precision of **Apple Human Interface Guidelines**, the contemporary architecture of **WordPress (Block Themes / FSE / Headless)**, real-time 3D interactive experiences (**Three.js, WebGL/WebGPU, R3F, Spline**), universal responsive adaptation (**Mobile, PC, and Smart TV 10-foot UI**), strict **Anti-AI Design guardrails**, and cutting-edge **SEO, AEO, and GEO** optimization.
+**WebAtelier** is an enterprise-grade agent skill designed to conceptualize, design, develop, and audit premium digital experiences. Inspired by high-end architectural studios, it combines the visual precision of **Apple Human Interface Guidelines**, **Optical Craft & Luminous Glass** (v2.7.0), the contemporary architecture of **WordPress (Block Themes / FSE / Headless)**, real-time 3D interactive experiences (**Three.js, WebGL/WebGPU, R3F, Spline**), universal responsive adaptation (**Mobile, PC, and Smart TV 10-foot UI**), strict **Anti-AI Design guardrails**, and cutting-edge **SEO, AEO, and GEO** optimization.
 
 ### Core Pillars
-1. **Brainstorming & Creative Conception:** Guided discovery of visual vibe (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury), anti-cliché challenge, 3 execution paths (Spike, Bounded, Architectural), and strict hard-gates before implementation.
-2. **Apple HIG Philosophy:** Clarity, Deference, Depth (*Liquid Glass*), spring physics (`cubic-bezier`), continuous curvature ($n=4$), and the 60-30-10 chromatic rule.
-3. **Anti-AI Design Guardrails & UI Purity:** Automated eradication of AI fingerprints (purple-blue gradients, glow effects, single italicized words, emojis in headings, badges like "AI-Powered", div soup, and builder meta-tags). **Elimination of secondary labels and unnecessary descriptions: let the layout and spatial distribution speak for themselves.** Ban on nested card soup, empty slogans, and unneeded decorative clutter. Strict **Progressive Disclosure** (secondary details revealed only on demand) and **Design Containment** (maintain existing UI coherence without destructive full-page rewrites).
+1. **Brainstorming & Creative Conception:** Guided discovery of visual vibe across **5 official aesthetic archetypes** (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury, and **Luminous Atmospheric Glass**), anti-cliché challenge, 3 execution paths (Spike, Bounded, Architectural), and strict hard-gates before implementation.
+2. **Apple HIG Philosophy & Optical Craft (v2.7.0):** Clarity, Deference, Depth (*4-layer physical Liquid Glass* with `backdrop-filter: blur(20px–24px) saturate(165%)`, specular top-left rim, optical refraction veil, and multi-stop elevation), single top-left light source (convex vs. concave relief with a strict ban on impossible neon glow), Gestalt rail alignment, strict concentric radii ($R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{padding})$), optical centering of asymmetric icons, solid **Obsidian active pills** (`#141518` / `#FFFFFF`), spring physics (`cubic-bezier`), continuous curvature ($n=4$), and the 60-30-10 chromatic rule.
+3. **Anti-AI Design Guardrails & UI Purity (28 Fingerprints):** Automated eradication of **28 AI fingerprints** (purple-blue gradients, impossible neon glow without directional offset, indiscriminate frosted glass, dead `href="#"` links, single italicized words, emojis in headings, badges like "AI-Powered", div soup, and builder meta-tags). **Elimination of secondary labels and unnecessary descriptions: let the layout and spatial distribution speak for themselves.** Ban on nested card soup, empty slogans, and unneeded decorative clutter. Strict **Progressive Disclosure** (secondary details revealed only on demand) and **Design Containment** (maintain existing UI coherence without destructive full-page rewrites).
 4. **Universal Responsive Design:** True 3-dimension screen support: Mobile/Tablet (0–767px, touch targets 44×44px, clean drawer menu), PC/Laptop (1024–1440px+, dynamic CSS Grid), and Smart TV (1080p/4K at 3m / D-Pad navigation with enhanced `:focus-visible`).
 5. **Interactive 3D & Motion:** Real-time WebGL/WebGPU, Three.js with 360° product material configurator, mandatory VRAM disposal (`dispose()`), and GSAP ScrollTrigger respecting `prefers-reduced-motion`.
 6. **Modern WordPress:** Full Site Editing (FSE), `theme.json` v3, Interactivity API, and strict PHP sanitization (`esc_html`, `wp_kses_post`).
@@ -45,12 +45,12 @@
 
 ## Resumen en Español 🇨🇱 / 🇪🇸
 
-**WebAtelier** es una Skill profesional y modular diseñada para agentes de IA y equipos de ingeniería digital. Inspirada en la artesanía y rigor de un taller de alta dirección de arte, permite concebir, diseñar, desarrollar y auditar sitios web de altísima gama combinando los principios de **Apple Design**, la arquitectura moderna de **WordPress**, experiencias 3D en tiempo real (**Three.js, WebGL/WebGPU, Spline**), diseño adaptable universal (**Móvil, PC y Smart TV**), blindaje estricto **Anti-AI Design** y optimización integral **SEO, AEO y GEO**.
+**WebAtelier** es una Skill profesional y modular diseñada para agentes de IA y equipos de ingeniería digital. Inspirada en la artesanía y rigor de un taller de alta dirección de arte, permite concebir, diseñar, desarrollar y auditar sitios web de altísima gama combinando los principios de **Apple Design**, **Optical Craft y Luminous Glass** (v2.7.0), la arquitectura moderna de **WordPress**, experiencias 3D en tiempo real (**Three.js, WebGL/WebGPU, Spline**), diseño adaptable universal (**Móvil, PC y Smart TV**), blindaje estricto **Anti-AI Design** y optimización integral **SEO, AEO y GEO**.
 
 ### Pilares Fundamentales
-1. **Brainstorming y Concepción Creativa de Atelier:** Calibración de identidad visual (Apple Minimalist, Editorial Suizo, Nordic Organic, Lujo Cálido), desafío anti-clichés de IA, clasificación en 3 caminos (Spike, Bounded, Architectural) y aprobación humana obligatoria (*Hard Gate*) antes de programar.
-2. **Filosofía Apple HIG:** Claridad, Deferencia y Profundidad (*Liquid Glass* con `backdrop-filter: blur()`), física de resortes (*springs*), curvatura continua ($n=4$) y regla cromática 60-30-10.
-3. **Blindaje Anti-AI Design y Pureza UI/UX:** Erradicación automatizada de huellas digitales de IA (degradados morado-azul, halos neón, palabras en cursiva solitaria, emojis en titulares, insignias "AI-Powered", sopa de divs y metaetiquetas de constructores). **Erradicación de etiquetas secundarias y descripciones innecesarias: deja que el diseño y la distribución de los elementos hablen por sí solos.** Prohibición de tarjetas anidadas superfluas (*card-in-card*), eslóganes vacíos y adornos sin propósito. **Divulgación progresiva estricta** (mostrar detalles secundarios solo bajo demanda) y **principio de contención** (priorizar eliminar o simplificar sin rediseñar páginas completas para cambios puntuales).
+1. **Brainstorming y Concepción Creativa de Atelier:** Calibración de identidad visual en **5 arquetipos estéticos oficiales** (Apple Minimalist, Editorial Suizo, Nordic Organic, Lujo Cálido y **Luminous Atmospheric Glass**), desafío anti-clichés de IA, clasificación en 3 caminos (Spike, Bounded, Architectural) y aprobación humana obligatoria (*Hard Gate*) antes de programar.
+2. **Filosofía Apple HIG y Optical Craft (v2.7.0):** Claridad, Deferencia y Profundidad (*Liquid Glass físico de 4 capas* con `backdrop-filter: blur(20px–24px) saturate(165%)`, borde especular superior-izquierdo, velo de refracción óptica y elevación multi-stop), ley de fuente de luz única (relieve convexo/cóncavo y prohibición de halos neón imposibles), alineación por carriles Gestalt, radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), centrado óptico de íconos asimétricos, anclas activas **Obsidiana** (`#141518` / `#FFFFFF`), física de resortes (*springs*), curvatura continua ($n=4$) y regla cromática 60-30-10.
+3. **Blindaje Anti-AI Design y Pureza UI/UX (28 Huellas):** Erradicación automatizada de **28 huellas digitales de IA** (degradados morado-azul, halos neón imposibles sin desplazamiento direccional, vidrio indiscriminado sin jerarquía, enlaces muertos `href="#"`, palabras en cursiva solitaria, emojis en titulares, insignias "AI-Powered", sopa de divs y metaetiquetas de constructores). **Erradicación de etiquetas secundarias y descripciones innecesarias: deja que el diseño y la distribución de los elementos hablen por sí solos.** Prohibición de tarjetas anidadas superfluas (*card-in-card*), eslóganes vacíos y adornos sin propósito. **Divulgación progresiva estricta** (mostrar detalles secundarios solo bajo demanda) y **principio de contención** (priorizar eliminar o simplificar sin rediseñar páginas completas para cambios puntuales).
 4. **Diseño Adaptable Universal en 3 Dimensiones:**
    * **Móviles/Tabletas (0px–767px):** Mobile-first, botones de 44×44px, cabecera limpia con Menú Drawer y cero dependencia de *hover*.
    * **PC/Laptops (1024px–1440px+):** CSS Grid dinámico, centrado óptico simétrico y navegación por cursor.
@@ -73,25 +73,29 @@ WebAtelier/
 │       └── anti-ai-quality-gate.yml      # CI Quality Gate (GitHub Actions)
 ├── configs/
 │   └── theme.json                         # WordPress FSE v3 theme configuration
-├── references/
+├── references/                            # 17 modular reference specifications
 │   ├── accessibility-performance.md      # Universal Responsive (Mobile, PC, Smart TV), WCAG 2.2 AA
 │   ├── aeo-geo.md                         # Answer Engine & Generative Engine Optimization, LLMO
-│   ├── anti-ai-design.md                  # Comprehensive AI fingerprints catalog & prohibitions
+│   ├── agent-memory.md                    # Persistent project memory, HANDOFF.md & ADR protocol
+│   ├── anti-ai-design.md                  # 28 AI fingerprints catalog & prohibitions
 │   ├── apple-design.md                    # Apple HIG, Liquid Glass, Squircle math, Spring Physics
-│   ├── design-brainstorming.md            # Creative Conception, Brand Vibe Probing & Hard Gates
-│   ├── design-system.md                   # Semantic token pairs, 60-30-10 rule, clamp() scales
+│   ├── design-brainstorming.md            # Creative Conception, 5 aesthetic archetypes & Hard Gates
+│   ├── design-system.md                   # Semantic token pairs, 60-30-10 rule, Obsidian active pills
+│   ├── input-ux.md                        # Live thousands formatting, numeric domains & placeholders
 │   ├── mobile-native-touch.md             # Mobile-native feel, 100dvh, safe-areas, input zoom fix
 │   ├── motion-3d.md                       # Real-time 3D, WebGL/WebGPU, Three.js VRAM disposal
+│   ├── optical-craft-and-lighting.md      # Single light source, 4-layer Liquid Glass, Gestalt rails & optical polish
+│   ├── plain-language-reporting.md        # Non-technical final reporting contract & timelines
 │   ├── quality-assurance.md               # 18-dimension rubric & CRITICAL_REJECT criteria
 │   ├── seo.md                             # H1–H6 hierarchy, Schema.org JSON-LD templates
 │   ├── source-inventory.md                # 54-source empirical audit & traceability matrix
 │   ├── ui-polish-interactions.md          # Emil Kowalski UI polish, layered shadows, View Transitions
 │   └── wordpress.md                       # Block Themes, Interactivity API, PHP sanitization
 ├── scripts/
-│   ├── anti-ai-dom-auditor.js             # Automated DOM auditor for AI fingerprints
+│   ├── anti-ai-dom-auditor.js             # Automated DOM auditor (AI clichés, neon glow, Dead UI)
 │   └── test-auditor.js                    # Automated unit test suite (npm test)
 ├── styles/
-│   └── anti-ai-reset-and-tokens.css       # CSS tokens & heading gradient lock
+│   └── anti-ai-reset-and-tokens.css       # CSS tokens, physical lighting & heading gradient lock
 ├── .gitignore
 ├── LICENSE                                # MIT License (Benjamin Murga)
 ├── package.json                           # Node.js project manifest & validation scripts
@@ -133,9 +137,9 @@ WebAtelier acts as a coordinated team: **Digital Art Director + Senior WordPress
 
 | Your Goal / Tu Objetivo | What WebAtelier Executes / Lo que Ejecuta la Skill | Primary Modules Used |
 | :--- | :--- | :--- |
-| **New Website / Landing Page** | Starts with **Creative Brainstorming** (Fase 1), establishes your brand vibe (Apple, Swiss, Nordic, Luxury), applies the 60-30-10 color rule, builds asymmetric Bento grids, and writes semantic HTML5 with zero AI clichés. | `design-brainstorming.md`<br>`apple-design.md`<br>`design-system.md` |
-| **Audit an Existing Website** | Scans any URL in **4 real device viewports** (Mobile 375px, 414px, Tablet 768px, PC 1280px) using headless Chromium. Identifies text cuts, overflow bugs, and the automated subset of the AI fingerprint catalog. | `audit-screen.js`<br>`anti-ai-design.md`<br>`quality-assurance.md` |
-| **Clean Up AI-Slop / Redesign** | Strips purple-blue gradients from headings, removes emoji icons, fixes broken heading jumps (H1 $\rightarrow$ H4), replaces div soup with HTML5 semantic tags, and eliminates generic SaaS cards. | `anti-ai-design.md`<br>`anti-ai-dom-auditor.js`<br>`ui-polish-interactions.md` |
+| **New Website / Landing Page** | Starts with **Creative Brainstorming** (Fase 1), establishes your brand vibe across 5 archetypes (Apple, Swiss, Nordic, Luxury, **Luminous Atmospheric Glass**), applies single top-left lighting & 4-layer Liquid Glass, the 60-30-10 color rule, asymmetric Bento grids, and writes semantic HTML5 with zero AI clichés. | `design-brainstorming.md`<br>`optical-craft-and-lighting.md`<br>`apple-design.md`<br>`design-system.md` |
+| **Audit an Existing Website** | Scans any URL in **4 real device viewports** (Mobile 375px, 414px, Tablet 768px, PC 1280px) using headless Chromium. Identifies text cuts, overflow bugs, and the automated subset of the 28-fingerprint AI catalog. | `audit-screen.js`<br>`anti-ai-design.md`<br>`quality-assurance.md` |
+| **Clean Up AI-Slop / Redesign** | Strips purple-blue gradients from headings, kills impossible neon glows and dead `href="#"` links, removes emoji icons, fixes broken heading jumps (H1 $\rightarrow$ H4), replaces div soup with HTML5 semantic tags, and eliminates generic SaaS cards. | `anti-ai-design.md`<br>`anti-ai-dom-auditor.js`<br>`optical-craft-and-lighting.md`<br>`ui-polish-interactions.md` |
 | **WordPress Block Themes / FSE** | Generates native Block Themes with `theme.json` v3, registers custom Block Patterns, implements the native WordPress *Interactivity API*, and applies strict PHP escaping (`esc_html`, `wp_kses_post`). | `wordpress.md`<br>`theme.json`<br>`accessibility-performance.md` |
 | **3D & Interactive Experiences** | Integrates Three.js / WebGL / WebGPU scenes (such as real-time 360° product material configurators), 3D perspective card tilt, and guarantees VRAM cleanup (`dispose()`) and off-screen pause. | `motion-3d.md`<br>`landing-3d.js` |
 | **Mobile-Native Touch Experience** | Solves the iOS 100vh toolbar jump (`100dvh`), kills grey tap flash, fixes sticky hover on touchscreens, eliminates iPhone input auto-zoom (16px base), and designs clean drawer menus. | `mobile-native-touch.md`<br>`accessibility-performance.md` |
@@ -146,16 +150,16 @@ WebAtelier acts as a coordinated team: **Digital Art Director + Senior WordPress
 
 ---
 
-## Reference Modules Deep-Dive / Los 16 Módulos de Referencia
+## Reference Modules Deep-Dive / Los 17 Módulos de Referencia
 
 When an agent loads WebAtelier, it queries these modules via **progressive disclosure** as needed:
 
-1. **`references/design-brainstorming.md`:** 4-dimension discovery (purpose, visual vibe, 3D level, screen factors), Anti-AI Cliché Challenge, and hard-gates before implementation.
-2. **`references/apple-design.md`:** Apple HIG philosophy (Clarity, Deference, Depth), squircle math ($n=4$), continuous curvature, concentric radii ($R_{inner} = R_{outer} - \text{Padding}$), and spring physics.
-3. **`references/anti-ai-design.md`:** Full catalog of 26 AI fingerprints (including dead UI and cross-page visual drift), strict heading gradient bans, and automated DOM audit criteria.
+1. **`references/design-brainstorming.md`:** 4-dimension discovery (purpose, visual vibe across 5 archetypes including **Luminous Atmospheric Glass**, 3D level, screen factors), Anti-AI Cliché Challenge, and hard-gates before implementation.
+2. **`references/apple-design.md`:** Apple HIG philosophy (Clarity, Deference, Depth), squircle math ($n=4$), continuous curvature, concentric radii ($R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{Padding})$), and spring physics.
+3. **`references/anti-ai-design.md`:** Full catalog of **28 AI fingerprints** (including impossible neon glow without directional offset, indiscriminate frosted glass, dead UI `href="#"` links, and cross-page visual drift), strict heading gradient bans, and automated DOM audit criteria.
 4. **`references/mobile-native-touch.md`:** Mobile-native platform fixes: `100dvh`, iOS safe area insets, tap highlight elimination, sticky hover gates, and input zoom fixes.
 5. **`references/ui-polish-interactions.md`:** Emil Kowalski's design engineering framework: Before/After review rubric, layered ambient multi-stop shadows, button-in-button nested architecture, and native View Transitions API.
-6. **`references/design-system.md`:** Inseparable semantic token pairs, strict 60-30-10 chromatic rule, `clamp()` fluid scales, and widescreen optical centering rules.
+6. **`references/design-system.md`:** Inseparable semantic token pairs, strict 60-30-10 chromatic rule, convex/concave lighting tokens, Obsidian active pill pairings, `clamp()` fluid scales, and widescreen optical centering rules.
 7. **`references/motion-3d.md`:** Real-time 3D architecture (WebGL/WebGPU, Three.js, R3F, Spline), 360° product configurators, VRAM disposal (`dispose()`), and ScrollTrigger with `prefers-reduced-motion`.
 8. **`references/accessibility-performance.md`:** Universal Responsive across 3 dimensions (Mobile 44px, PC grid, Smart TV D-Pad focus), WCAG 2.2 AA checklists, and video embed facade patterns.
 9. **`references/wordpress.md`:** Native Full Site Editing (FSE), `theme.json` v3, Block Patterns registration, Interactivity API, and template debt elimination.
@@ -166,6 +170,7 @@ When an agent loads WebAtelier, it queries these modules via **progressive discl
 14. **`references/agent-memory.md`:** Persistent project memory across sessions: mandatory read protocol, append-only `HANDOFF.md` with six fixed fields, lightweight ADRs, component inventory, hygiene rules, and the anti-patterns that look like memory but are not.
 15. **`references/plain-language-reporting.md`:** Final-report contract for non-technical readers: the ten-year-old test, a banned-jargon table with plain replacements, the four mandatory blocks, timeline formats (before/now/next and action → visible consequence), and the two-audiences rule (`HANDOFF.md` for agents, the reply for people).
 16. **`references/input-ux.md`:** Live thousands-separator formatting (locale-driven, caret-safe, precision-safe, raw payload), numeric-only enforcement across the four defense layers (`inputmode`, `pattern`, `beforeinput`, server), digit-based length limits, decimal handling, and non-destructive placeholders with an acceptance checklist and symptom matrix.
+17. **`references/optical-craft-and-lighting.md`:** Single top-left light source physics (convex vs. concave relief and strict ban on impossible neon glow), 4-layer physical Liquid Glass (`backdrop-filter: blur(20px–24px) saturate(165%)`, specular rim, optical refraction veil, multi-stop elevation), Gestalt rail alignment & proximity (`gap_interno < gap_externo`), strict concentric radii ($R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{padding})$), optical centering of asymmetric icons, and Obsidian active pill anchors.
 
 ---
 
@@ -174,10 +179,10 @@ When an agent loads WebAtelier, it queries these modules via **progressive discl
 Copy and paste these exact prompts into **Pi, Cursor, Claude Code, or Codex** to unleash WebAtelier:
 
 ### 1. Diseñar una Landing Page Editorial desde Cero
-> *"Actúa bajo la Skill WebAtelier. Inicia con la Fase 1 de Brainstorming para conceptualizar una landing page de alta gama para [tu proyecto/producto]. Calibra el universo estético entre Minimalismo Apple y Editorial Suizo, define la regla 60-30-10 y preséntame la especificación de diseño antes de escribir código."*
+> *"Actúa bajo la Skill WebAtelier. Inicia con la Fase 1 de Brainstorming para conceptualizar una landing page de alta gama para [tu proyecto/producto]. Calibra el universo estético entre Minimalismo Apple y Luminous Atmospheric Glass, define la regla 60-30-10 con luz física única y preséntame la especificación de diseño antes de escribir código."*
 
 ### 2. Auditar y Eliminar Huellas de IA de una Web Existente
-> *"Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 26 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta `scripts/audit-screen.js` en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."*
+> *"Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 28 huellas de IA (degradados en titulares, halos neón imposibles, enlaces muertos href="#", emojis en H1, sopa de divs, badges artificiales, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta `scripts/audit-screen.js` en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."*
 
 ### 3. Crear un Componente o Tema para WordPress FSE
 > *"Bajo las directrices de WebAtelier, crea un Block Pattern de Gutenberg para una grilla Bento asimétrica (8/4 columnas) utilizando tokens de `theme.json` v3, radios concéntricos matemáticos y la Interactivity API para el filtrado en el cliente sin recargar la página."*
@@ -187,9 +192,9 @@ Copy and paste these exact prompts into **Pi, Cursor, Claude Code, or Codex** to
 
 ---
 
-## Engineering Work Style & UI/UX Principles (v2.6.0) / Estilo de Trabajo y Principios UI/UX
+## Engineering Work Style & UI/UX Principles (v2.7.0) / Estilo de Trabajo y Principios UI/UX
 
-WebAtelier v2.6.0 codifica un contrato riguroso de ingeniería y diseño para que los agentes razonen con criterio arquitectónico:
+WebAtelier v2.7.0 codifica un contrato riguroso de ingeniería, artesanía óptica y diseño para que los agentes razonen con criterio arquitectónico:
 
 ### 🛠️ Estilo de Trabajo (Engineering Mindset)
 * **Principios Fundamentales Primero:** Confirma el objetivo real, las restricciones técnicas y los criterios de éxito antes de empezar cualquier desarrollo.
@@ -197,7 +202,8 @@ WebAtelier v2.6.0 codifica un contrato riguroso de ingeniería y diseño para qu
 * **Trazabilidad en `HANDOFF.md`:** Registra errores, incidentes y aprendizajes en `HANDOFF.md` y consúltalo antes de comenzar cada nueva tarea.
 * **Presupuesto de Rendimiento:** En desarrollos para producción, evalúa y controla el costo de rendimiento (VRAM, CPU, peso del DOM, transferencias) tanto en la fase de diseño como en los criterios de aceptación.
 
-### 🎨 UI/UX — Pureza Visual y Erradicación de Clichés de IA
+### 🎨 UI/UX — Artesanía Óptica, Pureza Visual y Erradicación de Clichés de IA
+* **Optical Craft & Física de Luz Única (v2.7.0):** Toda superficie declara una única fuente de luz arriba-izquierda (relieve convexo con borde especular `inset 0 1px 0` y sombra multi-stop; cavidades cóncavas con sombra interna y catch-light inferior), Liquid Glass físico de 4 capas reservado a elementos flotantes y tarjetas clave, alineación por carriles Gestalt, radios concéntricos estrictos, centrado óptico de íconos asimétricos y anclas activas Obsidiana (`#141518` / `#FFFFFF`). Prohibición total de halos neón imposibles.
 * **El diseño habla por sí solo:** Evita las etiquetas secundarias y las descripciones innecesarias. Deja que el diseño y la distribución de los elementos hablen por sí solos.
 * **Función clara por elemento:** Cada elemento debe cumplir una función clara para el usuario: evita eslóganes vacíos, elementos decorativos superfluos, tarjetas anidadas (*cards-inside-cards*) e información repetida.
 * **Divulgación Progresiva (*Progressive Disclosure*):** Muestra explicaciones solo para situaciones anormales o acciones obligatorias. Coloca los detalles secundarios detrás de mecanismos de divulgación progresiva (muéstralos únicamente cuando sean necesarios).
@@ -217,16 +223,16 @@ WebAtelier v2.6.0 codifica un contrato riguroso de ingeniería y diseño para qu
 
 ### English 🇺🇸 / 🇬🇧
 WebAtelier is engineered around a **100% transparent, inspect-first architecture**:
-* **Zero Black Boxes:** Everything the agent executes is governed by plain Markdown files (`SKILL.md` and the 16 reference modules in `references/`). No compiled binaries, no obfuscated telemetry, and no hidden prompt injections.
+* **Zero Black Boxes:** Everything the agent executes is governed by plain Markdown files (`SKILL.md` and the 17 reference modules in `references/`). No compiled binaries, no obfuscated telemetry, and no hidden prompt injections.
 * **Independent Security Audit (Grade: A+ Verified Safe):** Audited by AgentShield against the Cloudflare Security Audit Specification (AI & LLM) and OWASP LLM Top 10 — certified 0 prompt injections, 0 tool-argument sink injections, 0 credential leak vectors, and verified MCP trust boundaries.
-* **Deterministic Guardrails:** Prohibitions (e.g. banning purple gradients, single italic words, or missing mobile touch targets) are codified as verifiable criteria and open-source scripts (`scripts/anti-ai-dom-auditor.js`).
+* **Deterministic Guardrails:** Prohibitions (e.g. banning purple gradients, impossible neon glow, dead `href="#"` links, single italic words, or missing mobile touch targets) are codified as verifiable criteria and open-source scripts (`scripts/anti-ai-dom-auditor.js`).
 * **Non-Destructive by Default:** WebAtelier prioritizes read-only analysis and creative brainstorming (Phase 1) with explicit human confirmation gates before modifying or writing code in your workspace.
 
 ### Resumen en Español 🇨🇱 / 🇪🇸
 WebAtelier está diseñada bajo una **arquitectura 100% transparente y auditable**:
-* **Cero Cajas Negras:** Todo lo que ejecuta el agente está gobernado por archivos Markdown legibles (`SKILL.md` y los 16 módulos de referencia en `references/`). Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
+* **Cero Cajas Negras:** Todo lo que ejecuta el agente está gobernado por archivos Markdown legibles (`SKILL.md` y los 17 módulos de referencia en `references/`). Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
 * **Auditoría de Seguridad Independiente (Calificación A+ Verificada):** Auditada por AgentShield contra las especificaciones de seguridad Cloudflare AI y el OWASP LLM Top 10 — certificando 0 inyecciones de prompts, 0 sumideros de ejecución insegura, 0 vectores de fuga de credenciales y fronteras de confianza verificadas.
-* **Límites Deterministas:** Las prohibiciones (ej. degradados morados en titulares, cursivas aisladas o elementos táctiles inferiores a 44px) están codificadas en criterios verificables y scripts de código abierto (`scripts/anti-ai-dom-auditor.js`).
+* **Límites Deterministas:** Las prohibiciones (ej. degradados morados en titulares, halos neón imposibles, enlaces muertos `href="#"`, cursivas aisladas o elementos táctiles inferiores a 44px) están codificadas en criterios verificables y scripts de código abierto (`scripts/anti-ai-dom-auditor.js`).
 * **No Destructivo por Defecto:** WebAtelier prioriza el análisis de sólo lectura y la concepción creativa (Fase 1) con filtros obligatorios de aprobación humana antes de modificar o crear código en el espacio de trabajo.
 
 ---
@@ -297,11 +303,11 @@ git pull origin main
 
 ## 10-Phase Operating Workflow / Flujo Operativo de 10 Fases
 
-1. **Fase 1: Comprensión & Brainstorming de Atelier (Creative Conception):** Scope, audience, brand vibe calibration (Apple, Swiss, Nordic, Luxury), anti-cliché challenge, 3 execution paths (Spike, Bounded, Architectural), and strict hard-gate before code.
+1. **Fase 1: Comprensión & Brainstorming de Atelier (Creative Conception):** Scope, audience, brand vibe calibration across 5 archetypes (Apple, Swiss, Nordic, Luxury, **Luminous Atmospheric Glass**), anti-cliché challenge, 3 execution paths (Spike, Bounded, Architectural), and strict hard-gate before code.
 2. **Fase 2: Investigación (Research):** Query `references/source-inventory.md` and related modules.
-3. **Fase 3: Dirección de Arte (Art Direction):** Semantic tokens, 60-30-10 rule, original composition.
+3. **Fase 3: Dirección de Arte (Art Direction):** Semantic tokens, 60-30-10 rule, single top-left light source & 4-layer physical Liquid Glass (`references/optical-craft-and-lighting.md`), original composition.
 4. **Fase 4: Arquitectura (Architecture):** HTML5 semantic markup (no div soup), FSE templates.
-5. **Fase 5: Diseño (Design System):** Bento grids, fluid typography with `clamp()`, concentric radii ($n=4$).
+5. **Fase 5: Diseño (Design System):** Bento grids, fluid typography with `clamp()`, strict concentric radii ($n=4$), Gestalt rail alignment, optical icon centering, and Obsidian active pills.
 6. **Fase 6: Desarrollo (Development):** Native Block Themes, Interactivity API, strict PHP escaping.
 7. **Fase 7: Motion & 3D:** GSAP timelines, Three.js scenes with VRAM disposal, `prefers-reduced-motion`.
 8. **Fase 8: Optimización (Optimization):** Schema.org, Wikidata, Core Web Vitals, D-Pad/keyboard accessibility.
