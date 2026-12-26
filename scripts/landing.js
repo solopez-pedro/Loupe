@@ -159,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
             Revoluciona tu negocio con IA 🚀
           </h1>
           <h4>Subtítulo saltando jerarquía a H4</h4>
+          <div class="card" style="box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);">Glow artificial</div>
           <a href="javascript:void(0);">Enlace vacío</a>
           <p>Welcome, Login to your account type here... Buscar</p>
         `;
@@ -251,9 +252,13 @@ document.addEventListener('DOMContentLoaded', () => {
   playgroundTabs.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-tab');
-      playgroundTabs.forEach(b => b.classList.remove('active'));
+      playgroundTabs.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       playgroundPanels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) targetPanel.classList.add('active');
     });
@@ -279,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnToggleGood.classList.add('active', 'is-good');
       btnToggleBad.classList.remove('active', 'is-bad');
       if (previewNotes) {
-        previewNotes.innerHTML = '<span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier (v2.6.0):</span> El diseño y distribución hablan por sí solos (cero etiquetas secundarias innecesarias), tipografía sólida con alto contraste, tracking negativo e iconografía SVG limpia.';
+        previewNotes.innerHTML = '<span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier (v2.7.0):</span> Fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana, radios concéntricos estrictos y tipografía sólida de alto contraste.';
       }
     });
   }

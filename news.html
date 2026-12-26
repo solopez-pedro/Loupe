@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Novedades · Historial de versiones de WebAtelier</title>
-  <meta name="description" content="Historial de versiones de WebAtelier: qué cambió en la v2.3.0, v2.4.0, v2.5.0 y v2.6.0, y qué capacidades llegaron antes." />
+  <meta name="description" content="Historial de versiones de WebAtelier: qué cambió en la v2.3.0, v2.4.0, v2.5.0, v2.6.0 y v2.7.0, y qué capacidades llegaron antes." />
   <link rel="canonical" href="https://benjaminmurga.github.io/WebAtelier/news.html" />
 
   <!-- OpenGraph / Social Cards -->
   <meta property="og:title" content="Novedades · Historial de versiones de WebAtelier" />
-  <meta property="og:description" content="Qué cambió en cada versión de WebAtelier: captura de datos, memoria del proyecto, disciplina de ingeniería, diseño móvil nativo y confianza auditable." />
+  <meta property="og:description" content="Qué cambió en cada versión de WebAtelier: Optical Craft y Luminous Glass, captura de datos, memoria del proyecto, disciplina de ingeniería y confianza auditable." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://benjaminmurga.github.io/WebAtelier/news.html" />
 
   <!-- Estilos Centrales de WebAtelier -->
-  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.6.0" />
-  <link rel="stylesheet" href="styles/landing.css?v=2.6.0" />
-  <link rel="stylesheet" href="styles/news.css?v=2.6.0" />
+  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.7.0" />
+  <link rel="stylesheet" href="styles/landing.css?v=2.7.0" />
+  <link rel="stylesheet" href="styles/news.css?v=2.7.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
@@ -26,29 +26,35 @@
     "name": "Historial de versiones de WebAtelier",
     "description": "Versiones publicadas de WebAtelier, de la más reciente a la más antigua.",
     "itemListOrder": "https://schema.org/ItemListOrderDescending",
-    "numberOfItems": 4,
+    "numberOfItems": 5,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "WebAtelier v2.7.0: Optical Craft & Luminous Glass",
+        "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-7-0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "WebAtelier v2.6.0: captura de datos, memoria del proyecto y reporte final",
         "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-6-0"
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "WebAtelier v2.5.0: mentalidad de ingeniería y pureza de interfaz",
         "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-5-0"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "WebAtelier v2.4.0: confianza auditable, instalación y playground",
         "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-4-0"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "WebAtelier v2.3.0: diseño móvil nativo y pulido de interfaz",
         "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-3-0"
       }
@@ -66,10 +72,10 @@
     <div class="header-container">
       <a href="index.html" class="brand-identity" aria-label="WebAtelier Inicio">
         <span>WebAtelier</span>
-        <span class="brand-badge">v2.6.0</span>
+        <span class="brand-badge">v2.7.0</span>
       </a>
 
-      <!-- Navegación Semántica de Escritorio (Visible >= 880px) -->
+      <!-- Navegación Semántica de Escritorio (Visible >= 1280px) -->
       <nav class="site-nav" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="index.html#roles" class="nav-link">Roles</a></li>
@@ -85,7 +91,7 @@
         </ul>
       </nav>
 
-      <!-- Acciones de Escritorio (Visible >= 880px) -->
+      <!-- Acciones de Escritorio (Visible >= 1280px) -->
       <div class="header-actions-desktop">
         <div class="reading-controls" role="group" aria-label="Esquema de color">
           <button type="button" class="btn-toggle active" data-set-theme="auto" title="Automático">Auto</button>
@@ -98,7 +104,7 @@
         </a>
       </div>
 
-      <!-- Acciones Móviles Compactas (Visible < 880px) -->
+      <!-- Acciones Móviles Compactas (Visible < 1280px) -->
       <div class="header-actions-mobile">
         <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Alternar modo claro u oscuro" title="Alternar tema">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -182,10 +188,27 @@
       <header class="section-header-centered">
         <p class="hero-kicker">Registro de cambios</p>
         <h1 id="novedades-titulo">Novedades</h1>
-        <p class="section-lead-centered">Versiones publicadas de la v2.3.0 a la v2.6.0, con la entrega más reciente primero.</p>
+        <p class="section-lead-centered">Versiones publicadas de la v2.3.0 a la v2.7.0, con la entrega más reciente primero.</p>
       </header>
 
       <ol class="news-timeline">
+        <li class="news-timeline-item">
+          <article class="news-entry" aria-labelledby="v2-7-0">
+            <p class="news-entry-meta">
+              <span class="news-version">v2.7.0</span>
+              <time datetime="2026-12-26">26 de diciembre de 2026</time>
+            </p>
+            <h2 class="news-entry-title" id="v2-7-0">Optical Craft &amp; Luminous Glass</h2>
+            <ul class="news-changes">
+              <li>Nuevo módulo <code>references/optical-craft-and-lighting.md</code>: ley de fuente de luz única arriba-izquierda (relieve convexo vs. cóncavo), Liquid Glass físico de 4 capas, alineación por carriles Gestalt, radios concéntricos estrictos (<code>R<sub>interno</sub> = max(4px, R<sub>externo</sub> − padding)</code>) y centrado óptico de íconos asimétricos.</li>
+              <li>Quinto arquetipo estético oficial en <code>references/design-brainstorming.md</code>: <em>Luminous Atmospheric Glass</em>.</li>
+              <li>Auditor DOM ampliado (<code>scripts/anti-ai-dom-auditor.js</code>): detección determinista de halos neón/glow imposibles (sin falsos positivos en sombras multi-stop neutras) y enlaces muertos <code>href="#"</code>.</li>
+              <li>Catálogo Anti-AI de 26 a 28 huellas y módulos de referencia de 16 a 17.</li>
+              <li>Rediseño coherente del showcase (<code>index.html</code> y <code>news.html</code>) con lienzo alabastro y velos ambientales sutiles, vidrio luminoso, ancla interactiva obsidiana, targets táctiles <code>&gt;= 44px</code> y cero deriva visual entre páginas.</li>
+            </ul>
+          </article>
+        </li>
+
         <li class="news-timeline-item">
           <article class="news-entry" aria-labelledby="v2-6-0">
             <p class="news-entry-meta">
@@ -292,7 +315,7 @@
   </footer>
 
   <!-- 5. Interactividad de la Página de Novedades (tema y drawer móvil) -->
-  <script type="module" src="scripts/news.js?v=2.6.0"></script>
+  <script type="module" src="scripts/news.js?v=2.7.0"></script>
 
 </body>
 </html>

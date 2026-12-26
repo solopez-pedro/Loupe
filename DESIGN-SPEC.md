@@ -1,0 +1,137 @@
+# DESIGN-SPEC.md — WebAtelier v2.7.0 ("Optical Craft & Luminous Glass")
+
+- **Estado:** Aprobado para implementación en rama dedicada (`feat/v2.7-luminous-optical-craft`)
+- **Alcance:** Doble (A: actualización de reglas de la Skill + B: rediseño de la web showcase `index.html` y `news.html`)
+- **Invariantes no negociables:** Se mantienen intactas las 18 dimensiones QA de WebAtelier v2.6.0, WCAG 2.2 AA, cero `background-clip: text` en encabezados, cero emojis en `H1–H6`, ergonomía táctil ≥44px, 10-Foot Smart TV UI (`:focus-visible` ampliado) y `prefers-reduced-motion`.
+
+---
+
+## PARTE A — Actualización de la Skill (`SKILL.md`, `references/`, `scripts/`)
+
+### A.1 Nuevo módulo de referencia: `references/optical-craft-and-lighting.md`
+Crear este documento y referenciarlo desde `SKILL.md` (Pilar 1, Fase 3 y Fase 5) con 5 reglas obligatorias:
+
+1. **Ley de Fuente de Luz Única (Physical Lighting):**
+   - Toda interfaz declara una única dirección de luz (por defecto: **arriba-izquierda / cenital suave**).
+   - **Prohibición de Glow Imposible:** Ningún borde o contenedor opaco puede emitir un halo difuso de color hacia el exterior que contradiga la física del material.
+   - **Convexo (elevado / botones / tarjetas / docks):** borde superior-izquierdo iluminado (`inset 0 1px 0`) + sombra proyectada hacia afuera (abajo-derecha) multi-stop.
+   - **Cóncavo (cavidades / tracks / inputs / diales hundidos):** sombra interior (`inset`) en el borde superior-izquierdo + ligero catch-light en el borde inferior-derecho.
+
+2. **Liquid Glass Físico (4 capas obligatorias):**
+   - Nunca se implementa vidrio solo bajando `opacity`.
+   - Todo elemento de vidrio flotante combina:
+     1. Superficie translúcida con `backdrop-filter: blur(20px–24px) saturate(165%)`.
+     2. Borde especular superior/izquierdo (`inset 0 1px 0 rgba(255,255,255,0.88)` en claro; `0.14` en oscuro) + hairline externo sutil.
+     3. Refracción / profundidad óptica sutil (velo interno direccional o gradiente especular tenue que simula espesor del cristal).
+     4. Elevación externa (`box-shadow` multi-stop suave) que despega el control del lienzo.
+   - **Límite Anti-AI:** Se reserva para superficies flotantes, tarjetas Bento clave, controles segmentados y docks; jamás se aplica sin jerarquía espacial.
+
+3. **Alineación por Carriles y Agrupación Gestalt:**
+   - Listas, tablas y paneles de ajuste deben respetar ejes verticales consistentes: carril de ícono, carril de etiqueta, carril de valor y carril de acción.
+   - **Ley de Proximidad:** `gap_interno` (dentro de un grupo relacionado, ej. `8px–12px`) siempre debe ser claramente menor que `gap_externo` (entre grupos distintos, ej. `20px–28px`).
+   - **Simetría de Espaciado:** Mismo padding horizontal/vertical dentro de un contenedor y distancias idénticas entre controles hermanos y su botón central (prohibido `10px` de un lado y `12px` del otro).
+
+4. **Correcciones Ópticas (Visual Polish):**
+   - **Radios Concéntricos Estrictos:** $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$. Aplicar rigurosamente entre tarjetas y sub-tarjetas, barras flotantes y pestañas activas, modales y bordes de viewport.
+   - **Jerarquía de Entrada:** Nunca igualar tamaño y peso entre título, dato principal y metadato. El ojo debe identificar en <1 segundo qué es el dato protagonista.
+   - **Centrado Óptico de Íconos Asimétricos:** Íconos con mayor masa visual a un lado (triángulo *Play*, flechas direccionales, chevrons dentro de círculos) deben compensarse con un desplazamiento óptico (`translateX(1px)` a `2px` o `padding-left` compensado) en lugar de depender solo del centro matemático de la caja.
+
+### A.2 Actualizaciones a archivos existentes de la Skill
+- **`references/design-brainstorming.md`:** Agregar un **5.º arquetipo estético oficial**: **Luminous Atmospheric Glass** (lienzo alabastro con luz ambiental fría/cálida ultra-tenue, vidrio físico con borde especular, anclas interactivas en negro obsidiana sólido y datos en cápsulas suaves).
+- **`references/anti-ai-design.md`:** Refinar la regla de *Glow* y *Frosted Glass* para diferenciar explícitamente el **glow neón artificial / vidrio indiscriminado (prohibido)** del **relieve físico con luz direccional y Liquid Glass estructurado (aprobado)**.
+- **`references/design-system.md` y `references/apple-design.md`:** Incorporar los tokens de iluminación convexa/cóncava, las parejas cromáticas de *Obsidian Pill Active* y la regla de centrado óptico.
+- **`SKILL.md`:** Actualizar versión a `2.7.0`, sumar los triggers y el resumen de *Optical Craft & Physical Lighting*.
+- **`scripts/anti-ai-dom-auditor.js` y `scripts/test-auditor.js`:** Agregar chequeo que detecte halos neón/glow imposibles (`box-shadow` saturado sin desplazamiento direccional) sin generar falsos positivos sobre sombras ambientales multi-stop neutras.
+
+---
+
+## PARTE B — Rediseño de la Web Showcase (`index.html`, `news.html`, `styles/`)
+
+### B.1 Dirección Visual: "Luminous Atmospheric Glass + Obsidian Anchor"
+Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y táctil inspirada en las referencias, manteniendo 100% la seriedad de estudio arquitectónico:
+
+- **Lienzo ambiental (60%):** Base alabastro fría (`#F4F6FA`) con dos velos de luz atmosférica fija y muy sutiles en el fondo (`pointer-events: none`, baja saturación: bruma periwinkle `#D8E2F8` + resplandor durazno cálido `#FDE3D2` detrás de las tarjetas traslúcidas). *Nunca* degradados morado-azul saturados.
+- **Superficies de Vidrio Físico (30%):** Tarjetas Bento, cabecera flotante tipo cápsula, switcher de tema y dock/controles con vidrio esmerilado luminoso, borde especular superior blanco, sombra multi-stop suave y **máximo 1 tarjeta protagonista por grilla Bento** con tinte durazno cálido suave (`--surface-warm-glass`) para romper la monotonía y guiar la vista.
+- **Ancla Interactiva Obsidiana (10%):** Botones primarios, pestañas activas de controles segmentados (`Auto / Claro / Oscuro`, toggles del Playground, filtros) y estados activos en **negro obsidiana sólido (`#141518`) con texto blanco `#FFFFFF`** en modo claro (invertido a `#F5F7FA` con texto `#141518` en modo oscuro).
+- **Acento de Datos y Semántica:** Azul cobalto limpio (`#2563EB`) exclusivamente para enlaces inline, métricas de tendencia y foco de accesibilidad; durazno suave (`#F5B895`) y periwinkle (`#B9C7EE`) para gráficos/barras en cápsula (*pill bars*) en la sección de métricas VS y Playground.
+
+### B.2 Tokens CSS exactos (`styles/anti-ai-reset-and-tokens.css` y `styles/landing.css`)
+
+```css
+:root {
+  /* 60% Lienzo Ambiental Diurno */
+  --bg-main: #f4f6fa;
+  --bg-ambient-cool: rgba(186, 204, 245, 0.36);
+  --bg-ambient-warm: rgba(250, 211, 185, 0.34);
+
+  /* 30% Superficies de Vidrio Físico & Relieve */
+  --bg-surface: rgba(255, 255, 255, 0.68);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.86);
+  --bg-surface-recessed: rgba(20, 21, 24, 0.045); /* Cavidades / tracks */
+  --bg-surface-warm: linear-gradient(145deg, rgba(254, 224, 203, 0.72), rgba(255, 248, 243, 0.84));
+  --bg-overlay: rgba(244, 246, 250, 0.82);
+
+  /* Tinta Sólida Alto Contraste (WCAG AA/AAA) */
+  --text-primary: #141518;     /* > 14:1 sobre lienzo */
+  --text-secondary: #4e5768;   /* > 6.5:1 */
+  --text-tertiary: #626c7f;    /* > 4.6:1 */
+
+  /* 10% Ancla Interactiva Obsidiana + Acento Semántico */
+  --control-active-bg: #141518;
+  --control-active-text: #ffffff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #ffffff;
+  --accent-surface: rgba(37, 99, 235, 0.10);
+
+  /* Datos & Visualización en Cápsulas */
+  --viz-bar-cool: #b9c7ee;
+  --viz-bar-warm-start: #f7c3a1;
+  --viz-bar-warm-end: #fcebe0;
+  --success-solid: #15803d;
+  --success-surface: rgba(21, 128, 61, 0.12);
+  --danger-solid: #dc2626;
+  --danger-surface: rgba(220, 38, 38, 0.10);
+
+  /* Física de Luz Única (Arriba-Izquierda) */
+  --glass-blur: blur(22px) saturate(165%);
+  --border-hairline: rgba(20, 21, 24, 0.075);
+  --border-hairline-strong: rgba(20, 21, 24, 0.14);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
+  --shadow-convex: 0 2px 6px rgba(20, 21, 24, 0.04), 0 14px 32px rgba(20, 21, 24, 0.065);
+  --shadow-floating: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10);
+  --shadow-concave: inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Radios Concéntricos (R_inner = R_outer - pad) */
+  --radius-outer: 28px;
+  --radius-card-pad: 10px;
+  --radius-inner: calc(var(--radius-outer) - var(--radius-card-pad)); /* 18px */
+  --radius-pill: 9999px;
+}
+
+[data-theme="dark"] {
+  --bg-main: #0b0d12;
+  --bg-ambient-cool: rgba(130, 165, 235, 0.10);
+  --bg-ambient-warm: rgba(243, 166, 120, 0.08);
+  --bg-surface: rgba(24, 27, 34, 0.72);
+  --bg-surface-elevated: rgba(34, 38, 48, 0.84);
+  --bg-surface-recessed: rgba(0, 0, 0, 0.36);
+  --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.82));
+  --bg-overlay: rgba(11, 13, 18, 0.86);
+
+  --text-primary: #f4f6fa;
+  --text-secondary: #a7b0c0;
+  --text-tertiary: #8792a5;
+
+  --control-active-bg: #f4f6fa;
+  --control-active-text: #141518;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-text: #0b0d12;
+
+  --border-hairline: rgba(244, 246, 250, 0.10);
+  --border-hairline-strong: rgba(244, 246, 250, 0.18);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
+  --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}

@@ -1,32 +1,282 @@
+/* ==========================================================================
+   WebAtelier v2.7.0 ("Optical Craft & Luminous Glass")
+   Single Authoritative Token System & Anti-AI Guardrails
+   Shared by index.html and news.html (DESIGN-SPEC.md Part B.1 & B.2)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared Structural Tokens (Spacing, Fluid Typography, Radii, Motion)
+   -------------------------------------------------------------------------- */
 :root {
-  --surface-primary: #fbfbfd;
-  --surface-secondary: #f5f5f7;
-  --surface-card: #ffffff;
-  --ink-primary: #1d1d1f;
-  --ink-secondary: #515154;
-  --brand-solid: #0066cc;
-  --border-hairline: rgba(29, 29, 31, 0.08);
-  --radius-card: 24px;
-  --radius-inner: 16px;
+  /* Modular Spacing Scale (4px / 8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Fluid Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --font-display: clamp(1.85rem, 6vw + 0.5rem, 4.25rem);
+  --font-h2: clamp(1.45rem, 3.6vw + 0.5rem, 2.65rem);
+  --font-h3: clamp(1.18rem, 2vw + 0.5rem, 1.65rem);
+  --font-lead: clamp(1.05rem, 1vw + 0.8rem, 1.32rem);
+  --font-body: clamp(0.95rem, 0.3vw + 0.85rem, 1.0625rem);
+  --font-caption: 0.8125rem;
+
+  /* Concentric Radii — Mobile Base (R_inner = max(4px, R_outer - pad)) */
+  --radius-outer: 22px;
+  --radius-card-pad: 8px;
+  --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad)));
+  --radius-pill: 9999px;
+
+  /* Motion & Apple Spring Physics */
   --ease-apple-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-apple-press: cubic-bezier(0.2, 0, 0, 1);
+  --duration-normal: 240ms;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --surface-primary: #000000;
-    --surface-secondary: #111113;
-    --surface-card: #1d1d1f;
-    --ink-primary: #f5f5f7;
-    --ink-secondary: #a1a1a6;
-    --brand-solid: #2997ff;
-    --border-hairline: rgba(245, 245, 247, 0.1);
+    /* Concentric Radii — Tablet / Desktop (DESIGN-SPEC.md B.2: 28px / 10px -> 18px) */
+    --radius-outer: 28px;
+    --radius-card-pad: 10px;
+    --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad)));
   }
 }
+
+/* --------------------------------------------------------------------------
+   2. Light Mode Tokens (Default :root & Explicit [data-theme="light"])
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 60% Ambient & Canvas */
+  --bg-main: #f4f6fa;
+  --bg-ambient-cool: rgba(186, 204, 245, 0.36);
+  --bg-ambient-warm: rgba(250, 211, 185, 0.34);
+
+  /* 30% Physical Glass & Relief */
+  --bg-surface: rgba(255, 255, 255, 0.68);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.86);
+  --bg-surface-recessed: rgba(20, 21, 24, 0.045);
+  --bg-surface-warm: linear-gradient(145deg, rgba(254, 224, 203, 0.72), rgba(255, 248, 243, 0.84));
+  --bg-overlay: rgba(244, 246, 250, 0.82);
+
+  /* Solid High-Contrast Ink (WCAG AA/AAA) */
+  --text-primary: #141518;
+  --text-secondary: #4e5768;
+  --text-tertiary: #626c7f;
+
+  /* 10% Obsidian Active Anchor & Semantic Accent */
+  --control-active-bg: #141518;
+  --control-active-text: #ffffff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #ffffff;
+  --accent-surface: rgba(37, 99, 235, 0.10);
+
+  /* Data Viz & Status */
+  --viz-bar-cool: #b9c7ee;
+  --viz-bar-warm-start: #f7c3a1;
+  --viz-bar-warm-end: #fcebe0;
+  --success-solid: #15803d;
+  --success-surface: rgba(21, 128, 61, 0.12);
+  --danger-solid: #dc2626;
+  --danger-surface: rgba(220, 38, 38, 0.10);
+  --warning-solid: #b45309;
+  --warning-surface: rgba(217, 119, 6, 0.12);
+
+  /* Single Top-Left Light Physics */
+  --glass-blur: blur(22px) saturate(165%);
+  --border-hairline: rgba(20, 21, 24, 0.075);
+  --border-hairline-strong: rgba(20, 21, 24, 0.14);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
+  --shadow-convex: 0 2px 6px rgba(20, 21, 24, 0.04), 0 14px 32px rgba(20, 21, 24, 0.065);
+  --shadow-floating: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10);
+  --shadow-concave: inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark Mode Tokens (System Preference & Explicit [data-theme="dark"])
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* 60% Ambient & Canvas */
+    --bg-main: #0b0d12;
+    --bg-ambient-cool: rgba(130, 165, 235, 0.10);
+    --bg-ambient-warm: rgba(243, 166, 120, 0.08);
+
+    /* 30% Physical Glass & Relief */
+    --bg-surface: rgba(24, 27, 34, 0.72);
+    --bg-surface-elevated: rgba(34, 38, 48, 0.84);
+    --bg-surface-recessed: rgba(0, 0, 0, 0.36);
+    --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.82));
+    --bg-overlay: rgba(11, 13, 18, 0.86);
+
+    /* Solid High-Contrast Ink (WCAG 2.2 AA/AAA) */
+    --text-primary: #f4f6fa;
+    --text-secondary: #a7b0c0;
+    --text-tertiary: #8792a5;
+
+    /* 10% Inverted Alabaster Active Anchor & Semantic Accent */
+    --control-active-bg: #f4f6fa;
+    --control-active-text: #141518;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-text: #0b0d12;
+    --accent-surface: rgba(96, 165, 250, 0.16);
+
+    /* Data Viz & Status (Dark-Safe WCAG AA >= 4.5:1) */
+    --viz-bar-cool: rgba(185, 199, 238, 0.58);
+    --viz-bar-warm-start: #f5b895;
+    --viz-bar-warm-end: rgba(245, 184, 149, 0.48);
+    --success-solid: #4ade80;
+    --success-surface: rgba(74, 222, 128, 0.14);
+    --danger-solid: #f87171;
+    --danger-surface: rgba(248, 113, 113, 0.14);
+    --warning-solid: #fbbf24;
+    --warning-surface: rgba(251, 191, 36, 0.16);
+
+    /* Single Top-Left Light Physics */
+    --border-hairline: rgba(244, 246, 250, 0.10);
+    --border-hairline-strong: rgba(244, 246, 250, 0.18);
+    --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
+    --shadow-floating: 0 6px 16px rgba(0, 0, 0, 0.42), 0 22px 48px rgba(0, 0, 0, 0.56);
+    --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 60% Ambient & Canvas */
+  --bg-main: #0b0d12;
+  --bg-ambient-cool: rgba(130, 165, 235, 0.10);
+  --bg-ambient-warm: rgba(243, 166, 120, 0.08);
+
+  /* 30% Physical Glass & Relief */
+  --bg-surface: rgba(24, 27, 34, 0.72);
+  --bg-surface-elevated: rgba(34, 38, 48, 0.84);
+  --bg-surface-recessed: rgba(0, 0, 0, 0.36);
+  --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.82));
+  --bg-overlay: rgba(11, 13, 18, 0.86);
+
+  /* Solid High-Contrast Ink (WCAG 2.2 AA/AAA) */
+  --text-primary: #f4f6fa;
+  --text-secondary: #a7b0c0;
+  --text-tertiary: #8792a5;
+
+  /* 10% Inverted Alabaster Active Anchor & Semantic Accent */
+  --control-active-bg: #f4f6fa;
+  --control-active-text: #141518;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-text: #0b0d12;
+  --accent-surface: rgba(96, 165, 250, 0.16);
+
+  /* Data Viz & Status (Dark-Safe WCAG AA >= 4.5:1) */
+  --viz-bar-cool: rgba(185, 199, 238, 0.58);
+  --viz-bar-warm-start: #f5b895;
+  --viz-bar-warm-end: rgba(245, 184, 149, 0.48);
+  --success-solid: #4ade80;
+  --success-surface: rgba(74, 222, 128, 0.14);
+  --danger-solid: #f87171;
+  --danger-surface: rgba(248, 113, 113, 0.14);
+  --warning-solid: #fbbf24;
+  --warning-surface: rgba(251, 191, 36, 0.16);
+
+  /* Single Top-Left Light Physics */
+  --border-hairline: rgba(244, 246, 250, 0.10);
+  --border-hairline-strong: rgba(244, 246, 250, 0.18);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
+  --shadow-floating: 0 6px 16px rgba(0, 0, 0, 0.42), 0 22px 48px rgba(0, 0, 0, 0.56);
+  --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   4. Compatibility Aliases (Shared Legacy & Cross-Page Token Mapping)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --surface-primary: var(--bg-main);
+  --surface-secondary: var(--bg-surface);
+  --surface-card: var(--bg-surface-elevated);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --brand-solid: var(--accent);
+  --radius-card: var(--radius-outer);
+  --shadow-layered: var(--shadow-convex);
+}
+
+/* --------------------------------------------------------------------------
+   5. Reduced Transparency Fallbacks (Solid Opaque Surfaces, Light & Dark)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="light"] {
+    --bg-ambient-cool: transparent;
+    --bg-ambient-warm: transparent;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-surface-recessed: #eaecf0;
+    --bg-surface-warm: #fff5ee;
+    --bg-overlay: #f4f6fa;
+    --glass-blur: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-ambient-cool: transparent;
+    --bg-ambient-warm: transparent;
+    --bg-surface: #181b22;
+    --bg-surface-elevated: #222630;
+    --bg-surface-recessed: #07080c;
+    --bg-surface-warm: #282120;
+    --bg-overlay: #0b0d12;
+    --glass-blur: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="dark"] {
+    --bg-ambient-cool: transparent;
+    --bg-ambient-warm: transparent;
+    --bg-surface: #181b22;
+    --bg-surface-elevated: #222630;
+    --bg-surface-recessed: #07080c;
+    --bg-surface-warm: #282120;
+    --bg-overlay: #0b0d12;
+    --glass-blur: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Global Anti-AI Guardrails & Optical Utilities
+   -------------------------------------------------------------------------- */
 
 /* Prohibición estricta de degradados y efectos neón en titulares */
 h1, h2, h3, h4, h5, h6,
 .editorial-heading {
-  color: var(--ink-primary);
+  color: var(--text-primary);
   background-image: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
@@ -35,11 +285,30 @@ h1, h2, h3, h4, h5, h6,
   text-wrap: balance;
 }
 
+/* Smart TV 10-Foot UI & Keyboard Focus Visibility */
 :focus-visible {
-  outline: 2px solid var(--brand-solid);
-  outline-offset: 3px;
+  outline: 4px solid var(--accent) !important;
+  outline-offset: 3px !important;
 }
 
+/* Optical Icon Centering Utilities (Asymmetric Glyphs) */
+.optical-icon-play {
+  transform: translateX(1.5px);
+}
+
+.optical-icon-arrow-ne {
+  transform: translate(0.5px, -0.5px);
+}
+
+.optical-icon-chevron-left {
+  transform: translateX(-1px);
+}
+
+.optical-icon-chevron-right {
+  transform: translateX(1px);
+}
+
+/* Reduced Motion Guardrail */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

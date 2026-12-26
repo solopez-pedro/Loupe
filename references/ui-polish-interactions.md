@@ -108,6 +108,84 @@ En botones de llamada a la acción primarios con icono de flecha (`→` o `↗`)
 }
 ```
 
+### 3.4 Relieve Físico Convexo vs. Cóncavo (Luz Única Arriba-Izquierda)
+Toda microinteracción y superficie táctil respeta una única fuente de luz direccional arriba-izquierda (ver `references/optical-craft-and-lighting.md`), diferenciando con claridad qué sobresale y qué está hundido:
+
+```css
+/* Superficie elevada (botones, tarjetas, controles flotantes) */
+.surface-convex {
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+}
+
+/* Cavidad / track hundido (inputs, pistas de segmented control) */
+.surface-concave {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+```
+
+### 3.5 Centrado Óptico de Íconos Asimétricos
+En botones circulares o cápsulas, centrar matemáticamente la caja del SVG hace que íconos con mayor masa visual a un lado (triángulo *Play*, flechas direccionales, chevrons) parezcan desplazados hacia atrás. Se corrigen con un micro-ajuste óptico hacia su extremo más ligero:
+
+```css
+.icon-btn-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compensación óptica según dirección de la masa visual */
+.icon-optical-play    { transform: translateX(1.5px); }
+.icon-optical-right   { transform: translateX(1px); }
+.icon-optical-left    { transform: translateX(-1px); }
+```
+
+### 3.6 Barras Segmentadas en Cápsula y Controles Flotantes (Obsidian Pill & $\ge 44\times44\text{px}$)
+Los selectores de tema, filtros y barras flotantes combinan un track cóncavo en cápsula con pestañas de objetivo táctil mínimo `44×44px`, padding simétrico entre hermanos y estado activo en **negro obsidiana sólido** (`--control-active-bg` / `--control-active-text`):
+
+```css
+.segmented-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.segmented-option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: background-color 180ms ease-out, color 180ms ease-out, transform 160ms ease-out;
+}
+
+.segmented-option[aria-pressed="true"],
+.segmented-option[aria-selected="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: var(--shadow-convex);
+}
+
+.segmented-option:active {
+  transform: scale(0.97);
+}
+```
+
 ---
 
 ## 4. Transiciones Nativas entre Páginas (View Transitions API)

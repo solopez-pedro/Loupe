@@ -1,0 +1,425 @@
+# Optical Craft & Physical Lighting: Iluminación Física, Liquid Glass y Correcciones Ópticas
+
+Este módulo define las leyes físicas, ópticas y geométricas que distinguen una interfaz artesanal de estudio (*atelier*) de una plantilla plana o generada por IA. Toda decisión de luz, materialidad, espaciado y curvatura debe obedecer reglas reproducibles y coherentes entre los modos claro y oscuro.
+
+---
+
+## 1. Ley de Fuente de Luz Única (*Physical Lighting*)
+
+Toda interfaz declara una **única dirección de luz** que rige la totalidad de sus superficies. Por defecto en WebAtelier, la luz proviene de **arriba-izquierda (cenital suave)**. Ningún componente puede contradecir esa dirección proyectando sombras o brillos desde el eje opuesto.
+
+### 1.1 Prohibición de *Glow* Imposible
+* Queda prohibido que un contenedor, botón o tarjeta opaca emita un halo difuso de color hacia el exterior (`box-shadow: 0 0 28px rgba(99, 102, 241, 0.55)`) sin desplazamiento direccional ni justificación física.
+* Las superficies opacas **reciben** luz y **proyectan** sombra; no irradian neón.
+* La elevación se expresa mediante contraste de superficie, realce especular en el borde expuesto a la luz y sombra ambiental neutra multi-stop hacia abajo-derecha.
+
+### 1.2 Geometría de Relieve: Convexo vs. Cóncavo
+
+| Tipo de Superficie | Uso en Interfaz | Borde Arriba-Izquierda (expuesto a la luz) | Borde Abajo-Derecha / Exterior |
+| :--- | :--- | :--- | :--- |
+| **Convexo (Elevado)** | Tarjetas Bento, botones primarios, cápsulas activas, docks y paneles flotantes | Realce especular luminoso (`inset 0 1px 0` + `inset 1px 0 0`) | Sombra proyectada multi-stop neutra hacia abajo-derecha (`--shadow-convex` / `--shadow-floating`) |
+| **Cóncavo (Hundido)** | Cavidades, rieles (*tracks*) de controles segmentados, sliders, barras de progreso, inputs y diales | Sombra interior (`inset 1px 2px 4px`) proyectada por el borde superior del contenedor | Ligero *catch-light* inferior (`inset 0 -1px 0`) que recoge el rebote de la luz cenital |
+
+### 1.3 Tokens Exactos de Iluminación Física (Modo Claro y Modo Oscuro)
+
+Los siguientes tokens corresponden al contrato oficial de WebAtelier v2.7.0 (`DESIGN-SPEC.md` B.2) y deben consumirse siempre por variable semántica, nunca por valores literales repetidos:
+
+```css
+:root {
+  /* Física de Luz Única (Arriba-Izquierda) — Modo Claro */
+  --glass-blur: blur(22px) saturate(165%);
+  --border-hairline: rgba(20, 21, 24, 0.075);
+  --border-hairline-strong: rgba(20, 21, 24, 0.14);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
+  --shadow-convex: 0 2px 6px rgba(20, 21, 24, 0.04), 0 14px 32px rgba(20, 21, 24, 0.065);
+  --shadow-floating: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10);
+  --shadow-concave: inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] {
+  /* Física de Luz Única (Arriba-Izquierda) — Modo Oscuro */
+  --border-hairline: rgba(244, 246, 250, 0.10);
+  --border-hairline-strong: rgba(244, 246, 250, 0.18);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
+  --shadow-floating: 0 6px 16px rgba(0, 0, 0, 0.42), 0 22px 48px rgba(0, 0, 0, 0.56);
+  --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+```
+
+> Si el proyecto usa detección automática del sistema además de `[data-theme="dark"]`, replica el bloque oscuro dentro de `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }`.
+
+### 1.4 Aplicación Práctica Convexo / Cóncavo
+
+```css
+/* Superficie convexa elevada (tarjetas, módulos Bento) */
+.surface-convex {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+}
+
+/* Superficie flotante (cabecera cápsula, popovers, docks) */
+.surface-floating {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+/* Cavidad cóncava (track de control segmentado, input, progreso) */
+.surface-concave {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+```
+
+---
+
+## 2. Liquid Glass Físico (4 Capas Obligatorias)
+
+**Nunca** se implementa vidrio simplemente bajando `opacity` en un fondo plano. El cristal físico requiere cuatro capas simultáneas que simulan transmisión, espesor, borde biselado y separación espacial:
+
+1. **Capa 1 — Superficie translúcida con desenfoque y vibración cromática:**
+   Fondo semitransparente (`--bg-surface` o `--bg-surface-elevated`) combinado con `backdrop-filter: blur(20px–24px) saturate(165%)` (y su prefijo `-webkit-backdrop-filter`).
+2. **Capa 2 — Borde especular superior/izquierdo + *hairline* externo:**
+   Bisel interior iluminado (`rgba(255, 255, 255, 0.88–0.92)` en claro; `rgba(255, 255, 255, 0.14)` en oscuro) más un borde exterior de `1px solid var(--border-hairline)` que define el perímetro del cristal.
+3. **Capa 3 — Refracción y profundidad óptica sutil:**
+   Un velo interno direccional muy tenue (`linear-gradient(145deg, ...)`) orientado desde arriba-izquierda hacia abajo-derecha que sugiere espesor del vidrio sin lavar el contraste tipográfico.
+4. **Capa 4 — Elevación externa multi-stop:**
+   Sombra proyectada suave (`--shadow-convex` o `--shadow-floating`) que despega la placa de vidrio del lienzo posterior.
+
+```css
+.liquid-glass {
+  position: relative;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 255, 255, 0.04) 48%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+}
+
+[data-theme="dark"] .liquid-glass {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.015) 45%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    var(--bg-surface);
+}
+
+/* Degradación elegante si el usuario solicita transparencia reducida */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-surface-elevated);
+  }
+}
+```
+
+### 2.1 Velos Ambientales Controlados
+El vidrio físico necesita atmósfera detrás para revelar su profundidad. En lugar de degradados morado-azul saturados (prohibidos por Anti-AI Design), se proyectan como máximo **dos velos de luz ambiental de baja saturación** detrás de las capas translúcidas:
+
+```css
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(48% 42% at 18% 12%, var(--bg-ambient-cool), transparent 72%),
+    radial-gradient(44% 38% at 84% 22%, var(--bg-ambient-warm), transparent 74%),
+    var(--bg-main);
+}
+```
+
+* Los velos llevan siempre `pointer-events: none`, saturación contenida y **nunca** compiten con la legibilidad del texto.
+* Dentro de una grilla Bento, se permite como máximo **1 tarjeta protagonista** con tinte cálido suave (`--bg-surface-warm`) para establecer ancla visual sin romper la sobriedad del lienzo.
+
+### 2.2 Límite Anti-AI del Vidrio
+El *Liquid Glass* se reserva exclusivamente para:
+* Superficies flotantes (cabecera cápsula, menú *drawer* móvil, popovers, barras de acción).
+* Tarjetas Bento clave que flotan sobre un lienzo atmosférico.
+* Controles segmentados y docks.
+
+Queda prohibido aplicar vidrio esmerilado de forma indiscriminada a cada bloque de texto, tabla densa o contenedor sin jerarquía espacial (ver `references/anti-ai-design.md`).
+
+---
+
+## 3. Alineación por Carriles y Agrupación Gestalt
+
+La sensación de rigor arquitectónico nace de la alineación invisible. Cuando los elementos comparten ejes consistentes, el cerebro procesa la pantalla sin esfuerzo consciente.
+
+### 3.1 Alineación por Carriles (*Column Lanes*)
+En listas estructuradas, tablas de métricas, comparativas y paneles de ajuste, cada tipo de dato ocupa su propio **carril vertical consistente** a lo largo de todas las filas:
+
+1. **Carril de Ícono:** ancho fijo y centrado óptico (ej. `24px` o `32px`).
+2. **Carril de Etiqueta:** alineado a la izquierda (`1fr` mínimo legible).
+3. **Carril de Valor:** alineado a la derecha con cifras tabulares (`font-variant-numeric: tabular-nums`) para que unidades y decimales formen una columna exacta.
+4. **Carril de Acción:** ancho estable al extremo derecho para switches, botones o chevrons.
+
+```css
+.lane-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto 44px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 52px;
+  padding-inline: 16px;
+}
+
+.lane-value {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+```
+
+### 3.2 Ley de Proximidad
+Los elementos que pertenecen a la misma unidad lógica deben estar visiblemente más cerca entre sí que respecto a otros grupos:
+
+* **`gap_interno` (dentro de un grupo relacionado):** `8px` a `12px` (`--space-2` a `--space-3`).
+* **`gap_externo` (entre grupos o bloques distintos):** `20px` a `28px` (`--space-5` a `--space-7`), siempre claramente mayor que el `gap_interno` (relación recomendada $\ge 2:1$).
+
+```css
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* gap_externo entre secciones */
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* gap_interno entre controles hermanos */
+}
+```
+
+### 3.3 Simetría de Espaciado
+* Dentro de un mismo contenedor, el *padding* superior/inferior e izquierdo/derecho debe ser simétrico (salvo compensación óptica documentada en cápsulas con icono).
+* Las distancias entre controles hermanos y su botón o separador central deben ser **idénticas** (prohibido `10px` a un lado y `12px` al otro).
+* Todos los valores provienen de la escala modular del sistema (`--space-*`); nunca de ajustes arbitrarios por elemento.
+
+---
+
+## 4. Correcciones Ópticas (*Visual Polish*)
+
+La geometría matemática pura suele verse torcida para el ojo humano. Estas tres correcciones son obligatorias en todo sistema de diseño WebAtelier.
+
+### 4.1 Radios Concéntricos Estrictos
+Cuando un elemento redondeado vive dentro de otro contenedor redondeado, ambos arcos deben compartir el mismo centro geométrico para evitar esquinas pellizcadas o espacios irregulares:
+
+$$R_{\text{interno}} = \max(4\text{px}, \, R_{\text{externo}} - \text{padding})$$
+
+```css
+:root {
+  --radius-outer: 28px;
+  --radius-card-pad: 10px;
+  --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad))); /* 18px */
+  --radius-pill: 9999px;
+}
+
+/* Tarjeta Bento y sub-tarjeta interna */
+.bento-shell {
+  padding: var(--radius-card-pad);
+  border-radius: var(--radius-outer);
+}
+
+.bento-inner {
+  border-radius: var(--radius-inner);
+}
+
+/* Barra flotante y pestaña activa (cuando no es cápsula total 9999px) */
+.segmented-track {
+  --track-radius: 16px;
+  --track-pad: 4px;
+  padding: var(--track-pad);
+  border-radius: var(--track-radius);
+}
+
+.segmented-option {
+  border-radius: max(4px, calc(var(--track-radius) - var(--track-pad))); /* 12px */
+}
+```
+
+Aplica esta regla sistemáticamente entre tarjetas y sub-tarjetas, barras flotantes y pestañas activas, contenedores de imagen y sus marcos, y modales respecto al margen del viewport.
+
+### 4.2 Jerarquía de Entrada (< 1 Segundo)
+Al mirar una tarjeta, métrica o módulo por primera vez, el ojo debe distinguir en **menos de 1 segundo** qué es el **dato protagonista**, cuál es su **título/contexto** y cuál es el **metadato**. Nunca iguales tamaño y peso entre estos tres niveles.
+
+| Nivel Visual | Rol | Tratamiento Recomendado |
+| :--- | :--- | :--- |
+| **1. Dato Protagonista** | Cifra clave, titular principal o estado central | Escala dominante (`clamp(2rem, 3.5vw, 3.25rem)`), peso `600–700`, tracking negativo (`-0.03em`), `--text-primary`, `tabular-nums` |
+| **2. Título / Etiqueta** | Nombre de la métrica o encabezado de tarjeta | Tamaño medio (`0.9375rem–1.125rem`), peso `500–600`, `--text-primary` o `--text-secondary` |
+| **3. Metadato** | Unidad, fecha, variación o nota auxiliar | Tamaño compacto (`0.8125rem`), peso `400–500`, `--text-tertiary` (siempre $\ge 4.5:1$ en WCAG AA) |
+
+### 4.3 Centrado Óptico de Íconos Asimétricos
+Los íconos cuya masa visual se concentra en un extremo (triángulo *Play*, flechas direccionales, chevrons dentro de botones circulares) se perciben desplazados si se alinean solo por el centro matemático de su caja (`viewBox`). Deben compensarse ópticamente desplazando el glifo hacia su vértice más ligero (`1px` a `2px`):
+
+```css
+/* Botón circular base con target táctil mínimo >= 44px */
+.icon-circle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+/* Compensaciones ópticas según masa visual del glifo */
+.icon-optical-play > svg {
+  transform: translateX(1.5px); /* El triángulo apunta a la derecha; compensa peso izquierdo */
+}
+
+.icon-optical-chevron-right > svg {
+  transform: translateX(1px);
+}
+
+.icon-optical-chevron-left > svg {
+  transform: translateX(-1px);
+}
+
+.icon-optical-arrow-up-right > svg {
+  transform: translate(0.5px, -0.5px);
+}
+```
+
+Alternativamente, en controles de audio o reproducción dedicados puede aplicarse `padding-left: 2px` compensado sobre el contenedor del icono.
+
+---
+
+## 5. Píldoras Activas *Obsidian Ink*, Barras Cápsula y Controles Flotantes
+
+En composiciones luminosas de vidrio físico, los controles interactivos primarios y los estados seleccionados necesitan un **ancla cromática de alto contraste** que guíe la mirada sin ruido visual.
+
+### 5.1 Pareja Cromática *Obsidian Ink* (Contraste > 15:1)
+En lugar de rellenos grises ambiguos o gradientes saturados, las píldoras activas, los botones primarios y la pestaña seleccionada de controles segmentados utilizan **Obsidian Ink**:
+
+| Modo | Fondo Activo (`--control-active-bg`) | Texto Activo (`--control-active-text`) | Contraste Aproximado |
+| :--- | :--- | :--- | :--- |
+| **Modo Claro** | `#141518` (Negro Obsidiana) | `#ffffff` (Blanco Puro) | **18.2 : 1** (WCAG AAA) |
+| **Modo Oscuro** | `#f4f6fa` (Alabastro Luminoso) | `#141518` (Negro Obsidiana) | **16.9 : 1** (WCAG AAA) |
+
+### 5.2 Patrón de Barra Cápsula y Control Segmentado Accesible
+Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con una píldora activa **convexa** *Obsidian Ink* y targets táctiles $\ge 44\times44\text{px}$:
+
+```css
+/* Barra flotante tipo cápsula (cabecera o dock) */
+.floating-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+/* Riel cóncavo de control segmentado (ej. Auto / Claro / Oscuro) */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+/* Cada botón garantiza ergonomía táctil >= 44x44px */
+.segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.segmented-btn[aria-pressed="true"],
+.segmented-btn[aria-selected="true"],
+.segmented-btn.is-active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: 0 2px 6px rgba(20, 21, 24, 0.16);
+}
+
+.segmented-btn:active {
+  transform: scale(0.97);
+}
+```
+
+### 5.3 Accesibilidad Universal: Foco Smart TV, WCAG 2.2 AA y Movimiento Reducido
+
+1. **Targets Táctiles $\ge 44\times44\text{px}$:** Todo botón, chip interactivo, botón de cierre, control de carrusel y opción segmentada debe mantener una caja interactiva mínima de `44px × 44px` (pueden usarse pseudoelementos o *padding* transparente si el glifo visual es más compacto).
+2. **Foco `:focus-visible` Ampliado (Teclado y Smart TV 10-Foot UI):**
+   ```css
+   :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+     outline: 3px solid var(--accent);
+     outline-offset: 3px;
+   }
+
+   /* Entornos de gran formato / Smart TV (10-foot UI a 3 metros) */
+   @media (min-width: 1920px) and (hover: none), (pointer: coarse) and (min-width: 1280px) {
+     :where(button, a, [role="tab"]):focus-visible {
+       outline-width: 4px;
+       outline-offset: 4px;
+       transform: scale(1.03);
+     }
+   }
+   ```
+3. **Contraste WCAG 2.2 AA en Claro y Oscuro:**
+   * Texto normal $\ge 4.5:1$, texto grande $\ge 3:1$, bordes y controles interactivos $\ge 3:1$, evaluado sobre la superficie resultante (incluyendo el desenfoque del vidrio sobre los velos ambientales).
+   * `--text-tertiary` debe mantenerse siempre sobre `4.5:1` en ambos temas (`#626c7f` sobre alabastro claro; `#8792a5` sobre oscuro).
+4. **Respeto a `prefers-reduced-motion`:**
+   ```css
+   @media (prefers-reduced-motion: reduce) {
+     .segmented-btn,
+     .floating-pill-bar,
+     .liquid-glass {
+       transition: none !important;
+       animation: none !important;
+     }
+
+     .segmented-btn:active {
+       transform: none;
+     }
+   }
+   ```
+
+---
+
+## 6. Checklist de Aceptación Óptica (Fases 3, 5, 9 y 10)
+
+Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto en **modo claro y modo oscuro**:
+
+- [ ] **Luz única coherente:** Todas las superficies elevadas iluminan arriba-izquierda (`--specular-rim`) y proyectan sombra abajo-derecha (`--shadow-convex` / `--shadow-floating`); las cavidades se hunden con `--shadow-concave`.
+- [ ] **Cero glow imposible:** Ningún contenedor o botón opaco emite halos neón saturados sin dirección física.
+- [ ] **Liquid Glass de 4 capas:** Todo panel de vidrio combina desenfoque (`backdrop-filter`), borde especular + *hairline*, refracción interna sutil y elevación multi-stop, aplicado solo con jerarquía espacial.
+- [ ] **Alineación por carriles y Gestalt:** Listas y paneles respetan carriles verticales consistentes (`tabular-nums` en valores), `gap_interno` (`8–12px`) $<$ `gap_externo` (`20–28px`) y simetría de espaciado entre hermanos.
+- [ ] **Radios concéntricos estrictos:** Todo elemento anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$.
+- [ ] **Jerarquía < 1s y centrado óptico:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`).
+- [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* (contraste > 15:1), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas y `prefers-reduced-motion` elimina movimiento no esencial.
