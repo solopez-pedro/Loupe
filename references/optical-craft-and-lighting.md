@@ -412,7 +412,123 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
 
 ---
 
-## 6. Checklist de Aceptación Óptica (Fases 3, 5, 9 y 10)
+## 6. CSS Modern Baseline (2025/2026): Artesanía Nativa Sin JS Extra
+
+WebAtelier prioriza primitivas nativas del navegador para reducir JavaScript, evitar librerías de posicionamiento/animación innecesarias y mantener 60fps reales sobre superficies *Liquid Glass*:
+
+### 6.1 Popover API + `<dialog>` + `@starting-style` (Entrada/Salida Sin JS)
+Combina `popover` o `<dialog>` con `transition-behavior: allow-discrete` y `@starting-style` para transiciones suaves desde `scale(0.96)` (regla Emil Kowalski) respetando `prefers-reduced-motion`:
+
+```html
+<button popovertarget="info-sheet" class="btn-secondary">Detalles ópticos</button>
+<div id="info-sheet" popover class="liquid-glass glass-popover">
+  <p>Superficie nativa en Top Layer sin z-index hacks.</p>
+</div>
+```
+
+```css
+.glass-popover,
+dialog.glass-modal {
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition:
+    opacity 180ms ease-out,
+    transform 220ms var(--ease-apple-spring),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.glass-popover:popover-open,
+dialog.glass-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .glass-popover:popover-open,
+  dialog.glass-modal[open] {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-popover,
+  dialog.glass-modal {
+    transition: none;
+    transform: none;
+  }
+}
+```
+
+### 6.2 CSS Anchor Positioning (Menús y Tooltips Sin Popper/Floating UI)
+Ancla popovers y menús contextuales a su disparador con reposicionamiento automático al borde del viewport:
+
+```css
+.trigger-btn {
+  anchor-name: --atelier-trigger;
+}
+
+.anchored-popover {
+  position: fixed;
+  position-anchor: --atelier-trigger;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  margin-block-start: var(--space-2);
+}
+```
+
+### 6.3 Scroll-Driven Animations (`animation-timeline: view()`)
+Para revelados editoriales simples, sustituye GSAP/ScrollTrigger por animaciones nativas en el hilo compositor, **siempre** condicionadas a `@media (prefers-reduced-motion: no-preference)`:
+
+```css
+@keyframes atelier-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      animation: atelier-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+  }
+}
+```
+
+### 6.4 Color Perceptual `oklch()` con Respaldo sRGB Obligatorio
+Define siempre un fallback hexadecimal/sRGB primero y mejora progresivamente a `oklch()` dentro de `@supports (color: oklch(0 0 0))` para rampas perceptualmente uniformes en pantallas P3 sin romper contraste WCAG 2.2 AA:
+
+```css
+:root {
+  --accent: #2563eb;
+  --bg-main: #f4f6fa;
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --accent: oklch(0.546 0.215 262.88);
+    --bg-main: oklch(0.972 0.006 264.5);
+  }
+
+  [data-theme="dark"] {
+    --accent: oklch(0.707 0.165 254.62);
+    --bg-main: oklch(0.158 0.012 264.5);
+  }
+}
+```
+
+---
+
+## 7. Checklist de Aceptación Óptica (Fases 3, 5, 9 y 10)
 
 Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto en **modo claro y modo oscuro**:
 
@@ -422,4 +538,5 @@ Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto
 - [ ] **Alineación por carriles y Gestalt:** Listas y paneles respetan carriles verticales consistentes (`tabular-nums` en valores), `gap_interno` (`8–12px`) $<$ `gap_externo` (`20–28px`) y simetría de espaciado entre hermanos.
 - [ ] **Radios concéntricos estrictos:** Todo elemento anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$.
 - [ ] **Jerarquía < 1s y centrado óptico:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`).
+- [ ] **CSS Modern Baseline sin JS innecesario:** Popovers/modales usan Popover API/`<dialog>` + `@starting-style`, reveals simples usan `animation-timeline: view()` con guardia `prefers-reduced-motion`, y `oklch()` incluye fallback sRGB.
 - [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* (contraste > 15:1), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas y `prefers-reduced-motion` elimina movimiento no esencial.

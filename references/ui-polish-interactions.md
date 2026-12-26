@@ -230,3 +230,14 @@ export function navigateWithViewTransition(url) {
   to { opacity: 1; transform: scale(1); }
 }
 ```
+
+---
+
+## 5. CSS Modern Baseline (2025/2026) Sin Dependencias JS
+
+Para popovers, modales, tooltips anclados y revelados editoriales simples, prioriza primitivas nativas documentadas con ejemplos completos en `references/optical-craft-and-lighting.md` (§6):
+* **Popover API + `<dialog>` + `@starting-style` + `transition-behavior: allow-discrete`** para entradas/salidas en Top Layer sin `z-index` hacks.
+* **CSS Anchor Positioning** (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`) en lugar de librerías JS de posicionamiento.
+* **Scroll-Driven Animations** (`animation-timeline: view()`) encapsuladas en `@media (prefers-reduced-motion: no-preference)`.
+* **Color perceptual `oklch()` con respaldo sRGB obligatorio** dentro de `@supports (color: oklch(0 0 0))`.
+

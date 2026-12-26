@@ -1,0 +1,42 @@
+{
+  "name": "WebAtelier Optical Craft (Dark)",
+  "base": "dark",
+  "light": false,
+  "paintScreen": true,
+  "cursor": "#60a5fa",
+  "chromaStyle": "github-dark",
+  "colors": {
+    "bg": "#0b0d12",
+    "fg": "#f4f6fa",
+    "accent": "#60a5fa",
+    "border": "#222630",
+    "userFg": "#f4f6fa",
+    "agentFg": "#4ade80",
+    "addFg": "#4ade80",
+    "addBg": "#12291c",
+    "addWordBg": "#1b432c",
+    "removeFg": "#f87171",
+    "removeBg": "#2d1519",
+    "removeWordBg": "#4c1f27",
+    "lineNum": "#8792a5",
+    "toolFg": "#60a5fa",
+    "taskHeader": "#f4f6fa",
+    "error": "#f87171",
+    "warning": "#fbbf24",
+    "link": "#60a5fa",
+    "secondary": "#a7b0c0",
+    "muted": "#8792a5",
+    "hoverBg": "#181b22",
+    "searchBg": "#1d3557",
+    "searchFocusBg": "#274c77"
+  },
+  "code": {
+    "keyword": "#93c5fd",
+    "string": "#4ade80",
+    "number": "#fbbf24",
+    "comment": "#8792a5",
+    "function": "#f4f6fa",
+    "type": "#60a5fa",
+    "operator": "#a7b0c0"
+  }
+}

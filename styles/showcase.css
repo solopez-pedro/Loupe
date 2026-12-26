@@ -413,12 +413,14 @@
   box-shadow: var(--shadow-concave);
 }
 
+/* webatelier-audit-ignore-start */
 .lighting-tile.mode-glow-bad {
   background: var(--bg-surface-elevated);
   border: 1px solid color-mix(in srgb, var(--danger-solid) 45%, var(--border-hairline));
   /* Demostración intencional del antipatrón solo cuando el usuario elige el modo Glow Imposible */
   box-shadow: 0 0 32px rgba(99, 102, 241, 0.55);
 }
+/* webatelier-audit-ignore-end */
 
 .lighting-tile-title {
   font-size: 1.05rem;

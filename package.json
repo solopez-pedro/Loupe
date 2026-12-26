@@ -1,7 +1,7 @@
 {
   "name": "web-atelier",
-  "version": "2.7.0",
-  "description": "WebAtelier: Professional digital atelier agent skill combining Apple Design, Optical Craft & Luminous Glass, Three.js 3D, Emil Kowalski UI Polish, Mobile-Native Touch, live number formatting and non-destructive placeholders, WordPress Block Themes, Anti-AI Guardrails, and SEO/AEO/GEO/LLMO.",
+  "version": "2.8.0",
+  "description": "WebAtelier: Antigravity-native and multi-agent digital atelier kit combining Apple Design, Optical Craft & 4-layer Liquid Glass, CSS Modern Baseline, CLI Anti-AI/WCAG auditors, Three.js 3D, Mobile-Native Touch, live numeric Input UX, WordPress Block Themes, and SEO/AEO/GEO/LLMO.",
   "type": "module",
   "author": "solopez-pedro",
   "license": "MIT",
@@ -11,8 +11,12 @@
     "url": "https://github.com/solopez-pedro/WebAtelier.git"
   },
   "scripts": {
+    "audit:files": "node scripts/audit-files.js",
+    "audit:wcag": "node scripts/audit-wcag.js",
     "audit:screen": "node scripts/audit-screen.js index.html",
-    "audit:syntax": "node --check scripts/anti-ai-dom-auditor.js",
+    "audit:syntax": "node --check scripts/anti-ai-dom-auditor.js && node --check scripts/lib/wcag-contrast.js && node --check scripts/audit-files.js && node --check scripts/audit-wcag.js && node --check scripts/validate-antigravity.js && node --check scripts/install.js && node --check scripts/hooks/session-start.js && node --check scripts/hooks/post-tool-use.js && node --check scripts/hooks/stop-gate.js",
+    "validate:antigravity": "node scripts/validate-antigravity.js",
+    "install:skill": "node scripts/install.js",
     "screenshots": "bun scripts/generate-screenshots.js",
     "test": "node scripts/test-auditor.js",
     "update": "node scripts/update-skill.js",
@@ -21,10 +25,13 @@
   "keywords": [
     "web-atelier",
     "webatelier",
+    "antigravity",
+    "antigravity-plugin",
     "ai-agent-skill",
     "apple-design",
     "optical-craft",
     "luminous-glass",
+    "wcag",
     "wordpress",
     "full-site-editing",
     "block-themes",
