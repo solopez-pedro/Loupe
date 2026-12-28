@@ -168,7 +168,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v2.8.0 · Auditor Matemático WCAG 2.2 AA/AAA');
+  console.log('  WebAtelier v3.0.0 · Auditor Matemático WCAG 2.2 AA/AAA');
   console.log(`  Tokens: ${cssTarget}`);
   console.log('============================================================');
 

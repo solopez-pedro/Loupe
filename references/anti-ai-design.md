@@ -1,62 +1,47 @@
-# Módulo Crítico Anti-AI Design: Huellas Digitales, Prohibiciones y Auditoría
+# Catálogo Anti-Slop v3.0: Reglas de Disciplina Sustractiva, Huellas de IA y Auditoría
 
-## 1. Regla Central de WebAtelier
-La inteligencia artificial puede ser utilizada como herramienta de apoyo, pero **el diseño, código y redacción resultantes jamás deben exhibir las huellas digitales que delatan una creación automatizada**.
+## 1. Regla Central de WebAtelier v3.0 ("Unslop Edition")
+La inteligencia artificial puede asistir en el desarrollo, pero **el producto final nunca debe exhibir huellas automatizadas ni "UI slop"**: bordes decorativos arbitrarios, texto que sobre-explica lo obvio, modales apilados, copy publicitario en controles, badges en cada fila, saltos de layout o enlaces minúsculos.
 
-El aspecto "hecho con IA" no se debe a un único elemento, sino a la acumulación de decisiones predecibles provocadas por la agregación estadística de los modelos: composiciones centradas monótonas, sobredecoración con gradientes y halos, vocabulario inflado y carencia de contexto real.
+La artesanía de producto nace tanto de **lo que se construye con rigor óptico** como de **todo el ruido que se elimina en el Pase Sustractivo**.
 
 ---
 
-## 2. Catálogo Exhaustivo de Huellas Digitales de IA
+## 2. Catálogo Anti-Slop v3.0 (5 Categorías)
 
-### A. Paleta de Colores y Elementos Visuales
-1. **Degradados de Morado a Azul:** La combinación clónica por defecto más extendida en héroes y fondos de proyectos de IA. Queda terminantemente prohibida.
-2. **Titulares con Texto en Degradado (`background-clip: text`):** Encabezados cuyo texto usa gradientes cromáticos con `color: transparent`. El texto de titulares debe ser siempre sólido (`var(--ink-primary)`).
-3. **Efectos de Brillo (*Glow* Neón / Glow Imposible):** Resplandores y halos luminosos artificiales saturados (`box-shadow: 0 0 25px rgba(...)`) sin desplazamiento direccional ni fuente física que contradicen la óptica del material. Queda estrictamente prohibido emitir luz cromática desde contenedores opacos; en su lugar, se aprueba únicamente el **relieve físico con fuente de luz única direccional (arriba-izquierda)**: borde especular `inset` + sombra neutra multi-stop proyectada hacia abajo-derecha para superficies convexas, y sombra interior + catch-light inferior para cavidades cóncavas (ver `references/optical-craft-and-lighting.md`).
+### Categoría 1 · Visual y Materialidad
+1. **No colored left borders (`no-colored-left-border` — Nuevo v3.0):** Queda prohibido usar bordes laterales gruesos de colores (`border-left >= 3px` cromáticos o de acento) como decoración en ítems de lista o tarjetas. Usa espaciado modular, jerarquía tipográfica o divisores hairline neutros (`1px solid var(--border-hairline)`). *Excepciones permitidas:* citas editoriales `<blockquote>` y rieles de línea de tiempo neutros de `1px` (ej. `styles/news.css`).
+2. **Degradados morado-azul y `background-clip: text` en titulares (`CRITICAL_REJECT`):** Prohibidos los degradados clónicos morado-azul y los encabezados `H1–H6` con texto en degradado (`background-clip: text` / `-webkit-text-fill-color: transparent`). Todo titular usa tinta sólida de alto contraste (`var(--text-primary)`).
+3. **Iluminación contradictoria y Glow Imposible (`CRITICAL_REJECT`):** Prohibido emitir halos neón saturados hacia afuera (`box-shadow: 0 0 28px rgba(...)`) desde superficies opacas o mezclar direcciones de luz opuestas. Aplica únicamente la **fuente de luz única arriba-izquierda** (convexo vs. cóncavo, ver `references/optical-craft-and-lighting.md`).
+4. **Cristal esmerilado plano solo-`opacity`:** Prohibido simular vidrio bajando únicamente `opacity` o aplicando blur plano a todas las secciones. Usa **Liquid Glass físico de 4 capas** reservado a superficies con jerarquía espacial.
+5. **Emojis en encabezados (`CRITICAL_REJECT`) y trucos tipográficos engañosos:** Prohibidos los emojis (`🚀`, `✨`, `📊`) como iconografía en `H1–H6` (usa SVGs de trazo uniforme `1.5px–2px`), una sola palabra en cursiva/serif dentro de un `H1` para fingir sofisticación y la tipografía plana sin escala ni contraste de peso.
+6. **Ruptura de concentricidad, asimetría de espaciado y targets `< 44px`:** Todo radio anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$; los carriles Gestalt mantienen `gap_interno < gap_externo`; los íconos asimétricos (*Play*, flechas, chevrons) llevan centrado óptico (`1px–2px`); ningún control táctil mide menos de `44×44px`.
 
-### B. Patrones Tipográficos Engañosos
-4. **Una Sola Palabra en Cursiva o Serif dentro de un H1:** Truco recurrente de generadores para fingir artesanía (*"Diseño <span class="italic-serif">revolucionario</span> para empresas"*). En su lugar, el contraste se construye mediante escala, peso, kerning y ritmo editorial genuino.
-5. **Emojis en Encabezados:** Inserción de emojis (🚀, ✨, 🔒, 💡, 📊) en titulares o tarjetas principales. En interfaces premium se utiliza iconografía vectorial SVG diseñada a medida con trazo uniforme (1.5px / 2px).
-6. **Uso Excesivo de Guiones Largos (*Em Dashes* `—`):** Saturación del texto con rayas y guiones largos en cada párrafo, vicio característico de los modelos generativos de lenguaje.
-7. **Tipografía Única y Plana:** Páginas enteras configuradas en una sola fuente (como Inter por defecto) con variaciones de peso casi imperceptibles, destruyendo la jerarquía visual de lectura.
+### Categoría 2 · Copy, Densidad y Disciplina Sustractiva
+7. **Delete extra text (Nuevo v3.0):** Elimina párrafos explicativos obvios en modales o secciones, textos de ayuda redundantes debajo de inputs autoexplicativos y disclaimers obvios debajo de botones primarios. Deja que la jerarquía visual, el espaciado y la distribución hablen por sí solos; usa divulgación progresiva solo para situaciones anormales o detalles bajo demanda.
+8. **Write plain copy (`plain-ui-copy` — Nuevo v3.0):** Además de erradicar vocabulario relleno de IA (*seamless*, *robust*, *elevate*, *empower*, *cutting-edge*, *game-changer*, *solución integral*, *revoluciona tu flujo*, *diseño de vanguardia*), prohíbe el copy "simpático", poético o publicitario en controles, cabeceras y menús de aplicación (*"Let's go!"*, *"Welcome back, X"*, *"Here is what is happening"*, *"Room to breathe"*, *"Goodbye, clutter!"*, *"Your files, finally free"*). Usa etiquetas literales, sobrias y funcionales.
+9. **Critique it, then delete more — Pase Sustractivo en 2 Rondas (Nuevo v3.0):** Antes de la auditoría QA final (Fase 9), aplica obligatoriamente dos pasadas de recorte:
+   * **Ronda 1 (Ruido obvio):** elimina saludos de relleno (*"Welcome back"*), KPIs de vanidad sin medición real, kickers que repiten el `<h2>` inmediato y metadatos repetitivos (*"Booked 3 days ago on the website"*).
+   * **Ronda 2 (Crítica profunda):** vuelve a inspeccionar cada pestaña, tarjeta, badge, subtítulo y bloque y elimina todo lo que no justifique su espacio en pantalla.
+10. **Badges are for exceptions (`badge-exception-only` — Nuevo v3.0):** En listas, tablas y tarjetas de registros, prohíbe colocar píldoras de estado en todas las filas (*On time*, *Delivered*, *Active*, *OK*, *Normal*, *Activo*, *Entregado*, *A tiempo*). Los badges se reservan estrictamente para **excepciones o alertas** (*Delayed*, *Error*, *Overdue*, *Retrasado*, *Pendiente de revisión*).
+11. **Exceso de guiones largos (`—`) y textos abstractos sin contexto:** Evita encadenar *em dashes* en cada párrafo y reemplaza afirmaciones vagas por datos verificables y contexto real del producto.
 
-### C. Componentes y Maquetación Clónica (*SaaS-Card Kit*)
-8. **Filas Mecánicas de Tres Tarjetas Idénticas (*Three Icon Boxes*):** Filas de exactamente tres cajas cuadradas idénticas con un icono, un titular y dos líneas de texto. La información real rara vez tiene la misma jerarquía; se deben usar Bento Grids asimétricos con proporciones 8/4 o 6/6.
-9. **Insignias o Píldoras Artificiales sobre el H1 (*Eyebrows/Badges*):** Pequeñas píldoras con textos como *"AI-Powered"*, *"New Feature"* o etiquetas en mayúsculas forzadas directamente encima del titular principal.
-10. **Tarjetas Anidadas y Redundancia Estructural:** Cajas dentro de cajas (*cards inside cards*) que duplican información o añaden capas de envoltorios visuales sin propósito. Cada elemento debe cumplir una función clara para el usuario; erradicar la anidación superflua de tarjetas.
-11. **Cristal Esmerilado Indiscriminado (*Frosted Glass* Plano):** Contenedores implementados simplemente bajando `opacity` o aplicando `backdrop-filter` genérico con bordes hiper-redondeados y sombras grises planas a todas las secciones sin criterio espacial. Queda prohibido el vidrio basado únicamente en transparencia plana; en su lugar, se aprueba únicamente el **Liquid Glass físico estructurado de 4 capas** (superficie translúcida con `blur(20px–24px) saturate(165%)`, borde especular superior-izquierdo + hairline externo, refracción/profundidad óptica sutil y elevación multi-stop externa), reservado con disciplina a superficies flotantes, tarjetas Bento clave, controles segmentados y docks (ver `references/optical-craft-and-lighting.md`).
-12. **Muestras de Dashboards Falsos:** Paneles de control simulados con barras y bloques de colores primarios simples sin datos reales ni utilidad demostrable.
+### Categoría 3 · Interacción, Convenciones y Flujos
+12. **Never nest modals (`no-nested-modals` — Nuevo v3.0, `CRITICAL_REJECT`):** Prohibido abrir un modal encima de otro modal (incluidos diálogos de confirmación sobre un modal abierto). Resuelve sub-flujos mediante controles inline (ej. token/tag input, expansión en sitio o confirmación inline dentro del mismo diálogo).
+13. **Make the full row clickable (`full-row-clickable` — Nuevo v3.0):** En listas o tarjetas que navegan a un detalle, toda la fila debe ser el área clickeable (con chevron `>` discreto y estados `:hover` dentro de `@media (hover: hover)` + `:focus-visible`). Prohibido relegar la navegación a un enlace diminuto tipo `"View"` / `"Ver"` / `"Detalles"` en el extremo derecho.
+14. **Study real apps — Convenciones y Modelos Mentales (Nuevo v3.0):** Antes de diseñar flujos estándar (checkout, formularios, tablas, bandejas de entrada, paneles de ajustes), estudia aplicaciones reales probadas y respeta la memoria muscular del usuario (ej. ubicar el total directamente sobre el botón de confirmación de compra, no al inicio de la pantalla; mantener acciones destructivas separadas y claras).
+15. **Funcionalidades Falsas — *Dead UI* (`HIGH` / `CRITICAL_REJECT`):** Prohibidos `<a href="#">` sin destino/manejador real, `javascript:void(0)`, botones muertos, pestañas sin efecto o confirmaciones falsas. Si falta backend, declara `disabled` con motivo visible o elimina el control.
+16. **Efectos que persiguen al cursor y animaciones injustificadas:** Prohibidos *cursor followers*, partículas sobre el puntero y *fade-ins* constantes que penalizan CPU y distraen de la tarea.
 
-### D. Copywriting, Sobrecarga Textual y Vicios de Contenido (*AI Slop*)
-13. **Etiquetas Secundarias y Descripciones Innecesarias:** Tendencia sistemática de la IA a sobre-explicar la interfaz colocando subtítulos, pies de foto y textos descriptivos obvios bajo cada titular o tarjeta (*"Dashboard: administra tus métricas aquí"*). **Evita las etiquetas secundarias y las descripciones innecesarias. Deja que el diseño y la distribución de los elementos hablen por sí solos.** La jerarquía visual, el espaciado y la distribución espacial deben comunicar el contexto sin requerir muletas textuales.
-14. **Eslóganes Vacíos, Adornos e Información Repetida:** Textos publicitarios sin sustancia (*"Tu solución definitiva"*, *"Innovación sin límites"*), elementos puramente decorativos que distraen de la tarea, e información reiterada en múltiples tarjetas adyacentes. Todo texto y elemento debe tener un propósito directo para el usuario.
-15. **Ausencia de Divulgación Progresiva (*Progressive Disclosure*):** Desplegar bloques de texto explicativo para operaciones normales u obvias. Muestra explicaciones solo para situaciones anormales, estados de advertencia o acciones obligatorias. Coloca los detalles secundarios detrás de mecanismos de divulgación progresiva (paneles colapsables, drawers o vistas secundarias bajo demanda).
-16. **Vocabulario Relleno de IA:** Prohibición estricta de palabras y frases gastadas:
-    * *Inglés:* *"seamless"*, *"robust"*, *"elevate"*, *"empower"*, *"cutting-edge"*, *"game-changer"*, *"delve"*, *"testament"*.
-    * *Español:* *"solución integral"*, *"revoluciona tu flujo"*, *"lleva tu negocio al siguiente nivel"*, *"diseño de vanguardia"*.
-17. **Textos Abstractos sin Contexto:** Mensajes que no explican con precisión técnica qué hace el producto, cómo funciona, ni aportan datos cuantitativos o contexto específico de la empresa.
+### Categoría 4 · Estabilidad Visual y Carga
+17. **No layout shift — `CLS = 0` (`no-layout-shift-media` — Nuevo v3.0):** Todo `<img>`, `<video>`, `<iframe>`, mapa embebido o contenedor asíncrono debe reservar explícitamente su geometría desde el primer render (`width` + `height` o `aspect-ratio` + dimensiones estables). Prohibido que la página salte al cargar imágenes o scripts.
+18. **Use one skeleton (Nuevo v3.0):** Prohibido flashear estados vacíos (*"No messages yet"*) antes de resolver una carga asíncrona y prohibir encadenar skeletons genéricos cuya silueta no coincide con el contenido final. Usa un **único skeleton con la geometría exacta** del componente definitivo, respetando `prefers-reduced-motion` (sin pulso animado cuando está activo).
 
-### E. Interacciones y Animaciones Artificiales
-18. **Efectos que Persiguen al Cursor:** Luces, destellos o partículas que siguen el puntero del ratón por la pantalla, distrayendo la atención del contenido y penalizando la CPU.
-19. **Animaciones de Scroll y *Fade-ins* Injustificados:** Elementos que se desvanecen o botones que flotan constantemente sin aportar valor funcional ni narrativo.
-
-### F. Estructura Técnica, Coherencia y Código
-20. **Ruptura de Coherencia y Rediseños Invasivos:** Rediseñar la página completa o alterar el lenguaje visual preexistente cuando solo se requería modificar una parte. Mantén la coherencia con las pantallas existentes; prioriza eliminar o simplificar elementos antes que agregar otros nuevos.
-21. **Espaciados Inconsistentes y Desiguales:** Márgenes arbitrarios (ej. 24px, 28px, 32px en la misma página). Toda separación debe derivar de un ritmo modular fijo (base 4px/8px: `--space-1` a `--space-16`).
-22. **Sopa de Divs (*Div Soup*):** Ausencia de etiquetas semánticas HTML5 reales, anidando docenas de `<div>` sin `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` ni `<footer>`.
-23. **Metaetiquetas de Constructores Automáticos:** Huellas en el `<head>` que delatan plataformas automáticas (`<meta name="generator" content="Framer / Wix / 10Web / Durable">`).
-24. **Cabeceras Móviles Saturadas y Desbordamiento:** Forzar barras de navegación de escritorio, múltiples botones de texto o selectores horizontales en pantallas móviles (< 880px) provocando que se corten los botones hacia la derecha. Toda cabecera móvil debe usar obligatoriamente un menú de hamburguesa limpio con panel drawer accesible.
-25. **Funcionalidades Falsas (*Dead UI*):** Botones, formularios y enlaces que aparentan funcionalidad y no ejecutan nada. Es la huella más destructiva de todas, porque no se ve en una captura de pantalla: se descubre cuando el usuario hace clic.
-    * **Manifestaciones prohibidas:** `<a href="#">` como acción; `javascript:void(0)` en cualquier elemento; `<button>` sin manejador asociado; formularios sin `action` ni `submit` interceptado; campos que no persisten al recargar; toggles que no cambian estado; pestañas que no cambian de panel; enlaces a rutas inexistentes; botones de descarga que no descargan; buscadores que no buscan.
-    * **Regla:** toda superficie interactiva cumple lo que promete o no existe. Un elemento con apariencia de control y sin efecto es un defecto crítico, no un placeholder aceptable.
-    * **Si el backend aún no existe:** se declara explícitamente como no disponible con `disabled` y un motivo visible (*"Disponible próximamente"*), o se elimina el elemento. Nunca se simula la acción ni se muestra una confirmación falsa.
-    * **Verificación obligatoria:** cada elemento interactivo se activa una vez y se comprueba que produce un efecto observable (navegación, cambio de estado, petición de red, mensaje). Si no produce ninguno, es *Dead UI*.
-26. **Deriva Visual entre Páginas (*Visual Drift*):** Cada página con estilos, márgenes, botones o tipografías distintas. Es la huella que aparece cuando cada pantalla se genera en una sesión separada sin un sistema que la contenga.
-    * **Manifestaciones prohibidas:** tres variantes distintas de botón primario; dos escalas de espaciado conviviendo; dos familias tipográficas para el mismo rol; radios de esquina arbitrarios por página; colores de acento ligeramente diferentes; el mismo componente re-implementado con otro nombre; estilos locales que duplican un token existente.
-    * **Regla:** todo valor visual proviene de los tokens del sistema (`design-system.md`). Un componente se reutiliza o se extiende con variantes declaradas; no se re-implementa. Prohibido declarar un valor literal que ya existe como token.
-    * **Verificación obligatoria:** se comparan dos páginas cualesquiera del mismo sitio y deben compartir tipografías, escala de espaciado, radios, botones y paleta. Cualquier diferencia no declarada en `DESIGN-SPEC.md` es deriva.
-27. **Iluminación Contradictoria y Glow Imposible:** Mezclar direcciones de luz opuestas en la misma interfaz o emitir halos difusos saturados desde contenedores opacos sin fuente física. Toda superficie debe obedecer una única fuente de luz direccional (por defecto arriba-izquierda), diferenciando con rigor el relieve convexo del cóncavo (ver `references/optical-craft-and-lighting.md`).
-28. **Ruptura de Concentricidad, Asimetría de Espaciado y Targets < 44px:** Radios internos/externos incoherentes (incumpliendo $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), paddings desiguales entre hermanos o carriles Gestalt rotos, íconos asimétricos (*Play*, flechas, chevrons) sin centrado óptico o controles táctiles menores a 44×44px (ver `references/optical-craft-and-lighting.md`).
+### Categoría 5 · Arquitectura, Coherencia y Código
+19. **Filas mecánicas de 3 cajas idénticas, badges `"AI-Powered"` sobre `H1` y dashboards falsos:** Usa Bento Grids asimétricos (`8/4` o `6/6`) cuando la jerarquía no sea uniforme; prohíbe píldoras `"AI-Powered"` / `"New Feature"` sobre el `H1` (`CRITICAL_REJECT`) y paneles simulados sin utilidad real.
+20. **Tarjetas anidadas y redundancia estructural:** Prohibidas cajas dentro de cajas sin función clara.
+21. **Deriva visual entre páginas (*Visual Drift*) y rediseños invasivos:** Una única hoja de tokens semánticos (`styles/anti-ai-reset-and-tokens.css`) gobierna todas las vistas; prohibido duplicar colores hex literales fuera de `:root` o rediseñar páginas completas cuando se solicitó un cambio acotado.
+22. **Sopa de divs, espaciados arbitrarios y cabeceras móviles cortadas:** Usa HTML5 semántico (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), escala modular 4px/8px (`--space-*`), menú Drawer accesible bajo `880px` sin menús duplicados en DOM, y cero residuos de constructores (`<meta name="generator" content="Framer / Wix / 10Web / Durable">`) o cadenas sin localizar.
 
 ---
 
@@ -77,26 +62,31 @@ h1, h2, h3, h4, h5, h6,
   letter-spacing: -0.025em;
 }
 
-/* 2. Supresión de efectos glow artificiales */
-.btn, .card, .bento-item, input, button {
-  box-shadow: none; /* Toda sombra debe provenir de un token intencional sutil */
-}
-
-/* 3. Prohibición de efectos decorativos que sigan al cursor */
+/* 2. Prohibición de efectos decorativos que sigan al cursor */
 .cursor-follower,
 .pointer-glow,
 .cursor-trail {
   display: none !important;
 }
+
+/* 3. Un único skeleton respetuoso con prefers-reduced-motion */
+.atelier-skeleton {
+  background: var(--bg-surface-recessed);
+  border-radius: var(--radius-inner);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-skeleton {
+    animation: none !important;
+  }
+}
 ```
 
 ---
 
-## 4. Protocolo de Auditoría Anti-AI (Fase 9 del Flujo Operativo)
+## 4. Protocolo de Auditoría Anti-Slop (Fase 9 del Flujo Operativo)
 
-Antes de entregar cualquier proyecto, la Skill debe ejecutar la siguiente comprobación:
-1. **Inspección de Metadatos:** Confirmar la ausencia de generadores automáticos en `<meta name="generator">`.
-2. **Validación Semántica del DOM:** Comprobar que no exista "sopa de divs"; la estructura debe contener `<header>`, `<nav>`, `<main>`, `<section>` y `<footer>`.
-3. **Escaneo de Vocabulario y Copy:** Filtrar el texto para erradicar palabras cliché (*AI Slop*).
-4. **Verificación de Iconos:** Comprobar que ningún titular contenga emojis como sustitutos de iconos vectoriales.
-5. **Auditoría Automatizada:** Ejecutar `node scripts/test-auditor.js` y `scripts/anti-ai-dom-auditor.js` para asegurar cero incidencias bloqueantes (`CRITICAL_REJECT`).
+Antes de entregar cualquier proyecto:
+1. **Ejecutar el Pase Sustractivo en 2 rondas** (*Critique it, then delete more*) sobre el DOM y el copy real.
+2. **Puertas deterministas CLI:** ejecutar `npm run audit:files`, `npm run audit:wcag` y `npm test` verificando cero `CRITICAL_REJECT` y cero incidencias bloqueantes (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, Dead UI, Input UX y deriva entre páginas).
+3. **Revisión semántica independiente:** validar con `webatelier-auditor` (o `/web-atelier-audit`) las reglas no reducibles a regex: Pase Sustractivo (#5), *Study real apps* (#9) y *Use one skeleton* (#10).

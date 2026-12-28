@@ -32,3 +32,10 @@
 - **Consecuencias:** Carga modular bajo demanda, `SKILL.md` se mantiene por debajo de 12 KB, cero deriva cromática entre páginas y verificación matemática automática del *Atmospheric Contrast Scrim* en CI.
 - **Alternativas descartadas:** Incluir librerías externas de gráficos (`Chart.js`/`D3`) para micro-telemetría o duplicar colores literales dentro de `styles/showcase.css`.
 
+### ADR-005 · Catálogo Anti-Slop v3.0 en 5 Categorías, 6 Reglas Deterministas y Dogfooding Real
+- **Fecha:** 2026-12-28
+- **Estado:** aceptada
+- **Contexto:** Tras consolidar las 28 huellas visuales de IA y el lenguaje espacial, era necesario cubrir también el *slop* de diseño de producto (bordes laterales de colores, exceso de texto, modales anidados, badges en filas normales, layout shifts, filas no clickeables, copy publicitario, desconocimiento de convenciones reales y skeletons fragmentados) sin duplicar reglas ni introducir falsos positivos en `blockquote` o timelines neutros de `1px`.
+- **Decisión:** Reorganizar `references/anti-ai-design.md` en 5 categorías (Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, Arquitectura y Código), integrar *Study real apps* (Fase 1/4) y el Pase Sustractivo en dos rondas (Fase 8) en `SKILL.md` (`12,789` bytes), añadir 6 checks deterministas (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) con 6 nuevos bloques de pruebas unitarias (14/14 total) y aplicar dogfooding real en el showcase con la demo interactiva "UI Slop vs. Unslopped v3.0".
+- **Consecuencias:** Los mismos controles corren en DOM en vivo, CLI (`npm run audit:files`), hook `PostToolUse` y GitHub Actions con cero dependencias externas y cero falsos positivos sobre el propio repositorio.
+- **Alternativas descartadas:** Dejar las 10 nuevas reglas solo como prosa manual sin verificación determinista o añadir linters externos con dependencias npm.

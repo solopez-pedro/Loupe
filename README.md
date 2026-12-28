@@ -1,10 +1,10 @@
-# WebAtelier · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
+# WebAtelier · Unslop Edition — Product Craft & Subtractive Discipline (v3.0.0)
 
 [![GitHub Pages Live](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-141518.svg)](https://solopez-pedro.github.io/WebAtelier/)
 [![Optical Craft Lab](https://img.shields.io/badge/Interactive%20Lab-Optical%20Craft-2563EB.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html)
 [![Anti-AI Quality Gate](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml)
 [![Deploy GitHub Pages](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/Version-2.9.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
+[![Version](https://img.shields.io/badge/Version-3.0.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
 [![Antigravity Native](https://img.shields.io/badge/Antigravity-Native%20Plugin-2563EB.svg)](#instalación-y-uso)
 [![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA%20%2F%20AAA-15803D.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html#lab-wcag)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4E5768.svg)](LICENSE)
@@ -15,7 +15,24 @@
 > **Repositorio:** [https://github.com/solopez-pedro/WebAtelier](https://github.com/solopez-pedro/WebAtelier)  
 > **Compatibilidad:** **Google Antigravity (Plugin Nativo: App, CLI `agy`, IDE y Remote Agents)**, Claude Code, Cursor, Codex, Pi y agentes compatibles con Agent Skills.
 
-**WebAtelier v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")** amplía el plugin nativo de Google Antigravity y la filosofía **Optical Craft & Luminous Glass** con un lenguaje espacial táctil para dashboards, telemetría, IoT, movilidad y configuradores 3D. Combina **Atmospheric Horizon Dissolve con Atmospheric Contrast Scrim (WCAG 2.2 AA)**, **Studio Floor 3D con `THREE.ShadowMaterial` y callouts flotantes de vidrio**, **micro-telemetría cero-dependencias CSS/SVG**, **docks cápsula flotantes con semántica sólido/trazo** y una **única fuente de tokens semánticos** verificada por auditores CLI.
+**WebAtelier v3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")** eleva la disciplina de producto incorporando **10 reglas Anti-Slop** en el catálogo reestructurado en 5 categorías, **6 nuevos checks deterministas** en el auditor CLI/DOM/Hook (`no-colored-left-border`, `no-layout-shift-media` `CLS = 0`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable` y `plain-ui-copy`), el **Pase Sustractivo obligatorio en 2 rondas** y dogfooding real en el propio showcase.
+
+---
+
+## Novedades de v3.0.0: Unslop Edition — Product Craft & Subtractive Discipline
+
+* **Catálogo Anti-Slop v3.0 en 5 categorías ([`references/anti-ai-design.md`](references/anti-ai-design.md)):** Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, y Arquitectura y Código — integrando las 10 reglas de disciplina sustractiva sin duplicidades:
+  1. **No colored left borders** (`border-left >= 3px` cromáticos prohibidos en tarjetas/filas; exentos `blockquote` y rieles neutros `1px`).
+  2. **Delete extra text** y **Critique it, then delete more** (Pase Sustractivo obligatorio en 2 rondas antes de QA).
+  3. **Never nest modals** (`CRITICAL_REJECT`; resolver sub-flujos inline).
+  4. **Write plain copy** (cero saludos de relleno ni copy publicitario en controles UI).
+  5. **Badges are for exceptions** (nunca pills de estado normal en todas las filas).
+  6. **No layout shift (`CLS = 0`)** (`width`+`height` o `aspect-ratio` explícito en todo medio/embed).
+  7. **Make the full row clickable** (chevron discreto en toda la fila; prohibido enlace chico `"Ver"`/`"View"`).
+  8. **Study real apps** (respetar convenciones probadas y memoria muscular en Fase 1 y Fase 4).
+  9. **Use one skeleton** (único skeleton de geometría exacta sin flashear estado vacío y respetando `prefers-reduced-motion`).
+* **6 nuevas validaciones automatizadas + 14/14 bloques en `npm test`:** activas en `npm run audit:files`, el hook `PostToolUse` de Antigravity y GitHub Actions.
+* **Dogfooding + Demo interactiva "UI Slop vs. Unslopped v3.0" en [`index.html#playground`](https://solopez-pedro.github.io/WebAtelier/#playground):** `CLS = 0` en todas las imágenes del sitio, hero y secciones depuradas con Pase Sustractivo y comparador interactivo en vivo.
 
 ---
 

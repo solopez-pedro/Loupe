@@ -159,16 +159,19 @@ document.addEventListener('DOMContentLoaded', () => {
             Revoluciona tu negocio con IA 🚀
           </h1>
           <h4>Subtítulo saltando jerarquía a H4</h4>
-          <div class="card" style="box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);">Glow artificial</div>
+          <div class="card" style="box-shadow: 0 0 30px rgba(99, 102, 241, 0.6); border-left: 4px solid #3b82f6;">Glow artificial y borde cromático</div>
+          <dialog open><button type="button" data-open-modal="nested">Confirmar</button></dialog>
+          <img src="banner.jpg" alt="Sin geometría" height="120" />
+          <ul><li>Pedido #101 <span class="status-badge">Delivered</span> <a href="/pedidos/101">Ver</a></li></ul>
           <a href="javascript:void(0);">Enlace vacío</a>
-          <p>Welcome, Login to your account type here... Buscar</p>
+          <p>Welcome back! Let's go! type here... Buscar</p>
         `;
 
         document.body.appendChild(sandbox);
         const result = runAntiAiAndQualityAudit(sandbox);
         sandbox.remove();
 
-        renderAuditOutput(result, 'Caso: Plantilla Típica Generada por IA');
+        renderAuditOutput(result, 'Caso: Plantilla con UI Slop y Huellas de IA');
       }, 150);
     });
 
@@ -179,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (oldSandbox) oldSandbox.remove();
 
         const result = runAntiAiAndQualityAudit(document);
-        renderAuditOutput(result, 'Caso: Landing Page WebAtelier (En Vivo)');
+        renderAuditOutput(result, 'Caso: Landing Page WebAtelier v3.0.0 (En Vivo)');
       }, 150);
     });
   }
@@ -194,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="log-entry">
           <span class="badge-success">APROBADO</span>
           <div>
-            <strong>100% Conforme con Anti-AI Design:</strong> Cero degradados en titulares, tipografía sólida, jerarquía H1-H6 respetada, accesibilidad WCAG 2.2 AA y sin residuos de plantilla.
+            <strong>100% Conforme con Anti-Slop v3.0:</strong> Cero degradados en titulares, tipografía sólida, CLS = 0, sin modales anidados, sin bordes laterales cromáticos y accesibilidad WCAG 2.2 AA.
           </div>
         </div>
       `;
@@ -275,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnToggleBad.classList.add('active', 'is-bad');
       btnToggleGood.classList.remove('active', 'is-good');
       if (previewNotes) {
-        previewNotes.innerHTML = '<span style="color: var(--danger-solid); font-weight: 700;">Huellas de IA Detectadas:</span> Subtítulos redundantes, etiquetas secundarias innecesarias, degradado violeta en titular, sombra neón artificial, emojis y sobrecarga decorativa.';
+        previewNotes.innerHTML = '<span style="color: var(--danger-solid); font-weight: 700;">Huellas de IA Detectadas:</span> Subtítulos redundantes, degradado violeta en titular, sombra neón artificial, emojis y sobrecarga decorativa.';
       }
     });
 
@@ -284,8 +287,62 @@ document.addEventListener('DOMContentLoaded', () => {
       btnToggleGood.classList.add('active', 'is-good');
       btnToggleBad.classList.remove('active', 'is-bad');
       if (previewNotes) {
-        previewNotes.innerHTML = '<span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier (v2.7.0):</span> Fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana, radios concéntricos estrictos y tipografía sólida de alto contraste.';
+        previewNotes.innerHTML = '<span style="color: var(--success-solid); font-weight: 700;">Estándar WebAtelier (v3.0.0):</span> Fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana, radios concéntricos estrictos y tipografía sólida de alto contraste.';
       }
     });
   }
+
+  // ==========================================================================
+  // 8. Demo Interactiva "UI Slop vs. Unslopped v3.0" (Playground)
+  // ==========================================================================
+  const btnUnslopBad = document.getElementById('toggle-unslop-bad');
+  const btnUnslopGood = document.getElementById('toggle-unslop-good');
+  const unslopViewBad = document.getElementById('unslop-view-bad');
+  const unslopViewGood = document.getElementById('unslop-view-good');
+  const unslopNotes = document.getElementById('unslop-notes-text');
+  const unslopDetailReadout = document.getElementById('unslop-row-detail');
+  const unslopRowBtns = document.querySelectorAll('.unslop-row-btn');
+
+  if (btnUnslopBad && btnUnslopGood && unslopViewBad && unslopViewGood) {
+    btnUnslopBad.addEventListener('click', () => {
+      unslopViewBad.hidden = false;
+      unslopViewGood.hidden = true;
+      btnUnslopBad.classList.add('active', 'is-bad');
+      btnUnslopBad.setAttribute('aria-pressed', 'true');
+      btnUnslopGood.classList.remove('active', 'is-good');
+      btnUnslopGood.setAttribute('aria-pressed', 'false');
+      if (unslopNotes) {
+        unslopNotes.innerHTML = '<span style="color: var(--danger-solid); font-weight: 700;">UI Slop detectado:</span> saludo de relleno, bordes laterales de colores (4px), badges en todas las filas normales y enlace chico "Ver" en lugar de fila clickeable.';
+      }
+    });
+
+    btnUnslopGood.addEventListener('click', () => {
+      unslopViewBad.hidden = true;
+      unslopViewGood.hidden = false;
+      btnUnslopGood.classList.add('active', 'is-good');
+      btnUnslopGood.setAttribute('aria-pressed', 'true');
+      btnUnslopBad.classList.remove('active', 'is-bad');
+      btnUnslopBad.setAttribute('aria-pressed', 'false');
+      if (unslopNotes) {
+        unslopNotes.innerHTML = '<span style="color: var(--success-solid); font-weight: 700;">Unslopped v3.0:</span> copy llano, divisores hairline neutros, filas clickeables completas con chevron y badge reservado únicamente para la excepción ("Retrasado").';
+      }
+    });
+  }
+
+  unslopRowBtns.forEach((rowBtn) => {
+    rowBtn.addEventListener('click', () => {
+      unslopRowBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === rowBtn)));
+      if (unslopDetailReadout) {
+        unslopDetailReadout.textContent = rowBtn.getAttribute('data-row-summary') || '';
+      }
+    });
+  });
+
+  document.querySelectorAll('.slop-demo-mini-action').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (unslopDetailReadout) {
+        unslopDetailReadout.textContent = 'En el patrón con slop solo este pequeño control responde al clic; el resto de la fila queda inerte.';
+      }
+    });
+  });
 });

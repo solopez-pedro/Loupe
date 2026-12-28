@@ -55,6 +55,7 @@ jobs:
             "references/accessibility-performance.md"
             "references/quality-assurance.md"
             "references/optical-craft-and-lighting.md"
+            "references/spatial-studio-glass.md"
             "references/input-ux.md"
             "references/agent-memory.md"
             "references/plain-language-reporting.md"
@@ -82,6 +83,7 @@ jobs:
         run: |
           npm run audit:syntax
           node --check scripts/landing.js
+          node --check scripts/landing-3d.js
           node --check scripts/news.js
           node --check scripts/showcase.js
           npm run validate:theme-json

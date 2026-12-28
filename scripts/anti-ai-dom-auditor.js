@@ -1,8 +1,8 @@
 /**
- * WebAtelier - Auditor de Calidad y Cumplimiento Anti-AI Design (v2.8.0)
+ * WebAtelier - Auditor de Calidad y Cumplimiento Anti-Slop v3.0.0
  * Motor compartido (Navegador + Node CLI + Antigravity Hooks) sin dependencias externas.
  *
- * Detecta huellas digitales de IA y defectos de ingeniería:
+ * Detecta huellas digitales de IA, UI Slop y defectos de ingeniería:
  * 1. Degradados / background-clip: text en titulares (H1-H6)
  * 2. Emojis como iconografía en encabezados y saltos de jerarquía H1-H6
  * 3. Insignias artificiales ("AI-Powered", "Powered by AI", etc.)
@@ -13,6 +13,8 @@
  * 8. Captura de datos (Input UX): input[type="number"] en montos/cantidades y value destructivo
  * 9. CSS Ergonomics: 100vh sin 100dvh, :hover sin @media (hover: hover), animaciones sin prefers-reduced-motion
  * 10. Deriva visual entre páginas (hoja de tokens compartida y colores hex duplicados fuera de :root)
+ * 11. Anti-Slop v3.0: no-colored-left-border, no-layout-shift-media (CLS=0), no-nested-modals,
+ *     badge-exception-only, full-row-clickable y plain-ui-copy
  */
 
 const NAMED_CHROMATIC_COLORS = {
@@ -32,7 +34,18 @@ const NAMED_CHROMATIC_COLORS = {
   dodgerblue: [30, 144, 255],
   mediumpurple: [147, 112, 219],
   orchid: [218, 112, 214],
-  crimson: [220, 20, 60]
+  crimson: [220, 20, 60],
+  red: [255, 0, 0],
+  blue: [0, 0, 255],
+  green: [0, 128, 0],
+  orange: [255, 165, 0],
+  gold: [255, 215, 0],
+  yellow: [255, 255, 0],
+  teal: [0, 128, 128],
+  royalblue: [65, 105, 225],
+  coral: [255, 127, 80],
+  tomato: [255, 99, 71],
+  seagreen: [46, 139, 87]
 };
 
 const EMOJI_REGEX = /[\p{Extended_Pictographic}\u2600-\u26FF\u2700-\u27BF]/u;
@@ -47,6 +60,25 @@ const TEMPLATE_RESIDUES = [
 ];
 const MONETARY_OR_QTY_REGEX = /(monto|precio|amount|price|salary|sueldo|total|cantidad|qty|quantity|budget|presupuesto|dinero|cost|costo|tarifa|cuota|peso|clp|usd|eur|currency|money|valor)/i;
 const DESTRUCTIVE_VALUE_REGEX = /^(ej\.?:|ejemplo:|e\.g\.?:|por ejemplo|type here|escribe aqu[ií]|ingresa tu|enter your|example:)/i;
+
+// Anti-Slop v3.0 Patterns
+const CHROMATIC_VAR_REGEX = /var\(\s*--(?:accent|brand|primary|success|danger|warning|info|error|blue|green|red|orange|purple|indigo|violet|teal|yellow|pink|cyan|emerald|amber|rose|map-pin)[a-z0-9-]*\s*(?:,[^)]+)?\)/i;
+const NORMAL_STATUS_BADGE_REGEX = /^(on\s*time|delivered|active|ok|normal|healthy|completed|done|synced|online|paid|approved|activo|activa|entregado|entregada|a\s*tiempo|al\s*d[ií]a|completado|completada|listo|en\s*l[ií]nea|correcto)$/i;
+const GENERIC_ROW_ACTION_REGEX = /^(view|ver|details|detalles|open|abrir|more|ver\s+m[aá]s|view\s+details|ver\s+detalles)$/i;
+const PLAIN_UI_COPY_PATTERNS = [
+  { regex: /\bwelcome back\b/i, label: 'Welcome back' },
+  { regex: /\bbienvenido(?:a)? de vuelta\b/i, label: 'Bienvenido de vuelta' },
+  { regex: /\bhere(?:'|’)?s what(?:'|’)?s happening\b/i, label: "Here's what's happening" },
+  { regex: /\bhere is what is happening\b/i, label: 'Here is what is happening' },
+  { regex: /\blet(?:'|’)?s go!/i, label: "Let's go!" },
+  { regex: /\broom to breathe\b/i, label: 'Room to breathe' },
+  { regex: /\bgoodbye,\s*clutter!?/i, label: 'Goodbye, clutter' },
+  { regex: /\byour files,\s*finally free\b/i, label: 'Your files, finally free' },
+  { regex: /\bsoluci[oó]n integral\b/i, label: 'solución integral' },
+  { regex: /\brevoluciona tu flujo\b/i, label: 'revoluciona tu flujo' },
+  { regex: /\blleva tu negocio al siguiente nivel\b/i, label: 'lleva tu negocio al siguiente nivel' },
+  { regex: /\bseamless\s+(?:experience|workflow|integration)\b/i, label: 'seamless experience/workflow' }
+];
 
 function getComputedStyleSafe(el) {
   try {
@@ -259,6 +291,69 @@ export function hasImpossibleNeonGlow(boxShadowValue) {
   }
 
   return false;
+}
+
+export function isColoredLeftBorder(borderLeftValue, explicitWidth = '', explicitColor = '') {
+  const combined = (borderLeftValue || '').trim();
+  const widthSource = explicitWidth || combined;
+  const colorSource = explicitColor || combined;
+
+  if (!widthSource || !colorSource) return false;
+  if (/\b(?:none|hidden)\b/i.test(combined)) return false;
+
+  // Parse border width in px (flag >= 3px; ignore 1px/2px neutral hairline or timeline rails)
+  const widthMatch = widthSource.match(/(\d*\.?\d+)(px|rem|em)\b/i);
+  if (!widthMatch) return false;
+  const widthPx = parseLengthPx(`${widthMatch[1]}${widthMatch[2]}`);
+  if (widthPx === null || widthPx < 3) return false;
+
+  // Check chromatic CSS custom property first (e.g. var(--accent), var(--success-solid))
+  if (CHROMATIC_VAR_REGEX.test(colorSource)) {
+    return true;
+  }
+
+  // Extract functional, hex, or named color token
+  let colorToken = null;
+  const funcMatch = colorSource.match(/(?:rgba?|hsla?)\([^)]*\)/i);
+  if (funcMatch) {
+    colorToken = funcMatch[0];
+  } else {
+    const hexMatch = colorSource.match(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b/i);
+    if (hexMatch) {
+      colorToken = hexMatch[0];
+    } else {
+      const words = colorSource.toLowerCase().split(/\s+/);
+      for (const w of words) {
+        if (NAMED_CHROMATIC_COLORS[w]) {
+          colorToken = w;
+          break;
+        }
+      }
+    }
+  }
+
+  const rgba = parseColorToRgba(colorToken);
+  return isSaturatedChromaticColor(rgba);
+}
+
+function isBlockquoteSelector(selector = '') {
+  return /(^|[\s,>+~])blockquote\b/i.test(selector);
+}
+
+function hasReservedMediaGeometry(attrs = {}) {
+  const width = (attrs.width || '').trim();
+  const height = (attrs.height || '').trim();
+  if (width && height) return true;
+
+  const style = (attrs.style || '').toLowerCase();
+  if (/aspect-ratio\s*:\s*[^;]+/.test(style)) return true;
+  if (/(?:^|;|\s)width\s*:\s*[^;]+/.test(style) && /(?:^|;|\s)height\s*:\s*[^;]+/.test(style)) return true;
+
+  return false;
+}
+
+function normalizeActionLabel(text = '') {
+  return text.replace(/[→›>»↗]+/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function isMonetaryOrQuantityField({ name = '', id = '', placeholder = '', ariaLabel = '', className = '', dataset = {} }) {
@@ -542,6 +637,145 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
+  // Helper to ignore educational demo specimens explicitly marked with data-audit-ignore
+  const isIgnoredNode = (el) => {
+    if (!el) return false;
+    if (el.dataset && el.dataset.auditIgnore === 'true') return true;
+    if (typeof el.closest === 'function' && el.closest('[data-audit-ignore="true"]')) return true;
+    return false;
+  };
+
+  // 10. Anti-Slop v3.0: no-colored-left-border (excluye <blockquote> y rieles neutros < 3px)
+  const borderCandidates = root.querySelectorAll(
+    '.card, .bento-card, .list-item, .row, li, article, [style*="border-left"], [data-colored-left-border]'
+  );
+  borderCandidates.forEach((el) => {
+    if (isIgnoredNode(el)) return;
+    const tag = (el.tagName || '').toUpperCase();
+    if (tag === 'BLOCKQUOTE') return;
+    const computed = getComputedStyleSafe(el);
+    const inlineBorderLeft = (el.style && el.style.borderLeft) || '';
+    const inlineWidth = (el.style && el.style.borderLeftWidth) || '';
+    const inlineColor = (el.style && el.style.borderLeftColor) || '';
+    const compWidth = computed.borderLeftWidth || '';
+    const compColor = computed.borderLeftColor || '';
+    if (
+      isColoredLeftBorder(inlineBorderLeft, inlineWidth || compWidth, inlineColor || compColor)
+    ) {
+      issues.push({
+        rule: 'no-colored-left-border',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Visual',
+        element: tag || 'DIV',
+        snippet: (inlineBorderLeft || `${inlineWidth || compWidth} ${inlineColor || compColor}`).slice(0, 70),
+        reason: 'Prohibición Anti-Slop (no-colored-left-border): borde lateral cromático >= 3px decorativo en tarjeta o fila. Usa espaciado o divisor hairline neutro.'
+      });
+    }
+  });
+
+  // 11. Anti-Slop v3.0: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
+  root.querySelectorAll('img, video, iframe').forEach((media) => {
+    if (isIgnoredNode(media)) return;
+    const getAttr = (k) => (media.getAttribute ? media.getAttribute(k) || '' : media[k] || '');
+    const computed = getComputedStyleSafe(media);
+    const hasComputedAspect = computed.aspectRatio && computed.aspectRatio !== 'auto';
+    if (
+      !hasComputedAspect &&
+      !hasReservedMediaGeometry({
+        width: getAttr('width'),
+        height: getAttr('height'),
+        style: getAttr('style')
+      })
+    ) {
+      issues.push({
+        rule: 'no-layout-shift-media',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Estabilidad (CLS = 0)',
+        element: (media.tagName || 'IMG').toUpperCase(),
+        snippet: (getAttr('src') || getAttr('alt') || media.tagName || 'media').slice(0, 70),
+        reason: 'Riesgo de Layout Shift (CLS): medio sin width+height ni aspect-ratio explícito desde el primer render.'
+      });
+    }
+  });
+
+  // 12. Anti-Slop v3.0: no-nested-modals (CRITICAL_REJECT)
+  const nestedModals = root.querySelectorAll(
+    'dialog dialog, dialog [role="dialog"], dialog [role="alertdialog"], dialog [aria-modal="true"], [role="dialog"] dialog, [role="dialog"] [role="dialog"], [aria-modal="true"] [aria-modal="true"], dialog [data-open-modal], [role="dialog"] [data-open-modal], [aria-modal="true"] [data-open-modal]'
+  );
+  nestedModals.forEach((node) => {
+    if (isIgnoredNode(node)) return;
+    issues.push({
+      rule: 'no-nested-modals',
+      severity: 'CRITICAL_REJECT',
+      dimension: 'Anti-Slop v3.0 / Interacción',
+      element: (node.tagName || 'DIALOG').toUpperCase(),
+      snippet: (node.textContent || 'modal anidado').trim().slice(0, 60),
+      reason: 'Prohibición Anti-Slop (no-nested-modals): modal o disparador de modal anidado dentro de otro modal. Resuelve el flujo inline.'
+    });
+  });
+
+  // 13. Anti-Slop v3.0: badge-exception-only (solo badges en excepciones, no estados normales)
+  root.querySelectorAll('li, tr, .list-row, .list-item').forEach((row) => {
+    if (isIgnoredNode(row) || typeof row.querySelectorAll !== 'function') return;
+    const badges = row.querySelectorAll('.badge, .status-badge, .status-pill, .pill, [class*="badge-status"]');
+    badges.forEach((b) => {
+      const text = (b.textContent || '').trim();
+      if (NORMAL_STATUS_BADGE_REGEX.test(text)) {
+        issues.push({
+          rule: 'badge-exception-only',
+          severity: 'HIGH',
+          dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+          element: (b.tagName || 'SPAN').toUpperCase(),
+          snippet: text,
+          reason: `Badge de estado normal ("${text}") en fila de lista/tabla. Los badges se reservan estrictamente para excepciones o alertas.`
+        });
+      }
+    });
+  });
+
+  // 14. Anti-Slop v3.0: full-row-clickable (prohibido reemplazar fila clickeable por enlace chico "Ver"/"View")
+  root.querySelectorAll('li, tr, .list-row, .list-item').forEach((row) => {
+    if (isIgnoredNode(row) || typeof row.querySelectorAll !== 'function') return;
+    const rowRole = row.getAttribute ? (row.getAttribute('role') || '') : '';
+    const rowClickable = Boolean(
+      rowRole === 'link' ||
+      rowRole === 'button' ||
+      (row.getAttribute && (row.getAttribute('onclick') || row.getAttribute('data-row-href')))
+    );
+    if (rowClickable) return;
+
+    const interactives = Array.from(row.querySelectorAll('a, button'));
+    if (interactives.length === 1) {
+      const label = normalizeActionLabel(interactives[0].textContent || '');
+      if (GENERIC_ROW_ACTION_REGEX.test(label)) {
+        issues.push({
+          rule: 'full-row-clickable',
+          severity: 'HIGH',
+          dimension: 'Anti-Slop v3.0 / Interacción',
+          element: (interactives[0].tagName || 'A').toUpperCase(),
+          snippet: label,
+          reason: `Fila navegable reducida a enlace/botón genérico "${label}". Haz clickeable toda la fila con chevron discreto.`
+        });
+      }
+    }
+  });
+
+  // 15. Anti-Slop v3.0: plain-ui-copy (saludos de relleno y copy publicitario en UI)
+  if (bodyText) {
+    PLAIN_UI_COPY_PATTERNS.forEach(({ regex, label }) => {
+      if (regex.test(bodyText)) {
+        issues.push({
+          rule: 'plain-ui-copy',
+          severity: 'HIGH',
+          dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+          element: 'BODY',
+          snippet: label,
+          reason: `Copy de relleno o publicitario detectado ("${label}"). Usa texto llano, literal y funcional.`
+        });
+      }
+    });
+  }
+
   return summarizeAudit(issues);
 }
 
@@ -685,6 +919,31 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
       if (animMatch && !hasAnimationsOrTransitions) {
         hasAnimationsOrTransitions = true;
         firstAnimationLine = lineNumberAt(source, bodyStart + animMatch.index);
+      }
+
+      // F. Anti-Slop v3.0: no-colored-left-border (>= 3px chromatic on cards/list rows; blockquote & 1px neutral exempt)
+      if (!isBlockquoteSelector(prelude)) {
+        const blShorthand = body.match(/\bborder-left\s*:\s*([^;{}]+)/i);
+        const blWidth = body.match(/\bborder-left-width\s*:\s*([^;{}]+)/i);
+        const blColor = body.match(/\bborder-left-color\s*:\s*([^;{}]+)/i);
+
+        const shorthandVal = blShorthand ? blShorthand[1].replace(/\s*!important\s*$/i, '').trim() : '';
+        const widthVal = blWidth ? blWidth[1].replace(/\s*!important\s*$/i, '').trim() : '';
+        const colorVal = blColor ? blColor[1].replace(/\s*!important\s*$/i, '').trim() : '';
+
+        if (isColoredLeftBorder(shorthandVal, widthVal, colorVal)) {
+          const matchOffset = blShorthand ? blShorthand.index : (blWidth ? blWidth.index : (blColor ? blColor.index : 0));
+          issues.push({
+            rule: 'no-colored-left-border',
+            severity: 'HIGH',
+            dimension: 'Anti-Slop v3.0 / Visual',
+            file: fileName,
+            line: lineNumberAt(source, bodyStart + matchOffset),
+            element: prelude.slice(0, 60),
+            snippet: (shorthandVal || `${widthVal} ${colorVal}`).slice(0, 80),
+            reason: 'Prohibición Anti-Slop (no-colored-left-border): borde lateral cromático >= 3px decorativo. Usa espaciado o divisor hairline neutro de 1px.'
+          });
+        }
       }
 
       i = j;
@@ -1013,6 +1272,229 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
         element: 'TEXTAREA',
         snippet: textVal.slice(0, 60),
         reason: 'Ejemplo destructivo detectado dentro de <textarea>. Mueve el ejemplo al atributo placeholder.'
+      });
+    }
+  }
+
+  // 8. Anti-Slop v3.0: no-colored-left-border en estilos inline (excluye <blockquote>)
+  const inlineBorderLeftRegex = /<([a-z0-9]+)\b([^>]*style\s*=\s*(?:"[^"]*border-left[^"]*"|'[^']*border-left[^']*')[^>]*)>/gi;
+  let blMatch;
+  while ((blMatch = inlineBorderLeftRegex.exec(htmlClean)) !== null) {
+    const tag = blMatch[1].toUpperCase();
+    if (tag === 'BLOCKQUOTE') continue;
+    const attrs = parseAttributes(blMatch[2]);
+    const styleStr = attrs.style || '';
+    const bl = styleStr.match(/\bborder-left\s*:\s*([^;]+)/i);
+    const blW = styleStr.match(/\bborder-left-width\s*:\s*([^;]+)/i);
+    const blC = styleStr.match(/\bborder-left-color\s*:\s*([^;]+)/i);
+    if (isColoredLeftBorder(bl ? bl[1] : '', blW ? blW[1] : '', blC ? blC[1] : '')) {
+      issues.push({
+        rule: 'no-colored-left-border',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Visual',
+        file: fileName,
+        line: lineNumberAt(htmlClean, blMatch.index),
+        element: tag,
+        snippet: (bl ? bl[1] : `${blW ? blW[1] : ''} ${blC ? blC[1] : ''}`).trim().slice(0, 80),
+        reason: 'Prohibición Anti-Slop (no-colored-left-border): borde lateral cromático >= 3px en estilo inline.'
+      });
+    }
+  }
+
+  // 9. Anti-Slop v3.0: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
+  const mediaRegex = /<(img|video|iframe)\b([^>]*)>/gi;
+  let mediaMatch;
+  while ((mediaMatch = mediaRegex.exec(htmlClean)) !== null) {
+    const tag = mediaMatch[1].toUpperCase();
+    const attrs = parseAttributes(mediaMatch[2]);
+    if (!hasReservedMediaGeometry(attrs)) {
+      issues.push({
+        rule: 'no-layout-shift-media',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Estabilidad (CLS = 0)',
+        file: fileName,
+        line: lineNumberAt(htmlClean, mediaMatch.index),
+        element: tag,
+        snippet: mediaMatch[0].slice(0, 90),
+        reason: `Riesgo de Layout Shift (CLS): <${mediaMatch[1].toLowerCase()}> sin width+height ni aspect-ratio explícito.`
+      });
+    }
+  }
+
+  // 10. Anti-Slop v3.0: no-nested-modals (CRITICAL_REJECT)
+  const tagTokenRegex = /<(\/?)([a-z0-9]+)\b([^>]*)>/gi;
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const openModalStack = [];
+  let tokMatch;
+  while ((tokMatch = tagTokenRegex.exec(htmlClean)) !== null) {
+    const isClose = tokMatch[1] === '/';
+    const tagLower = tokMatch[2].toLowerCase();
+    const attrStr = tokMatch[3] || '';
+    const isSelfClosing = voidTags.has(tagLower) || /\/\s*$/.test(attrStr);
+
+    if (isClose) {
+      for (let idx = openModalStack.length - 1; idx >= 0; idx--) {
+        if (openModalStack[idx].tag === tagLower) {
+          openModalStack.splice(idx, 1);
+          break;
+        }
+      }
+      continue;
+    }
+
+    const attrs = parseAttributes(attrStr);
+    const role = (attrs.role || '').toLowerCase();
+    const isModalEl =
+      tagLower === 'dialog' ||
+      role === 'dialog' ||
+      role === 'alertdialog' ||
+      attrs['aria-modal'] === 'true';
+
+    if (isModalEl) {
+      if (openModalStack.length > 0) {
+        issues.push({
+          rule: 'no-nested-modals',
+          severity: 'CRITICAL_REJECT',
+          dimension: 'Anti-Slop v3.0 / Interacción',
+          file: fileName,
+          line: lineNumberAt(htmlClean, tokMatch.index),
+          element: tagLower.toUpperCase(),
+          snippet: tokMatch[0].slice(0, 80),
+          reason: 'Prohibición Anti-Slop (no-nested-modals): modal anidado dentro de otro modal. Resuelve el flujo inline.'
+        });
+      }
+      if (!isSelfClosing) {
+        openModalStack.push({ tag: tagLower });
+      }
+    } else if (openModalStack.length > 0) {
+      const opensAnotherModal = Boolean(
+        attrs['data-open-modal'] ||
+        attrs['data-modal-target'] ||
+        (attrs['data-bs-toggle'] || '').toLowerCase() === 'modal' ||
+        /\.showModal\s*\(/i.test(attrs.onclick || '')
+      );
+      if (opensAnotherModal) {
+        issues.push({
+          rule: 'no-nested-modals',
+          severity: 'CRITICAL_REJECT',
+          dimension: 'Anti-Slop v3.0 / Interacción',
+          file: fileName,
+          line: lineNumberAt(htmlClean, tokMatch.index),
+          element: tagLower.toUpperCase(),
+          snippet: tokMatch[0].slice(0, 80),
+          reason: 'Prohibición Anti-Slop (no-nested-modals): disparador de un segundo modal dentro de un modal abierto.'
+        });
+      }
+    }
+  }
+
+  // 11 & 12. Anti-Slop v3.0: badge-exception-only y full-row-clickable en listas y tablas
+  const listContainerRegex = /<(ul|ol|tbody)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+  let lcMatch;
+  while ((lcMatch = listContainerRegex.exec(htmlClean)) !== null) {
+    const containerTag = lcMatch[1].toLowerCase();
+    const containerAttrs = parseAttributes(lcMatch[2]);
+    if (containerAttrs['data-audit-readout'] !== undefined) continue;
+    const containerBody = lcMatch[3];
+    const rowTag = containerTag === 'tbody' ? 'tr' : 'li';
+    const rowRegex = new RegExp(`<${rowTag}\\b([^>]*)>([\\s\\S]*?)<\\/${rowTag}>`, 'gi');
+
+    const rows = [];
+    let rMatch;
+    while ((rMatch = rowRegex.exec(containerBody)) !== null) {
+      rows.push({
+        attrs: parseAttributes(rMatch[1]),
+        inner: rMatch[2],
+        offset: lcMatch.index + lcMatch[0].indexOf(containerBody) + rMatch.index
+      });
+    }
+
+    let rowsWithBadge = 0;
+    let flaggedNormalStatus = false;
+
+    for (const row of rows) {
+      // Check status badges in row
+      const rowBadgeRegex = /<(span|div|strong|em)\b([^>]*class\s*=\s*["'][^"']*\b(?:badge|pill|status-badge|status-pill|badge-status)\b[^"']*["'][^>]*)>([\s\S]*?)<\/\1>/gi;
+      let rbMatch;
+      let rowHasBadge = false;
+      while ((rbMatch = rowBadgeRegex.exec(row.inner)) !== null) {
+        rowHasBadge = true;
+        const badgeText = stripTags(rbMatch[3]);
+        if (NORMAL_STATUS_BADGE_REGEX.test(badgeText)) {
+          flaggedNormalStatus = true;
+          issues.push({
+            rule: 'badge-exception-only',
+            severity: 'HIGH',
+            dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+            file: fileName,
+            line: lineNumberAt(htmlClean, row.offset + rbMatch.index),
+            element: rbMatch[1].toUpperCase(),
+            snippet: badgeText,
+            reason: `Badge de estado normal ("${badgeText}") en fila de lista/tabla. Reserva los badges solo para excepciones o alertas.`
+          });
+        }
+      }
+      if (rowHasBadge) rowsWithBadge++;
+
+      // Check full-row-clickable: row not clickable itself and single generic short action link/button
+      const rowRole = (row.attrs.role || '').toLowerCase();
+      const rowIsClickable = Boolean(
+        rowRole === 'link' ||
+        rowRole === 'button' ||
+        row.attrs.onclick ||
+        row.attrs['data-row-href']
+      );
+      if (!rowIsClickable) {
+        const interactiveRegex = /<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+        const interactives = [];
+        let iaMatch;
+        while ((iaMatch = interactiveRegex.exec(row.inner)) !== null) {
+          interactives.push({
+            tag: iaMatch[1].toUpperCase(),
+            label: normalizeActionLabel(stripTags(iaMatch[3])),
+            offset: row.offset + iaMatch.index
+          });
+        }
+        if (interactives.length === 1 && GENERIC_ROW_ACTION_REGEX.test(interactives[0].label)) {
+          issues.push({
+            rule: 'full-row-clickable',
+            severity: 'HIGH',
+            dimension: 'Anti-Slop v3.0 / Interacción',
+            file: fileName,
+            line: lineNumberAt(htmlClean, interactives[0].offset),
+            element: interactives[0].tag,
+            snippet: interactives[0].label,
+            reason: `Fila navegable reducida a enlace/botón genérico "${interactives[0].label}". Haz clickeable toda la fila con chevron discreto.`
+          });
+        }
+      }
+    }
+
+    if (!flaggedNormalStatus && rows.length >= 3 && rowsWithBadge / rows.length > 0.5) {
+      issues.push({
+        rule: 'badge-exception-only',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+        file: fileName,
+        line: lineNumberAt(htmlClean, lcMatch.index),
+        element: containerTag.toUpperCase(),
+        snippet: `${rowsWithBadge}/${rows.length} filas con badge`,
+        reason: `Exceso de badges en lista/tabla (${rowsWithBadge} de ${rows.length} filas). Los badges deben reservarse solo para excepciones.`
+      });
+    }
+  }
+
+  // 13. Anti-Slop v3.0: plain-ui-copy en texto visible del documento
+  for (const { regex, label } of PLAIN_UI_COPY_PATTERNS) {
+    if (regex.test(visibleText)) {
+      issues.push({
+        rule: 'plain-ui-copy',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+        file: fileName,
+        element: 'BODY',
+        snippet: label,
+        reason: `Copy de relleno o publicitario detectado ("${label}"). Usa texto llano, literal y funcional.`
       });
     }
   }
