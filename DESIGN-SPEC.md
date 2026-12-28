@@ -207,4 +207,30 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
    - Actualizar `index.html`, `showcase.html` y `news.html` a `v2.9.0` (badges, query strings `?v=2.9.0`, JSON-LD `SoftwareApplication` / `ItemList` con entrada `#v2-9-0` en posición 1).
    - Actualizar `README.md` y `llms.txt` documentando `v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")`.
 
+---
+
+## PARTE E — Evolución v3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")
+
+- **Estado:** Aprobado e implementado en rama dedicada `feat/v3.0-unslop-ui`
+- **Alcance:** Triple — Bloque 1 (Catálogo Anti-Slop v3.0 en 5 categorías, `SKILL.md`, referencias, subagente auditor y manifiestos) + Bloque 2 (6 nuevas reglas deterministas en `scripts/anti-ai-dom-auditor.js`, pruebas unitarias slop/limpio, hooks y CI) + Bloque 3 (dogfooding real con Pase Sustractivo en `index.html`, `showcase.html`, `news.html`, demo interactiva "UI Slop vs. Unslopped v3.0" y documentación pública `3.0.0`).
+- **Invariantes no negociables:** `SKILL.md` y `skills/*/SKILL.md` `< 24,000` bytes con `description <= 1,024` caracteres y *negative triggers*; cero falsos positivos en `blockquote`, rieles neutros de `1px` (`styles/news.css`) y especímenes marcados con `webatelier-audit-ignore`; `CLS = 0` en todas las imágenes y canvas; WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); una única hoja de tokens (`styles/anti-ai-reset-and-tokens.css`).
+
+### E.1 Catálogo Anti-Slop v3.0 (5 Categorías — `references/anti-ai-design.md`)
+Consolidación sin duplicidades de las 28 huellas previas + las 10 reglas de `v3.0.0`:
+1. **Visual:** degradados morado-azul, `background-clip: text` en `H1–H6`, halos neón imposibles, **#1 No colored left borders** (`border-left >= 3px` cromáticos en tarjetas/filas; exime `blockquote` editorial y rieles neutros `1px`), cursivas/serif solitarias, emojis en titulares, tipografía plana, vidrio plano solo-`opacity` y ruptura de concentricidad/targets `< 44px`.
+2. **Copy y Densidad:** **#2 Delete extra text** (párrafos obvios en modales/secciones, ayudas redundantes bajo inputs autoexplicativos y disclaimers obvios bajo CTAs), **#4 Write plain copy** (cero buzzwords IA ni copy "simpático"/publicitario en controles y menús), **#5 Critique it, then delete more** (Pase Sustractivo obligatorio en 2 rondas antes de Fase 9), **#6 Badges are for exceptions** (pills estrictamente para excepciones/alertas, nunca en todos los registros normales) y exceso de guiones largos (`—`).
+3. **Interacción y Flujos:** **#3 Never nest modals** (prohibido modal sobre modal; resolver inline), **#8 Make the full row clickable** (fila completa interactiva con chevron discreto y `:hover`/`:focus-visible`, prohibido reemplazarla por enlace diminuto `"Ver"`/`"View"`), **#9 Study real apps** (respetar convenciones probadas y memoria muscular en checkout, tablas, bandejas y ajustes), cero efectos que persiguen al cursor y cero *Dead UI*.
+4. **Estabilidad y Carga:** **#7 No layout shift (`CLS = 0`)** (todo `<img>`, `<video>`, `<iframe>`, mapa o bloque asíncrono reserva `width`+`height` o `aspect-ratio` desde el primer render) y **#10 Use one skeleton** (prohibido flashear estados vacíos antes de resolver datos o encadenar skeletons genéricos; usar un único skeleton con la geometría exacta del componente final respetando `prefers-reduced-motion`).
+5. **Arquitectura y Código:** cero filas mecánicas clónicas de 3 cajas, cero badges `"AI-Powered"` sobre `H1`, cero tarjetas anidadas, cero sopa de divs, cero cabeceras móviles cortadas (`< 880px`), cero deriva visual entre páginas y cero residuos de constructores/plantillas.
+
+### E.2 Reglas Deterministas Automatizadas (`scripts/anti-ai-dom-auditor.js` + `scripts/test-auditor.js`)
+* `no-colored-left-border` (`HIGH`) · `no-layout-shift-media` (`HIGH`) · `no-nested-modals` (`CRITICAL_REJECT`) · `badge-exception-only` (`HIGH`) · `full-row-clickable` (`HIGH`) · `plain-ui-copy` (`HIGH` / `MEDIUM`).
+* Ejecutadas automáticamente por `npm run audit:files`, `npm test`, el hook `PostToolUse` (`scripts/hooks/post-tool-use.js`) y GitHub Actions (`.github/workflows/anti-ai-quality-gate.yml`).
+
+### E.3 Dogfooding en Showcase (`index.html`, `showcase.html`, `news.html`)
+* **CLS = 0:** reservar `width` y `height` explícitos en las 5 etiquetas `<img>` (`AgentShield`) y mantener geometría estable en `#hero-3d-stage`.
+* **Pase Sustractivo en `index.html`:** eliminar los 4 chips decorativos estáticos del Hero, podar kickers redundantes sobre `H2`, corregir conteos (`6 Roles`, `18 módulos`), sustituir copy publicitario (`eleva`, `superpoderes`, `de lujo`) y reemplazar porcentajes no medidos de `#benchmark` por resultados reales comprobables de las puertas de calidad.
+* **Demo Interactiva "UI Slop vs. Unslopped v3.0" en `#playground`:** alterna en vivo entre una lista con slop (bordes laterales de colores, badges en cada fila, saludo de relleno y enlace `"Ver"` chico) y su versión curada `v3.0.0` (filas clickeables completas con chevron y badge únicamente en la excepción).
+
+
 

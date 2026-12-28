@@ -313,7 +313,7 @@ validateThemes();
 validateHooks();
 
 console.log('\n============================================================');
-console.log('  WebAtelier v2.8.0 · Validador de Compatibilidad Antigravity');
+console.log('  WebAtelier v3.0.0 · Validador de Compatibilidad Antigravity');
 console.log('============================================================\n');
 
 if (warnings.length > 0) {

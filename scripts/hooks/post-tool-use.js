@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Antigravity PostToolUse Hook
- * Runs fast static Anti-AI checks whenever an HTML or CSS file is written/edited.
+ * WebAtelier v3.0.0 - Antigravity PostToolUse Hook
+ * Runs fast static Anti-Slop v3.0 checks whenever an HTML or CSS file is written/edited.
  * Leaves clean tool results untouched ({}); reports CRITICAL_REJECT or HIGH findings inline.
  */
 import fs from 'node:fs';

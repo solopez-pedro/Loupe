@@ -1,30 +1,30 @@
 # WebAtelier · Digital Studio Skill & Antigravity Native Plugin for Premium Web Architecture
 
-> WebAtelier es una Skill y plugin nativo multiproveedor de grado de estudio de diseño para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft & Liquid Glass de 4 capas, Spatial Studio Glass & Micro-Telemetry (Atmospheric Horizon Dissolve con Contrast Scrim AA, micro-widgets CSS/SVG cero-dependencias, Floating Capsule Docks y Studio Floor 3D con ShadowMaterial), CSS Modern Baseline (2025/2026), auditores CLI cero-dependencias (Anti-AI, Input UX, deriva visual y WCAG 2.2 AA), hooks de ciclo de vida, subagente auditor de solo lectura, WordPress FSE, diseño adaptable universal (Móvil, PC y Smart TV 10-foot UI) y SEO/AEO/GEO/LLMO.
+> WebAtelier es una Skill y plugin nativo multiproveedor de grado de estudio de diseño para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft & Spatial Studio Glass, el Catálogo Anti-Slop v3.0 (10 reglas de disciplina sustractiva, CLS = 0, cero modales anidados, badges solo para excepciones, filas clickeables completas, copy llano y un único skeleton), CSS Modern Baseline (2025/2026), auditores CLI cero-dependencias (Anti-Slop, Input UX, deriva visual y WCAG 2.2 AA), hooks de ciclo de vida, subagente auditor de solo lectura, WordPress FSE, Three.js Studio Floor 3D, diseño adaptable universal y SEO/AEO/GEO/LLMO.
 
-- Versión: 2.9.0 ("Spatial Studio Glass & Micro-Telemetry")
+- Versión: 3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")
 - Mantenido por: @solopez-pedro (https://github.com/solopez-pedro)
 - Licencia: MIT License
 - Repositorio: https://github.com/solopez-pedro/WebAtelier
 - Sitio Web: https://solopez-pedro.github.io/WebAtelier/
 - Laboratorio Optical Craft & Spatial Studio Glass: https://solopez-pedro.github.io/WebAtelier/showcase.html
 
-## Pilares Fundamentales de WebAtelier v2.9.0
+## Pilares Fundamentales de WebAtelier v3.0.0
 
 1. **Plugin Nativo de Google Antigravity + Paridad Multi-Agente:**
    - Manifiesto `.antigravity-plugin/plugin.json` (sin colisionar con `.claude-plugin/` ni `.cursor-plugin/`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 24 KB`, `description <= 1024` chars con negative triggers) en la raíz para retrocompatibilidad total con Claude Code, Cursor, Codex y Pi.
-   - Tres skills modulares invocables por slash command: `/web-atelier` (10 fases completas), `/web-atelier-audit` (auditoría quirúrgica sin brainstorming) y `/web-atelier-memory` (memoria persistente y reporte simple).
-   - Hooks nativos en `hooks.json`: `SessionStart` (protocolo de lectura de memoria), `PostToolUse` (auditoría instantánea de `.html`/`.css`) y `Stop` (guardia de auditoría y `HANDOFF.md` con protección anti-bucle `continuationActive`).
+   - Tres skills modulares invocables por slash command: `/web-atelier` (10 fases completas con *Study real apps* y Pase Sustractivo en 2 rondas), `/web-atelier-audit` (auditoría quirúrgica automatizada + semántica) y `/web-atelier-memory` (memoria persistente y reporte simple).
+   - Hooks nativos en `hooks.json`: `SessionStart`, `PostToolUse` (auditoría instantánea Anti-Slop v3.0 de `.html`/`.css`) y `Stop` (guardia anti-bucle `continuationActive`).
    - Subagente independiente de solo lectura (`agents/webatelier-auditor.md`) y temas adaptativos claro/oscuro (`themes/webatelier-optical-{light,dark}.json`) verificados WCAG 2.2 AA.
-2. **Brainstorming y Concepción Creativa:** Descubrimiento guiado en 6 arquetipos oficiales (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury, *Luminous Atmospheric Glass* y *Spatial Studio Glass*), desafío anti-cliché y aprobación obligatoria (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
+2. **Brainstorming, *Study Real Apps* y Concepción Creativa:** Descubrimiento guiado en 6 arquetipos oficiales (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury, *Luminous Atmospheric Glass* y *Spatial Studio Glass*), estudio de convenciones de apps reales, desafío anti-cliché y aprobación obligatoria (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
 3. **Optical Craft, Spatial Studio Glass & Micro-Telemetry (`references/optical-craft-and-lighting.md`, `references/spatial-studio-glass.md`):**
    - Fuente de luz única arriba-izquierda (convexo vs. cóncavo), Liquid Glass físico de 4 capas, alineación por carriles Gestalt, radios concéntricos estrictos, centrado óptico de íconos asimétricos y ancla *Obsidian Ink* (`> 16:1`).
-   - Atmospheric Horizon Dissolve con *Atmospheric Contrast Scrim* (`>= 4.5:1`), micro-telemetría nativa CSS/SVG (arco de trayectoria con marcador de vidrio, barra de espectro con *glass thumb*, barra fina de alto contraste y tipografía mixta valor+unidad con `tabular-nums`), Floating Capsule Docks (activo sólido / inactivo trazo `1.5px`, `>= 44×44px`, navegación única) y armonización neutra de mini-mapas.
+   - Atmospheric Horizon Dissolve con *Atmospheric Contrast Scrim* (`>= 4.5:1`), micro-telemetría nativa CSS/SVG, Floating Capsule Docks (activo sólido / inactivo trazo `1.5px`, `>= 44×44px`, navegación única) y armonización neutra de mini-mapas.
    - CSS Modern Baseline (2025/2026) sin JS extra: Popover API + `<dialog>` + `@starting-style`, CSS Anchor Positioning, Scroll-Driven Animations (`animation-timeline: view()`) con `prefers-reduced-motion` y `oklch()` con fallback sRGB.
-4. **Blindaje Anti-AI Design & Auditores CLI Reales (`references/anti-ai-design.md`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
-   - Erradicación determinista de las 28 huellas de IA, halos neón imposibles, enlaces muertos `href="#"` (*Dead UI*), `input[type="number"]` monetario, `value` destructivo, `100vh` sin `100dvh`, `:hover` sin `@media (hover: hover)`, animaciones sin `prefers-reduced-motion` y deriva visual entre páginas.
-   - Verificación matemática de contraste WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`, compartido entre CLI y `showcase.html`), incluyendo *Atmospheric Contrast Scrim*.
-5. **Flujo Dual de Inspección Visual (Fases 8–10):** Browser subagent nativo de Antigravity para vista previa multi-viewport y estilos computados en vivo sin exigir Playwright local; `scripts/audit-screen.js` para CI y otros agentes.
+4. **Blindaje Anti-Slop v3.0 & Auditores CLI Reales (`references/anti-ai-design.md`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
+   - Catálogo Anti-Slop v3.0 organizado en 5 categorías (Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, Arquitectura y Código), incluyendo las 6 reglas automatizadas (`no-colored-left-border`, `no-layout-shift-media` `CLS = 0`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) y las 3 reglas semánticas (Pase Sustractivo en 2 rondas, *Study real apps* y *Use one skeleton*).
+   - Verificación matemática de contraste WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`), incluyendo *Atmospheric Contrast Scrim*.
+5. **Flujo Dual de Inspección Visual (Fases 8–10):** Browser subagent nativo de Antigravity para vista previa multi-viewport y estilos computados en vivo; `scripts/audit-screen.js` para CI y otros agentes.
 6. **Diseño Adaptable Universal (3 Dimensiones):** Móviles (`>= 44×44px`, `100dvh`, `safe-area-inset-*`, Drawer `< 880px`), PC/Laptop y Smart TV 10-foot UI (`:focus-visible` ampliado).
 7. **Studio Floor 3D, WordPress FSE, Input UX, SEO/AEO/GEO/LLMO, Memoria Persistente y Reporte en Lenguaje Simple:** Three.js WebGL/WebGPU con patrón *Studio Floor 3D + Glass HUD Callouts* (`alpha: true` + `ShadowMaterial` + `dispose()`), Block Themes + `theme.json` v3, formato de miles en vivo, `AGENTS.md` + `HANDOFF.md` + `docs/memory/` activos en el repo, y entrega final en lenguaje claro sin tecnicismos.
 

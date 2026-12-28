@@ -2302,7 +2302,211 @@ a.metric-chip {
   .footer-links a:hover {
     color: var(--text-primary);
   }
+
+  .unslop-row-btn:hover {
+    background: var(--bg-surface-recessed);
+  }
 }
+
+/* ==========================================================================
+   17b. Demo Interactiva "UI Slop vs. Unslopped v3.0" (Playground)
+   ========================================================================== */
+.unslop-demo-surface {
+  width: 100%;
+  max-width: 680px;
+  margin: var(--space-4) auto 0 auto;
+  border-radius: var(--radius-outer);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  padding: var(--space-5);
+  text-align: left;
+}
+
+.unslop-demo-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-2);
+}
+
+.unslop-demo-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.unslop-demo-count {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.unslop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.unslop-list-item + .unslop-list-item {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.unslop-row-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-3);
+  margin: 2px 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-primary);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-normal) ease;
+}
+
+.unslop-row-btn[aria-pressed="true"] {
+  background: var(--bg-surface-recessed);
+}
+
+.unslop-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.unslop-row-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.unslop-row-meta {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.unslop-exception-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--danger-surface);
+  color: var(--danger-solid);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.unslop-chevron {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.unslop-detail-readout {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* webatelier-audit-ignore-start */
+/* Espécimen educativo intencional de UI Slop (bordes laterales de color + badges en cada fila) */
+.slop-demo-greeting {
+  margin: 0 0 var(--space-3) 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.slop-demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.slop-demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.slop-demo-row--ok {
+  border-left: 4px solid var(--success-solid);
+}
+
+.slop-demo-row--info {
+  border-left: 4px solid var(--accent);
+}
+
+.slop-demo-row--warn {
+  border-left: 4px solid var(--danger-solid);
+}
+
+.slop-demo-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.slop-demo-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.slop-demo-pill--ok {
+  background: var(--success-surface);
+  color: var(--success-solid);
+}
+
+.slop-demo-pill--info {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.slop-demo-pill--warn {
+  background: var(--danger-surface);
+  color: var(--danger-solid);
+}
+
+.slop-demo-mini-action {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+/* webatelier-audit-ignore-end */
 
 /* ==========================================================================
    18. Degradación Accesible: Transparencia y Movimiento Reducido

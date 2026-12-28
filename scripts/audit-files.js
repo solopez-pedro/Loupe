@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - CLI Static HTML/CSS & Cross-Page Visual Drift Auditor
- * Runs real static Anti-AI, Optical Craft, Input UX, Mobile-Native, and
+ * WebAtelier v3.0.0 - CLI Static HTML/CSS, Anti-Slop v3.0 & Cross-Page Visual Drift Auditor
+ * Runs real static Anti-Slop v3.0, Optical Craft, Input UX, Mobile-Native, and
  * cross-page token drift checks on actual project files (zero external deps).
  *
  * Usage:
@@ -130,7 +130,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v2.8.0 · Auditor CLI de Archivos HTML/CSS');
+  console.log('  WebAtelier v3.0.0 · Auditor CLI Anti-Slop HTML/CSS');
   console.log(`  Analizados: ${report.filesScanned.html} HTML · ${report.filesScanned.css} CSS`);
   console.log('============================================================\n');
 
@@ -153,7 +153,7 @@ if (isCli) {
   );
   console.log(
     report.passed
-      ? '  ✓ APROBADO: Cero bloqueos Anti-AI, Dead UI, Input UX o deriva crítica.'
+      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop v3.0, Dead UI, Input UX, CLS o deriva crítica.'
       : '  ✗ RECHAZADO: Corrige los hallazgos CRITICAL_REJECT / HIGH antes de entregar.'
   );
   console.log('------------------------------------------------------------\n');

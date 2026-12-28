@@ -328,4 +328,175 @@ if (!wcagPass.passed || wcagPass.level !== 'AAA' || wcagFail.passed !== false) {
   process.exit(1);
 }
 
-console.log('\n✓ Test Suite de WebAtelier v2.8.0 superada (8/8 bloques): Anti-AI DOM, Input UX, CSS estático, HTML estático, deriva visual entre páginas y contraste WCAG 2.2 AA.');
+// ============================================================================
+// Casos 9–14 (v3.0.0 Unslop Edition): 6 nuevas reglas deterministas (slop + limpio)
+// ============================================================================
+
+// Caso 9: no-colored-left-border (slop >= 3px cromático vs blockquote + 1px neutro limpio)
+const slopLeftBorderCss = auditCssSource(
+  `
+  .order-card { border-left: 4px solid #3b82f6; }
+  .alert-row { border-left: 3px solid var(--accent); }
+  `,
+  'slop-border.css',
+  { checkReducedMotion: false }
+);
+const cleanLeftBorderCss = auditCssSource(
+  `
+  blockquote { border-left: 4px solid #2563eb; padding-left: 16px; }
+  .news-timeline-item { border-left: 1px solid var(--border-hairline-strong); }
+  .clean-card { border-left: 3px solid var(--border-hairline); }
+  `,
+  'clean-border.css',
+  { checkReducedMotion: false }
+);
+if (
+  slopLeftBorderCss.issues.filter((i) => i.rule === 'no-colored-left-border').length !== 2 ||
+  cleanLeftBorderCss.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 9): no-colored-left-border debe detectar bordes laterales cromáticos >= 3px sin falsos positivos en blockquote ni timelines neutros de 1px.');
+  console.error({ slopLeftBorderCss, cleanLeftBorderCss });
+  process.exit(1);
+}
+
+// Caso 10: no-layout-shift-media (CLS = 0 en img/video/iframe)
+const slopMediaHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <img src="banner.jpg" alt="Banner" height="200" />
+    <iframe src="https://example.com/map" title="Mapa"></iframe>
+    <video src="demo.mp4"></video>
+  </body></html>`,
+  'slop-media.html'
+);
+const cleanMediaHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <img src="banner.jpg" alt="Banner" width="600" height="200" />
+    <iframe src="https://example.com/map" title="Mapa" style="aspect-ratio: 16 / 9; width: 100%;"></iframe>
+    <video src="demo.mp4" width="640" height="360"></video>
+  </body></html>`,
+  'clean-media.html'
+);
+if (
+  slopMediaHtml.issues.filter((i) => i.rule === 'no-layout-shift-media').length !== 3 ||
+  cleanMediaHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 10): no-layout-shift-media debe detectar img/video/iframe sin width+height ni aspect-ratio y aprobar los que reservan geometría.');
+  console.error({ slopMediaHtml, cleanMediaHtml });
+  process.exit(1);
+}
+
+// Caso 11: no-nested-modals (CRITICAL_REJECT)
+const slopNestedModalHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <dialog open>
+      <p>Editar envío</p>
+      <dialog open><p>Confirmar eliminación</p></dialog>
+      <button type="button" data-open-modal="confirm-dialog">Eliminar</button>
+    </dialog>
+  </body></html>`,
+  'slop-modal.html'
+);
+const cleanModalHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <dialog open>
+      <p>Editar envío</p>
+      <div class="inline-confirm">
+        <button type="button">Confirmar eliminación</button>
+      </div>
+    </dialog>
+  </body></html>`,
+  'clean-modal.html'
+);
+if (
+  slopNestedModalHtml.criticalCount !== 2 ||
+  !slopNestedModalHtml.issues.every((i) => i.rule === 'no-nested-modals') ||
+  cleanModalHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 11): no-nested-modals debe rechazar con CRITICAL_REJECT modales anidados y disparadores de modal dentro de otro modal.');
+  console.error({ slopNestedModalHtml, cleanModalHtml });
+  process.exit(1);
+}
+
+// Caso 12: badge-exception-only (badges en filas normales vs solo en excepción)
+const slopBadgesHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ul>
+      <li>Pedido #101 <span class="status-badge">Delivered</span></li>
+      <li>Pedido #102 <span class="status-badge">On time</span></li>
+      <li>Pedido #103 <span class="status-badge">Active</span></li>
+    </ul>
+  </body></html>`,
+  'slop-badges.html'
+);
+const cleanBadgesHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ul>
+      <li><a href="/pedidos/101">Pedido #101 · Entregado</a></li>
+      <li><a href="/pedidos/102">Pedido #102 · En ruta</a></li>
+      <li><a href="/pedidos/103">Pedido #103 <span class="status-badge">Retrasado</span></a></li>
+    </ul>
+  </body></html>`,
+  'clean-badges.html'
+);
+if (
+  slopBadgesHtml.issues.filter((i) => i.rule === 'badge-exception-only').length !== 3 ||
+  cleanBadgesHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 12): badge-exception-only debe señalar badges de estados normales y aprobar listas con badge únicamente en excepciones.');
+  console.error({ slopBadgesHtml, cleanBadgesHtml });
+  process.exit(1);
+}
+
+// Caso 13: full-row-clickable (enlace chico "Ver"/"View" vs fila completa clickeable)
+const slopRowClickHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ul>
+      <li><span>Factura #402</span> <a href="/facturas/402">Ver</a></li>
+      <li><span>Factura #403</span> <button type="button">View</button></li>
+    </ul>
+  </body></html>`,
+  'slop-row.html'
+);
+const cleanRowClickHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ul>
+      <li><a class="full-row-link" href="/facturas/402"><span>Factura #402</span><span aria-hidden="true">›</span></a></li>
+      <li><a class="full-row-link" href="/facturas/403"><span>Factura #403</span><span aria-hidden="true">›</span></a></li>
+    </ul>
+  </body></html>`,
+  'clean-row.html'
+);
+if (
+  slopRowClickHtml.issues.filter((i) => i.rule === 'full-row-clickable').length !== 2 ||
+  cleanRowClickHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 13): full-row-clickable debe advertir filas con solo enlace genérico "Ver"/"View" y aprobar filas clickeables completas.');
+  console.error({ slopRowClickHtml, cleanRowClickHtml });
+  process.exit(1);
+}
+
+// Caso 14: plain-ui-copy (saludos de relleno y copy publicitario vs texto llano)
+const slopCopyHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <p>Welcome back, Alex. Here's what's happening today.</p>
+    <button type="button">Let's go!</button>
+  </body></html>`,
+  'slop-copy.html'
+);
+const cleanCopyHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <h1>Pedidos recientes</h1>
+    <button type="button">Crear pedido</button>
+  </body></html>`,
+  'clean-copy.html'
+);
+if (
+  slopCopyHtml.issues.filter((i) => i.rule === 'plain-ui-copy').length !== 3 ||
+  cleanCopyHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 14): plain-ui-copy debe detectar saludos de relleno y copy publicitario en UI sin falsos positivos en copy llano.');
+  console.error({ slopCopyHtml, cleanCopyHtml });
+  process.exit(1);
+}
+
+console.log('\n✓ Test Suite de WebAtelier v3.0.0 superada (14/14 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA y 6 reglas Anti-Slop v3.0.');
