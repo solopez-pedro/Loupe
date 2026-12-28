@@ -1,116 +1,22 @@
 /**
- * WebAtelier v2.8.0 - Laboratorio Interactivo Optical Craft & Luminous Glass
- * Controla cabecera/drawer/tema (paridad total con landing.js y news.js),
- * inspector de 4 capas Liquid Glass, auditor en vivo de iluminación física,
- * calculadora de radios concéntricos, centrado óptico y medidor WCAG 2.2 AA.
+ * WebAtelier v3.1.0 - Laboratorio Interactivo Optical Craft & Spatial Studio Glass
+ * Usa scripts/site-chrome.js para la cabecera única, persistencia de tema/fuente
+ * y drawer accesible (< 880px), más los 6 laboratorios interactivos sin Dead UI.
  */
+import { initSiteChrome } from './site-chrome.js';
 import { runAntiAiAndQualityAudit } from './anti-ai-dom-auditor.js';
 import { compositeOver, contrastRatio, parseCssColor } from './lib/wcag-contrast.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
-  // 1. Menú de Hamburguesa Móvil y Drawer Accesible (paridad landing/news)
+  // 1. Cabecera Única Compartida, Tema y Lectura (scripts/site-chrome.js)
   // ==========================================================================
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-  function openDrawer() {
-    if (!menuToggle || !mobileDrawer) return;
-    menuToggle.classList.add('is-active');
-    menuToggle.setAttribute('aria-expanded', 'true');
-    menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
-    mobileDrawer.classList.add('is-open');
-    mobileDrawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('drawer-open');
-  }
-
-  function closeDrawer() {
-    if (!menuToggle || !mobileDrawer) return;
-    menuToggle.classList.remove('is-active');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
-    mobileDrawer.classList.remove('is-open');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('drawer-open');
-  }
-
-  if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      if (mobileDrawer.classList.contains('is-open')) {
-        closeDrawer();
-      } else {
-        openDrawer();
-      }
-    });
-
-    mobileNavLinks.forEach((link) => {
-      link.addEventListener('click', () => closeDrawer());
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-        closeDrawer();
-      }
-    });
-  }
-
-  // ==========================================================================
-  // 2. Selectores de Tema Cromático y Tamaño de Lectura
-  // ==========================================================================
-  const themeToggles = document.querySelectorAll('[data-set-theme]');
-  const mobileQuickThemeBtn = document.getElementById('mobile-theme-btn');
-
-  function applyTheme(theme) {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', theme);
-    }
-    themeToggles.forEach((btn) => {
-      const isActive = btn.getAttribute('data-set-theme') === theme;
-      btn.classList.toggle('active', isActive);
-      if (btn.hasAttribute('aria-pressed')) {
-        btn.setAttribute('aria-pressed', String(isActive));
-      }
-    });
-    updateWcagMeter();
-  }
-
-  themeToggles.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.getAttribute('data-set-theme'));
-    });
-  });
-
-  if (mobileQuickThemeBtn) {
-    mobileQuickThemeBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const nextTheme = (currentTheme === 'dark' || (!currentTheme && isSystemDark)) ? 'light' : 'dark';
-      applyTheme(nextTheme);
-    });
-  }
-
-  const fontToggles = document.querySelectorAll('[data-set-font]');
-  fontToggles.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const size = btn.getAttribute('data-set-font');
-      if (size === 'small') {
-        document.documentElement.style.fontSize = '92%';
-      } else if (size === 'large') {
-        document.documentElement.style.fontSize = '112%';
-      } else {
-        document.documentElement.style.fontSize = '';
-      }
-      fontToggles.forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-set-font') === size);
-      });
-    });
+  initSiteChrome({
+    onThemeChange: () => requestAnimationFrame(updateWcagReadouts)
   });
 
   // ==========================================================================
-  // 3. Lab 1 · Inspector de 4 Capas de Liquid Glass Físico
+  // 2. Lab 1 · Inspector de 4 Capas de Liquid Glass Físico
   // ==========================================================================
   const glassSpecimen = document.getElementById('glass-specimen');
   const glassLayerCount = document.getElementById('glass-layer-count');
@@ -207,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGlassLab();
 
   // ==========================================================================
-  // 4. Lab 2 · Fuente de Luz Única y Auditor en Vivo de Glow Imposible
+  // 3. Lab 2 · Fuente de Luz Única y Auditor en Vivo de Glow Imposible
   // ==========================================================================
   const lightingTile = document.getElementById('lighting-tile');
   const lightingTitle = document.getElementById('lighting-tile-title');
@@ -286,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLightingMode('convex');
 
   // ==========================================================================
-  // 5. Lab 3 · Calculadora Interactiva de Radios Concéntricos
+  // 4. Lab 3 · Calculadora Interactiva de Radios Concéntricos
   // ==========================================================================
   const outerSlider = document.getElementById('slider-outer-radius');
   const padSlider = document.getElementById('slider-card-padding');
@@ -353,21 +259,74 @@ document.addEventListener('DOMContentLoaded', () => {
   renderConcentricLab();
 
   // ==========================================================================
-  // 6. Lab 4 · Centrado Óptico de Íconos Asimétricos
+  // 5. Lab 4 · Centrado Óptico de Íconos Asimétricos (Cero Dead UI)
   // ==========================================================================
   const opticalRow = document.getElementById('optical-icons-row');
   const opticalModeButtons = document.querySelectorAll('[data-optical-mode]');
+  const opticalGlyphButtons = document.querySelectorAll('.optical-circle-btn[data-optical-glyph]');
+  const opticalActiveReadout = document.getElementById('optical-active-readout');
   const guidesToggleBtn = document.getElementById('btn-toggle-guides');
+
+  const OPTICAL_GLYPHS = {
+    play: {
+      optical:
+        'Play · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.',
+      geometric:
+        'Play · Modo matemático (translate(0px, 0px)): centrado solo por caja delimitadora; la punta derecha deja vacío visual y el ícono parece desplazado a la izquierda.'
+    },
+    'arrow-ne': {
+      optical:
+        'Flecha NE · Modo óptico activo (translate(+0.5px, -0.5px)): la punta diagonal concentra peso visual arriba-derecha; compensar +0.5px / -0.5px equilibra la diagonal dentro del círculo.',
+      geometric:
+        'Flecha NE · Modo matemático (translate(0px, 0px)): sin desplazamiento diagonal, la punta parece retraída hacia el cuadrante inferior-izquierdo.'
+    },
+    'chevron-left': {
+      optical:
+        'Chevron Izq. · Modo óptico activo (translateX(-1px)): los extremos abiertos desplazan la masa visual hacia la derecha; moverlo -1px centra el vértice perceptivamente.',
+      geometric:
+        'Chevron Izq. · Modo matemático (translate(0px, 0px)): sin corrección horizontal, las dos ramas abiertas hacen que el chevron parezca corrido hacia la derecha.'
+    },
+    'chevron-right': {
+      optical:
+        'Chevron Der. · Modo óptico activo (translateX(+1px)): los extremos abiertos desplazan la masa visual hacia la izquierda; compensar +1px equilibra el vértice en el botón.',
+      geometric:
+        'Chevron Der. · Modo matemático (translate(0px, 0px)): sin corrección horizontal, la apertura izquierda hace que el vértice parezca retraído hacia la izquierda.'
+    }
+  };
+
+  let opticalMode = 'optical';
+  let activeGlyphKey = 'play';
 
   const opticalOffsetEls = document.querySelectorAll('.optical-icon-offset');
   opticalOffsetEls.forEach((el) => {
     el.dataset.opticalText = el.textContent.trim();
   });
 
+  function renderOpticalReadout() {
+    if (!opticalActiveReadout) return;
+    const glyphData = OPTICAL_GLYPHS[activeGlyphKey] || OPTICAL_GLYPHS.play;
+    opticalActiveReadout.textContent = opticalMode === 'geometric'
+      ? glyphData.geometric
+      : glyphData.optical;
+  }
+
+  opticalGlyphButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeGlyphKey = btn.getAttribute('data-optical-glyph') || 'play';
+      opticalGlyphButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.setAttribute('aria-pressed', String(isSelected));
+        const card = b.closest('.optical-icon-card');
+        if (card) card.classList.toggle('is-selected', isSelected);
+      });
+      renderOpticalReadout();
+    });
+  });
+
   opticalModeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-optical-mode');
-      const isGeometric = mode === 'geometric';
+      opticalMode = btn.getAttribute('data-optical-mode') || 'optical';
+      const isGeometric = opticalMode === 'geometric';
       opticalModeButtons.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
@@ -379,6 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
       opticalOffsetEls.forEach((el) => {
         el.textContent = isGeometric ? 'translate(0px, 0px)' : (el.dataset.opticalText || '');
       });
+      renderOpticalReadout();
     });
   });
 
@@ -387,17 +347,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const pressed = guidesToggleBtn.getAttribute('aria-pressed') === 'true';
       const next = !pressed;
       guidesToggleBtn.setAttribute('aria-pressed', String(next));
-      guidesToggleBtn.classList.toggle('active', next);
       guidesToggleBtn.textContent = next ? 'Ocultar retícula óptica' : 'Mostrar retícula óptica';
       opticalRow.classList.toggle('show-guides', next);
     });
   }
 
+  renderOpticalReadout();
+
   // ==========================================================================
-  // 7. Lab 5 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
+  // 6. Lab 5 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
   //    (Motor compartido con scripts/audit-wcag.js vía scripts/lib/wcag-contrast.js)
   // ==========================================================================
-  function updateWcagMeter() {
+  function updateWcagReadouts() {
     const grid = document.getElementById('wcag-live-grid');
     if (!grid) return;
 
@@ -435,14 +396,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  updateWcagMeter();
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    updateWcagMeter();
-  });
+  updateWcagReadouts();
 
   // ==========================================================================
-  // 8. Lab 6 · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
+  // 7. Lab 6 · Spatial Studio Glass & Micro-Telemetry
   // ==========================================================================
   const telemetrySurface = document.getElementById('telemetry-specimen-surface');
   const scrimToggleBtn = document.getElementById('scrim-toggle-btn');

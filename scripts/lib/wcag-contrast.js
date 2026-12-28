@@ -1,5 +1,5 @@
 /**
- * WebAtelier v2.8.0 - Shared WCAG 2.2 AA/AAA Alpha-Compositing Contrast Engine
+ * WebAtelier v3.1.0 - Shared WCAG 2.2 AA/AAA Alpha-Compositing Contrast Engine
  * Pure ESM (zero Node dependencies): shared by scripts/audit-wcag.js (CLI/CI)
  * and scripts/showcase.js (interactive browser lab).
  */
@@ -80,6 +80,16 @@ export function parseCssColor(str) {
   return null;
 }
 
+export function extractFirstColorStop(value) {
+  if (!value || typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (/^(?:linear|radial|conic)-gradient\s*\(/i.test(trimmed)) {
+    const colorMatch = trimmed.match(/(?:rgba?|hsla?)\([^)]+\)|#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b/i);
+    return colorMatch ? colorMatch[0] : null;
+  }
+  return trimmed;
+}
+
 export function compositeOver(fg, bg) {
   const a = fg.a ?? 1;
   return {
@@ -88,6 +98,17 @@ export function compositeOver(fg, bg) {
     b: fg.b * a + bg.b * (1 - a),
     a: 1
   };
+}
+
+export function compositeStack(layers) {
+  let acc = null;
+  for (const item of layers) {
+    if (!item) continue;
+    const parsed = typeof item === 'string' ? parseCssColor(extractFirstColorStop(item)) : item;
+    if (!parsed) return null;
+    acc = acc ? compositeOver(parsed, acc) : parsed;
+  }
+  return acc;
 }
 
 export function relativeLuminance(color) {
@@ -104,12 +125,21 @@ export function contrastRatio(fg, bg) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-export function evaluateContrastPair({ label, fg, bg, baseBg = null, threshold = 4.5 }) {
-  const rawFg = typeof fg === 'string' ? parseCssColor(fg) : fg;
-  const rawBg = typeof bg === 'string' ? parseCssColor(bg) : bg;
-  const rawBase = typeof baseBg === 'string' ? parseCssColor(baseBg) : baseBg;
+export function evaluateContrastPair({ label, fg, bg = null, baseBg = null, bgStack = null, threshold = 4.5 }) {
+  const rawFg = typeof fg === 'string' ? parseCssColor(extractFirstColorStop(fg)) : fg;
+  let effectiveBg = null;
 
-  if (!rawFg || !rawBg) {
+  if (Array.isArray(bgStack) && bgStack.length > 0) {
+    effectiveBg = compositeStack(bgStack);
+  } else {
+    const rawBg = typeof bg === 'string' ? parseCssColor(extractFirstColorStop(bg)) : bg;
+    const rawBase = typeof baseBg === 'string' ? parseCssColor(extractFirstColorStop(baseBg)) : baseBg;
+    if (rawBg) {
+      effectiveBg = rawBg.a < 1 && rawBase ? compositeOver(rawBg, rawBase) : rawBg;
+    }
+  }
+
+  if (!rawFg || !effectiveBg) {
     return {
       label,
       ratio: 0,
@@ -120,7 +150,6 @@ export function evaluateContrastPair({ label, fg, bg, baseBg = null, threshold =
     };
   }
 
-  const effectiveBg = rawBg.a < 1 && rawBase ? compositeOver(rawBg, rawBase) : rawBg;
   const effectiveFg = rawFg.a < 1 ? compositeOver(rawFg, effectiveBg) : rawFg;
   const ratio = contrastRatio(effectiveFg, effectiveBg);
   const passed = ratio >= threshold;

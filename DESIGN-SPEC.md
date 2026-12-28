@@ -1,8 +1,8 @@
-# DESIGN-SPEC.md — WebAtelier v2.7.0 ("Optical Craft & Luminous Glass")
+# DESIGN-SPEC.md — WebAtelier (v2.7.0 → v3.1.0 Craft Revamp)
 
-- **Estado:** Aprobado para implementación en rama dedicada (`feat/v2.7-luminous-optical-craft`)
-- **Alcance:** Doble (A: actualización de reglas de la Skill + B: rediseño de la web showcase `index.html` y `news.html`)
-- **Invariantes no negociables:** Se mantienen intactas las 18 dimensiones QA de WebAtelier v2.6.0, WCAG 2.2 AA, cero `background-clip: text` en encabezados, cero emojis en `H1–H6`, ergonomía táctil ≥44px, 10-Foot Smart TV UI (`:focus-visible` ampliado) y `prefers-reduced-motion`.
+- **Estado activo:** `v3.1.0-craft-revamp` en rama dedicada (`feat/v3.1-craft-revamp`) — ver **PARTE F** abajo
+- **Alcance:** Revamp integral resolviendo los 21 hallazgos de la auditoría v3.0.0 en 3 fases (A: contrato compartido → B: 4 bloques en paralelo → C: integración y verificación en vivo)
+- **Invariantes no negociables:** Un único `<nav>` en el DOM (`< 880px`), ≤ 10 superficies `backdrop-filter: blur()` por vista, contraste WCAG 2.2 AA (`>= 4.5:1`) en todos los estados (incluidos hover/copiado, pills de excepción y mid-scrim), `CLS = 0`, cero Dead UI, cero `style="..."` inline y radios concéntricos estrictos.
 
 ---
 
@@ -232,5 +232,42 @@ Consolidación sin duplicidades de las 28 huellas previas + las 10 reglas de `v3
 * **Pase Sustractivo en `index.html`:** eliminar los 4 chips decorativos estáticos del Hero, podar kickers redundantes sobre `H2`, corregir conteos (`6 Roles`, `18 módulos`), sustituir copy publicitario (`eleva`, `superpoderes`, `de lujo`) y reemplazar porcentajes no medidos de `#benchmark` por resultados reales comprobables de las puertas de calidad.
 * **Demo Interactiva "UI Slop vs. Unslopped v3.0" en `#playground`:** alterna en vivo entre una lista con slop (bordes laterales de colores, badges en cada fila, saludo de relleno y enlace `"Ver"` chico) y su versión curada `v3.0.0` (filas clickeables completas con chevron y badge únicamente en la excepción).
 
+---
 
+## PARTE F — Evolución v3.1.0 ("Craft Revamp — 21 Hallazgos Resueltos de Raíz")
 
+- **Estado:** Implementado y verificado en rama dedicada `feat/v3.1-craft-revamp`
+- **Propósito:** Corregir desde la causa raíz los 21 hallazgos de la auditoría integral v3.0.0 (críticos, altos y medios), haciendo que el propio repositorio y showcase cumplan 100% sus propias reglas sin blindspots en los auditores.
+
+### F.1 Cabecera Canónica de Un Único `<nav>` (`< 880px` + `scripts/site-chrome.js`)
+Basada en el invariante `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*):
+- **Un único `<nav id="primary-nav" class="site-nav">` en el DOM** (prohibido duplicar `<nav class="mobile-nav">`).
+- **6 enlaces en el orden vertical exacto del DOM** de `index.html`:
+  1. `Arquitectura` (`#arquitectura` / `index.html#arquitectura`)
+  2. `Playground` (`#playground` / `index.html#playground`)
+  3. `Auditor` (`#auditor-en-vivo` / `index.html#auditor-en-vivo`)
+  4. `Calidad` (`#calidad` / `index.html#calidad`)
+  5. `Laboratorio` (`showcase.html`)
+  6. `Novedades` (`news.html`)
+- **Breakpoint oficial `< 880px`:** en `>= 880px` el `<nav>` se renderiza en línea con controles de tema (`Auto`/`Claro`/`Oscuro`), tamaño de lectura (`A-`/`A`/`A+`) y botón `GitHub`; en `< 880px` el mismo `<nav>` actúa como panel desplegable denso (`--bg-drawer-surface`, sin transparencia excesiva), posicionado dinámicamente mediante `--header-height` (sin `top: 65px` hardcodeado).
+- **Accesibilidad:** `nav.inert = true` + `aria-hidden="true"` cuando está cerrado en móvil (cero trampa de `Tab`), focus trap al abrir, cierre con `Escape`/clic externo/clic en enlace y restauración de foco a `#menu-toggle`.
+- **Persistencia real:** `scripts/site-chrome.js` guarda `webatelier:theme` y `webatelier:font` en `localStorage`, sincroniza `aria-pressed` en todos los botones y alterna dinámicamente sol/luna en `#mobile-theme-btn`.
+
+### F.2 Estructura Podada de `index.html` (7 Secciones Nítidas — Pase Sustractivo Real)
+Se reduce `index.html` de 13 a **7 secciones enfocadas** sin repetir contenido de `showcase.html`:
+1. **Hero + Escenario Studio Floor 3D (`#hero`):** titular limpio en español, lead breve, 2 CTAs y configurador 3D con skeleton exacto en carga, `.fallback-static` estilizado, `cleanup()` en `pagehide` y pausa real de `requestAnimationFrame` fuera de pantalla o con `prefers-reduced-motion`.
+2. **Arquitectura y Capacidades (`#arquitectura`):** Bento asimétrico único (4 tarjetas con jerarquía 8/4 + 4/8) que consolida especialidades, diseño universal, 3D con descarte de VRAM, GEO/LLMO y blindaje Anti-Slop v3.0 — eliminando los 4 muros repetitivos y la tarjeta huérfana.
+3. **Playground Interactivo (`#playground`):** exactamente **2 tabs reales en una sola fila** (`Unslopped v3.0` y `Anti-AI`), siguiendo `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) con `aria-controls`, `aria-labelledby`, flechas `ArrowLeft`/`ArrowRight`/`Home`/`End`, `aria-pressed` y enlace directo al Laboratorio (`showcase.html`) para radios concéntricos y vistas.
+4. **Auditor DOM en Vivo (`#auditor-en-vivo`):** simulación con SVG data URI (cero 404 `/banner.jpg`) y auditoría real de `document` que reporta `APROBADO (0 Incidencias)` de forma 100% consistente respetando `[data-audit-ignore="true"]`.
+5. **Comparativa Técnica y Calidad Verificable (`#calidad`):** tabla comparativa (`UI Slop` vs. `WebAtelier`, con `data-audit-ignore="true"` en ejemplos citados), 3 KPIs verificados en CI y divulgación progresiva (`<details>`) para las 18 dimensiones QA + 1 único sello `AgentShield A+`.
+6. **Recetario de Prompts (`#prompts`):** 4 prompts listos para copiar en español limpio (sin Spanglish).
+7. **Instalación Rápida (`#instalacion`):** 4 bloques esenciales con encabezados `<p class="install-label">` (cero `<label for="div">` inválidos) y `.terminal-copy-btn.is-copied` con contraste WCAG AA/AAA (`--success-solid` + `--success-contrast-text`).
+
+### F.3 Presupuesto Estricto de Vidrio, Radios Concéntricos y Contraste WCAG 2.2 AA
+- **Límite duro de `backdrop-filter: blur()`:** máximo **≤ 10 superficies flotantes** por vista (header, drawer, callouts HUD del 3D, tarjeta protagonista cálida y barra de salto/dock). Tarjetas planas, tablas y consolas usan `--bg-surface-solid` / `--bg-surface-elevated` sin blur indiscriminado.
+- **Cero estilos inline (`style="..."`):** 0 atributos `style` en `index.html`, `showcase.html` y `news.html` (todo color y espaciado vive en `styles/*.css` vía tokens).
+- **Radios concéntricos estrictos (`R_inner = max(4px, R_outer - pad)`):**
+  - Contenedor `28px` con `padding: 20px–24px` → hijo `8px` (`4px`–`8px`).
+  - Contenedor `28px` con `padding: 32px` → sin tarjetas anidadas `28px` dentro de `28px`; los paneles internos usan superficie empotrada con radio `12px` o sin doble envoltorio.
+  - Contenedor `18px` con `padding: 16px` → hijo `4px`–`6px`.
+- **Tokens WCAG 2.2 AA verificados (`styles/anti-ai-reset-and-tokens.css`):** `--text-tertiary` (`#505a6c` claro / `#8e99ad` oscuro), `--danger-solid` (`#b91c1c` claro / `#f87171` oscuro), `--success-solid` (`#116932` claro / `#4ade80` oscuro), `--success-contrast-text` (`#ffffff` / `#0b0d12`), `--horizon-scrim-mid` (`rgba(14,30,52,0.50)` claro / `rgba(8,12,20,0.52)` oscuro) y `:focus-visible { transform: scale(1.02) }` exclusivo en `@media (min-width: 1920px)`.

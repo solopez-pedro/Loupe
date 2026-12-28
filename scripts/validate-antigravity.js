@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
+ * WebAtelier v3.1.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
  * Validates all Antigravity customization contracts (schema, token budgets, 24KB body limits,
  * hook stdin/stdout camelCase contracts, read-only subagent tools, and adaptive themes).
  */
@@ -183,8 +183,21 @@ function validateSubagent() {
   check(typeof data.description === 'string' && data.description.length > 20, `${agentPath}: falta description`);
 
   const tools = Array.isArray(data.tools) ? data.tools : [];
-  check(tools.includes('read_file') && tools.includes('send_message'), `${agentPath}: tools debe incluir read_file y send_message`);
-  const writeTools = ['write_to_file', 'replace_file_content', 'multi_replace_file_content'];
+  check(
+    !tools.includes('read_file'),
+    `${agentPath}: herramienta inválida "read_file" (Antigravity requiere la herramienta nativa "view_file")`
+  );
+  check(
+    tools.includes('view_file') && tools.includes('send_message'),
+    `${agentPath}: tools debe incluir la herramienta nativa view_file y send_message`
+  );
+  const writeTools = [
+    'write_to_file',
+    'write_file',
+    'edit_file',
+    'replace_file_content',
+    'multi_replace_file_content'
+  ];
   check(
     !tools.some((t) => writeTools.includes(t)),
     `${agentPath}: el auditor debe ser estrictamente solo lectura (sin herramientas de escritura)`
@@ -313,7 +326,7 @@ validateThemes();
 validateHooks();
 
 console.log('\n============================================================');
-console.log('  WebAtelier v3.0.0 · Validador de Compatibilidad Antigravity');
+console.log('  WebAtelier v3.1.0 · Validador de Compatibilidad Antigravity');
 console.log('============================================================\n');
 
 if (warnings.length > 0) {

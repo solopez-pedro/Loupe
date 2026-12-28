@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Antigravity SessionStart Hook
+ * WebAtelier v3.1.0 - Antigravity SessionStart Hook
  * Checks for project memory artifacts (AGENTS.md, HANDOFF.md, DESIGN-SPEC.md, docs/memory/)
  * and injects a concise reading-protocol reminder into the session startup trajectory.
  */
@@ -49,7 +49,7 @@ async function main() {
     }
 
     const lines = [
-      'WebAtelier v2.8.0 Memory Protocol (SessionStart):',
+      'WebAtelier v3.1.0 Memory Protocol (SessionStart):',
       present.length > 0
         ? `- Memoria presente en el workspace: ${present.join(', ')}. Lee AGENTS.md, las últimas 3 entradas de HANDOFF.md, DESIGN-SPEC.md y docs/memory/ antes de escribir código UI.`
         : '- No se detectó memoria persistente de WebAtelier en este workspace.',

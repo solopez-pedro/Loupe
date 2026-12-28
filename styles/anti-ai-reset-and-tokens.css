@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WebAtelier v3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")
+   WebAtelier v3.1.0 ("Craft Revamp — Verified Zero-Slop & Single-DOM Chrome")
    Single Authoritative Token System & Anti-Slop Guardrails
    Shared by index.html, showcase.html, and news.html (DESIGN-SPEC.md)
    ========================================================================== */
@@ -27,10 +27,10 @@
   --font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
-  --font-display: clamp(1.85rem, 6vw + 0.5rem, 4.25rem);
-  --font-h2: clamp(1.45rem, 3.6vw + 0.5rem, 2.65rem);
-  --font-h3: clamp(1.18rem, 2vw + 0.5rem, 1.65rem);
-  --font-lead: clamp(1.05rem, 1vw + 0.8rem, 1.32rem);
+  --font-display: clamp(1.85rem, 5.2vw + 0.5rem, 3.85rem);
+  --font-h2: clamp(1.45rem, 3.2vw + 0.5rem, 2.5rem);
+  --font-h3: clamp(1.15rem, 1.8vw + 0.5rem, 1.55rem);
+  --font-lead: clamp(1.02rem, 0.9vw + 0.8rem, 1.26rem);
   --font-body: clamp(0.95rem, 0.3vw + 0.85rem, 1.0625rem);
   --font-caption: 0.8125rem;
 
@@ -39,6 +39,9 @@
   --radius-card-pad: 8px;
   --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad)));
   --radius-pill: 9999px;
+
+  /* Dynamic Header Height (synced at runtime by scripts/site-chrome.js) */
+  --header-height: 64px;
 
   /* Motion & Apple Spring Physics */
   --ease-apple-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,7 +52,7 @@
 
 @media (min-width: 768px) {
   :root {
-    /* Concentric Radii — Tablet / Desktop (DESIGN-SPEC.md B.2: 28px / 10px -> 18px) */
+    /* Concentric Radii — Tablet / Desktop (DESIGN-SPEC.md: 28px / 10px -> 18px) */
     --radius-outer: 28px;
     --radius-card-pad: 10px;
     --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad)));
@@ -68,17 +71,19 @@
   --bg-ambient-cool: rgba(186, 204, 245, 0.36);
   --bg-ambient-warm: rgba(250, 211, 185, 0.34);
 
-  /* 30% Physical Glass & Relief */
+  /* 30% Physical Glass, Solid Elevated Surfaces & Relief */
   --bg-surface: rgba(255, 255, 255, 0.68);
-  --bg-surface-elevated: rgba(255, 255, 255, 0.86);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #ffffff;
   --bg-surface-recessed: rgba(20, 21, 24, 0.045);
-  --bg-surface-warm: linear-gradient(145deg, rgba(254, 224, 203, 0.72), rgba(255, 248, 243, 0.84));
-  --bg-overlay: rgba(244, 246, 250, 0.82);
+  --bg-surface-warm: linear-gradient(145deg, rgba(254, 224, 203, 0.72), rgba(255, 248, 243, 0.88));
+  --bg-overlay: rgba(244, 246, 250, 0.88);
+  --bg-drawer-surface: rgba(244, 246, 250, 0.96);
 
-  /* Solid High-Contrast Ink (WCAG AA/AAA) */
+  /* Solid High-Contrast Ink (WCAG 2.2 AA/AAA across elevated, ambient, recessed & warm) */
   --text-primary: #141518;
-  --text-secondary: #4e5768;
-  --text-tertiary: #626c7f;
+  --text-secondary: #475061;
+  --text-tertiary: #505a6c;
 
   /* 10% Obsidian Active Anchor & Semantic Accent */
   --control-active-bg: #141518;
@@ -88,26 +93,29 @@
   --accent-text: #ffffff;
   --accent-surface: rgba(37, 99, 235, 0.10);
 
-  /* Data Viz & Status */
+  /* Data Viz & Status (Verified >= 4.5:1 on elevated, pill surfaces & warm surfaces) */
   --viz-bar-cool: #b9c7ee;
   --viz-bar-warm-start: #f7c3a1;
   --viz-bar-warm-end: #fcebe0;
-  --success-solid: #15803d;
-  --success-surface: rgba(21, 128, 61, 0.12);
-  --danger-solid: #dc2626;
-  --danger-surface: rgba(220, 38, 38, 0.10);
+  --success-solid: #116932;
+  --success-contrast-text: #ffffff;
+  --success-surface: rgba(17, 105, 50, 0.12);
+  --danger-solid: #b91c1c;
+  --danger-contrast-text: #ffffff;
+  --danger-surface: rgba(185, 28, 28, 0.10);
   --warning-solid: #b45309;
   --warning-surface: rgba(217, 119, 6, 0.12);
 
-  /* Spatial Studio Glass & Micro-Telemetry (v2.9.0) */
+  /* Spatial Studio Glass & Micro-Telemetry (WCAG AA >= 4.5:1 top & mid scrim) */
   --studio-floor-bg: linear-gradient(180deg, rgba(235, 239, 247, 0.55) 0%, rgba(246, 248, 252, 0.92) 66%, rgba(232, 236, 244, 0.78) 100%);
   --studio-floor-vignette: radial-gradient(62% 32% at 50% 78%, rgba(20, 21, 24, 0.10) 0%, transparent 72%);
   --horizon-sky-start: #2365a8;
   --horizon-sky-mid: #5d9ee0;
   --horizon-sky-glow: rgba(255, 224, 150, 0.42);
-  --horizon-scrim-top: rgba(14, 30, 52, 0.68);
-  --horizon-scrim-mid: rgba(14, 30, 52, 0.28);
+  --horizon-scrim-top: rgba(14, 30, 52, 0.72);
+  --horizon-scrim-mid: rgba(14, 30, 52, 0.50);
   --horizon-text: #ffffff;
+  --horizon-text-muted: #e6eef8;
   --spectrum-track: linear-gradient(90deg, #34d399 0%, #fbbf24 34%, #f97316 64%, #c026d3 100%);
   --glass-thumb-bg: rgba(255, 255, 255, 0.64);
   --glass-thumb-border: rgba(255, 255, 255, 0.94);
@@ -117,12 +125,12 @@
   --map-water: #cfdceb;
   --map-road: #f8fafd;
   --map-grid: rgba(20, 21, 24, 0.08);
-  --map-pin: #15803d;
+  --map-pin: #116932;
 
   /* Single Top-Left Light Physics */
   --glass-blur: blur(22px) saturate(165%);
-  --border-hairline: rgba(20, 21, 24, 0.075);
-  --border-hairline-strong: rgba(20, 21, 24, 0.14);
+  --border-hairline: rgba(20, 21, 24, 0.08);
+  --border-hairline-strong: rgba(20, 21, 24, 0.15);
   --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
   --shadow-convex: 0 2px 6px rgba(20, 21, 24, 0.04), 0 14px 32px rgba(20, 21, 24, 0.065);
   --shadow-floating: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10);
@@ -141,17 +149,19 @@
     --bg-ambient-cool: rgba(130, 165, 235, 0.10);
     --bg-ambient-warm: rgba(243, 166, 120, 0.08);
 
-    /* 30% Physical Glass & Relief */
-    --bg-surface: rgba(24, 27, 34, 0.72);
-    --bg-surface-elevated: rgba(34, 38, 48, 0.84);
+    /* 30% Physical Glass, Solid Elevated Surfaces & Relief */
+    --bg-surface: rgba(24, 27, 34, 0.74);
+    --bg-surface-elevated: rgba(34, 38, 48, 0.86);
+    --bg-surface-solid: #181b22;
     --bg-surface-recessed: rgba(0, 0, 0, 0.36);
-    --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.82));
-    --bg-overlay: rgba(11, 13, 18, 0.86);
+    --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.84));
+    --bg-overlay: rgba(11, 13, 18, 0.90);
+    --bg-drawer-surface: rgba(14, 17, 24, 0.96);
 
     /* Solid High-Contrast Ink (WCAG 2.2 AA/AAA) */
     --text-primary: #f4f6fa;
     --text-secondary: #a7b0c0;
-    --text-tertiary: #8792a5;
+    --text-tertiary: #8e99ad;
 
     /* 10% Inverted Alabaster Active Anchor & Semantic Accent */
     --control-active-bg: #f4f6fa;
@@ -166,21 +176,24 @@
     --viz-bar-warm-start: #f5b895;
     --viz-bar-warm-end: rgba(245, 184, 149, 0.48);
     --success-solid: #4ade80;
+    --success-contrast-text: #0b0d12;
     --success-surface: rgba(74, 222, 128, 0.14);
     --danger-solid: #f87171;
+    --danger-contrast-text: #0b0d12;
     --danger-surface: rgba(248, 113, 113, 0.14);
     --warning-solid: #fbbf24;
     --warning-surface: rgba(251, 191, 36, 0.16);
 
-    /* Spatial Studio Glass & Micro-Telemetry (v2.9.0) */
+    /* Spatial Studio Glass & Micro-Telemetry */
     --studio-floor-bg: linear-gradient(180deg, rgba(22, 26, 35, 0.72) 0%, rgba(28, 33, 44, 0.88) 66%, rgba(16, 19, 27, 0.92) 100%);
     --studio-floor-vignette: radial-gradient(62% 32% at 50% 78%, rgba(0, 0, 0, 0.42) 0%, transparent 72%);
     --horizon-sky-start: #122845;
     --horizon-sky-mid: #1d426e;
     --horizon-sky-glow: rgba(130, 178, 245, 0.22);
-    --horizon-scrim-top: rgba(8, 12, 20, 0.72);
-    --horizon-scrim-mid: rgba(8, 12, 20, 0.34);
+    --horizon-scrim-top: rgba(8, 12, 20, 0.74);
+    --horizon-scrim-mid: rgba(8, 12, 20, 0.52);
     --horizon-text: #f4f6fa;
+    --horizon-text-muted: #dbe6f5;
     --spectrum-track: linear-gradient(90deg, #34d399 0%, #fbbf24 34%, #fb923c 64%, #e879f9 100%);
     --glass-thumb-bg: rgba(244, 246, 250, 0.28);
     --glass-thumb-border: rgba(244, 246, 250, 0.82);
@@ -210,17 +223,19 @@
   --bg-ambient-cool: rgba(130, 165, 235, 0.10);
   --bg-ambient-warm: rgba(243, 166, 120, 0.08);
 
-  /* 30% Physical Glass & Relief */
-  --bg-surface: rgba(24, 27, 34, 0.72);
-  --bg-surface-elevated: rgba(34, 38, 48, 0.84);
+  /* 30% Physical Glass, Solid Elevated Surfaces & Relief */
+  --bg-surface: rgba(24, 27, 34, 0.74);
+  --bg-surface-elevated: rgba(34, 38, 48, 0.86);
+  --bg-surface-solid: #181b22;
   --bg-surface-recessed: rgba(0, 0, 0, 0.36);
-  --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.82));
-  --bg-overlay: rgba(11, 13, 18, 0.86);
+  --bg-surface-warm: linear-gradient(145deg, rgba(243, 166, 120, 0.16), rgba(34, 38, 48, 0.84));
+  --bg-overlay: rgba(11, 13, 18, 0.90);
+  --bg-drawer-surface: rgba(14, 17, 24, 0.96);
 
   /* Solid High-Contrast Ink (WCAG 2.2 AA/AAA) */
   --text-primary: #f4f6fa;
   --text-secondary: #a7b0c0;
-  --text-tertiary: #8792a5;
+  --text-tertiary: #8e99ad;
 
   /* 10% Inverted Alabaster Active Anchor & Semantic Accent */
   --control-active-bg: #f4f6fa;
@@ -235,21 +250,24 @@
   --viz-bar-warm-start: #f5b895;
   --viz-bar-warm-end: rgba(245, 184, 149, 0.48);
   --success-solid: #4ade80;
+  --success-contrast-text: #0b0d12;
   --success-surface: rgba(74, 222, 128, 0.14);
   --danger-solid: #f87171;
+  --danger-contrast-text: #0b0d12;
   --danger-surface: rgba(248, 113, 113, 0.14);
   --warning-solid: #fbbf24;
   --warning-surface: rgba(251, 191, 36, 0.16);
 
-  /* Spatial Studio Glass & Micro-Telemetry (v2.9.0) */
+  /* Spatial Studio Glass & Micro-Telemetry */
   --studio-floor-bg: linear-gradient(180deg, rgba(22, 26, 35, 0.72) 0%, rgba(28, 33, 44, 0.88) 66%, rgba(16, 19, 27, 0.92) 100%);
   --studio-floor-vignette: radial-gradient(62% 32% at 50% 78%, rgba(0, 0, 0, 0.42) 0%, transparent 72%);
   --horizon-sky-start: #122845;
   --horizon-sky-mid: #1d426e;
   --horizon-sky-glow: rgba(130, 178, 245, 0.22);
-  --horizon-scrim-top: rgba(8, 12, 20, 0.72);
-  --horizon-scrim-mid: rgba(8, 12, 20, 0.34);
+  --horizon-scrim-top: rgba(8, 12, 20, 0.74);
+  --horizon-scrim-mid: rgba(8, 12, 20, 0.52);
   --horizon-text: #f4f6fa;
+  --horizon-text-muted: #dbe6f5;
   --spectrum-track: linear-gradient(90deg, #34d399 0%, #fbbf24 34%, #fb923c 64%, #e879f9 100%);
   --glass-thumb-bg: rgba(244, 246, 250, 0.28);
   --glass-thumb-border: rgba(244, 246, 250, 0.82);
@@ -296,9 +314,11 @@
     --bg-ambient-warm: transparent;
     --bg-surface: #ffffff;
     --bg-surface-elevated: #ffffff;
+    --bg-surface-solid: #ffffff;
     --bg-surface-recessed: #eaecf0;
     --bg-surface-warm: #fff5ee;
     --bg-overlay: #f4f6fa;
+    --bg-drawer-surface: #f4f6fa;
     --studio-floor-bg: #eef1f7;
     --horizon-scrim-top: #153459;
     --horizon-scrim-mid: #153459;
@@ -313,9 +333,11 @@
     --bg-ambient-warm: transparent;
     --bg-surface: #181b22;
     --bg-surface-elevated: #222630;
+    --bg-surface-solid: #181b22;
     --bg-surface-recessed: #07080c;
     --bg-surface-warm: #282120;
     --bg-overlay: #0b0d12;
+    --bg-drawer-surface: #0b0d12;
     --studio-floor-bg: #181c26;
     --horizon-scrim-top: #0c1729;
     --horizon-scrim-mid: #0c1729;
@@ -330,9 +352,11 @@
     --bg-ambient-warm: transparent;
     --bg-surface: #181b22;
     --bg-surface-elevated: #222630;
+    --bg-surface-solid: #181b22;
     --bg-surface-recessed: #07080c;
     --bg-surface-warm: #282120;
     --bg-overlay: #0b0d12;
+    --bg-drawer-surface: #0b0d12;
     --studio-floor-bg: #181c26;
     --horizon-scrim-top: #0c1729;
     --horizon-scrim-mid: #0c1729;
@@ -342,7 +366,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Global Anti-AI Guardrails & Optical Utilities
+   6. Global Anti-Slop Guardrails & Optical Utilities
    -------------------------------------------------------------------------- */
 
 /* Prohibición estricta de degradados y efectos neón en titulares */
@@ -357,10 +381,21 @@ h1, h2, h3, h4, h5, h6,
   text-wrap: balance;
 }
 
-/* Smart TV 10-Foot UI & Keyboard Focus Visibility */
+/* Garantía estricta para el atributo [hidden] en HTML y SVG */
+[hidden] {
+  display: none !important;
+}
+
+/* Keyboard Focus Visibility (outline global; scale exclusivo para Smart TV 10-Foot UI >= 1920px) */
 :focus-visible {
   outline: 4px solid var(--accent) !important;
   outline-offset: 3px !important;
+}
+
+@media (min-width: 1920px) {
+  :focus-visible {
+    transform: scale(1.02);
+  }
 }
 
 /* Optical Icon Centering Utilities (Asymmetric Glyphs) */

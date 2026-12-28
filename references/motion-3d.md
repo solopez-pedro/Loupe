@@ -141,6 +141,7 @@ export function initScrollNarrative(sectionSelector = '.story-section') {
     return () => tl.kill();
   });
 }
+```
 
 ---
 

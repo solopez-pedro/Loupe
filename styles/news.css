@@ -1,31 +1,12 @@
 /* ==========================================================================
-   WebAtelier - Página de Novedades (news.html) v2.7.0
-   Solo lo específico del historial de versiones. La cabecera, el drawer, los
-   botones, el lienzo ambiental y el pie provienen de styles/landing.css;
+   WebAtelier v3.1.0 - Página de Novedades (news.html)
+   Solo lo específico del historial de versiones. La cabecera única, el drawer,
+   los botones, el lienzo ambiental y el pie provienen de styles/landing.css;
    todos los tokens provienen de styles/anti-ai-reset-and-tokens.css.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Página actual en la navegación (0 deriva visual con index.html)
-   -------------------------------------------------------------------------- */
-.nav-link[aria-current="page"] {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
-}
-
-.mobile-nav-link[aria-current="page"] {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  border-bottom-color: transparent;
-  border-radius: var(--radius-pill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
-}
-
-/* --------------------------------------------------------------------------
-   2. Estructura del historial y riel óptico
+   1. Estructura del historial y riel óptico
    -------------------------------------------------------------------------- */
 .news-timeline {
   --news-meta-column: 180px;
@@ -87,7 +68,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Entrada de versión (Tarjeta Liquid Glass Convexa de 4 Capas)
+   2. Entrada de versión (Superficie Elevada Sólida — Presupuesto Blur <= 10)
    -------------------------------------------------------------------------- */
 .news-entry {
   display: grid;
@@ -97,23 +78,16 @@
   min-width: 0;
   overflow-wrap: break-word;
   color: var(--text-secondary);
-  background-color: var(--bg-surface-elevated);
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--bg-surface-elevated) 50%, transparent) 0%,
-    transparent 58%
-  );
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-outer);
   box-shadow: var(--specular-rim), var(--shadow-convex);
-  padding: var(--space-6);
+  padding: var(--space-5);
 }
 
 @media (min-width: 768px) {
   .news-entry {
-    padding: var(--space-8);
+    padding: var(--space-7);
   }
 }
 
@@ -122,7 +96,7 @@
   .news-entry {
     grid-template-columns: minmax(0, var(--news-meta-column)) minmax(0, 1fr);
     column-gap: var(--space-8);
-    row-gap: var(--space-4);
+    row-gap: var(--space-3);
   }
 
   .news-entry-meta {
@@ -145,7 +119,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--space-1);
   margin: 0;
   font-size: var(--font-caption);
   font-variant-numeric: tabular-nums;
@@ -153,28 +127,15 @@
   color: var(--text-tertiary);
 }
 
+/* Tipografía monoespaciada limpia sin píldora decorativa (Regla #6: badges solo en excepciones) */
 .news-version {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: var(--font-caption);
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text-primary);
-}
-
-/* Última versión destacada en píldora Obsidian Ink */
-.news-timeline-item:first-child .news-version {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
+  font-variant-numeric: tabular-nums;
 }
 
 .news-entry-title {
@@ -185,7 +146,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Detalle de cambios y entregas anteriores
+   3. Detalle de cambios y entregas anteriores
    -------------------------------------------------------------------------- */
 .news-changes {
   margin: 0;
@@ -194,7 +155,7 @@
   flex-direction: column;
   gap: var(--space-2);
   font-size: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text-secondary);
   max-width: 68ch;
   min-width: 0;
@@ -210,7 +171,7 @@
 
 .news-changes code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
   color: var(--text-primary);
   background: var(--bg-surface-recessed);
   border: 1px solid var(--border-hairline);
@@ -223,15 +184,8 @@
   width: 100%;
   max-width: 860px;
   margin: var(--space-8) auto 0 auto;
-  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-10);
-  background-color: var(--bg-surface);
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--bg-surface-elevated) 44%, transparent) 0%,
-    transparent 56%
-  );
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-10);
+  background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-outer);
   box-shadow: var(--specular-rim), var(--shadow-convex);
@@ -240,16 +194,40 @@
 @media (min-width: 768px) {
   .news-legacy-list {
     margin-top: var(--space-10);
-    padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
+    padding: var(--space-7) var(--space-7) var(--space-7) var(--space-12);
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .news-entry,
-  .news-legacy-list {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-image: none;
-    background-color: var(--bg-surface-elevated);
-  }
+/* --------------------------------------------------------------------------
+   4. Utilidades semánticas del pie de página (cero estilos inline)
+   -------------------------------------------------------------------------- */
+.footer-repo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.footer-meta {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  margin-top: var(--space-1);
+}
+
+.footer-badge-wrap {
+  margin-top: var(--space-2);
+}
+
+.footer-badge-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration: none;
+}
+
+.footer-badge-img {
+  vertical-align: middle;
+  border-radius: 4px;
 }

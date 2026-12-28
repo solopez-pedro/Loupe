@@ -1,12 +1,19 @@
 /**
- * Test Suite de Validación para el Auditor Anti-AI Design de WebAtelier (v2.8.0)
+ * Test Suite de Validación para el Auditor Anti-Slop de WebAtelier (v3.1.0)
  * Valida:
  *  - Huellas de IA en DOM (degradados en titulares, emojis, badges AI-Powered, halos neón, Dead UI href="#")
  *  - Input UX (input[type="number"] en montos/cantidades y value usado como placeholder destructivo)
  *  - Auditor estático CSS (100vh sin 100dvh, :hover sin @media (hover: hover), animaciones sin prefers-reduced-motion, glow neón)
  *  - Auditor estático HTML y detector de deriva visual entre páginas
  *  - Motor matemático WCAG 2.2 AA con composición alpha
+ *  - 6 reglas Anti-Slop v3.0 + reglas Craft Revamp v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for,
+ *    listas anidadas, exclusión DOM [data-audit-ignore="true"] en bodyText/Reglas 1-9, consistencia passed/totalIssues
+ *    y post-tool-use.js con hoja de tokens compartida)
  */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import {
   auditCrossPageVisualDrift,
   auditCssSource,
@@ -499,4 +506,306 @@ if (
   process.exit(1);
 }
 
-console.log('\n✓ Test Suite de WebAtelier v3.0.0 superada (14/14 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA y 6 reglas Anti-Slop v3.0.');
+// ============================================================================
+// Casos 15–20 (v3.1.0 Craft Revamp): nuevas reglas deterministas, listas anidadas,
+// exclusión DOM [data-audit-ignore="true"], consistencia passed/totalIssues y hook PostToolUse
+// ============================================================================
+
+// Caso 15: single-dom-nav (CRITICAL_REJECT — slop desktop+mobile nav y doble nav en header vs nav único + jump-bar/breadcrumb)
+const slopDuplicateNavHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <header>
+      <nav class="site-nav" aria-label="Navegación principal"><a href="#arquitectura">Arquitectura</a></nav>
+    </header>
+    <div id="mobile-drawer">
+      <nav class="mobile-nav" aria-label="Navegación móvil"><a href="#arquitectura">Arquitectura</a></nav>
+    </div>
+  </body></html>`,
+  'slop-dup-nav.html'
+);
+const slopHeaderTwoNavsHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <header>
+      <nav><a href="#a">A</a></nav>
+      <nav><a href="#b">B</a></nav>
+    </header>
+  </body></html>`,
+  'slop-header-navs.html'
+);
+const cleanSingleNavHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <header>
+      <nav id="primary-nav" class="site-nav" aria-label="Navegación principal"><a href="#arquitectura">Arquitectura</a></nav>
+    </header>
+    <main>
+      <nav class="showcase-jump-bar" aria-label="Experimentos del laboratorio"><a href="#lab-1">Lab 1</a></nav>
+      <nav aria-label="Breadcrumb"><a href="/">Inicio</a></nav>
+    </main>
+  </body></html>`,
+  'clean-single-nav.html'
+);
+const slopNavDom = {
+  querySelectorAll: (selector) => {
+    if (selector === 'nav') {
+      return [
+        { tagName: 'NAV', className: 'site-nav', getAttribute: (k) => (k === 'aria-label' ? 'Navegación principal' : k === 'class' ? 'site-nav' : null) },
+        { tagName: 'NAV', className: 'mobile-nav', getAttribute: (k) => (k === 'aria-label' ? 'Navegación móvil' : k === 'class' ? 'mobile-nav' : null) }
+      ];
+    }
+    return [];
+  },
+  body: { innerText: 'Navegación duplicada.' }
+};
+const slopNavDomResult = runAntiAiAndQualityAudit(slopNavDom);
+if (
+  slopDuplicateNavHtml.criticalCount !== 1 ||
+  slopDuplicateNavHtml.issues[0]?.rule !== 'single-dom-nav' ||
+  slopHeaderTwoNavsHtml.criticalCount !== 1 ||
+  slopHeaderTwoNavsHtml.issues[0]?.rule !== 'single-dom-nav' ||
+  cleanSingleNavHtml.totalIssues !== 0 ||
+  slopNavDomResult.criticalCount !== 1 ||
+  slopNavDomResult.issues[0]?.rule !== 'single-dom-nav'
+) {
+  console.error('FAIL (Caso 15): single-dom-nav debe rechazar menús <nav> primarios duplicados y aprobar un único <nav> primario con jump-bar/breadcrumb.');
+  console.error({ slopDuplicateNavHtml, slopHeaderTwoNavsHtml, cleanSingleNavHtml, slopNavDomResult });
+  process.exit(1);
+}
+
+// Caso 16: no-inline-literal-color (HIGH — #hex / rgb() / rgba() en style="..." vs var(--*) + url(#id) + ignore block)
+const slopInlineColorHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <div style="color: #141518; padding: 8px;">Texto hex</div>
+    <span style="background: rgba(37, 99, 235, 0.12);">Fondo rgba</span>
+    <p style="border-color: rgb(20, 21, 24);">Borde rgb</p>
+  </body></html>`,
+  'slop-inline-color.html'
+);
+const cleanInlineColorHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <div style="color: var(--text-primary); background: var(--bg-surface);">Tokens semánticos</div>
+    <svg style="fill: url(#abc123);"></svg>
+    <!-- webatelier-audit-ignore-start -->
+    <div style="color: #ff00ff; background: rgb(255, 0, 0);">Espécimen educativo ignorado</div>
+    <!-- webatelier-audit-ignore-end -->
+  </body></html>`,
+  'clean-inline-color.html'
+);
+if (
+  slopInlineColorHtml.issues.filter((i) => i.rule === 'no-inline-literal-color' && i.severity === 'HIGH').length !== 3 ||
+  cleanInlineColorHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 16): no-inline-literal-color debe detectar #hex/rgb/rgba en style inline y aprobar var(--*), url(#id) y bloques ignorados.');
+  console.error({ slopInlineColorHtml, cleanInlineColorHtml });
+  process.exit(1);
+}
+
+// Caso 17: valid-label-for (HIGH — <label for="id"> apuntando a div/span/section/p/pre vs input/textarea/select)
+const slopLabelForHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <label for="cmd-div">Instalar</label><div id="cmd-div">npm i</div>
+    <label for="note-span">Nota</label><span id="note-span">Texto</span>
+    <label for="sec-box">Sección</label><section id="sec-box"></section>
+    <label for="para-box">Párrafo</label><p id="para-box">Hola</p>
+    <label for="code-pre">Código</label><pre id="code-pre"><code>npm test</code></pre>
+  </body></html>`,
+  'slop-label-for.html'
+);
+const cleanLabelForHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <label for="user-email">Correo</label><input id="user-email" type="email" />
+    <label for="user-notes">Notas</label><textarea id="user-notes"></textarea>
+    <label for="user-theme">Tema</label><select id="user-theme"><option>Auto</option></select>
+    <p class="install-label">Comando de instalación</p><div id="cmd-clean">npm i</div>
+  </body></html>`,
+  'clean-label-for.html'
+);
+if (
+  slopLabelForHtml.issues.filter((i) => i.rule === 'valid-label-for' && i.severity === 'HIGH').length !== 5 ||
+  cleanLabelForHtml.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 17): valid-label-for debe detectar <label for> apuntando a elementos no etiquetables (div/span/section/p/pre) y aprobar controles válidos.');
+  console.error({ slopLabelForHtml, cleanLabelForHtml });
+  process.exit(1);
+}
+
+// Caso 18: Listas anidadas (<ul> dentro de <ol> como news.html sin falsos positivos ni corrupción de límites)
+const cleanNestedListHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ol class="release-timeline">
+      <li>
+        <h3>v3.1.0 Craft Revamp</h3>
+        <ul>
+          <li>Cabecera única en el DOM (&lt; 880px).</li>
+          <li>Auditor WCAG ampliado.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>v3.0.0 Unslop Edition</h3>
+        <ul>
+          <li>Reglas deterministas Anti-Slop.</li>
+          <li>Pase Sustractivo aplicado.</li>
+        </ul>
+      </li>
+    </ol>
+  </body></html>`,
+  'clean-nested-list.html'
+);
+const slopNestedListHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <ol>
+      <li>
+        <h3>Pedidos</h3>
+        <ul>
+          <li>#101 <span class="status-badge">Delivered</span></li>
+          <li>#102 <span class="status-badge">On time</span></li>
+          <li>#103 <span class="status-badge">Active</span></li>
+        </ul>
+      </li>
+    </ol>
+  </body></html>`,
+  'slop-nested-list.html'
+);
+if (
+  cleanNestedListHtml.totalIssues !== 0 ||
+  slopNestedListHtml.issues.filter((i) => i.rule === 'badge-exception-only').length !== 3
+) {
+  console.error('FAIL (Caso 18): las listas anidadas (<ul> dentro de <ol>) no deben fallar en HTML limpio y deben detectar slop real en la lista interna.');
+  console.error({ cleanNestedListHtml, slopNestedListHtml });
+  process.exit(1);
+}
+
+// Caso 19: Exclusión DOM [data-audit-ignore="true"] en bodyText + Reglas 1–9 y consistencia passed === (totalIssues === 0)
+const ignoredAncestor = {
+  dataset: { auditIgnore: 'true' },
+  getAttribute: (k) => (k === 'data-audit-ignore' ? 'true' : null)
+};
+const withIgnoredParent = (node) => ({
+  ...node,
+  parentElement: ignoredAncestor,
+  closest: (sel) => (sel === '[data-audit-ignore="true"]' ? ignoredAncestor : null)
+});
+
+const ignoredSubtreeDom = {
+  querySelectorAll: (selector) => {
+    if (selector.includes('h1')) {
+      return [
+        { tagName: 'H1', textContent: 'WebAtelier v3.1.0', dataset: {} },
+        withIgnoredParent({ tagName: 'H4', textContent: 'Slop 🚀', dataset: { gradient: true, clip: 'text', transparent: true } })
+      ];
+    }
+    if (selector.includes('.badge')) {
+      return [withIgnoredParent({ tagName: 'SPAN', textContent: 'AI-Powered Platform' })];
+    }
+    if (selector === 'a') {
+      return [
+        withIgnoredParent(makeLink('javascript:void(0);', '<a href="javascript:void(0);">Vacío</a>')),
+        withIgnoredParent(makeLink('#', '<a href="#">Dead</a>'))
+      ];
+    }
+    if (selector.includes('generator')) {
+      return [withIgnoredParent({ getAttribute: (a) => (a === 'content' ? 'Framer AI' : null) })];
+    }
+    if (selector.includes('.card .card')) {
+      return [withIgnoredParent({ tagName: 'DIV', textContent: 'Nested card' })];
+    }
+    if (selector.includes('[data-glow]')) {
+      return [withIgnoredParent({ tagName: 'DIV', style: { boxShadow: '0 0 30px rgba(99, 102, 241, 0.6)' }, dataset: {} })];
+    }
+    if (selector.includes('input')) {
+      return [withIgnoredParent(makeInput('INPUT', { type: 'number', name: 'monto', value: 'Ej.: 20.000' }))];
+    }
+    if (selector === '[style]') {
+      return [withIgnoredParent({ tagName: 'DIV', getAttribute: (k) => (k === 'style' ? 'color: #ff0000;' : null) })];
+    }
+    return [];
+  },
+  body: {
+    innerText: 'Contenido limpio. Welcome back! solución integral type here...',
+    cloneNode: () => {
+      let stripped = false;
+      return {
+        querySelectorAll: () => [{ remove: () => { stripped = true; } }],
+        get textContent() {
+          return stripped ? 'Contenido limpio.' : 'Contenido limpio. Welcome back! solución integral type here...';
+        }
+      };
+    }
+  }
+};
+const ignoredDomResult = runAntiAiAndQualityAudit(ignoredSubtreeDom);
+const highOnlyDomResult = runAntiAiAndQualityAudit(deadLinkDom);
+if (
+  ignoredDomResult.passed !== true ||
+  ignoredDomResult.totalIssues !== 0 ||
+  highOnlyDomResult.criticalCount !== 0 ||
+  highOnlyDomResult.highCount !== 1 ||
+  highOnlyDomResult.passed !== false ||
+  highOnlyDomResult.totalIssues !== highOnlyDomResult.issues.length
+) {
+  console.error('FAIL (Caso 19): [data-audit-ignore="true"] debe excluir bodyText y Reglas 1–9, y passed debe ser false siempre que totalIssues > 0.');
+  console.error({ ignoredDomResult, highOnlyDomResult });
+  process.exit(1);
+}
+
+// Caso 20: Hook post-tool-use.js respeta prefers-reduced-motion en hoja compartida anti-ai-reset-and-tokens.css
+const tmpHookDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webatelier-post-hook-v31-'));
+try {
+  const stylesDir = path.join(tmpHookDir, 'styles');
+  fs.mkdirSync(stylesDir, { recursive: true });
+  const tokenFile = path.join(stylesDir, 'anti-ai-reset-and-tokens.css');
+  const pageCss = path.join(stylesDir, 'showcase.css');
+  fs.writeFileSync(
+    tokenFile,
+    '@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }\n',
+    'utf8'
+  );
+  fs.writeFileSync(
+    pageCss,
+    '.panel { transition: opacity 200ms ease; }\n',
+    'utf8'
+  );
+
+  const hookWithSharedTokens = JSON.parse(
+    execFileSync(process.execPath, ['scripts/hooks/post-tool-use.js'], {
+      input: JSON.stringify({
+        hookEventName: 'PostToolUse',
+        cwd: tmpHookDir,
+        toolCall: { id: 't-shared', name: 'replace_file_content', args: { TargetFile: pageCss } }
+      }),
+      encoding: 'utf8',
+      timeout: 5000
+    }).trim()
+  );
+
+  // Also test standalone project WITHOUT shared token stylesheet
+  const soloDir = path.join(tmpHookDir, 'solo');
+  fs.mkdirSync(soloDir, { recursive: true });
+  const soloCss = path.join(soloDir, 'solo.css');
+  fs.writeFileSync(soloCss, '.panel { transition: opacity 200ms ease; }\n', 'utf8');
+
+  const hookWithoutSharedTokens = JSON.parse(
+    execFileSync(process.execPath, ['scripts/hooks/post-tool-use.js'], {
+      input: JSON.stringify({
+        hookEventName: 'PostToolUse',
+        cwd: soloDir,
+        toolCall: { id: 't-solo', name: 'write_to_file', args: { TargetFile: soloCss } }
+      }),
+      encoding: 'utf8',
+      timeout: 5000
+    }).trim()
+  );
+
+  if (
+    Object.keys(hookWithSharedTokens).length !== 0 ||
+    typeof hookWithoutSharedTokens.overwriteResult !== 'string' ||
+    !hookWithoutSharedTokens.overwriteResult.includes('prefers-reduced-motion')
+  ) {
+    console.error('FAIL (Caso 20): post-tool-use.js debe omitir falso positivo de reduced-motion cuando existe anti-ai-reset-and-tokens.css con guardia, y reportarlo si no existe.');
+    console.error({ hookWithSharedTokens, hookWithoutSharedTokens });
+    process.exit(1);
+  }
+} finally {
+  fs.rmSync(tmpHookDir, { recursive: true, force: true });
+}
+
+console.log('\n✓ Test Suite de WebAtelier v3.1.0 superada (20/20 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, 6 reglas Anti-Slop v3.0, Craft Revamp v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, data-audit-ignore DOM, passed consistency) y PostToolUse hook.');

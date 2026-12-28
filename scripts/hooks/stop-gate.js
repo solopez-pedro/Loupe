@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Antigravity Stop Hook
- * Reminds the agent to run the Anti-AI audit and update HANDOFF.md after UI file edits,
+ * WebAtelier v3.1.0 - Antigravity Stop Hook
+ * Reminds the agent to run the Anti-Slop v3.1 / WCAG audit and update HANDOFF.md after UI file edits,
  * strictly guarded by continuationActive so it never enters an infinite loop.
  */
 import fs from 'node:fs';
@@ -72,7 +72,7 @@ async function main() {
       process.stdout.write(
         JSON.stringify({
           decision: 'continue',
-          reason: `WebAtelier Stop Gate: se detectaron cambios en archivos de interfaz (${sample}) sin actualización de HANDOFF.md. Antes de cerrar el turno, ejecuta la auditoría Anti-AI/WCAG (npm run audit:files / npm run audit:wcag si aplica) y registra la entrada de 6 campos en HANDOFF.md.`
+          reason: `WebAtelier v3.1.0 Stop Gate: se detectaron cambios en archivos de interfaz (${sample}) sin actualización de HANDOFF.md. Antes de cerrar el turno, ejecuta la auditoría Anti-Slop v3.1/WCAG (npm run audit:files / npm run audit:wcag si aplica) y registra la entrada de 6 campos en HANDOFF.md.`
         })
       );
       return;

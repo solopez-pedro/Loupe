@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "web-atelier",
   "displayName": "WebAtelier",
-  "version": "3.0.0",
-  "description": "WebAtelier v3.0 (Unslop Edition): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Spatial Studio Glass, 10 Anti-Slop UI guardrails & subtractive discipline, WCAG 2.2 AA contrast verification, CLS = 0 media checks, universal responsive UX, WordPress FSE, Three.js Studio Floor 3D, and persistent repository memory.",
+  "version": "3.1.0",
+  "description": "WebAtelier v3.1 (Craft Revamp): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Spatial Studio Glass, Anti-Slop v3.1 guardrails & subtractive discipline, single-DOM navigation, <=10 blur budget, WCAG 2.2 AA component-pair verification, CLS = 0 media checks, universal responsive UX, WordPress FSE, Three.js Studio Floor 3D, and persistent repository memory.",
   "author": {
     "name": "solopez-pedro",
     "url": "https://github.com/solopez-pedro"

@@ -39,3 +39,15 @@
 - **Decisión:** Reorganizar `references/anti-ai-design.md` en 5 categorías (Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, Arquitectura y Código), integrar *Study real apps* (Fase 1/4) y el Pase Sustractivo en dos rondas (Fase 8) en `SKILL.md` (`12,789` bytes), añadir 6 checks deterministas (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) con 6 nuevos bloques de pruebas unitarias (14/14 total) y aplicar dogfooding real en el showcase con la demo interactiva "UI Slop vs. Unslopped v3.0".
 - **Consecuencias:** Los mismos controles corren en DOM en vivo, CLI (`npm run audit:files`), hook `PostToolUse` y GitHub Actions con cero dependencias externas y cero falsos positivos sobre el propio repositorio.
 - **Alternativas descartadas:** Dejar las 10 nuevas reglas solo como prosa manual sin verificación determinista o añadir linters externos con dependencias npm.
+
+### ADR-006 · Craft Revamp v3.1.0: Cabecera Single-DOM (`site-chrome.js`), Presupuesto de Blur `<= 10`, Auditores sin Puntos Ciegos y `view_file` en el Subagente
+- **Fecha:** 2026-12-28
+- **Estado:** aceptada
+- **Contexto:** La auditoría integral de `v3.0.0` detectó 21 hallazgos de causa raíz: `<nav>` duplicado para móvil/escritorio sin `inert`, más de 10 superficies `backdrop-filter: blur()` simultáneas, estilos `style="..."` inline en HTML, pares de contraste WCAG AA sin cubrir en `audit-wcag.js` (`--text-tertiary`, `--danger-solid`, `.is-copied`, `--horizon-scrim-mid`), duplicación de lógica de tema/drawer entre las 3 páginas y la ausencia de `view_file` en las herramientas declaradas por `agents/webatelier-auditor.md`.
+- **Decisión:**
+  1. Centralizar la cabecera en un **único `<nav id="primary-nav">`** en el DOM con el módulo compartido `scripts/site-chrome.js` (`< 880px` drawer con `inert`, focus trap, `--header-height` dinámico y persistencia en `localStorage` de tema y tamaño de fuente).
+  2. Imponer un presupuesto duro de **`<= 10` superficies `backdrop-filter: blur()`** por vista (migrando tarjetas planas, tablas y consolas a `--bg-surface-solid` / `--bg-surface-elevated`), cero `style="..."` inline y radios concéntricos estrictos.
+  3. Cerrar los puntos ciegos de raíz en `scripts/audit-wcag.js` (verificando pares de componentes, pills de excepción, estados `.is-copied` y mid-scrim) y `scripts/anti-ai-dom-auditor.js` (detectando `<nav>` duplicados, estilos inline y deriva), además de añadir `sitemap.xml`.
+  4. Habilitar `view_file` (manteniendo perfil estrictamente solo lectura) en `agents/webatelier-auditor.md` para compatibilidad completa con Google Antigravity.
+- **Consecuencias:** Un único punto de mantenimiento para navegación, tema y accesibilidad en las 3 páginas; eliminación de falsos negativos en CI y hooks; reducción de sobrecarga GPU en móvil y paridad real entre la documentación de WebAtelier y su propio showcase.
+- **Alternativas descartadas:** Mantener `<nav class="mobile-nav">` duplicado oculto con `display: none`, parchar colores individuales con `style="..."` inline o relajar los umbrales del auditor.

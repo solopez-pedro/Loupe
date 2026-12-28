@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.0.0 - Antigravity PostToolUse Hook
- * Runs fast static Anti-Slop v3.0 checks whenever an HTML or CSS file is written/edited.
+ * WebAtelier v3.1.0 - Antigravity PostToolUse Hook
+ * Runs fast static Anti-Slop v3.1 checks whenever an HTML or CSS file is written/edited.
  * Leaves clean tool results untouched ({}); reports CRITICAL_REJECT or HIGH findings inline.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { auditCssSource, auditHtmlSource } from '../anti-ai-dom-auditor.js';
+
+const SHARED_TOKEN_SHEET = 'anti-ai-reset-and-tokens.css';
 
 async function readStdin() {
   const chunks = [];
@@ -14,6 +16,14 @@ async function readStdin() {
     chunks.push(chunk);
   }
   return Buffer.concat(chunks).toString('utf8').trim();
+}
+
+function resolveWorkspaceDir(payload) {
+  return (
+    payload.cwd ||
+    (Array.isArray(payload.workspacePaths) && payload.workspacePaths[0]) ||
+    process.cwd()
+  );
 }
 
 function extractTargetFile(payload) {
@@ -27,11 +37,36 @@ function extractTargetFile(payload) {
     '';
   if (!candidate || typeof candidate !== 'string') return '';
   if (path.isAbsolute(candidate)) return candidate;
-  const base =
-    payload.cwd ||
-    (Array.isArray(payload.workspacePaths) && payload.workspacePaths[0]) ||
-    process.cwd();
-  return path.resolve(base, candidate);
+  return path.resolve(resolveWorkspaceDir(payload), candidate);
+}
+
+function hasSharedReducedMotionGuard(targetFile, workspaceDir) {
+  const resolvedTarget = path.resolve(targetFile);
+  const targetDir = path.dirname(resolvedTarget);
+  const candidates = Array.from(
+    new Set([
+      path.join(targetDir, SHARED_TOKEN_SHEET),
+      path.join(workspaceDir, 'styles', SHARED_TOKEN_SHEET),
+      path.join(workspaceDir, 'css', SHARED_TOKEN_SHEET),
+      path.join(workspaceDir, 'src', 'styles', SHARED_TOKEN_SHEET),
+      path.join(workspaceDir, SHARED_TOKEN_SHEET)
+    ])
+  );
+
+  for (const candidate of candidates) {
+    if (path.resolve(candidate) === resolvedTarget) continue;
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      const sheetContent = fs.readFileSync(candidate, 'utf8');
+      if (/@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(sheetContent)) {
+        return true;
+      }
+    } catch {
+      // Ignore unreadable candidate and keep searching
+    }
+  }
+
+  return false;
 }
 
 async function main() {
@@ -55,11 +90,14 @@ async function main() {
       return;
     }
 
+    const workspaceDir = resolveWorkspaceDir(payload);
     const content = fs.readFileSync(targetFile, 'utf8');
     const relPath = payload.cwd ? path.relative(payload.cwd, targetFile) : path.basename(targetFile);
     const result =
       ext === '.css'
-        ? auditCssSource(content, relPath)
+        ? auditCssSource(content, relPath, {
+            checkReducedMotion: !hasSharedReducedMotionGuard(targetFile, workspaceDir)
+          })
         : auditHtmlSource(content, relPath);
 
     const blocking = result.issues.filter(
@@ -72,12 +110,12 @@ async function main() {
     }
 
     const summaryLines = [
-      `File saved (${relPath}), BUT WebAtelier Anti-AI PostToolUse Hook detected ${blocking.length} blocking issue(s):`,
+      `File saved (${relPath}), BUT WebAtelier Anti-Slop v3.1 PostToolUse Hook detected ${blocking.length} blocking issue(s):`,
       ...blocking.slice(0, 8).map(
         (issue) =>
           `- [${issue.severity}] ${issue.dimension}${issue.line ? ` (line ${issue.line})` : ''}: ${issue.reason}`
       ),
-      'Resolve these Anti-AI / Optical Craft findings at the root cause before completing the turn.'
+      'Resolve these Anti-Slop v3.1 / Optical Craft findings at the root cause before completing the turn.'
     ];
 
     process.stdout.write(JSON.stringify({ overwriteResult: summaryLines.join('\n') }));
