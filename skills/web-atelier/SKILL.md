@@ -100,3 +100,6 @@ Resuelve cualquier conflicto en este orden estricto:
    * **Inspección visual dual:** en **Antigravity**, delega al **Browser subagent nativo** (4 viewports: 375px, 414px, 768px, 1280px). En **CI u otros agentes**, ejecuta `node ../../scripts/audit-screen.js <objetivo>`.
 9. **Auditoría Anti-Slop v3.0 y Cero Deriva:** Ejecuta `node ../../scripts/audit-files.js` sobre HTML/CSS reales y delega en el subagente de solo lectura `webatelier-auditor` (o `/web-atelier-audit`) para certificar reglas automatizadas y semánticas (#5, #9, #10).
 10. **Validación Final, Memoria y Entrega (`../../references/quality-assurance.md`, `../../references/plain-language-reporting.md`):** Evalúa las 18 dimensiones QA y el checklist óptico, registra la entrada de 6 campos en `HANDOFF.md` y entrega el reporte final en lenguaje simple.
+
+> **Referencia opcional de interacciones reales (`21ar/open-ui`):** Antes de inventar interacciones complejas (*switcher*, *drawer*, carrusel, *drag* o cambios de estado), consulta `AI.md` + `guides/index.json` en `21ar/open-ui` (fuente opcional y de solo lectura; si no hay red ni clon local, continúa sin bloqueo) siguiendo `../../references/design-brainstorming.md` y `../../references/motion-3d.md`.
+

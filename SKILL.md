@@ -100,6 +100,8 @@ Resuelve cualquier conflicto en este orden estricto:
 9. **Auditoría Anti-Slop v3.0 y Cero Deriva:** Ejecuta `npm run audit:files` (archivos reales HTML/CSS + reglas Anti-Slop v3.0 + deriva entre páginas) y `npm test`. En **Antigravity**, invoca al subagente de solo lectura `webatelier-auditor` (o `/web-atelier-audit`) para certificar reglas automatizadas y semánticas (#5, #9, #10).
 10. **Validación Final, Memoria y Entrega (`references/quality-assurance.md`, `references/plain-language-reporting.md`):** Verifica las 18 dimensiones QA y el checklist óptico, comprueba controles interactivos (cero *Dead UI*), registra la entrada de 6 campos en `HANDOFF.md` (actualizando `docs/memory/`) y entrega el reporte final en lenguaje simple.
 
+> **Referencia opcional de interacciones reales (`21ar/open-ui`):** Antes de inventar interacciones complejas (*switcher*, *drawer*, carrusel, *drag* o cambios de estado), consulta `AI.md` + `guides/index.json` en `21ar/open-ui` (fuente opcional y de solo lectura; si no hay red ni clon local, continúa sin bloqueo) siguiendo `references/design-brainstorming.md` y `references/motion-3d.md`.
+
 ---
 
 ## 5. Mapa Rápido de Módulos (`references/` y `scripts/`)

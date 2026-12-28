@@ -52,6 +52,16 @@ Si el cliente o usuario pide una estructura repetitiva común (ej. *"quiero un h
 Asimismo, aplica el **Desafío de Concisión y Pureza Visual**:
 > *"Antes de añadir subtítulos explicativos o etiquetas secundarias bajo cada titular o tarjeta: evita las etiquetas secundarias y las descripciones innecesarias. Deja que el diseño y la distribución de los elementos hablen por sí solos. Cada elemento debe cumplir una función clara para el usuario, eliminando eslóganes, adornos superfluos, tarjetas anidadas e información repetida. Muestra explicaciones solo para situaciones anormales o acciones obligatorias mediante divulgación progresiva."*
 
+### 3.1 Protocolo "Study Real Apps" con `21ar/open-ui` (Fuente Opcional y de Solo Lectura)
+Antes de inventar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado), consulta el catálogo **`21ar/open-ui`** (`../_refs/open-ui` si existe clon local, o `https://github.com/21ar/open-ui`):
+* **Carácter opcional y de solo lectura:** nunca modifica `open-ui` y **nunca bloquea el flujo**; si no hay acceso a red ni clon local, continúa el diseño aplicando directamente las reglas de `references/`.
+* **Búsqueda rápida (2 ejemplos reales):** revisa `AI.md` y busca en `guides/index.json` (mapas `apps`, `entries` por `reference_code` de 10 dígitos, `images` y `legacy_entries`, o `APPS.md` / `browse/tags.md`). Selecciona **2 referencias reales**: una coincidencia cercana al patrón y método de entrada objetivo, y otra que resuelva una restricción distinta (ej. ancho reducido o etiquetas largas).
+* **Extrae exactamente 3 invariantes antes de especificar:**
+  1. **Trigger:** qué inicia la interacción, cuál es la condición de confirmación (*commit*) y cómo se cancela.
+  2. **Qué permanece anclado:** qué contenedor, cabecera o eje conserva bounds y alineación estables entre estados.
+  3. **Cómo asienta la transición:** separación entre seguimiento del gesto y asentamiento final (*start → peak → settle*), más destino del foco.
+* **Adaptación obligatoria:** traduce la mecánica a los tokens del proyecto destino (sin copiar colores, tipografías ni activos literales) y valida **touch** (`>= 44×44px`), alternativa de **teclado**, **`CLS = 0`** y **`prefers-reduced-motion`**.
+
 ---
 
 ## 4. Los Tres Caminos de Ejecución del Atelier

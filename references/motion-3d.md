@@ -314,3 +314,20 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
 </div>
 ```
 
+---
+
+## 8. Protocolo de Microinteracciones con Referencias Reales (`21ar/open-ui`)
+
+Antes de diseñar o programar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado con múltiples fases), utiliza **`21ar/open-ui`** (`../_refs/open-ui` en local o `https://github.com/21ar/open-ui`) como referencia empírica para la regla #9 (*Study real apps*):
+
+* **Fuente opcional y de solo lectura:** los archivos y grabaciones de `open-ui` se consultan solo como datos de referencia. Si no hay conexión ni clon local disponible, el flujo continúa sin bloquearse usando los patrones de este documento y `references/ui-polish-interactions.md`.
+* **Consulta estructurada (2 ejemplos reales):**
+  1. Lee `AI.md` y resuelve rutas desde `guides/index.json` (`apps` para guías por aplicación, `entries` mediante el `reference_code` de 10 dígitos para `guides/references/<code>/DESIGN.md`, `images` y `legacy_entries`).
+  2. Estudia **2 ejemplos reales**: uno que coincida con el tipo de interacción y dispositivo objetivo, y un segundo ejemplo bajo una restricción distinta (otra escala de pantalla o interacción interrumpible).
+* **Extrae 3 invariantes antes de escribir CSS/JS:**
+  1. **Trigger y ciclo de estado:** entrada inicial, vista previa en progreso separada del estado confirmado (*committed*), condición de *commit* y salida por cancelación.
+  2. **Ancla persistente:** qué elemento o marco permanece fijo para preservar continuidad espacial y evitar saltos de layout.
+  3. **Asentamiento de la transición:** separación clara entre *gesture tracking* (seguimiento 1:1) y animación de *release/settle*, destino final del foco y respuesta ante entradas rápidas o interrumpidas.
+* **Adaptación al proyecto y verificación obligatoria:**
+  * Mapea siempre colores, radios, sombras y duraciones a los tokens del proyecto (nunca copies medidas, hex o curvas literales de una captura como verdad absoluta).
+  * Valida antes de cerrar: **touch** (`>= 44×44px`, sin `:hover` pegado), **teclado** (controles equivalentes a gestos y `:focus-visible`), **`CLS = 0`** en reposo y transición, y **`prefers-reduced-motion: reduce`** (cambio de estado directo sin recorrido lateral).
