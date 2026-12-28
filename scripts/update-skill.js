@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Script de Actualización Automática
+ * WebAtelier v3.1.0 - Script de Actualización Automática
  * Permite a cualquier usuario o agente actualizar la Skill a la última versión de GitHub
- * y verificar las puertas de calidad locales (Anti-AI, WCAG 2.2 AA y Antigravity Native).
+ * y verificar las puertas de calidad locales (Anti-Slop v3.1, WCAG 2.2 AA y Antigravity Native).
  */
 import { execSync } from 'node:child_process';
 
 console.log('\n============================================================');
-console.log('  WebAtelier · Comprobando Actualizaciones desde GitHub');
+console.log('  WebAtelier v3.1.0 · Comprobando Actualizaciones desde GitHub');
 console.log('  Repositorio: https://github.com/solopez-pedro/WebAtelier');
 console.log('============================================================\n');
 

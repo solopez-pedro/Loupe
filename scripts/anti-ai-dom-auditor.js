@@ -1,5 +1,5 @@
 /**
- * WebAtelier - Auditor de Calidad y Cumplimiento Anti-Slop v3.0.0
+ * WebAtelier - Auditor de Calidad y Cumplimiento Anti-Slop v3.1.0
  * Motor compartido (Navegador + Node CLI + Antigravity Hooks) sin dependencias externas.
  *
  * Detecta huellas digitales de IA, UI Slop y defectos de ingeniería:
@@ -15,6 +15,8 @@
  * 10. Deriva visual entre páginas (hoja de tokens compartida y colores hex duplicados fuera de :root)
  * 11. Anti-Slop v3.0: no-colored-left-border, no-layout-shift-media (CLS=0), no-nested-modals,
  *     badge-exception-only, full-row-clickable y plain-ui-copy
+ * 12. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT), no-inline-literal-color (HIGH),
+ *     valid-label-for (HIGH), exclusión total de [data-audit-ignore="true"] y listas anidadas seguras
  */
 
 const NAMED_CHROMATIC_COLORS = {
@@ -403,19 +405,105 @@ function stripIgnoredBlocks(text, startMarker, endMarker) {
   return text.replace(blockRegex, (match) => maskPreservingNewlines(match));
 }
 
+const LABELABLE_TAGS = new Set(['button', 'input', 'meter', 'output', 'progress', 'select', 'textarea']);
+
+function isLabelableElement(tagName = '', inputType = '') {
+  const tag = String(tagName || '').toLowerCase();
+  if (!tag) return false;
+  if (tag.includes('-')) return true;
+  if (!LABELABLE_TAGS.has(tag)) return false;
+  if (tag === 'input' && String(inputType || '').toLowerCase() === 'hidden') return false;
+  return true;
+}
+
+function isPrimaryNavCandidate({ className = '', id = '', ariaLabel = '', insideHeader = false } = {}) {
+  if (insideHeader) return true;
+  const idClass = `${className} ${id}`;
+  const isAuxiliaryNav =
+    /\b(breadcrumb|pagination|jump-bar|toc|table-of-contents|dock|footer-nav)\b/i.test(idClass) ||
+    /\b(breadcrumb|miga|paginaci[oó]n|pagination|experimentos|tabla de contenidos|table of contents|in-page|saltar a)\b/i.test(ariaLabel);
+  if (isAuxiliaryNav) return false;
+  const isPrimaryClassOrId =
+    /\b(site-nav|main-nav|primary-nav|mobile-nav|header-nav|top-nav|drawer-nav|desktop-nav)\b/i.test(idClass);
+  const hasPrimaryAriaLabel = /(navegaci[oó]n|navigation|men[uú]|\bmenu\b)/i.test(ariaLabel);
+  return isPrimaryClassOrId || hasPrimaryAriaLabel;
+}
+
+function findInlineLiteralColor(styleStr = '') {
+  if (!styleStr || typeof styleStr !== 'string') return null;
+  // Strip url(...) so SVG fragment refs like url(#abc123) never false-trigger
+  const withoutUrls = styleStr.replace(/url\s*\([^)]*\)/gi, '');
+  const match = withoutUrls.match(/(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b|\brgba?\s*\([^)]+\))/i);
+  return match ? match[0] : null;
+}
+
+function isIgnoredNode(el) {
+  if (!el) return false;
+  if (el.dataset && el.dataset.auditIgnore === 'true') return true;
+  if (typeof el.getAttribute === 'function' && el.getAttribute('data-audit-ignore') === 'true') return true;
+  if (typeof el.closest === 'function' && el.closest('[data-audit-ignore="true"]')) return true;
+  let parent = el.parentElement || el.parentNode;
+  while (parent) {
+    if (parent.dataset && parent.dataset.auditIgnore === 'true') return true;
+    if (typeof parent.getAttribute === 'function' && parent.getAttribute('data-audit-ignore') === 'true') return true;
+    parent = parent.parentElement || parent.parentNode;
+  }
+  return false;
+}
+
+function isInsideHeaderNode(el) {
+  if (!el) return false;
+  if (typeof el.closest === 'function') {
+    return Boolean(el.closest('header'));
+  }
+  let parent = el.parentElement || el.parentNode;
+  while (parent) {
+    if ((parent.tagName || '').toUpperCase() === 'HEADER') return true;
+    parent = parent.parentElement || parent.parentNode;
+  }
+  return false;
+}
+
+function extractAuditableText(root) {
+  const container = root && root.body ? root.body : root;
+  if (!container || isIgnoredNode(container)) return '';
+
+  if (typeof container.cloneNode === 'function') {
+    try {
+      const clone = container.cloneNode(true);
+      if (clone && typeof clone.querySelectorAll === 'function') {
+        const removable = clone.querySelectorAll('[data-audit-ignore="true"], script, style, template, noscript, code, pre');
+        removable.forEach((node) => {
+          if (typeof node.remove === 'function') {
+            node.remove();
+          } else if (node.parentNode && typeof node.parentNode.removeChild === 'function') {
+            node.parentNode.removeChild(node);
+          }
+        });
+      }
+      return (clone && (clone.textContent || clone.innerText)) || '';
+    } catch {
+      // Fallback for custom mock nodes
+    }
+  }
+
+  return container.innerText || container.textContent || '';
+}
+
 function summarizeAudit(issues, extra = {}) {
   return {
-    passed: !issues.some((i) => i.severity === 'CRITICAL_REJECT'),
+    passed: issues.length === 0,
     totalIssues: issues.length,
     criticalCount: issues.filter((i) => i.severity === 'CRITICAL_REJECT').length,
     highCount: issues.filter((i) => i.severity === 'HIGH').length,
+    mediumCount: issues.filter((i) => i.severity === 'MEDIUM').length,
     issues,
     ...extra
   };
 }
 
 /**
- * 1. Browser / Mock DOM Auditor (v2.8.0)
+ * 1. Browser / Mock DOM Auditor (v3.1.0)
  */
 export function runAntiAiAndQualityAudit(root = document) {
   const issues = [];
@@ -425,6 +513,7 @@ export function runAntiAiAndQualityAudit(root = document) {
   let lastLevel = 0;
 
   headings.forEach((el) => {
+    if (isIgnoredNode(el)) return;
     const style = getComputedStyleSafe(el);
 
     const bgImage = (style.backgroundImage || (el.style && el.style.backgroundImage) || (el.dataset && el.dataset.gradient ? 'gradient' : '') || '');
@@ -473,6 +562,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 2. Detección de Insignias Artificiales de IA sobre H1
   root.querySelectorAll('.badge, .eyebrow, .kicker, .tag, [class*="badge"], [class*="eyebrow"]').forEach((badge) => {
+    if (isIgnoredNode(badge)) return;
     const text = badge.textContent ? badge.textContent.trim().toLowerCase() : '';
     if (text.length > 0 && text.length < 45) {
       if (AI_BADGE_TERMS.some((b) => text.includes(b))) {
@@ -489,6 +579,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 3. Auditoría de Enlaces y Accesibilidad
   root.querySelectorAll('a').forEach((link) => {
+    if (isIgnoredNode(link)) return;
     const href = link.getAttribute ? (link.getAttribute('href') || '') : '';
     if (href.startsWith('javascript:void')) {
       issues.push({
@@ -512,6 +603,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 4. Detección de Metaetiquetas de Generadores Automáticos
   root.querySelectorAll('meta[name="generator"]').forEach((meta) => {
+    if (isIgnoredNode(meta)) return;
     const content = meta.getAttribute ? (meta.getAttribute('content') || '') : '';
     if (AI_GENERATOR_TERMS.some((g) => content.toLowerCase().includes(g))) {
       issues.push({
@@ -524,8 +616,8 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 5. Detección de Residuos de Plantilla en Texto
-  const bodyText = root.body ? (root.body.innerText || root.body.textContent || '') : (root.innerText || root.textContent || '');
+  // 5. Detección de Residuos de Plantilla en Texto (excluyendo subárboles [data-audit-ignore="true"])
+  const bodyText = extractAuditableText(root);
   TEMPLATE_RESIDUES.forEach((residue) => {
     if (bodyText.includes(residue)) {
       issues.push({
@@ -540,6 +632,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 6. Detección de Tarjetas Anidadas Redundantes
   root.querySelectorAll('.card .card, .bento-item .bento-item, .bento-item .card').forEach((nested) => {
+    if (isIgnoredNode(nested)) return;
     issues.push({
       severity: 'HIGH',
       dimension: 'Anti-AI Design / Jerarquía UX',
@@ -554,6 +647,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     '.card, .bento-card, .bento-item, .btn-primary, .btn-secondary, .btn-island, .preview-card-display, .preview-button, button, article, [data-glow], [data-neon-glow], [style*="box-shadow"]'
   );
   glowCandidates.forEach((el) => {
+    if (isIgnoredNode(el)) return;
     const computed = getComputedStyleSafe(el);
     const computedShadow = computed.boxShadow && computed.boxShadow !== 'none' ? computed.boxShadow : '';
     const inlineShadow = el.style && el.style.boxShadow && el.style.boxShadow !== 'none' ? el.style.boxShadow : '';
@@ -578,6 +672,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 8. Detección de Enlaces Muertos href="#" (Dead UI)
   root.querySelectorAll('a').forEach((link) => {
+    if (isIgnoredNode(link)) return;
     const href = (link.getAttribute ? (link.getAttribute('href') || '') : '').trim();
     if (href !== '#') return;
 
@@ -602,6 +697,7 @@ export function runAntiAiAndQualityAudit(root = document) {
 
   // 9. Auditoría de Captura de Datos / Input UX (references/input-ux.md)
   root.querySelectorAll('input, textarea').forEach((field) => {
+    if (isIgnoredNode(field)) return;
     const tag = (field.tagName || 'INPUT').toUpperCase();
     const getAttr = (k) => (field.getAttribute ? field.getAttribute(k) || '' : field[k] || '');
     const type = getAttr('type').toLowerCase();
@@ -636,14 +732,6 @@ export function runAntiAiAndQualityAudit(root = document) {
       }
     }
   });
-
-  // Helper to ignore educational demo specimens explicitly marked with data-audit-ignore
-  const isIgnoredNode = (el) => {
-    if (!el) return false;
-    if (el.dataset && el.dataset.auditIgnore === 'true') return true;
-    if (typeof el.closest === 'function' && el.closest('[data-audit-ignore="true"]')) return true;
-    return false;
-  };
 
   // 10. Anti-Slop v3.0: no-colored-left-border (excluye <blockquote> y rieles neutros < 3px)
   const borderCandidates = root.querySelectorAll(
@@ -719,6 +807,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     if (isIgnoredNode(row) || typeof row.querySelectorAll !== 'function') return;
     const badges = row.querySelectorAll('.badge, .status-badge, .status-pill, .pill, [class*="badge-status"]');
     badges.forEach((b) => {
+      if (isIgnoredNode(b)) return;
       const text = (b.textContent || '').trim();
       if (NORMAL_STATUS_BADGE_REGEX.test(text)) {
         issues.push({
@@ -775,6 +864,79 @@ export function runAntiAiAndQualityAudit(root = document) {
       }
     });
   }
+
+  // 16. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
+  const navNodes = Array.from(root.querySelectorAll('nav')).filter((nav) => !isIgnoredNode(nav));
+  const primaryNavs = navNodes.filter((nav) => {
+    const getAttr = (k) => (nav.getAttribute ? nav.getAttribute(k) || '' : nav[k] || '');
+    return isPrimaryNavCandidate({
+      className: getAttr('class') || nav.className || '',
+      id: getAttr('id') || nav.id || '',
+      ariaLabel: getAttr('aria-label'),
+      insideHeader: isInsideHeaderNode(nav)
+    });
+  });
+  if (primaryNavs.length > 1) {
+    primaryNavs.slice(1).forEach((dupNav) => {
+      const getAttr = (k) => (dupNav.getAttribute ? dupNav.getAttribute(k) || '' : dupNav[k] || '');
+      const desc = getAttr('aria-label') || getAttr('class') || dupNav.className || 'nav duplicado';
+      issues.push({
+        rule: 'single-dom-nav',
+        severity: 'CRITICAL_REJECT',
+        dimension: 'Anti-Slop v3.1 / Arquitectura DOM',
+        element: 'NAV',
+        snippet: String(desc).slice(0, 80),
+        reason: `Prohibición single-dom-nav: se detectaron ${primaryNavs.length} menús <nav> primarios en el DOM. Usa un único <nav> responsivo en lugar de duplicar desktop + mobile.`
+      });
+    });
+  }
+
+  // 17. Craft Revamp v3.1: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style inline)
+  root.querySelectorAll('[style]').forEach((el) => {
+    if (isIgnoredNode(el)) return;
+    const styleAttr = typeof el.getAttribute === 'function' ? (el.getAttribute('style') || '') : '';
+    const literalColor = findInlineLiteralColor(styleAttr);
+    if (literalColor) {
+      issues.push({
+        rule: 'no-inline-literal-color',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.1 / Tokens & Inline CSS',
+        element: (el.tagName || 'DIV').toUpperCase(),
+        snippet: literalColor,
+        reason: `Color literal "${literalColor}" detectado en atributo style inline. Mueve el estilo a la hoja CSS usando tokens semánticos var(--*).`
+      });
+    }
+  });
+
+  // 18. Craft Revamp v3.1: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
+  root.querySelectorAll('label[for]').forEach((label) => {
+    if (isIgnoredNode(label)) return;
+    const forId = (label.getAttribute ? label.getAttribute('for') || '' : label.htmlFor || '').trim();
+    if (!forId) return;
+    let target = null;
+    if (typeof root.getElementById === 'function') {
+      target = root.getElementById(forId);
+    } else if (typeof root.querySelectorAll === 'function') {
+      target = Array.from(root.querySelectorAll('[id]')).find((n) => {
+        const idVal = n.getAttribute ? n.getAttribute('id') : n.id;
+        return idVal === forId;
+      }) || null;
+    }
+    if (target) {
+      const targetTag = (target.tagName || '').toLowerCase();
+      const targetType = target.getAttribute ? (target.getAttribute('type') || '') : (target.type || '');
+      if (!isLabelableElement(targetTag, targetType)) {
+        issues.push({
+          rule: 'valid-label-for',
+          severity: 'HIGH',
+          dimension: 'Accesibilidad / Semántica HTML',
+          element: 'LABEL',
+          snippet: `<label for="${forId}"> -> <${targetTag}>`,
+          reason: `<label for="${forId}"> apunta a <${targetTag}>, que no es un elemento etiquetable de formulario. Usa <p>/<span> o asocia el label a un control válido.`
+        });
+      }
+    }
+  });
 
   return summarizeAudit(issues);
 }
@@ -1388,32 +1550,108 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 11 & 12. Anti-Slop v3.0: badge-exception-only y full-row-clickable en listas y tablas
-  const listContainerRegex = /<(ul|ol|tbody)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
-  let lcMatch;
-  while ((lcMatch = listContainerRegex.exec(htmlClean)) !== null) {
-    const containerTag = lcMatch[1].toLowerCase();
-    const containerAttrs = parseAttributes(lcMatch[2]);
-    if (containerAttrs['data-audit-readout'] !== undefined) continue;
-    const containerBody = lcMatch[3];
-    const rowTag = containerTag === 'tbody' ? 'tr' : 'li';
-    const rowRegex = new RegExp(`<${rowTag}\\b([^>]*)>([\\s\\S]*?)<\\/${rowTag}>`, 'gi');
+  // 11 & 12. Anti-Slop v3.0: badge-exception-only y full-row-clickable en listas y tablas (seguro con listas anidadas)
+  const extractListContainers = (html) => {
+    const containers = [];
+    const containerStack = [];
+    const rowStack = [];
+    const tokenRegex = /<(\/?)(ul|ol|tbody|li|tr)\b([^>]*)>/gi;
+    let match;
 
-    const rows = [];
-    let rMatch;
-    while ((rMatch = rowRegex.exec(containerBody)) !== null) {
-      rows.push({
-        attrs: parseAttributes(rMatch[1]),
-        inner: rMatch[2],
-        offset: lcMatch.index + lcMatch[0].indexOf(containerBody) + rMatch.index
-      });
+    while ((match = tokenRegex.exec(html)) !== null) {
+      const isClose = match[1] === '/';
+      const tag = match[2].toLowerCase();
+      const attrStr = match[3] || '';
+      const tagStart = match.index;
+      const tagEnd = tagStart + match[0].length;
+
+      if (tag === 'ul' || tag === 'ol' || tag === 'tbody') {
+        if (!isClose) {
+          const container = {
+            tag,
+            attrs: parseAttributes(attrStr),
+            startIndex: tagStart,
+            endIndex: html.length,
+            rows: []
+          };
+          if (rowStack.length > 0) {
+            rowStack[rowStack.length - 1].nestedRanges.push(container);
+          }
+          containerStack.push(container);
+          containers.push(container);
+        } else {
+          for (let idx = containerStack.length - 1; idx >= 0; idx--) {
+            if (containerStack[idx].tag === tag) {
+              containerStack[idx].endIndex = tagEnd;
+              containerStack.splice(idx, 1);
+              break;
+            }
+          }
+        }
+      } else {
+        if (!isClose) {
+          const parentContainer = containerStack.length > 0 ? containerStack[containerStack.length - 1] : null;
+          const expectedRowTag = parentContainer ? (parentContainer.tag === 'tbody' ? 'tr' : 'li') : null;
+          if (parentContainer && tag === expectedRowTag) {
+            const row = {
+              tag,
+              attrs: parseAttributes(attrStr),
+              offset: tagStart,
+              contentStart: tagEnd,
+              contentEnd: html.length,
+              nestedRanges: []
+            };
+            parentContainer.rows.push(row);
+            rowStack.push(row);
+          }
+        } else {
+          for (let idx = rowStack.length - 1; idx >= 0; idx--) {
+            if (rowStack[idx].tag === tag) {
+              rowStack[idx].contentEnd = tagStart;
+              rowStack.splice(idx, 1);
+              break;
+            }
+          }
+        }
+      }
     }
 
+    for (const container of containers) {
+      for (const row of container.rows) {
+        let inner = html.slice(row.contentStart, row.contentEnd);
+        if (row.nestedRanges.length > 0) {
+          let maskedInner = inner;
+          for (const nested of row.nestedRanges) {
+            const relStart = Math.max(0, nested.startIndex - row.contentStart);
+            const relEnd = Math.min(inner.length, nested.endIndex - row.contentStart);
+            if (relEnd > relStart) {
+              maskedInner =
+                maskedInner.slice(0, relStart) +
+                maskPreservingNewlines(maskedInner.slice(relStart, relEnd)) +
+                maskedInner.slice(relEnd);
+            }
+          }
+          inner = maskedInner;
+        }
+        row.inner = inner;
+      }
+    }
+
+    return containers;
+  };
+
+  const listContainers = extractListContainers(htmlClean);
+  for (const container of listContainers) {
+    const containerTag = container.tag;
+    const containerAttrs = container.attrs;
+    if (containerAttrs['data-audit-readout'] !== undefined) continue;
+
+    const rows = container.rows;
     let rowsWithBadge = 0;
     let flaggedNormalStatus = false;
 
     for (const row of rows) {
-      // Check status badges in row
+      // Check status badges in direct row content
       const rowBadgeRegex = /<(span|div|strong|em)\b([^>]*class\s*=\s*["'][^"']*\b(?:badge|pill|status-badge|status-pill|badge-status)\b[^"']*["'][^>]*)>([\s\S]*?)<\/\1>/gi;
       let rbMatch;
       let rowHasBadge = false;
@@ -1427,7 +1665,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
             severity: 'HIGH',
             dimension: 'Anti-Slop v3.0 / Copy y Densidad',
             file: fileName,
-            line: lineNumberAt(htmlClean, row.offset + rbMatch.index),
+            line: lineNumberAt(htmlClean, row.contentStart + rbMatch.index),
             element: rbMatch[1].toUpperCase(),
             snippet: badgeText,
             reason: `Badge de estado normal ("${badgeText}") en fila de lista/tabla. Reserva los badges solo para excepciones o alertas.`
@@ -1452,7 +1690,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
           interactives.push({
             tag: iaMatch[1].toUpperCase(),
             label: normalizeActionLabel(stripTags(iaMatch[3])),
-            offset: row.offset + iaMatch.index
+            offset: row.contentStart + iaMatch.index
           });
         }
         if (interactives.length === 1 && GENERIC_ROW_ACTION_REGEX.test(interactives[0].label)) {
@@ -1476,7 +1714,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
         severity: 'HIGH',
         dimension: 'Anti-Slop v3.0 / Copy y Densidad',
         file: fileName,
-        line: lineNumberAt(htmlClean, lcMatch.index),
+        line: lineNumberAt(htmlClean, container.startIndex),
         element: containerTag.toUpperCase(),
         snippet: `${rowsWithBadge}/${rows.length} filas con badge`,
         reason: `Exceso de badges en lista/tabla (${rowsWithBadge} de ${rows.length} filas). Los badges deben reservarse solo para excepciones.`
@@ -1499,6 +1737,108 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
+  // 14. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
+  const navHeaderRegex = /<(\/?)(header|nav)\b([^>]*)>/gi;
+  let headerDepth = 0;
+  const primaryNavs = [];
+  let nhMatch;
+  while ((nhMatch = navHeaderRegex.exec(htmlClean)) !== null) {
+    const isClose = nhMatch[1] === '/';
+    const tag = nhMatch[2].toLowerCase();
+    if (tag === 'header') {
+      headerDepth = isClose ? Math.max(0, headerDepth - 1) : headerDepth + 1;
+      continue;
+    }
+    if (isClose) continue;
+    const attrs = parseAttributes(nhMatch[3]);
+    if (
+      isPrimaryNavCandidate({
+        className: attrs.class || '',
+        id: attrs.id || '',
+        ariaLabel: attrs['aria-label'] || '',
+        insideHeader: headerDepth > 0
+      })
+    ) {
+      primaryNavs.push({
+        index: nhMatch.index,
+        snippet: nhMatch[0].slice(0, 90)
+      });
+    }
+  }
+  if (primaryNavs.length > 1) {
+    primaryNavs.slice(1).forEach((dupNav) => {
+      issues.push({
+        rule: 'single-dom-nav',
+        severity: 'CRITICAL_REJECT',
+        dimension: 'Anti-Slop v3.1 / Arquitectura DOM',
+        file: fileName,
+        line: lineNumberAt(htmlClean, dupNav.index),
+        element: 'NAV',
+        snippet: dupNav.snippet,
+        reason: `Prohibición single-dom-nav: se detectaron ${primaryNavs.length} menús <nav> primarios en el DOM. Usa un único <nav> responsivo en lugar de duplicar desktop + mobile.`
+      });
+    });
+  }
+
+  // 15. Craft Revamp v3.1: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style="...")
+  const inlineAnyStyleRegex = /<([a-z][a-z0-9-]*)\b([^>]*\bstyle\s*=\s*(?:"[^"]*"|'[^']*')[^>]*)>/gi;
+  let iasMatch;
+  while ((iasMatch = inlineAnyStyleRegex.exec(htmlClean)) !== null) {
+    const attrs = parseAttributes(iasMatch[2]);
+    const literalColor = findInlineLiteralColor(attrs.style || '');
+    if (literalColor) {
+      issues.push({
+        rule: 'no-inline-literal-color',
+        severity: 'HIGH',
+        dimension: 'Anti-Slop v3.1 / Tokens & Inline CSS',
+        file: fileName,
+        line: lineNumberAt(htmlClean, iasMatch.index),
+        element: iasMatch[1].toUpperCase(),
+        snippet: literalColor,
+        reason: `Color literal "${literalColor}" detectado en atributo style inline. Mueve el estilo a la hoja CSS usando tokens semánticos var(--*).`
+      });
+    }
+  }
+
+  // 16. Craft Revamp v3.1: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
+  const htmlForIds = maskedComments.replace(
+    /<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,
+    (m) => maskPreservingNewlines(m)
+  );
+  const idMap = new Map();
+  const idTagRegex = /<([a-z][a-z0-9-]*)\b([^>]*\bid\s*=\s*(?:"[^"]+"|'[^']+'|[^\s"'=<>`]+)[^>]*)>/gi;
+  let idMatch;
+  while ((idMatch = idTagRegex.exec(htmlForIds)) !== null) {
+    const attrs = parseAttributes(idMatch[2]);
+    if (attrs.id) {
+      idMap.set(attrs.id.trim(), {
+        tag: idMatch[1].toLowerCase(),
+        type: (attrs.type || '').toLowerCase()
+      });
+    }
+  }
+
+  const labelForRegex = /<label\b([^>]*\bfor\s*=\s*(?:"[^"]+"|'[^']+'|[^\s"'=<>`]+)[^>]*)>/gi;
+  let lfMatch;
+  while ((lfMatch = labelForRegex.exec(htmlClean)) !== null) {
+    const attrs = parseAttributes(lfMatch[1]);
+    const forId = (attrs.for || '').trim();
+    if (!forId || !idMap.has(forId)) continue;
+    const target = idMap.get(forId);
+    if (!isLabelableElement(target.tag, target.type)) {
+      issues.push({
+        rule: 'valid-label-for',
+        severity: 'HIGH',
+        dimension: 'Accesibilidad / Semántica HTML',
+        file: fileName,
+        line: lineNumberAt(htmlClean, lfMatch.index),
+        element: 'LABEL',
+        snippet: `<label for="${forId}"> -> <${target.tag}>`,
+        reason: `<label for="${forId}"> apunta a <${target.tag}>, que no es un elemento etiquetable de formulario. Usa <p>/<span> o asocia el label a un control válido.`
+      });
+    }
+  }
+
   // Extract linked stylesheet paths for cross-page visual drift analysis
   const linkedStylesheets = [];
   const linkSheetRegex = /<link\b([^>]*)>/gi;
@@ -1514,7 +1854,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
 }
 
 /**
- * 4. Cross-Page Visual Drift Detector (v2.8.0)
+ * 4. Cross-Page Visual Drift Detector (v3.1.0)
  * Verifies all audited HTML pages link the same authoritative token stylesheet
  * and checks non-token CSS files for hardcoded literal hex colors duplicating token values.
  */

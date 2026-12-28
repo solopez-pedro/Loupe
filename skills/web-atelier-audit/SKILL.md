@@ -2,29 +2,30 @@
 name: web-atelier-audit
 description: >-
   Surgical WebAtelier quality audit for existing websites and UI codebases.
-  Checks the 28 Anti-AI fingerprints, Optical Craft physical lighting, 4-layer
-  Liquid Glass, WCAG 2.2 AA alpha-composited contrast, Dead UI, cross-page visual
-  drift, Input UX, and 18 QA dimensions without entering brainstorming. Use when
-  the user asks to audit, review, QA, or find Anti-AI / accessibility issues in
-  an existing web project. Don't use for greenfield site design, visual
-  brainstorming, or project memory setup (use web-atelier or web-atelier-memory).
-version: 3.0.0
+  Checks the Anti-Slop v3.1 catalog, single-DOM nav, inline drift, Optical Craft
+  physical lighting, 4-layer Liquid Glass (<=10 blur budget), WCAG 2.2 AA
+  alpha-composited contrast, Dead UI, cross-page visual drift, Input UX, and 18 QA
+  dimensions without entering brainstorming. Use when the user asks to audit,
+  review, QA, or find Anti-AI / accessibility issues in an existing web project.
+  Don't use for greenfield site design, visual brainstorming, or project memory
+  setup (use web-atelier or web-atelier-memory).
+version: 3.1.0
 author: solopez-pedro
 license: MIT
 ---
 
 # SKILL: WebAtelier Audit (`/web-atelier-audit`)
 
-Auditoría quirúrgica y determinista sobre proyectos web existentes (WebAtelier v3.0.0 *Unslop Edition*). **Salta la Fase 1 de brainstorming** y va directo a inspección automatizada, revisión óptica/semántica y reporte accionable.
+Auditoría quirúrgica y determinista sobre proyectos web existentes (WebAtelier v3.1.0 *Craft Revamp*). **Salta la Fase 1 de brainstorming** y va directo a inspección automatizada, revisión óptica/semántica y reporte accionable.
 
 ## 1. Ejecución de Puertas Deterministas (Primero)
 
-1. **Auditoría estática de archivos HTML/CSS, Anti-Slop v3.0 y deriva entre páginas:**
+1. **Auditoría estática de archivos HTML/CSS, Anti-Slop v3.1 y deriva entre páginas:**
    * En el repositorio WebAtelier: `npm run audit:files`
    * En proyectos externos: `node <ruta-webatelier>/scripts/audit-files.js <archivos-o-directorio>`
-   * Verifica automáticamente: gradientes/`background-clip: text` en `H1–H6`, emojis en titulares, badges `"AI-Powered"`, halos neón imposibles, enlaces muertos `href="#"` / `javascript:void(0)`, tarjetas anidadas, `input[type="number"]` en montos/cantidades, `value` destructivo, `100vh` sin `100dvh`, `:hover` sin `@media (hover: hover)`, animaciones sin `prefers-reduced-motion`, deriva de tokens entre páginas y las **6 reglas automatizadas v3.0**: `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable` y `plain-ui-copy`.
+   * Verifica automáticamente: gradientes/`background-clip: text` en `H1–H6`, emojis en titulares, badges `"AI-Powered"`, halos neón imposibles, enlaces muertos `href="#"` / `javascript:void(0)`, tarjetas anidadas, `input[type="number"]` en montos/cantidades, `value` destructivo, `100vh` sin `100dvh`, `:hover` sin `@media (hover: hover)`, animaciones sin `prefers-reduced-motion`, deriva de tokens entre páginas, **navegación única en el DOM**, **cero estilos `style="..."` inline**, presupuesto `<= 10` superficies `backdrop-filter: blur()` y las **reglas automatizadas Anti-Slop**: `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable` y `plain-ui-copy`.
 2. **Contraste Matemático WCAG 2.2 AA (con composición alpha):**
-   * Ejecuta `npm run audit:wcag` o `node <ruta-webatelier>/scripts/audit-wcag.js <hoja-tokens.css>` para certificar modo claro, modo oscuro y *Atmospheric Contrast Scrim* (`>= 4.5:1` texto, `>= 3:1` UI).
+   * Ejecuta `npm run audit:wcag` o `node <ruta-webatelier>/scripts/audit-wcag.js <hoja-tokens.css>` para certificar modo claro, modo oscuro, pares de componentes (pills de excepción, estados `.is-copied`, `--text-tertiary`) y *Atmospheric Contrast Scrim* top/mid (`>= 4.5:1` texto, `>= 3:1` UI).
 3. **Inspección Visual Multi-Viewport (Flujo Dual):**
    * **En Antigravity:** delega al **Browser subagent nativo** para abrir la URL o vista previa local en 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar cero scroll horizontal, targets `>= 44×44px`, estilos computados y estados `:focus-visible` sin requerir Playwright local.
    * **En CI u otros agentes:** ejecuta `node <ruta-webatelier>/scripts/audit-screen.js <objetivo>`.
@@ -32,12 +33,12 @@ Auditoría quirúrgica y determinista sobre proyectos web existentes (WebAtelier
 ## 2. Revisión Independiente y Semántica (Subagente / Manual)
 
 * Si estás en Antigravity y el cambio afecta múltiples pantallas, invoca al subagente de solo lectura `webatelier-auditor` para una verificación imparcial sin editar archivos.
-* Evalúa manualmente las reglas semánticas v3.0 no reducibles a regex:
+* Evalúa manualmente las reglas semánticas Anti-Slop no reducibles a regex:
   * **#2 Delete extra text & #5 Critique it, then delete more (Pase Sustractivo en 2 rondas):** detectar subtítulos obvios, textos de ayuda redundantes, saludos de relleno, KPIs de vanidad y bloques que no justifican su espacio.
   * **#9 Study real apps:** comprobar que checkout, tablas, bandejas y ajustes respetan convenciones probadas y la memoria muscular del usuario.
   * **#10 Use one skeleton:** comprobar que cargas asíncronas no flashean estados vacíos prematuros y usan un único skeleton con la geometría exacta del componente final (respetando `prefers-reduced-motion`).
 * Consulta bajo demanda los criterios detallados en:
-  * `../../references/anti-ai-design.md` (Catálogo Anti-Slop v3.0 en 5 categorías)
+  * `../../references/anti-ai-design.md` (Catálogo Anti-Slop v3.1 en 5 categorías)
   * `../../references/optical-craft-and-lighting.md` (luz única, Liquid Glass de 4 capas, radios concéntricos, Gestalt, centrado óptico)
   * `../../references/spatial-studio-glass.md` (Atmospheric Contrast Scrim `>= 4.5:1`, Micro-Telemetry CSS/SVG, Floating Capsule Docks, armonización de mapas)
   * `../../references/input-ux.md` (formato de miles en vivo, placeholders no destructivos)

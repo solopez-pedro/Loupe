@@ -8,7 +8,7 @@ description: >-
   setting up project memory, closing a work unit, writing an ADR, or summarizing
   completed work clearly. Don't use for visual design, coding new UI, or running
   Anti-AI/WCAG audits (use web-atelier or web-atelier-audit).
-version: 3.0.0
+version: 3.1.0
 author: solopez-pedro
 license: MIT
 ---

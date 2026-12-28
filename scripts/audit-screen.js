@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier - Auditor Visual Universal de Pantalla y Detección de Desbordamiento
+ * WebAtelier v3.1.0 - Auditor Visual Universal de Pantalla, Desbordamiento y Ergonomía Táctil (>= 44×44px)
  * Compatible con Node.js y Bun.
  *
  * Si Playwright está instalado:
@@ -38,7 +38,7 @@ const VIEWPORTS = [
 
 async function main() {
   console.log(`\n============================================================`);
-  console.log(`  WebAtelier · Auditor Visual de Pantalla & Desbordamiento`);
+  console.log(`  WebAtelier v3.1.0 · Auditor Visual de Pantalla & Ergonomía`);
   console.log(`  Objetivo: ${targetUrl}`);
   console.log(`============================================================\n`);
 
@@ -106,7 +106,13 @@ async function runPlaywrightAudit(chromium) {
 
         // Detección de Ergonomía Táctil en Móviles (< 44x44px)
         if (isMobile && (el.tagName === 'BUTTON' || el.tagName === 'A')) {
-          if (rect.width > 0 && rect.height > 0 && (rect.width < 40 || rect.height < 40)) {
+          const style = window.getComputedStyle(el);
+          const isVisible =
+            style.display !== 'none' &&
+            style.visibility !== 'hidden' &&
+            style.pointerEvents !== 'none' &&
+            !el.closest('[aria-hidden="true"], [inert]');
+          if (isVisible && rect.width > 0 && rect.height > 0 && (rect.width < 44 || rect.height < 44)) {
             touchTargetIssues.push({
               tag: el.tagName,
               width: Math.round(rect.width),
@@ -122,11 +128,12 @@ async function runPlaywrightAudit(chromium) {
         scrollWidth,
         hasHorizontalScroll: scrollWidth > docWidth,
         overflows,
-        touchTargetIssues: touchTargetIssues.slice(0, 5)
+        touchTargetIssues
       };
     }, vp.isMobile);
 
-    const vpStatus = auditResult.overflows.length === 0 ? '✓ APROBADO' : '✗ FALLÓ';
+    const vpViolations = auditResult.overflows.length + auditResult.touchTargetIssues.length;
+    const vpStatus = vpViolations === 0 ? '✓ APROBADO' : '✗ FALLÓ';
     console.log(`[${vpStatus}] ${vp.name} (${vp.width}x${vp.height}px)`);
 
     if (auditResult.overflows.length > 0) {
@@ -137,6 +144,14 @@ async function runPlaywrightAudit(chromium) {
       });
     }
 
+    if (auditResult.touchTargetIssues.length > 0) {
+      totalViolations += auditResult.touchTargetIssues.length;
+      console.log(`  ! Ergonomía táctil insuficiente (< 44×44px): ${auditResult.touchTargetIssues.length} controles bajo el mínimo:`);
+      auditResult.touchTargetIssues.slice(0, 8).forEach((t) => {
+        console.log(`    - <${t.tag}> mide ${t.width}×${t.height}px (mínimo 44×44px). Snippet: "${t.snippet}"`);
+      });
+    }
+
     await page.close();
   }
 
@@ -144,13 +159,13 @@ async function runPlaywrightAudit(chromium) {
 
   console.log(`\n------------------------------------------------------------`);
   if (totalViolations === 0) {
-    console.log(`  Resultado: 100% CERO DESBORDAMIENTOS EN TODOS LOS FACTORES`);
-    console.log(`  La web se adapta con fluidez matemática a Móvil, Tableta y PC.`);
+    console.log(`  Resultado: 100% CERO DESBORDAMIENTOS NI FALLOS TÁCTILES EN TODOS LOS FACTORES`);
+    console.log(`  La web se adapta con fluidez matemática y ergonomía >= 44×44px.`);
     console.log(`------------------------------------------------------------\n`);
     process.exit(0);
   } else {
-    console.log(`  Resultado: RECHAZADO (${totalViolations} desbordamientos detectados)`);
-    console.log(`  Corrige los anchos fijos o tablas antes de entregar.`);
+    console.log(`  Resultado: RECHAZADO (${totalViolations} incidencias de pantalla/ergonomía detectadas)`);
+    console.log(`  Corrige los anchos fijos, tablas o controles < 44×44px antes de entregar.`);
     console.log(`------------------------------------------------------------\n`);
     process.exit(1);
   }

@@ -1,13 +1,13 @@
 # AGENTS.md — Contrato del Repositorio WebAtelier
 
-> **Repositorio:** `solopez-pedro/WebAtelier` · **Versión activa:** `3.0.0` ("Unslop Edition — Product Craft & Subtractive Discipline")  
+> **Repositorio:** `solopez-pedro/WebAtelier` · **Versión activa:** `3.1.0` ("Craft Revamp — Verified Zero-Slop & Single-DOM Chrome")  
 > **Compatibilidad:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents), Claude Code, Cursor, Codex y Pi.
 
 ---
 
 ## 1. Stack, Runtime y Gestor de Paquetes
 * **Runtime:** Node.js 20+ (ESM `"type": "module"`) y Bun compatible (`bun.lock`).
-* **Frontend Showcase:** HTML5 semántico (`index.html`, `showcase.html`, `news.html`), CSS modular sin frameworks externos (`styles/anti-ai-reset-and-tokens.css` como única fuente de tokens), JavaScript ES Modules nativos (`scripts/`) y Three.js (CDN ESM en `scripts/landing-3d.js`).
+* **Frontend Showcase:** HTML5 semántico (`index.html`, `showcase.html`, `news.html`, `sitemap.xml`), CSS modular sin frameworks externos (`styles/anti-ai-reset-and-tokens.css` como única fuente de tokens), JavaScript ES Modules nativos (`scripts/`, incluido `scripts/site-chrome.js` para cabecera única `<nav>` + persistencia `localStorage`) y Three.js (CDN ESM en `scripts/landing-3d.js`).
 * **Dependencias de desarrollo:** únicamente `playwright` (opcional para auditoría visual headless y capturas). Todos los auditores CLI, hooks y el instalador son **cero dependencias**.
 
 ## 2. Comandos Obligatorios de Validación

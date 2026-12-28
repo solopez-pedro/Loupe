@@ -1,7 +1,7 @@
 {
   "name": "web-atelier",
-  "version": "3.0.0",
-  "description": "WebAtelier v3.0 (Unslop Edition): Antigravity-native and multi-agent digital atelier kit combining Apple Design, Optical Craft, Spatial Studio Glass, 10 Anti-Slop UI rules & subtractive discipline, CLI Anti-Slop/WCAG auditors, Three.js Studio Floor 3D, Mobile-Native Touch, live numeric Input UX, WordPress Block Themes, and SEO/AEO/GEO/LLMO.",
+  "version": "3.1.0",
+  "description": "WebAtelier v3.1 (Craft Revamp): Antigravity-native and multi-agent digital atelier kit combining Apple Design, Optical Craft, Spatial Studio Glass, Anti-Slop v3.1 rules & subtractive discipline, single-DOM responsive chrome, CLI Anti-Slop/WCAG auditors, Three.js Studio Floor 3D, Mobile-Native Touch, live numeric Input UX, WordPress Block Themes, and SEO/AEO/GEO/LLMO.",
   "type": "module",
   "author": "solopez-pedro",
   "license": "MIT",
@@ -14,7 +14,7 @@
     "audit:files": "node scripts/audit-files.js",
     "audit:wcag": "node scripts/audit-wcag.js",
     "audit:screen": "node scripts/audit-screen.js index.html",
-    "audit:syntax": "node --check scripts/anti-ai-dom-auditor.js && node --check scripts/lib/wcag-contrast.js && node --check scripts/audit-files.js && node --check scripts/audit-wcag.js && node --check scripts/validate-antigravity.js && node --check scripts/install.js && node --check scripts/hooks/session-start.js && node --check scripts/hooks/post-tool-use.js && node --check scripts/hooks/stop-gate.js",
+    "audit:syntax": "node --check scripts/anti-ai-dom-auditor.js && node --check scripts/audit-files.js && node --check scripts/audit-wcag.js && node --check scripts/audit-screen.js && node --check scripts/validate-antigravity.js && node --check scripts/test-auditor.js && node --check scripts/install.js && node --check scripts/update-skill.js && node --check scripts/generate-screenshots.js && node --check scripts/landing.js && node --check scripts/landing-3d.js && node --check scripts/showcase.js && node --check scripts/news.js && node --check scripts/site-chrome.js && node --check scripts/lib/wcag-contrast.js && node --check scripts/hooks/session-start.js && node --check scripts/hooks/post-tool-use.js && node --check scripts/hooks/stop-gate.js",
     "validate:antigravity": "node scripts/validate-antigravity.js",
     "install:skill": "node scripts/install.js",
     "screenshots": "bun scripts/generate-screenshots.js",

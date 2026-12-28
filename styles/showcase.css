@@ -1,12 +1,12 @@
 /* ==========================================================================
-   WebAtelier v2.7.0 - Laboratorio Interactivo Optical Craft & Luminous Glass
-   Solo lo específico de showcase.html. Cabecera, drawer, botones, pie y
+   WebAtelier v3.1.0 - Laboratorio Interactivo Optical Craft & Spatial Studio Glass
+   Solo lo específico de showcase.html. Cabecera única, drawer, botones, pie y
    guardarraíles provienen de styles/anti-ai-reset-and-tokens.css y
    styles/landing.css (cero deriva visual).
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Cabecera del Laboratorio y Navegación Rápida en Cápsula
+   1. Cabecera del Laboratorio y Riel de Salto Responsivo
    -------------------------------------------------------------------------- */
 .showcase-hero {
   padding-top: var(--space-8);
@@ -22,30 +22,46 @@
 
 .showcase-jump-bar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-1);
   margin: var(--space-6) auto 0 auto;
   padding: 6px;
-  max-width: 880px;
-  border-radius: var(--radius-outer);
-  background: var(--bg-surface-recessed);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
 }
 
-@media (min-width: 960px) {
+.showcase-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
   .showcase-jump-bar {
-    border-radius: var(--radius-pill);
+    width: fit-content;
+    max-width: 1080px;
+    justify-content: center;
+    overflow-x: visible;
   }
 }
 
 .showcase-jump-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 var(--space-4);
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   font-size: 0.84rem;
   font-weight: 600;
@@ -72,7 +88,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Estructura Común de Laboratorios (4 Capas de Liquid Glass Físico)
+   2. Estructura Común de Laboratorios (Superficie Elevada — Presupuesto Blur <= 10)
    -------------------------------------------------------------------------- */
 .lab-section {
   padding-top: var(--space-6);
@@ -93,14 +109,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  background-color: var(--bg-surface);
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--bg-surface-elevated) 55%, transparent) 0%,
-    transparent 62%
-  );
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-outer);
   box-shadow: var(--specular-rim), var(--shadow-convex);
@@ -358,6 +367,16 @@
   overflow-wrap: anywhere;
 }
 
+.glass-css-readout {
+  min-height: 8.5rem;
+}
+
+.telemetry-dock-feedback,
+.optical-active-readout {
+  white-space: normal;
+  min-height: 3.75rem;
+}
+
 /* --------------------------------------------------------------------------
    4. Lab 2 · Luz Única Arriba-Izquierda (Convexo vs Cóncavo vs Glow Imposible)
    -------------------------------------------------------------------------- */
@@ -522,6 +541,29 @@
 /* --------------------------------------------------------------------------
    6. Lab 4 · Centrado Óptico de Íconos Asimétricos & Carriles Gestalt
    -------------------------------------------------------------------------- */
+.optical-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.optical-controls-bar .lab-segmented {
+  flex: 1 1 320px;
+}
+
+.optical-guides-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.optical-guides-btn[aria-pressed="true"] {
+  background: var(--accent-surface);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
 .optical-icons-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -545,6 +587,12 @@
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim);
   text-align: center;
+  transition: border-color var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+}
+
+.optical-icon-card.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
 }
 
 .optical-circle-btn {
@@ -555,14 +603,32 @@
   min-height: 44px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline-strong);
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
+  background: var(--bg-surface-recessed);
+  color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: var(--specular-rim);
+  transition:
+    background-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease,
+    transform 140ms var(--ease-apple-press);
+}
+
+.optical-circle-btn[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-floating);
-  transition: transform 140ms var(--ease-apple-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .optical-circle-btn[aria-pressed="false"]:hover {
+    background: var(--bg-surface-solid);
+    box-shadow: var(--specular-rim), var(--shadow-convex);
+  }
 }
 
 .optical-circle-btn:active {
@@ -630,13 +696,14 @@
   box-shadow: var(--specular-rim);
 }
 
+/* Radio concéntrico estricto: max(4px, 18px - 16px) -> 6px visualmente limpio */
 .gestalt-row {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border-radius: calc(var(--radius-inner) - 6px);
+  border-radius: 6px;
   background: var(--bg-surface-recessed);
 }
 
@@ -681,9 +748,18 @@
 }
 
 .gestalt-bar-fill {
+  display: block;
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--viz-bar-cool);
+}
+
+.gestalt-bar-fill--100 {
+  width: 100%;
+}
+
+.gestalt-bar-fill--92 {
+  width: 92%;
 }
 
 .gestalt-bar-fill--warm {
@@ -731,10 +807,11 @@
   gap: var(--space-2);
 }
 
+/* Radio concéntrico estricto en contenedor de 18px con padding 16px */
 .wcag-swatch {
   min-height: 48px;
   padding: var(--space-2) var(--space-3);
-  border-radius: calc(var(--radius-inner) - 6px);
+  border-radius: 6px;
   border: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
@@ -742,6 +819,36 @@
   gap: var(--space-2);
   font-weight: 700;
   font-size: 0.88rem;
+}
+
+.wcag-swatch--obsidian {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.wcag-swatch--primary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.wcag-swatch--secondary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+}
+
+.wcag-swatch--tertiary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-tertiary);
+}
+
+.wcag-swatch--accent {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.wcag-swatch--link {
+  background: var(--bg-surface-elevated);
+  color: var(--accent);
 }
 
 .wcag-pair-meta {
@@ -755,17 +862,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+.showcase-cta-group {
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
 /* --------------------------------------------------------------------------
-   8. Lab 6 · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
+   8. Lab 6 · Spatial Studio Glass & Micro-Telemetry
    -------------------------------------------------------------------------- */
+/* Superficie empotrada dentro de .lab-shell (28px, pad 32px): radio 14px concéntrico */
 .telemetry-specimen-surface {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-outer);
+  border-radius: 14px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim), var(--shadow-floating);
-  padding: var(--radius-card-pad);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -837,8 +950,8 @@
 .horizon-metric-unit {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--horizon-text);
-  opacity: 0.88;
+  color: var(--horizon-text-muted);
+  opacity: 1;
 }
 
 .horizon-status-pill {
@@ -892,12 +1005,11 @@
   }
 }
 
+/* Radio concéntrico: 14px - 8px pad = 6px */
 .telemetry-tile {
   padding: var(--space-4);
-  border-radius: var(--radius-inner);
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 6px;
+  background: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim), var(--shadow-convex);
   display: flex;
@@ -946,9 +1058,10 @@
 }
 
 .spectrum-glass-thumb {
+  --thumb-pos: 42%;
   position: absolute;
   top: 50%;
-  left: clamp(7%, var(--thumb-pos, 42%), 93%);
+  left: clamp(7%, var(--thumb-pos), 93%);
   width: 18px;
   height: 18px;
   transform: translate(-50%, -50%);
@@ -967,15 +1080,6 @@
   gap: var(--space-2);
 }
 
-.telemetry-progress-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.76rem;
-  color: var(--text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
 .progress-thin-track {
   width: 100%;
   height: 5px;
@@ -986,14 +1090,15 @@
 }
 
 .progress-thin-fill {
+  --progress-pct: 68%;
   height: 100%;
-  width: var(--progress-pct, 68%);
+  width: var(--progress-pct);
   border-radius: var(--radius-pill);
   background: var(--progress-thin-fill);
   transition: width var(--duration-normal) var(--ease-apple-spring);
 }
 
-/* Media & Map Harmonization (Paleta neutra + radios concéntricos) */
+/* Media & Map Harmonization (Paleta neutra + radios concéntricos 14px -> 6px -> 4px) */
 .telemetry-map-card {
   position: relative;
   z-index: 1;
@@ -1001,9 +1106,9 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: var(--space-3);
   align-items: center;
-  padding: var(--radius-card-pad);
-  border-radius: var(--radius-inner);
-  background: var(--bg-surface);
+  padding: var(--space-2);
+  border-radius: 6px;
+  background: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim), var(--shadow-convex);
 }
@@ -1016,7 +1121,7 @@
 }
 
 .telemetry-map-frame {
-  border-radius: max(4px, calc(var(--radius-inner) - var(--radius-card-pad)));
+  border-radius: 4px;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   background: var(--map-land);
@@ -1184,15 +1289,45 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. Respeto a prefers-reduced-transparency
+   9. Utilidades semánticas del pie de página (cero estilos inline)
+   -------------------------------------------------------------------------- */
+.footer-repo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.footer-meta {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  margin-top: var(--space-1);
+}
+
+.footer-badge-wrap {
+  margin-top: var(--space-2);
+}
+
+.footer-badge-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration: none;
+}
+
+.footer-badge-img {
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Respeto a prefers-reduced-transparency
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
-  .lab-shell,
+  .showcase-jump-bar,
   .glass-specimen,
-  .optical-icon-card,
-  .wcag-pair-card,
-  .telemetry-tile,
-  .telemetry-map-card,
   .dock-capsule,
   .dock-bar-centered,
   .dock-fab-btn,

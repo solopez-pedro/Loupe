@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.0.0 - CLI Static HTML/CSS, Anti-Slop v3.0 & Cross-Page Visual Drift Auditor
- * Runs real static Anti-Slop v3.0, Optical Craft, Input UX, Mobile-Native, and
- * cross-page token drift checks on actual project files (zero external deps).
+ * WebAtelier v3.1.0 - CLI Static HTML/CSS, Anti-Slop v3.1 & Cross-Page Visual Drift Auditor
+ * Runs real static Anti-Slop v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for,
+ * Unslop rules), Optical Craft, Input UX, Mobile-Native, and cross-page token drift checks
+ * on actual project files (zero external deps).
  *
  * Usage:
  *   node scripts/audit-files.js [file_or_dir ...] [--json] [--no-drift] [--token-sheet=name.css]
@@ -130,7 +131,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v3.0.0 · Auditor CLI Anti-Slop HTML/CSS');
+  console.log('  WebAtelier v3.1.0 · Auditor CLI Anti-Slop HTML/CSS');
   console.log(`  Analizados: ${report.filesScanned.html} HTML · ${report.filesScanned.css} CSS`);
   console.log('============================================================\n');
 
@@ -153,7 +154,7 @@ if (isCli) {
   );
   console.log(
     report.passed
-      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop v3.0, Dead UI, Input UX, CLS o deriva crítica.'
+      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop v3.1, Single-Nav, Dead UI, Input UX, CLS o deriva crítica.'
       : '  ✗ RECHAZADO: Corrige los hallazgos CRITICAL_REJECT / HIGH antes de entregar.'
   );
   console.log('------------------------------------------------------------\n');

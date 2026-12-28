@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - Zero-Dependency Multi-Agent Installer & Memory Scaffolder
+ * WebAtelier v3.1.0 - Zero-Dependency Multi-Agent Installer & Memory Scaffolder
  * Supports Google Antigravity (Plugin + Skills + Themes), Claude Code, Cursor, Codex, and Pi.
  *
  * Usage:
@@ -21,7 +21,7 @@ const COPY_SKIP = new Set(['.git', 'node_modules', 'screenshots', '.github', 'bu
 
 function printHelp() {
   console.log(`
-WebAtelier v2.8.0 · Instalador Multi-Agente (sin dependencias)
+WebAtelier v3.1.0 · Instalador Multi-Agente (sin dependencias)
 
 Uso:
   node scripts/install.js [opciones]
@@ -118,7 +118,7 @@ function writeFileIfNeeded(filePath, content, { force, dryRun }) {
 
 function initProjectMemory(destDir, { force, dryRun }) {
   const today = new Date().toISOString().slice(0, 10);
-  console.log(`\nInicializando memoria persistente WebAtelier en: ${destDir}`);
+  console.log(`\nInicializando memoria persistente WebAtelier v3.1.0 en: ${destDir}`);
 
   const templates = {
     'AGENTS.md': `# AGENTS.md — Contrato del Proyecto
@@ -127,24 +127,25 @@ function initProjectMemory(destDir, { force, dryRun }) {
 - **Stack:** (definir framework, CSS y runtime)
 - **Pruebas / Auditoría:** \`npm test\` · \`npm run audit:files\` · \`npm run audit:wcag\`
 
-## Protocolo de Memoria WebAtelier
+## Protocolo de Memoria WebAtelier (v3.1.0)
 Antes de escribir código UI, leer en este orden:
 1. \`AGENTS.md\`
 2. Últimas 3 entradas de \`HANDOFF.md\`
 3. \`DESIGN-SPEC.md\`
-4. \`docs/memory/decisions.md\`, \`components.md\`, \`open-questions.md\`
+4. \`docs/memory/decisions.md\`, \`components.md\`, \`open-questions.md\`, \`known-issues.md\`
 
-## Guardarraíles No Negociables
-- Fuente de luz única arriba-izquierda y Liquid Glass físico de 4 capas.
-- Cero \`background-clip: text\` en H1–H6, cero emojis en titulares, cero halos neón imposibles, cero Dead UI (\`href="#"\`).
-- Contraste WCAG 2.2 AA verificado en claro y oscuro, targets >= 44×44px y \`prefers-reduced-motion\`.
+## Guardarraíles No Negociables (Anti-Slop v3.0 / v3.1)
+- Fuente de luz única arriba-izquierda, Liquid Glass físico de 4 capas (≤ 10 superficies \`backdrop-filter: blur()\` por vista) y radios concéntricos estrictos.
+- Cero \`background-clip: text\` en H1–H6, cero emojis en titulares, cero halos neón imposibles, cero Dead UI (\`href="#"\`) y cero \`style="..."\` con colores literales.
+- Anti-Slop v3.0/v3.1: cero bordes laterales cromáticos >= 3px en tarjetas/filas, \`CLS = 0\` (\`width\`+\`height\` o \`aspect-ratio\`), cero modales anidados, badges solo en excepciones, filas completas clickeables, copy llano (Pase Sustractivo en 2 rondas), un único \`<nav>\` primario en el DOM y \`<label for>\` apuntando solo a controles etiquetables.
+- Contraste WCAG 2.2 AA verificado en claro y oscuro, targets >= 44×44px, \`@media (hover: hover)\` y \`prefers-reduced-motion\`.
 `,
     'HANDOFF.md': `# HANDOFF.md — Bitácora de Sesiones (Append-Only)
 
 ## ${today} · Sesión 1
-**Objetivo:** Inicializar estructura de memoria persistente de WebAtelier.
+**Objetivo:** Inicializar estructura de memoria persistente de WebAtelier v3.1.0.
 **Cambios:** \`AGENTS.md\`, \`HANDOFF.md\`, \`DESIGN-SPEC.md\`, \`docs/memory/*\`.
-**Decisiones:** Adoptar el protocolo de memoria versionada en repositorio (\`references/agent-memory.md\`).
+**Decisiones:** Adoptar el protocolo de memoria versionada en repositorio (\`references/agent-memory.md\`) y las puertas Anti-Slop v3.1.
 **Verificación:** \`node scripts/install.js --init-memory\` ✅
 **Pendiente:** Completar Fase 1 (Brainstorming) y aprobar \`DESIGN-SPEC.md\` antes de programar.
 **Riesgo:** none
@@ -152,9 +153,10 @@ Antes de escribir código UI, leer en este orden:
     'DESIGN-SPEC.md': `# DESIGN-SPEC.md
 
 - **Estado:** Borrador (pendiente de aprobación en Hard Gate de Fase 1)
-- **Arquetipo Visual:** (Apple Minimalist / Swiss / Nordic / Warm Luxury / Luminous Atmospheric Glass)
-- **Tokens y Paleta (60-30-10):** (definir tras Fase 1)
-- **Factores de Forma:** Móvil (375–414px), Tableta (768px), Escritorio (1280px+), Smart TV (10-Foot UI).
+- **Arquetipo Visual:** (Apple Minimalist / Swiss / Nordic / Warm Luxury / Luminous Atmospheric Glass / Spatial Studio Glass)
+- **Tokens y Paleta (60-30-10):** (definir tras Fase 1 en una única hoja canónica de tokens)
+- **Factores de Forma:** Móvil (375–414px), Tableta (768px), Escritorio (1280px+), Smart TV (10-Foot UI >= 1920px).
+- **Invariantes Anti-Slop v3.1:** Un único \`<nav>\` en DOM, ≤ 10 superficies \`backdrop-filter: blur()\`, \`CLS = 0\`, WCAG 2.2 AA claro/oscuro, cero Dead UI y Pase Sustractivo obligatorio.
 `,
     'docs/memory/decisions.md': `# Decisiones Arquitectónicas (ADR Ligero)
 
@@ -265,7 +267,7 @@ function main() {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v2.8.0 · Instalador Multi-Agente');
+  console.log('  WebAtelier v3.1.0 · Instalador Multi-Agente');
   console.log('============================================================');
 
   if (opts.target) {

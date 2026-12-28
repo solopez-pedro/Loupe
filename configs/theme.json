@@ -12,13 +12,16 @@
       "defaultPalette": false,
       "gradients": [],
       "palette": [
-        { "name": "Carbon Ink", "slug": "ink-primary", "color": "#1D1D1F" },
-        { "name": "Neutral Slate", "slug": "ink-secondary", "color": "#515154" },
-        { "name": "Alabaster Surface", "slug": "surface-primary", "color": "#FBFBFD" },
-        { "name": "Stone Elevated", "slug": "surface-secondary", "color": "#F5F5F7" },
-        { "name": "Obsidian Dark", "slug": "surface-dark", "color": "#000000" },
-        { "name": "Editorial Solid Accent", "slug": "brand-accent", "color": "#0066CC" },
-        { "name": "Hairline Border", "slug": "border-hairline", "color": "#D2D2D7" }
+        { "name": "Obsidian Ink", "slug": "ink-primary", "color": "#141518" },
+        { "name": "Slate Ink Secondary", "slug": "ink-secondary", "color": "#475061" },
+        { "name": "Slate Ink Tertiary", "slug": "ink-tertiary", "color": "#505A6C" },
+        { "name": "Alabaster Canvas", "slug": "surface-primary", "color": "#F4F6FA" },
+        { "name": "Elevated Pure Surface", "slug": "surface-secondary", "color": "#FFFFFF" },
+        { "name": "Obsidian Dark Canvas", "slug": "surface-dark", "color": "#0B0D12" },
+        { "name": "Optical Cobalt Accent", "slug": "brand-accent", "color": "#2563EB" },
+        { "name": "Verified Success Green", "slug": "status-success", "color": "#116932" },
+        { "name": "Exception Crimson", "slug": "status-danger", "color": "#B91C1C" },
+        { "name": "Neutral Hairline", "slug": "border-hairline", "color": "#DADDE2" }
       ]
     },
     "layout": {

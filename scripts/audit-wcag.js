@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v2.8.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Alpha Compositing)
+ * WebAtelier v3.1.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Multi-Layer Alpha Compositing)
  * Audits light and dark semantic token pairs from a CSS token sheet (and optional
  * Antigravity theme JSON files) with zero external dependencies.
  *
@@ -85,23 +85,45 @@ export function auditTokenFile(cssPath) {
     { label: 'Accent Button (--accent-text / --accent)', fg: '--accent-text', bg: '--accent', threshold: 4.5 },
     { label: 'Accent Link on Elevated Glass (--accent / --bg-surface-elevated)', fg: '--accent', bg: '--bg-surface-elevated', threshold: 4.5 },
     { label: 'Success Status on Elevated Glass (--success-solid / --bg-surface-elevated)', fg: '--success-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
+    { label: 'Copied Button Contrast (--success-contrast-text / --success-solid)', fg: '--success-contrast-text', bg: '--success-solid', threshold: 4.5 },
     { label: 'Danger Status on Elevated Glass (--danger-solid / --bg-surface-elevated)', fg: '--danger-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
+    { label: 'Exception Pill (.unslop-exception-pill: --danger-solid / --danger-surface / --bg-surface-elevated / --bg-main)', fg: '--danger-solid', stack: ['--bg-main', '--bg-surface-elevated', '--danger-surface'], threshold: 4.5 },
     { label: 'Warning Status on Elevated Glass (--warning-solid / --bg-surface-elevated)', fg: '--warning-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
-    { label: 'Atmospheric Horizon Contrast Scrim (--horizon-text / --horizon-scrim-top)', fg: '--horizon-text', bg: '--horizon-scrim-top', base: '--horizon-sky-start', threshold: 4.5 }
+    { label: 'Stage Caption on Ambient Cool (--text-tertiary / --bg-ambient-cool / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-ambient-cool'], threshold: 4.5 },
+    { label: 'Stage Caption on Recessed Surface (--text-tertiary / --bg-surface-recessed / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-surface-recessed'], threshold: 4.5 },
+    { label: 'Tertiary Ink on Warm Surface (--text-tertiary / --bg-surface-warm / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-surface-warm'], threshold: 4.5 },
+    { label: 'Success Status on Warm Surface (--success-solid / --bg-surface-warm / --bg-main)', fg: '--success-solid', stack: ['--bg-main', '--bg-surface-warm'], threshold: 4.5 },
+    { label: 'Atmospheric Horizon Top Scrim (--horizon-text / --horizon-scrim-top / --horizon-sky-start)', fg: '--horizon-text', bg: '--horizon-scrim-top', base: '--horizon-sky-start', threshold: 4.5 },
+    { label: 'Atmospheric Horizon Mid Scrim (--horizon-text / --horizon-scrim-mid / --horizon-sky-mid)', fg: '--horizon-text', stack: ['--horizon-sky-mid', '--horizon-scrim-mid'], threshold: 4.5 },
+    { label: 'Atmospheric Horizon Muted Mid Scrim (--horizon-text-muted / --horizon-scrim-mid / --horizon-sky-mid)', fg: '--horizon-text-muted', stack: ['--horizon-sky-mid', '--horizon-scrim-mid'], threshold: 4.5 }
   ];
 
   const evaluateMode = (tokens) =>
     pairSpecs
-      .filter((spec) => tokens[spec.fg] && tokens[spec.bg])
-      .map((spec) =>
-        evaluateContrastPair({
+      .filter((spec) => {
+        if (!tokens[spec.fg]) return false;
+        if (Array.isArray(spec.stack)) {
+          return spec.stack.every((tokenName) => Boolean(tokens[tokenName]));
+        }
+        return Boolean(tokens[spec.bg]);
+      })
+      .map((spec) => {
+        if (Array.isArray(spec.stack)) {
+          return evaluateContrastPair({
+            label: spec.label,
+            fg: tokens[spec.fg],
+            bgStack: spec.stack.map((tokenName) => tokens[tokenName]),
+            threshold: spec.threshold
+          });
+        }
+        return evaluateContrastPair({
           label: spec.label,
           fg: tokens[spec.fg],
           bg: tokens[spec.bg],
           baseBg: (spec.base && tokens[spec.base]) || tokens['--bg-main'] || null,
           threshold: spec.threshold
-        })
-      );
+        });
+      });
 
   const lightResults = evaluateMode(light);
   const darkResults = evaluateMode(dark);
@@ -168,7 +190,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v3.0.0 · Auditor Matemático WCAG 2.2 AA/AAA');
+  console.log('  WebAtelier v3.1.0 · Auditor Matemático WCAG 2.2 AA/AAA');
   console.log(`  Tokens: ${cssTarget}`);
   console.log('============================================================');
 

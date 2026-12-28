@@ -1,13 +1,13 @@
-# WebAtelier · Unslop Edition — Product Craft & Subtractive Discipline (v3.0.0)
+# WebAtelier · Craft Revamp — Product Craft & Subtractive Discipline (v3.1.0)
 
 [![GitHub Pages Live](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-141518.svg)](https://solopez-pedro.github.io/WebAtelier/)
 [![Optical Craft Lab](https://img.shields.io/badge/Interactive%20Lab-Optical%20Craft-2563EB.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html)
 [![Anti-AI Quality Gate](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml)
 [![Deploy GitHub Pages](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/Version-3.0.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
+[![Version](https://img.shields.io/badge/Version-3.1.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
 [![Antigravity Native](https://img.shields.io/badge/Antigravity-Native%20Plugin-2563EB.svg)](#instalación-y-uso)
-[![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA%20%2F%20AAA-15803D.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html#lab-wcag)
-[![License: MIT](https://img.shields.io/badge/License-MIT-4E5768.svg)](LICENSE)
+[![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA%20%2F%20AAA-116932.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html#lab-wcag)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475061.svg)](LICENSE)
 
 > **Sitio en vivo:** [https://solopez-pedro.github.io/WebAtelier/](https://solopez-pedro.github.io/WebAtelier/)  
 > **Laboratorio Interactivo Optical Craft & Spatial Studio Glass:** [https://solopez-pedro.github.io/WebAtelier/showcase.html](https://solopez-pedro.github.io/WebAtelier/showcase.html)  
@@ -15,23 +15,32 @@
 > **Repositorio:** [https://github.com/solopez-pedro/WebAtelier](https://github.com/solopez-pedro/WebAtelier)  
 > **Compatibilidad:** **Google Antigravity (Plugin Nativo: App, CLI `agy`, IDE y Remote Agents)**, Claude Code, Cursor, Codex, Pi y agentes compatibles con Agent Skills.
 
-**WebAtelier v3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")** eleva la disciplina de producto incorporando **10 reglas Anti-Slop** en el catálogo reestructurado en 5 categorías, **6 nuevos checks deterministas** en el auditor CLI/DOM/Hook (`no-colored-left-border`, `no-layout-shift-media` `CLS = 0`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable` y `plain-ui-copy`), el **Pase Sustractivo obligatorio en 2 rondas** y dogfooding real en el propio showcase.
+**WebAtelier v3.1.0 ("Craft Revamp — Verified Zero-Slop & Single-DOM Chrome")** combina dirección de arte, disciplina sustractiva y puertas de calidad deterministas: **10 reglas Anti-Slop** en 5 categorías, **navegación única en el DOM** (`< 880px`) gestionada por `scripts/site-chrome.js`, presupuesto estricto de `<= 10` superficies con `backdrop-filter: blur()`, auditorías CLI/DOM/Hook sin estilos `style="..."` inline y verificación matemática WCAG 2.2 AA en todos los estados y pares de componentes.
+
+---
+
+## Novedades de v3.1.0: Craft Revamp — 21 Hallazgos Resueltos de Raíz
+
+* **Cabecera Canónica Single-DOM (`scripts/site-chrome.js`):** un único `<nav id="primary-nav">` en el DOM compartido por `index.html`, `showcase.html` y `news.html`, que opera en línea en `>= 880px` y como drawer denso (`--bg-drawer-surface`) en `< 880px` con `inert`, focus trap, `--header-height` dinámico y persistencia en `localStorage` de tema (`webatelier:theme`) y escala tipográfica (`webatelier:font`).
+* **Presupuesto de Vidrio (`<= 10` Blur), Cero Estilos Inline y Pase Sustractivo Real:** `index.html` depurado de 13 a **7 secciones enfocadas** sin duplicar `showcase.html`, cero atributos `style="..."` inline en las 3 páginas, radios concéntricos estrictos y 2 tabs limpios en `#playground` con navegación por teclado completa.
+* **WCAG 2.2 AA Verificado de Raíz y Auditores sin Puntos Ciegos:** tokens calibrados (`--text-secondary`, `--text-tertiary`, `--danger-solid`, `--success-solid`, `--success-contrast-text`, `--horizon-scrim-mid`), detección determinista de `<nav>` duplicados y estilos inline en `scripts/audit-files.js`, `sitemap.xml` para SEO/GEO, protocolo opcional `21ar/open-ui` (*Study real apps*) y soporte `view_file` en el subagente `agents/webatelier-auditor.md`.
 
 ---
 
 ## Novedades de v3.0.0: Unslop Edition — Product Craft & Subtractive Discipline
 
-* **Catálogo Anti-Slop v3.0 en 5 categorías ([`references/anti-ai-design.md`](references/anti-ai-design.md)):** Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, y Arquitectura y Código — integrando las 10 reglas de disciplina sustractiva sin duplicidades:
+* **Catálogo Anti-Slop en 5 categorías ([`references/anti-ai-design.md`](references/anti-ai-design.md)):** Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, y Arquitectura y Código — integrando las **10 reglas** de disciplina sustractiva sin duplicidades:
   1. **No colored left borders** (`border-left >= 3px` cromáticos prohibidos en tarjetas/filas; exentos `blockquote` y rieles neutros `1px`).
-  2. **Delete extra text** y **Critique it, then delete more** (Pase Sustractivo obligatorio en 2 rondas antes de QA).
+  2. **Delete extra text** (eliminar párrafos obvios en modales/secciones, ayudas redundantes bajo inputs autoexplicativos y disclaimers innecesarios bajo CTAs).
   3. **Never nest modals** (`CRITICAL_REJECT`; resolver sub-flujos inline).
   4. **Write plain copy** (cero saludos de relleno ni copy publicitario en controles UI).
-  5. **Badges are for exceptions** (nunca pills de estado normal en todas las filas).
-  6. **No layout shift (`CLS = 0`)** (`width`+`height` o `aspect-ratio` explícito en todo medio/embed).
-  7. **Make the full row clickable** (chevron discreto en toda la fila; prohibido enlace chico `"Ver"`/`"View"`).
-  8. **Study real apps** (respetar convenciones probadas y memoria muscular en Fase 1 y Fase 4).
-  9. **Use one skeleton** (único skeleton de geometría exacta sin flashear estado vacío y respetando `prefers-reduced-motion`).
-* **6 nuevas validaciones automatizadas + 14/14 bloques en `npm test`:** activas en `npm run audit:files`, el hook `PostToolUse` de Antigravity y GitHub Actions.
+  5. **Critique it, then delete more** (Pase Sustractivo obligatorio en 2 rondas antes de QA).
+  6. **Badges are for exceptions** (nunca pills de estado normal en todas las filas).
+  7. **No layout shift (`CLS = 0`)** (`width`+`height` o `aspect-ratio` explícito en todo medio/embed).
+  8. **Make the full row clickable** (chevron discreto en toda la fila; prohibido enlace chico `"Ver"`/`"View"`).
+  9. **Study real apps** (respetar convenciones probadas y memoria muscular en Fase 1 y Fase 4, apoyado opcionalmente en `21ar/open-ui`).
+  10. **Use one skeleton** (único skeleton de geometría exacta sin flashear estado vacío y respetando `prefers-reduced-motion`).
+* **Validaciones automatizadas en `npm test`:** activas en `npm run audit:files`, el hook `PostToolUse` de Antigravity y GitHub Actions.
 * **Dogfooding + Demo interactiva "UI Slop vs. Unslopped v3.0" en [`index.html#playground`](https://solopez-pedro.github.io/WebAtelier/#playground):** `CLS = 0` en todas las imágenes del sitio, hero y secciones depuradas con Pase Sustractivo y comparador interactivo en vivo.
 
 ---
@@ -87,10 +96,10 @@ Toda la arquitectura visual sigue [DESIGN-SPEC.md](DESIGN-SPEC.md) y [references
 | Rol | Token CSS | Modo Claro | Modo Oscuro | Contraste medido (`npm run audit:wcag`) |
 | :--- | :--- | :--- | :--- | :---: |
 | **Lienzo (60%)** | `--bg-main` | `#f4f6fa` | `#0b0d12` | Base |
-| **Vidrio elevado (30%)** | `--bg-surface-elevated` | `rgba(255, 255, 255, 0.86)` | `rgba(34, 38, 48, 0.84)` | Superficie |
-| **Tinta primaria** | `--text-primary` | `#141518` | `#f4f6fa` | `18.06:1` / `14.70:1` (AAA) |
-| **Tinta secundaria** | `--text-secondary` | `#4e5768` | `#a7b0c0` | `7.19:1` / `7.28:1` (AAA) |
-| **Tinta terciaria** | `--text-tertiary` | `#626c7f` | `#8792a5` | `5.23:1` / `5.06:1` (AA) |
+| **Vidrio elevado (30%)** | `--bg-surface-elevated` | `rgba(255, 255, 255, 0.88)` | `rgba(34, 38, 48, 0.86)` | Superficie |
+| **Tinta primaria** | `--text-primary` | `#141518` | `#f4f6fa` | `18.09:1` / `14.61:1` (AAA) |
+| **Tinta secundaria** | `--text-secondary` | `#475061` | `#a7b0c0` | `8.04:1` / `7.24:1` (AAA) |
+| **Tinta terciaria** | `--text-tertiary` | `#505a6c` | `#8e99ad` | `6.89:1` / `5.50:1` (AA) |
 | **Ancla Obsidiana (10%)** | `--control-active-bg` / `-text` | `#141518` / `#ffffff` | `#f4f6fa` / `#141518` | `18.26:1` / `16.87:1` (AAA) |
 | **Acento semántico** | `--accent` / `--accent-text` | `#2563eb` / `#ffffff` | `#60a5fa` / `#0b0d12` | `5.17:1` / `7.64:1` (AA/AAA) |
 
@@ -134,9 +143,9 @@ node WebAtelier/scripts/install.js --target all --scope global
 ### 3. Desarrollo Local y Puertas de Calidad
 
 ```bash
-npm test                     # Suite unitaria Anti-AI, Input UX, CSS/HTML estático, deriva y WCAG
+npm test                     # Suite unitaria Anti-Slop, Input UX, CSS/HTML estático, deriva y WCAG
 npm run audit:files          # Auditoría real de index.html, showcase.html, news.html y styles/*.css
-npm run audit:wcag           # Contraste matemático WCAG 2.2 AA (claro, oscuro y temas Antigravity)
+npm run audit:wcag           # Contraste matemático WCAG 2.2 AA (claro, oscuro, componentes y temas)
 npm run validate:antigravity # Valida plugin.json, .agents/*.json, skills, rules, subagente, temas y hooks
 npm run audit:syntax         # Sintaxis JS de todos los scripts y hooks
 npm run validate:theme-json  # Validez de configs/theme.json (WordPress FSE v3)
@@ -150,42 +159,44 @@ npm run audit:screen         # Auditoría multi-viewport (Playwright si está in
 ```text
 WebAtelier/
 ├── .antigravity-plugin/
-│   └── plugin.json                        # [v2.8.0] Manifiesto nativo multiproveedor Antigravity
+│   └── plugin.json                        # [v3.1.0] Manifiesto nativo multiproveedor Antigravity
 ├── .agents/
-│   ├── skills.json                        # [v2.8.0] Autodescubrimiento de skills en workspace y Remote Agents
-│   └── agents.json                        # [v2.8.0] Autodescubrimiento del subagente auditor
+│   ├── skills.json                        # Autodescubrimiento de skills en workspace y Remote Agents
+│   └── agents.json                        # Autodescubrimiento del subagente auditor
 ├── agents/
-│   └── webatelier-auditor.md              # [v2.8.0] Subagente independiente solo lectura (Anti-AI + QA)
-├── docs/memory/                           # [v2.8.0] Dogfooding: ADRs, componentes, glosario, preguntas, defectos
+│   └── webatelier-auditor.md              # [v3.1.0] Subagente independiente solo lectura (view_file, Anti-Slop + QA)
+├── docs/memory/                           # Dogfooding: ADRs (incl. ADR-006), componentes, glosario, preguntas, defectos
 ├── rules/
-│   └── AGENTS.md                          # [v2.8.0] Guardarraíles portables activos del plugin
+│   └── AGENTS.md                          # [v3.1.0] Guardarraíles portables activos del plugin (< 24 KB)
 ├── skills/
-│   ├── web-atelier/SKILL.md               # [v2.8.0] Flujo completo de 10 fases (/web-atelier)
-│   ├── web-atelier-audit/SKILL.md         # [v2.8.0] Auditoría quirúrgica sin brainstorming (/web-atelier-audit)
-│   └── web-atelier-memory/SKILL.md        # [v2.8.0] Memoria persistente y reporte simple (/web-atelier-memory)
+│   ├── web-atelier/SKILL.md               # [v3.1.0] Flujo completo de 10 fases (/web-atelier)
+│   ├── web-atelier-audit/SKILL.md         # [v3.1.0] Auditoría quirúrgica sin brainstorming (/web-atelier-audit)
+│   └── web-atelier-memory/SKILL.md        # [v3.1.0] Memoria persistente y reporte simple (/web-atelier-memory)
 ├── themes/
-│   ├── webatelier-optical-light.json      # [v2.8.0] Tema Antigravity Optical Craft Claro (WCAG AA)
-│   └── webatelier-optical-dark.json       # [v2.8.0] Tema Antigravity Optical Craft Oscuro (WCAG AA)
+│   ├── webatelier-optical-light.json      # Tema Antigravity Optical Craft Claro (WCAG AA)
+│   └── webatelier-optical-dark.json       # Tema Antigravity Optical Craft Oscuro (WCAG AA)
 ├── scripts/
-│   ├── lib/wcag-contrast.js               # [v2.8.0] Motor WCAG 2.2 AA compartido (CLI + navegador)
-│   ├── hooks/{session-start,post-tool-use,stop-gate}.js  # [v2.8.0] Hooks nativos Antigravity
-│   ├── audit-files.js                     # [v2.8.0] Auditor CLI real HTML/CSS y deriva entre páginas
-│   ├── audit-wcag.js                      # [v2.8.0] Auditor CLI de contraste WCAG 2.2 AA
-│   ├── validate-antigravity.js            # [v2.8.0] Validador integral de compatibilidad Antigravity
-│   ├── install.js                         # [v2.8.0] Instalador multi-agente y scaffolder de memoria
-│   ├── anti-ai-dom-auditor.js             # Motor compartido DOM + Input UX + CSS/HTML + deriva
+│   ├── lib/wcag-contrast.js               # Motor WCAG 2.2 AA compartido (CLI + navegador)
+│   ├── hooks/{session-start,post-tool-use,stop-gate}.js  # Hooks nativos Antigravity
+│   ├── site-chrome.js                     # [v3.1.0] Cabecera single-DOM (<nav>), drawer < 880px, inert y localStorage
+│   ├── audit-files.js                     # [v3.1.0] Auditor CLI real HTML/CSS, single-DOM nav, inline drift y deriva
+│   ├── audit-wcag.js                      # [v3.1.0] Auditor CLI de contraste WCAG 2.2 AA (tokens, componentes y temas)
+│   ├── validate-antigravity.js            # Validador integral de compatibilidad Antigravity
+│   ├── install.js                         # Instalador multi-agente y scaffolder de memoria
+│   ├── anti-ai-dom-auditor.js             # Motor compartido DOM + Input UX + CSS/HTML + Anti-Slop v3.1 + deriva
 │   ├── test-auditor.js                    # Suite unitaria (npm test)
 │   ├── audit-screen.js                    # Auditor visual multi-viewport (Playwright / estático)
 │   └── update-skill.js                    # Actualizador local con puertas de calidad
-├── references/                            # 17 módulos de referencia bajo divulgación progresiva (incl. CSS Modern Baseline)
-├── styles/                                # Única fuente de tokens + estilos del showcase
-├── hooks.json                             # [v2.8.0] Configuración de hooks en raíz del plugin
-├── AGENTS.md                              # [v2.8.0] Contrato operativo y comandos del repositorio
-├── HANDOFF.md                             # [v2.8.0] Bitácora append-only con 6 campos fijos
-├── DESIGN-SPEC.md                         # Especificación arquitectónica v2.7.0 + v2.8.0
-├── SKILL.md                               # Punto de entrada raíz (retrocompatible Claude/Cursor/Codex/Pi)
+├── references/                            # 18 módulos de referencia bajo divulgación progresiva (incl. Spatial Studio Glass y CSS Modern Baseline)
+├── styles/                                # Única fuente de tokens + estilos del showcase (<= 10 blur, cero inline)
+├── hooks.json                             # Configuración de hooks en raíz del plugin
+├── AGENTS.md                              # [v3.1.0] Contrato operativo y comandos del repositorio
+├── HANDOFF.md                             # Bitácora append-only con 6 campos fijos
+├── DESIGN-SPEC.md                         # Especificación arquitectónica v2.7.0 → v3.1.0 (Craft Revamp)
+├── SKILL.md                               # [v3.1.0] Punto de entrada raíz (retrocompatible Claude/Cursor/Codex/Pi)
+├── llms.txt · robots.txt · sitemap.xml    # [v3.1.0] Descubrimiento SEO/AEO/GEO/LLMO
 ├── index.html · showcase.html · news.html # Web showcase y laboratorio interactivo en GitHub Pages
-└── package.json                           # Manifiesto v2.8.0 y scripts de calidad
+└── package.json                           # Manifiesto v3.1.0 y scripts de calidad
 ```
 
 ---
