@@ -9,7 +9,7 @@ description: >-
   designing, building, or redesigning websites, landings, UI systems, or WordPress
   Block Themes. Don't use for backend-only APIs, database migrations, DevOps/infra
   scripts, non-web CLI tools, or quick audits without redesign (use web-atelier-audit).
-version: 2.8.0
+version: 2.9.0
 author: solopez-pedro
 license: MIT
 repository: https://github.com/solopez-pedro/WebAtelier
@@ -17,10 +17,10 @@ compatibility: >-
   Antigravity (App, CLI, IDE, Remote Agents), Claude Code, Cursor, Codex, Pi.
 ---
 
-# SKILL: WebAtelier v2.8.0 (Antigravity Native & Optical Craft)
+# SKILL: WebAtelier v2.9.0 (Spatial Studio Glass & Micro-Telemetry)
 
 > **Mantenido por:** [@solopez-pedro](https://github.com/solopez-pedro) · **Repositorio:** [solopez-pedro/WebAtelier](https://github.com/solopez-pedro/WebAtelier)  
-> **Licencia:** MIT · **Versión:** 2.8.0  
+> **Licencia:** MIT · **Versión:** 2.9.0  
 > **Ruta de recursos del plugin:** los módulos y scripts viven en `../../references/` y `../../scripts/` (o `./references/` y `./scripts/` desde la raíz del repo).
 
 ---
@@ -47,6 +47,7 @@ Las especialidades (diseño visual, desarrollo, accesibilidad, CRO y SEO) son co
 * **Liquid Glass Físico de 4 Capas:** `backdrop-filter: blur(20px–24px) saturate(165%)`, borde especular + *hairline* 1px, refracción direccional interna y elevación multi-stop. Reservado solo a superficies con jerarquía espacial.
 * **Artesanía Óptica y Gestalt:** Radios concéntricos estrictos (`R_interno = max(4px, R_externo - padding)`), alineación vertical por carriles (`tabular-nums`), proximidad Gestalt (`gap_interno` 8–12px `<` `gap_externo` 20–28px) y centrado óptico (`1px–2px`) de íconos asimétricos (*Play*, flechas, chevrons).
 * **Regla 60-30-10 + Ancla *Obsidian Ink*:** 60% lienzo neutro con velos ambientales tenues, 30% vidrio/superficies, 10% píldoras activas en negro obsidiana (`> 15:1`) y acento semántico reservado a interactividad.
+* **Spatial Studio Glass & Micro-Telemetry (`../../references/spatial-studio-glass.md`):** Cabeceras con disolución atmosférica y *Atmospheric Contrast Scrim* (`>= 4.5:1`), micro-widgets nativos CSS/SVG (`tabular-nums` valor + unidad), docks cápsula flotantes (activo sólido / inactivo trazo `1.5px`, `>= 44×44px`, navegación única) y mini-mapas neutros con radios concéntricos.
 
 ### Pilar 2: Blindaje Anti-AI Design & Pureza UX (`../../references/anti-ai-design.md`, `../../references/input-ux.md`)
 * **El diseño habla por sí solo:** Cero subtítulos obvios, eslóganes genéricos, tarjetas anidadas redundantes o copia cliché (*"seamless"*, *"elevate"*, *"cutting-edge"*). Usa divulgación progresiva para detalles secundarios.
@@ -65,7 +66,7 @@ Las especialidades (diseño visual, desarrollo, accesibilidad, CRO y SEO) son co
 3. **Smart TV / 10-Foot UI (1080p/4K a 3m):** Navegación D-Pad completa con `:focus-visible` ampliado de alto contraste (`outline: 4px solid var(--accent)`), sin dependencia de ratón ni tacto.
 
 ### Pilar 4: Experiencias 3D de Rendimiento Controlado (`../../references/motion-3d.md`)
-* WebGL/WebGPU con Three.js, Babylon.js, R3F o Spline.
+* WebGL/WebGPU con Three.js, Babylon.js, R3F o Spline, incluyendo el patrón **Studio Floor 3D + Glass HUD Callouts** (`alpha: true` + `THREE.ShadowMaterial` sobre piso de estudio sin caja oscura).
 * Obligatorio liberar VRAM (`dispose()`), pausar fuera de pantalla (`IntersectionObserver`) y respetar `prefers-reduced-motion`.
 
 ---
@@ -82,13 +83,13 @@ Resuelve cualquier conflicto en este orden estricto:
 ---
 
 ## 4. Flujo Operativo Obligatorio (10 Fases)
-1. **Comprensión, Memoria y Brainstorming (`../../references/design-brainstorming.md`, `../../references/agent-memory.md`):** Ejecuta el protocolo de lectura de memoria (o inicialízala con `/web-atelier-memory`), calibra arquetipo visual, aplica el Desafío Anti-Cliché y clasifica en *Spike*, *Bounded* o *Architectural*. **Hard Gate:** obtén aprobación explícita del plan o `DESIGN-SPEC.md` antes de escribir código de producción.
+1. **Comprensión, Memoria y Brainstorming (`../../references/design-brainstorming.md`, `../../references/agent-memory.md`):** Ejecuta el protocolo de lectura de memoria (o inicialízala con `/web-atelier-memory`), calibra arquetipo visual (incluyendo *Spatial Studio Glass*), aplica el Desafío Anti-Cliché y clasifica en *Spike*, *Bounded* o *Architectural*. **Hard Gate:** obtén aprobación explícita del plan o `DESIGN-SPEC.md` antes de escribir código de producción.
 2. **Investigación (`../../references/source-inventory.md`):** Carga bajo demanda solo los módulos de `../../references/` necesarios.
-3. **Dirección de Arte (`../../references/optical-craft-and-lighting.md`, `../../references/design-system.md`):** Define tokens 60-30-10, luz única arriba-izquierda, velos ambientales, *Obsidian Ink* y contraste WCAG 2.2 AA claro/oscuro.
+3. **Dirección de Arte (`../../references/optical-craft-and-lighting.md`, `../../references/spatial-studio-glass.md`, `../../references/design-system.md`):** Define tokens 60-30-10, luz única arriba-izquierda, velos ambientales, *Obsidian Ink* y contraste WCAG 2.2 AA claro/oscuro.
 4. **Arquitectura Semántica:** DOM HTML5 limpio (`header`, `nav`, `main`, `section`, `article`, `footer`).
 5. **Sistema de Diseño:** Escala `clamp()`, Bento Grids asimétricos, radios concéntricos, Liquid Glass de 4 capas, carriles Gestalt, centrado óptico, targets `>= 44×44px` y Drawer móvil (`< 880px`).
 6. **Desarrollo Frontend / WordPress (`../../references/wordpress.md`, `../../references/input-ux.md`):** Block Themes, `theme.json` v3, Interactivity API, saneamiento estricto y captura de datos sin fricción.
-7. **Motion & 3D (`../../references/motion-3d.md`, `../../references/ui-polish-interactions.md`):** View Transitions API, CSS Modern Baseline (`popover`, `<dialog>`, `@starting-style`, `animation-timeline: view()`), GSAP/Three.js con `dispose()` y `prefers-reduced-motion`.
+7. **Motion & 3D (`../../references/motion-3d.md`, `../../references/ui-polish-interactions.md`):** View Transitions API, CSS Modern Baseline (`popover`, `<dialog>`, `@starting-style`, `animation-timeline: view()`), GSAP/Three.js (incluyendo *Studio Floor 3D*) con `dispose()` y `prefers-reduced-motion`.
 8. **Optimización e Inspección Visual Multi-Viewport (Flujo Dual):**
    * Ejecuta controles SEO/AEO/GEO/LLMO (`llms.txt`, `robots.txt`, JSON-LD) y verificación matemática de contraste (`node ../../scripts/audit-wcag.js`).
    * **Inspección visual dual:** en **Antigravity**, delega al **Browser subagent nativo** para abrir la vista previa en vivo, inspeccionar estilos computados, probar 4 viewports (375px, 414px, 768px, 1280px) y capturar evidencia sin exigir Playwright local. En **CI u otros agentes**, ejecuta `node ../../scripts/audit-screen.js <objetivo>`.

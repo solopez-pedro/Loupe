@@ -225,4 +225,92 @@ export function enableBentoCard3DTilt(selector = '.bento-card') {
   });
 }
 ```
+
+---
+
+## 7. Patrón "Studio Floor 3D + Glass HUD Callouts" (WebAtelier v2.9.0)
+
+Para presentar objetos 3D en dashboards, configuradores de producto, movilidad o dispositivos físicos **sin encerrar la pieza en una caja oscura artificial**, apoya el modelo sobre el propio piso luminoso de la tarjeta mediante un canvas transparente (`alpha: true`), sombra de contacto real (`THREE.ShadowMaterial`) y 1–2 callouts flotantes de *Liquid Glass*.
+
+### 7.1 Principios del Escenario Studio Floor
+1. **Canvas transparente integrado al lienzo:** el contenedor CSS dibuja un piso de estudio suave con tokens (`--studio-floor-bg`, `--studio-floor-vignette`) coherentes con el tema claro y oscuro; el `WebGLRenderer` usa `{ alpha: true, antialias: true }`.
+2. **Sombra de contacto real (`THREE.ShadowMaterial`):** coloca un plano receptor horizontal (`rotation.x = -Math.PI / 2`) justo debajo del objeto con `ShadowMaterial({ opacity })` (aprox. `0.18` en modo claro, `0.36` en modo oscuro) iluminado por una luz direccional coherente con la **fuente de luz única arriba-izquierda** (`castShadow = true`, `PCFSoftShadowMap`).
+3. **Callouts flotantes discretos de vidrio (1–2 máximo):** posiciona etiquetas de dato clave (píldora o medidor circular de *Liquid Glass* con `tabular-nums`) alrededor del objeto sin cubrir su silueta ni duplicar texto redundante.
+4. **Higiene obligatoria:** libera geometrías, materiales (incluido el plano del piso y su `ShadowMaterial`) y contexto WebGL en `cleanup()`, pausa el renderizado fuera del viewport con `IntersectionObserver` y congela la autorrotación cuando `prefers-reduced-motion: reduce` está activo.
+
+### 7.2 Implementación Canónica (Three.js + ShadowMaterial + HUD Callouts)
+
+```javascript
+import * as THREE from 'three';
+
+export function createStudioFloorStage(containerElement, { isDark = false } = {}) {
+  const width = containerElement.clientWidth || 360;
+  const height = containerElement.clientHeight || 360;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+  camera.position.set(0, 0.55, 5.1);
+  camera.lookAt(0, -0.1, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  containerElement.appendChild(renderer.domElement);
+
+  // Fuente de luz única arriba-izquierda con sombra proyectada
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(-3.2, 5.4, 3.8);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.radius = 5;
+  scene.add(keyLight);
+
+  // Piso invisible de estudio que solo renderiza la sombra de contacto
+  const floorGeometry = new THREE.PlaneGeometry(12, 12);
+  const floorMaterial = new THREE.ShadowMaterial({ opacity: isDark ? 0.36 : 0.18 });
+  const studioFloor = new THREE.Mesh(floorGeometry, floorMaterial);
+  studioFloor.rotation.x = -Math.PI / 2;
+  studioFloor.position.y = -1.48;
+  studioFloor.receiveShadow = true;
+  scene.add(studioFloor);
+
+  const heroGroup = new THREE.Group();
+  scene.add(heroGroup);
+  // Cada malla del objeto protagonista debe declarar mesh.castShadow = true
+
+  function setTheme(dark) {
+    floorMaterial.opacity = dark ? 0.36 : 0.18;
+    floorMaterial.needsUpdate = true;
+  }
+
+  function dispose() {
+    floorGeometry.dispose();
+    floorMaterial.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+
+  return { scene, camera, renderer, heroGroup, setTheme, dispose };
+}
 ```
+
+```html
+<div class="studio-stage-frame">
+  <div id="studio-3d-canvas" class="studio-3d-canvas" role="img" aria-label="Objeto 3D sobre piso de estudio"></div>
+  <div class="studio-hud-callout studio-hud-callout--ring" aria-live="polite">
+    <span class="studio-hud-value">94%</span>
+  </div>
+  <div class="studio-hud-callout studio-hud-callout--pill" aria-live="polite">
+    <span class="studio-hud-dot" aria-hidden="true"></span>
+    <span class="studio-hud-label">IOR 1.52</span>
+  </div>
+</div>
+```
+

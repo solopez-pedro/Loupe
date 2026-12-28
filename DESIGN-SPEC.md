@@ -148,6 +148,63 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
   2. **Hooks de Ciclo de Vida (`hooks.json`):** `SessionStart` (`scripts/hooks/session-start.js`), `PostToolUse` en ediciones `.html`/`.css` (`scripts/hooks/post-tool-use.js`) y `Stop` con protección anti-bucle `continuationActive` (`scripts/hooks/stop-gate.js`).
   3. **Subagente Auditor Independiente:** `agents/webatelier-auditor.md` (`subagent: true`, perfil solo lectura).
   4. **Temas Adaptativos Oficiales (`/theme`):** `themes/webatelier-optical-light.json` (`#F4F6FA` / `#141518` / `#2563EB`) y `themes/webatelier-optical-dark.json` (`#0B0D12` / `#F4F6FA` / `#60A5FA`), ambos verificados WCAG 2.2 AA.
-  5. **Auditores CLI Cero-Dependencias:** `scripts/audit-files.js` (`npm run audit:files`), `scripts/audit-wcag.js` + `scripts/lib/wcag-contrast.js` (`npm run audit:wcag`), `scripts/validate-antigravity.js` (`npm run validate:antigravity`) e instalador multi-agente `scripts/install.js`.
+  5. **Auditores CLI Cero-Dependencias:** `scripts/audit-files.js` (`npm run audit:files`), `scripts/audit-wcag.js` + `scripts/lib/wcag-contrast.js` (`npm run audit-wcag`), `scripts/validate-antigravity.js` (`npm run validate:antigravity`) e instalador multi-agente `scripts/install.js`.
   6. **CSS Modern Baseline (2025/2026) y Dogfooding de Memoria:** Popover API + `<dialog>` + `@starting-style`, Anchor Positioning, Scroll-Driven Animations y `oklch()` con fallback sRGB en `references/optical-craft-and-lighting.md` (§6); memoria real poblada en `AGENTS.md`, `HANDOFF.md` y `docs/memory/`.
+
+---
+
+## PARTE D — Evolución v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")
+
+- **Estado:** Aprobado e implementado en rama dedicada `feat/v2.9-spatial-studio-glass`
+- **Alcance:** Doble — Bloque 1 (Reglas de la Skill, referencias, manifiestos y pruebas) + Bloque 2 (Evolución 3D Studio Floor en `index.html`, Laboratorio de Micro-Telemetría en `showcase.html` y actualización documental en `news.html`, `README.md` y `llms.txt`).
+- **Invariantes no negociables:** Cero copia literal de textos/marcos de referencias visuales; una sola hoja de tokens (`styles/anti-ai-reset-and-tokens.css`, cero deriva); WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); targets `>= 44×44px`; navegación única en DOM; `SKILL.md` y `skills/*/SKILL.md` bajo 24,000 bytes con `description <= 1,024` caracteres; `dispose()`, `IntersectionObserver` y `prefers-reduced-motion` en 3D.
+
+### D.1 Bloque 1 — Reglas de la Skill (`references/`, `SKILL.md`, `skills/`, manifiestos)
+
+1. **Nuevo módulo dedicado `references/spatial-studio-glass.md` (enlazado desde `references/optical-craft-and-lighting.md` §8 y `SKILL.md`):**
+   - **Atmospheric Horizon Dissolve:** Cabeceras atmosféricas/fotográficas que se funden en niebla hacia la superficie inferior de vidrio mediante `mask-image` / degradados multi-stop suaves (`--horizon-fade-mask`), siempre acompañadas de un **Atmospheric Contrast Scrim** (`--horizon-scrim`) que garantiza contraste WCAG 2.2 AA (`>= 4.5:1` en texto, `>= 3:1` en íconos/controles) incluso sobre zonas luminosas de cielo o reflejo.
+   - **Zero-Dependency Micro-Telemetry (CSS/SVG nativo):**
+     - *Arco de trayectoria:* `<svg>` semántico con trazo discontinuo (`stroke-dasharray`) y marcador translúcido de vidrio posicionado sobre la curva sin librerías externas.
+     - *Barra de espectro continuo con Glass Thumb:* pista de espectro cromático controlado (`--spectrum-track`) y cursor translúcido (`backdrop-filter`, borde especular, hairline) sincronizado vía CSS custom property (`--thumb-pos`).
+     - *Barra de progreso fina de alto contraste:* pista cóncava fina (`4px–6px`) con relleno en tinta primaria / *Obsidian Ink* (`--control-active-bg`).
+     - *Tipografía mixta número + unidad:* cifra protagonista en `--text-primary` con `font-variant-numeric: tabular-nums` y unidad atenuada en `--text-tertiary` (siempre `>= 4.5:1`).
+   - **Floating Capsule Docks & Icon Semantics:**
+     - *Arquetipo A (Capsule + Detached Circular FAB):* cápsula principal de vidrio flotante acompañada de un botón circular independiente (`+` / acción primaria) de igual altura, radio y material físico.
+     - *Arquetipo B (Elevated Center FAB Bar):* barra inferior translúcida con acción circular central elevada simétricamente entre grupos de íconos.
+     - *Semántica de íconos:* estado activo con relleno sólido (`fill="currentColor"`, `--text-primary`), estado inactivo con trazo fino (`stroke-width="1.5"`, `--text-secondary`), targets táctiles `>= 44×44px` y **navegación única en el DOM** (sin duplicar menús).
+   - **Media & Map Harmonization:** Integración de mini-mapas, previews cartográficos o medios visuales con paleta desaturada/neutra (`--map-surface`, `--map-water`, `--map-grid`) y radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$).
+
+2. **Actualización de `references/motion-3d.md`:**
+   - Nueva sección **"Studio Floor 3D + Glass HUD Callouts"**: escenario Three.js con canvas transparente (`alpha: true`) integrado sobre el piso claro/escénico de la tarjeta (sin encerrar el objeto en una caja negra), piso invisible receptor con `THREE.ShadowMaterial({ opacity })` para sombra de contacto física desde luz cenital arriba-izquierda, y 1–2 callouts flotantes de *Liquid Glass* (anillo/píldora con dato en vivo) respetando `dispose()`, `IntersectionObserver` y `prefers-reduced-motion`.
+
+3. **Actualización de `references/design-brainstorming.md`, `SKILL.md` y superficie Antigravity:**
+   - Agregar el **6.º arquetipo estético oficial**: **Spatial Studio Glass** (orientado a dashboards, telemetría, IoT, movilidad y configuradores 3D de producto).
+   - Actualizar versión a `2.9.0` en `SKILL.md`, `skills/web-atelier/SKILL.md`, `skills/web-atelier-audit/SKILL.md`, `skills/web-atelier-memory/SKILL.md`, `package.json`, `.antigravity-plugin/plugin.json`, `AGENTS.md` y `rules/AGENTS.md`, manteniendo todos los `SKILL.md` muy por debajo del límite de 24,000 bytes y sin inflar `description`.
+
+### D.2 Bloque 2 — Web Showcase (`styles/`, `scripts/`, `index.html`, `showcase.html`, `news.html`, docs)
+
+1. **Tokens semánticos nuevos en `styles/anti-ai-reset-and-tokens.css` (única fuente de verdad, modo claro y oscuro):**
+   - `--studio-floor-bg` / `--studio-floor-vignette`: piso de luz suave del estudio 3D (claro alabastro en día, grafito suave en noche) sin encerrar el objeto en una caja oscura.
+   - `--horizon-sky-start`, `--horizon-sky-mid`, `--horizon-scrim`, `--horizon-text-on-scrim`: atmósfera con velo de contraste verificado `>= 4.5:1` WCAG AA en `npm run audit:wcag`.
+   - `--spectrum-track`, `--glass-thumb-bg`, `--glass-thumb-border`, `--progress-thin-track`, `--progress-thin-fill`: tokens de micro-telemetría táctil.
+   - `--map-land`, `--map-water`, `--map-road`, `--map-pin`: paleta neutra armonizada para preview cartográfico/espacial con radios concéntricos.
+
+2. **Evolución de `#hero-3d-stage` (`index.html`, `styles/landing.css`, `scripts/landing-3d.js`):**
+   - Transicionar el escenario 3D al patrón **Studio Floor 3D**: iluminación física coherente arriba-izquierda con `castShadow`, plano de piso invisible con `THREE.ShadowMaterial` que proyecta sombra de contacto real bajo la pieza (actualizando opacidad según tema claro/oscuro), limpieza total en `cleanup()` (`dispose()` de geometrías, materiales y shadow map).
+   - Añadir **2 callouts flotantes de Liquid Glass discretos** sobre el escenario (uno de índice óptico/IOR o reflectancia en píldora y otro circular compacto con estado de renderizado/material activo) sincronizados en vivo al cambiar entre Cristal Óptico, Titanio Aeroespacial y Cerámica Alabastro, sin texto redundante y respetando `prefers-reduced-motion`.
+
+3. **Laboratorio 6 en `showcase.html` (`#lab-telemetry` — Spatial Studio Glass & Micro-Telemetry):**
+   - Nueva sección interactiva en `showcase.html` (enlazada desde `.showcase-jump-bar`) con controles reales y cero *Dead UI*:
+     - **Cabecera con Atmospheric Horizon Dissolve + Atmospheric Contrast Scrim** (toggle en vivo para activar/desactivar el scrim y ver el contraste garantizado).
+     - **Tarjeta de Micro-Telemetría CSS/SVG nativa (cero librerías):**
+       - Arco de trayectoria SVG con trazo discontinuo y marcador de vidrio controlado por slider accesible (`input[type="range"]`).
+       - Barra de espectro continuo con *glass thumb* translúcido interactivo.
+       - Barra de progreso fina de alto contraste + métrica bicolor número (`--text-primary`, `tabular-nums`) + unidad (`--text-tertiary`).
+       - Preview espacial/mapa armonizado en paleta neutra con radios concéntricos estrictos.
+     - **Demostración interactiva de Floating Capsule Dock & Icon Semantics:** alterna entre Arquetipo A (*Capsule + Detached Circular FAB*) y Arquetipo B (*Elevated Center FAB Bar*), cambiando estados activo (relleno sólido) vs. inactivo (trazo `1.5px`) con targets `>= 44×44px`.
+
+4. **Sincronización editorial y SEO/GEO:**
+   - Actualizar `index.html`, `showcase.html` y `news.html` a `v2.9.0` (badges, query strings `?v=2.9.0`, JSON-LD `SoftwareApplication` / `ItemList` con entrada `#v2-9-0` en posición 1).
+   - Actualizar `README.md` y `llms.txt` documentando `v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")`.
+
 

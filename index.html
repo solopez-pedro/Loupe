@@ -15,8 +15,8 @@
   <meta property="og:url" content="https://solopez-pedro.github.io/WebAtelier/" />
 
   <!-- Estilos Centrales de WebAtelier -->
-  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.8.0" />
-  <link rel="stylesheet" href="styles/landing.css?v=2.8.0" />
+  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.9.0" />
+  <link rel="stylesheet" href="styles/landing.css?v=2.9.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "WebAtelier",
-    "softwareVersion": "2.8.0",
+    "softwareVersion": "2.9.0",
     "operatingSystem": "Universal (Google Antigravity, Node.js, Pi, Claude Code, Cursor, Codex, Smart TV)",
     "applicationCategory": "DeveloperApplication",
     "offers": {
@@ -37,7 +37,7 @@
       "name": "solopez-pedro",
       "url": "https://github.com/solopez-pedro"
     },
-    "description": "Antigravity-native and multi-agent digital atelier skill for premium web architecture combining Apple Design, Optical Craft & 4-layer Liquid Glass, CSS Modern Baseline, CLI Anti-AI/WCAG auditors, Three.js 3D, WordPress Block Themes, and persistent memory."
+    "description": "Antigravity-native and multi-agent digital atelier skill for premium web architecture combining Apple Design, Optical Craft, Spatial Studio Glass & Micro-Telemetry, 4-layer Liquid Glass, CSS Modern Baseline, CLI Anti-AI/WCAG auditors, Three.js Studio Floor 3D, WordPress Block Themes, and persistent memory."
   }
   </script>
 </head>
@@ -51,7 +51,7 @@
     <div class="header-container">
       <a href="#main-content" class="brand-identity" aria-label="WebAtelier Inicio">
         <span>WebAtelier</span>
-        <span class="brand-badge">v2.8.0</span>
+        <span class="brand-badge">v2.9.0</span>
       </a>
 
       <!-- Navegación Semántica de Escritorio (Visible >= 1280px) -->
@@ -164,7 +164,7 @@
   <!-- 3. Contenido Principal -->
   <main id="main-content">
 
-    <!-- Sección Hero Cinematográfica con Escenario 3D Apple Design -->
+    <!-- Sección Hero Cinematográfica con Escenario 3D Studio Floor -->
     <section class="section-wrapper hero-editorial" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-content">
@@ -220,27 +220,38 @@
           </div>
         </div>
 
-        <!-- Escenario 3D Interactivo Apple Crystalline (Configurador de Producto) -->
+        <!-- Escenario 3D Studio Floor + Glass HUD Callouts (Configurador de Producto) -->
         <div class="hero-3d-wrapper">
-          <div class="hero-3d-stage" id="hero-3d-stage" role="img" aria-label="Configurador 3D interactivo estilo Apple">
-            <!-- Canvas renderizado dinámicamente por Three.js -->
+          <div class="studio-floor-shell">
+            <div class="hero-3d-stage" id="hero-3d-stage" role="img" aria-label="Configurador 3D interactivo sobre piso de estudio con sombra de contacto">
+              <!-- Canvas renderizado dinámicamente por Three.js -->
+            </div>
+
+            <div class="studio-hud-callout studio-hud-callout--ring" aria-live="polite">
+              <span id="studio-hud-metric">94%</span>
+            </div>
+
+            <div class="studio-hud-callout studio-hud-callout--pill" aria-live="polite">
+              <span class="studio-hud-dot" aria-hidden="true"></span>
+              <span id="studio-hud-spec">IOR 1.52 · Óptico</span>
+            </div>
           </div>
-          
+
           <!-- Barra de Control del Configurador de Materiales 3D -->
           <div class="configurator-toolbar" role="group" aria-label="Selector de Materiales 3D">
-            <button type="button" class="btn-material-chip active" data-3d-material="glass" aria-label="Seleccionar material Cristal Óptico">
+            <button type="button" class="btn-material-chip active" data-3d-material="glass" aria-pressed="true" aria-label="Seleccionar material Cristal Óptico">
               Cristal Óptico
             </button>
-            <button type="button" class="btn-material-chip" data-3d-material="titanium" aria-label="Seleccionar material Titanio Pulido">
+            <button type="button" class="btn-material-chip" data-3d-material="titanium" aria-pressed="false" aria-label="Seleccionar material Titanio Pulido">
               Titanio Aeroespacial
             </button>
-            <button type="button" class="btn-material-chip" data-3d-material="ceramic" aria-label="Seleccionar material Cerámica Pulida">
+            <button type="button" class="btn-material-chip" data-3d-material="ceramic" aria-pressed="false" aria-label="Seleccionar material Cerámica Pulida">
               Cerámica Alabastro
             </button>
           </div>
 
           <div class="stage-caption">
-            Configurador de Producto 360° en tiempo real · Material: <strong id="stage-material-name">Cristal Óptico (Liquid Glass)</strong>
+            Studio Floor 360° · Material: <strong id="stage-material-name">Cristal Óptico (Liquid Glass)</strong>
           </div>
         </div>
       </div>
@@ -1190,7 +1201,7 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>WebAtelier v2.8.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/WebAtelier" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: underline;">solopez-pedro/WebAtelier</a>).
+        <strong>WebAtelier v2.9.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/WebAtelier" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: underline;">solopez-pedro/WebAtelier</a>).
         <div style="color: var(--text-tertiary); font-size: 0.8rem; margin-top: 4px;">
           Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL &amp; WebGPU · Cero AI Slop.
         </div>
@@ -1212,7 +1223,7 @@
   </footer>
 
   <!-- 5. Motor Interactivo y 3D de la Landing Page -->
-  <script type="module" src="scripts/landing.js?v=2.8.0"></script>
+  <script type="module" src="scripts/landing.js?v=2.9.0"></script>
 
 </body>
 </html>

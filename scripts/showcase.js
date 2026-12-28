@@ -440,4 +440,146 @@ document.addEventListener('DOMContentLoaded', () => {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     updateWcagMeter();
   });
+
+  // ==========================================================================
+  // 8. Lab 6 · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
+  // ==========================================================================
+  const telemetrySurface = document.getElementById('telemetry-specimen-surface');
+  const scrimToggleBtn = document.getElementById('scrim-toggle-btn');
+  const scrimStatusBadge = document.getElementById('scrim-status-badge');
+  const arcSlider = document.getElementById('telemetry-arc-slider');
+  const arcOutput = document.getElementById('telemetry-arc-output');
+  const arcNode = document.getElementById('trajectory-glass-node');
+  const arcSvg = document.getElementById('trajectory-arc-svg');
+  const cycleMetricVal = document.getElementById('telemetry-cycle-value');
+  const energyMetricVal = document.getElementById('telemetry-energy-value');
+  const progressFill = document.getElementById('telemetry-progress-fill');
+  const progressPctLabel = document.getElementById('telemetry-progress-pct');
+
+  const spectrumSlider = document.getElementById('telemetry-spectrum-slider');
+  const spectrumOutput = document.getElementById('telemetry-spectrum-output');
+  const spectrumThumb = document.getElementById('spectrum-glass-thumb');
+  const spectrumMetricVal = document.getElementById('telemetry-spectrum-value');
+  const spectrumStateLabel = document.getElementById('telemetry-spectrum-state');
+
+  const dockLayoutButtons = document.querySelectorAll('[data-dock-archetype]');
+  const dockContainer = document.getElementById('telemetry-dock-demo');
+  const dockItemButtons = document.querySelectorAll('.dock-item-btn');
+  const dockFabBtn = document.getElementById('telemetry-dock-fab');
+  const dockFeedback = document.getElementById('telemetry-dock-feedback');
+
+  function updateTrajectoryArc(pct) {
+    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+    const t = clamped / 100;
+    // Curva cuadrática Bézier: P0(20, 82), P1(140, -14), P2(260, 82)
+    const p0x = 20;
+    const p0y = 82;
+    const p1x = 140;
+    const p1y = -14;
+    const p2x = 260;
+    const p2y = 82;
+
+    const mt = 1 - t;
+    const cx = mt * mt * p0x + 2 * mt * t * p1x + t * t * p2x;
+    const cy = mt * mt * p0y + 2 * mt * t * p1y + t * t * p2y;
+
+    if (arcNode) {
+      arcNode.setAttribute('cx', cx.toFixed(1));
+      arcNode.setAttribute('cy', cy.toFixed(1));
+    }
+    if (arcSvg) {
+      arcSvg.setAttribute('aria-label', `Arco de trayectoria de ciclo al ${clamped}%`);
+    }
+    if (arcOutput) arcOutput.textContent = `${clamped}%`;
+    if (cycleMetricVal) cycleMetricVal.textContent = (18 + t * 10.5).toFixed(1);
+    if (energyMetricVal) energyMetricVal.textContent = (0.85 + t * 2.4).toFixed(2);
+    if (progressFill) progressFill.style.setProperty('--progress-pct', `${clamped}%`);
+    if (progressPctLabel) progressPctLabel.textContent = `${clamped}%`;
+  }
+
+  function updateSpectrumBar(pct) {
+    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+    if (spectrumThumb) spectrumThumb.style.setProperty('--thumb-pos', `${clamped}%`);
+    if (spectrumOutput) spectrumOutput.textContent = `${clamped} idx`;
+    if (spectrumMetricVal) spectrumMetricVal.textContent = String(clamped);
+    if (spectrumStateLabel) {
+      if (clamped < 35) spectrumStateLabel.textContent = 'Óptimo';
+      else if (clamped < 70) spectrumStateLabel.textContent = 'Moderado';
+      else spectrumStateLabel.textContent = 'Elevado';
+    }
+  }
+
+  if (arcSlider) {
+    arcSlider.addEventListener('input', (e) => updateTrajectoryArc(e.target.value));
+    updateTrajectoryArc(arcSlider.value);
+  }
+
+  if (spectrumSlider) {
+    spectrumSlider.addEventListener('input', (e) => updateSpectrumBar(e.target.value));
+    updateSpectrumBar(spectrumSlider.value);
+  }
+
+  if (scrimToggleBtn && telemetrySurface) {
+    scrimToggleBtn.addEventListener('click', () => {
+      const next = scrimToggleBtn.getAttribute('aria-pressed') !== 'true';
+      scrimToggleBtn.setAttribute('aria-pressed', String(next));
+      scrimToggleBtn.classList.toggle('active', next);
+      telemetrySurface.classList.toggle('has-scrim', next);
+      const stateEl = scrimToggleBtn.querySelector('.layer-toggle-state');
+      if (stateEl) stateEl.textContent = next ? 'ON' : 'OFF';
+      if (scrimStatusBadge) {
+        scrimStatusBadge.textContent = next ? 'Scrim AA ≥ 4.5:1' : 'Sin Scrim (riesgo AA)';
+      }
+    });
+  }
+
+  dockLayoutButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const archetype = btn.getAttribute('data-dock-archetype');
+      dockLayoutButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-pressed', String(isSelected));
+      });
+      if (dockContainer) {
+        dockContainer.classList.toggle('dock-row-detached', archetype === 'detached');
+        dockContainer.classList.toggle('dock-bar-centered', archetype === 'centered');
+      }
+      if (dockFeedback) {
+        dockFeedback.textContent = archetype === 'detached'
+          ? 'Arquetipo A: Cápsula + FAB circular separado (mismo radio y material)'
+          : 'Arquetipo B: Barra flotante con FAB circular central elevado';
+      }
+    });
+  });
+
+  dockItemButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dockItemButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (dockFeedback) {
+        dockFeedback.textContent = `Destino activo: ${btn.getAttribute('aria-label')} (ícono relleno sólido; inactivos trazo 1.5px)`;
+      }
+    });
+  });
+
+  const TELEMETRY_PRESETS = [
+    { arc: 68, spectrum: 42, label: 'Perfil equilibrado (68% ciclo · 42 idx)' },
+    { arc: 86, spectrum: 24, label: 'Perfil eficiencia máxima (86% ciclo · 24 idx)' },
+    { arc: 34, spectrum: 76, label: 'Perfil carga pico (34% ciclo · 76 idx)' }
+  ];
+  let presetIndex = 0;
+
+  if (dockFabBtn) {
+    dockFabBtn.addEventListener('click', () => {
+      presetIndex = (presetIndex + 1) % TELEMETRY_PRESETS.length;
+      const preset = TELEMETRY_PRESETS[presetIndex];
+      if (arcSlider) arcSlider.value = String(preset.arc);
+      if (spectrumSlider) spectrumSlider.value = String(preset.spectrum);
+      updateTrajectoryArc(preset.arc);
+      updateSpectrumBar(preset.spectrum);
+      if (dockFeedback) {
+        dockFeedback.textContent = `Acción FAB ejecutada: ${preset.label}`;
+      }
+    });
+  }
 });

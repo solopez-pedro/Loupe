@@ -8,7 +8,7 @@ description: >-
   the user asks to audit, review, QA, or find Anti-AI / accessibility issues in
   an existing web project. Don't use for greenfield site design, visual
   brainstorming, or project memory setup (use web-atelier or web-atelier-memory).
-version: 2.8.0
+version: 2.9.0
 author: solopez-pedro
 license: MIT
 ---
@@ -35,6 +35,7 @@ Auditoría quirúrgica y determinista sobre proyectos web existentes. **Salta la
 * Consulta bajo demanda los criterios detallados en:
   * `../../references/anti-ai-design.md` (28 huellas Anti-AI)
   * `../../references/optical-craft-and-lighting.md` (luz única, Liquid Glass de 4 capas, radios concéntricos, Gestalt, centrado óptico)
+  * `../../references/spatial-studio-glass.md` (Atmospheric Contrast Scrim `>= 4.5:1`, Micro-Telemetry CSS/SVG, Floating Capsule Docks, armonización de mapas)
   * `../../references/input-ux.md` (formato de miles en vivo, placeholders no destructivos)
   * `../../references/quality-assurance.md` (rúbrica de 18 dimensiones y `CRITICAL_REJECT`)
 

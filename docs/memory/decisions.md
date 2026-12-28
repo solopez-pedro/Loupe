@@ -23,3 +23,12 @@
 - **Decisión:** Extraer el motor WCAG con composición alpha a `scripts/lib/wcag-contrast.js` (ESM puro) y añadir `auditCssSource`, `auditHtmlSource` y `auditCrossPageVisualDrift` a `scripts/anti-ai-dom-auditor.js`, consumidos por `scripts/audit-files.js`, `scripts/audit-wcag.js`, `scripts/hooks/post-tool-use.js` y `scripts/showcase.js`.
 - **Consecuencias:** Una sola fuente de verdad sin dependencias externas; tanto CI como los hooks de Antigravity ejecutan exactamente las mismas reglas en milisegundos.
 - **Alternativas descartadas:** Añadir dependencias pesadas como JSDOM/PostCSS/Stylelint que complicarían instalaciones ligeras de la Skill.
+
+### ADR-004 · Módulo Dedicado `references/spatial-studio-glass.md` y Studio Floor 3D
+- **Fecha:** 2026-12-28
+- **Estado:** aceptada
+- **Contexto:** La v2.9.0 incorpora cuatro patrones espaciales avanzados (*Atmospheric Horizon Dissolve + Contrast Scrim*, *Zero-Dependency Micro-Telemetry*, *Floating Capsule Docks* y *Media & Map Harmonization*) más *Studio Floor 3D*. Insertar toda la especificación dentro de `SKILL.md` o inflar en exceso `references/optical-craft-and-lighting.md` degradaría el presupuesto de tokens.
+- **Decisión:** Crear `references/spatial-studio-glass.md` enlazado desde `references/optical-craft-and-lighting.md` (§8) y `SKILL.md`, centralizar los nuevos tokens (`--studio-floor-*`, `--horizon-*`, `--spectrum-track`, `--glass-thumb-*`, `--progress-thin-*`, `--map-*`) en `styles/anti-ai-reset-and-tokens.css` auditados por `scripts/audit-wcag.js`, y evolucionar `#hero-3d-stage` a `THREE.ShadowMaterial` sobre piso de estudio con 2 callouts flotantes de vidrio.
+- **Consecuencias:** Carga modular bajo demanda, `SKILL.md` se mantiene por debajo de 12 KB, cero deriva cromática entre páginas y verificación matemática automática del *Atmospheric Contrast Scrim* en CI.
+- **Alternativas descartadas:** Incluir librerías externas de gráficos (`Chart.js`/`D3`) para micro-telemetría o duplicar colores literales dentro de `styles/showcase.css`.
+

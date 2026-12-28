@@ -10,10 +10,12 @@ let currentSceneGroup = null;
 let currentOuterMesh = null;
 let currentCoreMesh = null;
 
-// Presets de Materiales para el Configurador 3D de Producto
+// Presets de Materiales para el Configurador 3D de Producto (Studio Floor 3D v2.9.0)
 const MATERIAL_PRESETS = {
   glass: {
     name: 'Cristal Óptico (Liquid Glass)',
+    hudMetric: '94%',
+    hudSpec: 'IOR 1.52 · Óptico',
     outer: {
       color: 0xffffff,
       metalness: 0.08,
@@ -34,6 +36,8 @@ const MATERIAL_PRESETS = {
   },
   titanium: {
     name: 'Titanio Aeroespacial Pulido',
+    hudMetric: '96%',
+    hudSpec: 'R 0.22 · Titanio',
     outer: {
       color: 0x8a929b,
       metalness: 0.96,
@@ -54,6 +58,8 @@ const MATERIAL_PRESETS = {
   },
   ceramic: {
     name: 'Cerámica Blanca Pulida',
+    hudMetric: '98%',
+    hudSpec: 'R 0.06 · Cerámica',
     outer: {
       color: 0xf5f5f7,
       metalness: 0.05,
@@ -74,6 +80,13 @@ const MATERIAL_PRESETS = {
   }
 };
 
+function isDarkThemeActive() {
+  const explicit = document.documentElement.getAttribute('data-theme');
+  if (explicit === 'dark') return true;
+  if (explicit === 'light') return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
 export function initApple3DExperience(containerId = 'hero-3d-stage') {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -82,8 +95,9 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
   const height = container.clientHeight || 360;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-  camera.position.z = 4.8;
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+  camera.position.set(0, 0.45, 5.1);
+  camera.lookAt(0, -0.1, 0);
 
   let renderer;
   try {
@@ -100,6 +114,8 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
 
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.domElement.style.width = '100%';
@@ -108,24 +124,45 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
-  // Iluminación de Estudio Cinemática
+  // Iluminación de Estudio Coherente (Fuente de Luz Única Arriba-Izquierda)
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-  keyLight.position.set(4, 5, 4);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
+  keyLight.position.set(-3.2, 5.4, 3.8);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 14;
+  keyLight.shadow.camera.left = -2.8;
+  keyLight.shadow.camera.right = 2.8;
+  keyLight.shadow.camera.top = 2.8;
+  keyLight.shadow.camera.bottom = -2.8;
+  keyLight.shadow.radius = 5;
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xa5c9ff, 1.4);
-  fillLight.position.set(-4, -2, 2);
+  const fillLight = new THREE.DirectionalLight(0xa5c9ff, 1.35);
+  fillLight.position.set(4, -1.5, 2.5);
   scene.add(fillLight);
 
-  const rimLight = new THREE.PointLight(0x2997ff, 3.5, 12);
-  rimLight.position.set(0, 3, -3);
+  const rimLight = new THREE.PointLight(0x2997ff, 3.0, 12);
+  rimLight.position.set(0.8, 3.2, -3.2);
   scene.add(rimLight);
+
+  // Piso de Estudio Invisible con ShadowMaterial (Sombra de Contacto Real)
+  const floorGeometry = new THREE.PlaneGeometry(12, 12);
+  const floorMaterial = new THREE.ShadowMaterial({
+    opacity: isDarkThemeActive() ? 0.36 : 0.18
+  });
+  const studioFloor = new THREE.Mesh(floorGeometry, floorMaterial);
+  studioFloor.rotation.x = -Math.PI / 2;
+  studioFloor.position.y = -1.48;
+  studioFloor.receiveShadow = true;
+  scene.add(studioFloor);
 
   // Geometría y Material Físico
   const group = new THREE.Group();
+  group.position.y = 0.08;
   scene.add(group);
   currentSceneGroup = group;
 
@@ -137,6 +174,7 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
     roughness: 0.22
   });
   const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+  coreMesh.castShadow = true;
   group.add(coreMesh);
   currentCoreMesh = coreMesh;
 
@@ -155,10 +193,26 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
     opacity: 0.95
   });
   const outerMesh = new THREE.Mesh(outerGeometry, outerMaterial);
+  outerMesh.castShadow = true;
   group.add(outerMesh);
   currentOuterMesh = outerMesh;
 
-  // Método de Cambio de Material en Tiempo Real (Configurador de Producto)
+  // Sincronización de sombra de contacto con tema claro / oscuro
+  function syncShadowTheme() {
+    floorMaterial.opacity = isDarkThemeActive() ? 0.36 : 0.18;
+    floorMaterial.needsUpdate = true;
+  }
+
+  const themeObserver = new MutationObserver(syncShadowTheme);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+
+  const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  colorSchemeMedia.addEventListener('change', syncShadowTheme);
+
+  // Método de Cambio de Material en Tiempo Real (Configurador de Producto + Callouts HUD)
   window.change3DProductMaterial = function (presetKey) {
     const preset = MATERIAL_PRESETS[presetKey];
     if (!preset || !currentOuterMesh || !currentCoreMesh) return;
@@ -183,16 +237,24 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
 
     // Actualizar botones activos en la UI
     document.querySelectorAll('[data-3d-material]').forEach(btn => {
-      if (btn.getAttribute('data-3d-material') === presetKey) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+      const isSelected = btn.getAttribute('data-3d-material') === presetKey;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
     });
 
     const captionEl = document.getElementById('stage-material-name');
     if (captionEl) {
       captionEl.textContent = preset.name;
+    }
+
+    const hudMetricEl = document.getElementById('studio-hud-metric');
+    if (hudMetricEl) {
+      hudMetricEl.textContent = preset.hudMetric;
+    }
+
+    const hudSpecEl = document.getElementById('studio-hud-spec');
+    if (hudSpecEl) {
+      hudSpecEl.textContent = preset.hudSpec;
     }
   };
 
@@ -269,8 +331,10 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
       coreMesh.rotation.y -= 0.008;
     }
 
-    group.rotation.y += (targetRotationY - group.rotation.y) * 0.06;
-    group.rotation.x += (targetRotationX - group.rotation.x) * 0.06;
+    if (!prefersReducedMotion || isDragging) {
+      group.rotation.y += (targetRotationY - group.rotation.y) * 0.06;
+      group.rotation.x += (targetRotationX - group.rotation.x) * 0.06;
+    }
 
     renderer.render(scene, camera);
   }
@@ -288,7 +352,11 @@ export function initApple3DExperience(containerId = 'hero-3d-stage') {
     cancelAnimationFrame(animationFrameId);
     resizeObserver.disconnect();
     visibilityObserver.disconnect();
+    themeObserver.disconnect();
+    colorSchemeMedia.removeEventListener('change', syncShadowTheme);
 
+    floorGeometry.dispose();
+    floorMaterial.dispose();
     coreGeometry.dispose();
     coreMaterial.dispose();
     outerGeometry.dispose();
