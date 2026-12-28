@@ -13,4 +13,7 @@
 | **Hooks de Ciclo de Vida Antigravity** | `hooks.json`, `scripts/hooks/{session-start,post-tool-use,stop-gate}.js` | `SessionStart`, `PostToolUse`, `Stop` (camelCase JSON) | Plugin nativo Antigravity |
 | **Subagente Auditor Independiente** | `agents/webatelier-auditor.md` | Solo lectura (`read_file`, `run_command`, `send_message`) | Invocable vía `invoke_subagent` en Antigravity |
 | **Temas Antigravity Optical Craft** | `themes/webatelier-optical-{light,dark}.json` | Polaridad adaptativa Claro / Oscuro (WCAG 2.2 AA) | `/theme` en Antigravity CLI y App |
-| **Escenario 3D Interactivo** | `scripts/landing-3d.js` | Three.js con selector de materiales y `dispose()` | Hero de `index.html` |
+| **Escenario 3D Studio Floor + Glass HUD** | `scripts/landing-3d.js`, `styles/landing.css`, `index.html` | Three.js `alpha: true` + `ShadowMaterial` sincronizado claro/oscuro, 2 callouts de vidrio y `dispose()` | Hero de `index.html` |
+| **Laboratorio Spatial Studio Glass & Micro-Telemetry (Lab 6)** | `showcase.html#lab-telemetry`, `styles/showcase.css`, `scripts/showcase.js` | Horizon Dissolve + Contrast Scrim AA, arco SVG, espectro + glass thumb, barra fina, mini-mapa neutro concéntrico y docks Arquetipo A/B | Demostración viva v2.9.0 en `showcase.html` |
+| **Módulo de Referencia Spatial Studio Glass** | `references/spatial-studio-glass.md` | Patrones CSS/SVG cero-dependencias y checklist óptico | Cargado bajo demanda desde `SKILL.md` y `optical-craft-and-lighting.md` §8 |
+

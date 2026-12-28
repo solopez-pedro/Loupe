@@ -540,3 +540,16 @@ Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto
 - [ ] **Jerarquía < 1s y centrado óptico:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`).
 - [ ] **CSS Modern Baseline sin JS innecesario:** Popovers/modales usan Popover API/`<dialog>` + `@starting-style`, reveals simples usan `animation-timeline: view()` con guardia `prefers-reduced-motion`, y `oklch()` incluye fallback sRGB.
 - [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* (contraste > 15:1), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas y `prefers-reduced-motion` elimina movimiento no esencial.
+- [ ] **Spatial Studio Glass & Micro-Telemetry (v2.9.0):** Cabeceras atmosféricas disueltas llevan *Atmospheric Contrast Scrim* `>= 4.5:1`, micro-visualizaciones usan CSS/SVG nativo con `tabular-nums`, docks flotantes aplican ícono activo sólido / inactivo trazo `1.5px` y mini-mapas mantienen paleta neutra + radios concéntricos.
+
+---
+
+## 8. Extensión Espacial: Spatial Studio Glass & Micro-Telemetry (`v2.9.0`)
+
+Para interfaces de dashboards, telemetría, IoT, movilidad y configuradores 3D de producto, consulta el módulo dedicado [`references/spatial-studio-glass.md`](spatial-studio-glass.md), que documenta con patrones CSS/SVG cero-dependencias:
+
+1. **Atmospheric Horizon Dissolve + Atmospheric Contrast Scrim:** disolución en niebla con `mask-image` y velo de contraste obligatorio WCAG 2.2 AA (`>= 4.5:1`).
+2. **Zero-Dependency Micro-Telemetry:** arcos de trayectoria SVG con marcador de vidrio, barras de espectro continuo con *glass thumb*, barras finas de alto contraste y métricas bicolores (`valor` + `unidad` con `tabular-nums`).
+3. **Floating Capsule Docks & Icon Semantics:** Arquetipo A (cápsula + FAB circular separado) y Arquetipo B (barra con FAB central elevado), con semántica activo-sólido / inactivo-trazo `1.5px`, targets `>= 44×44px` y navegación única en el DOM.
+4. **Media & Map Harmonization:** previews y mini-mapas en paleta neutra con radios concéntricos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$).
+

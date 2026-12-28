@@ -1,7 +1,7 @@
 {
   "name": "web-atelier",
-  "version": "2.8.0",
-  "description": "WebAtelier: Antigravity-native and multi-agent digital atelier kit combining Apple Design, Optical Craft & 4-layer Liquid Glass, CSS Modern Baseline, CLI Anti-AI/WCAG auditors, Three.js 3D, Mobile-Native Touch, live numeric Input UX, WordPress Block Themes, and SEO/AEO/GEO/LLMO.",
+  "version": "2.9.0",
+  "description": "WebAtelier: Antigravity-native and multi-agent digital atelier kit combining Apple Design, Optical Craft, Spatial Studio Glass & Micro-Telemetry, 4-layer Liquid Glass, CSS Modern Baseline, CLI Anti-AI/WCAG auditors, Three.js Studio Floor 3D, Mobile-Native Touch, live numeric Input UX, WordPress Block Themes, and SEO/AEO/GEO/LLMO.",
   "type": "module",
   "author": "solopez-pedro",
   "license": "MIT",

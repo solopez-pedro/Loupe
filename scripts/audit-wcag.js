@@ -86,7 +86,8 @@ export function auditTokenFile(cssPath) {
     { label: 'Accent Link on Elevated Glass (--accent / --bg-surface-elevated)', fg: '--accent', bg: '--bg-surface-elevated', threshold: 4.5 },
     { label: 'Success Status on Elevated Glass (--success-solid / --bg-surface-elevated)', fg: '--success-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
     { label: 'Danger Status on Elevated Glass (--danger-solid / --bg-surface-elevated)', fg: '--danger-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
-    { label: 'Warning Status on Elevated Glass (--warning-solid / --bg-surface-elevated)', fg: '--warning-solid', bg: '--bg-surface-elevated', threshold: 4.5 }
+    { label: 'Warning Status on Elevated Glass (--warning-solid / --bg-surface-elevated)', fg: '--warning-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
+    { label: 'Atmospheric Horizon Contrast Scrim (--horizon-text / --horizon-scrim-top)', fg: '--horizon-text', bg: '--horizon-scrim-top', base: '--horizon-sky-start', threshold: 4.5 }
   ];
 
   const evaluateMode = (tokens) =>
@@ -97,7 +98,7 @@ export function auditTokenFile(cssPath) {
           label: spec.label,
           fg: tokens[spec.fg],
           bg: tokens[spec.bg],
-          baseBg: tokens['--bg-main'] || null,
+          baseBg: (spec.base && tokens[spec.base]) || tokens['--bg-main'] || null,
           threshold: spec.threshold
         })
       );

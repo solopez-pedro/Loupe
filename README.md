@@ -1,21 +1,34 @@
-# WebAtelier · Antigravity Native & Automated Craft (v2.8.0)
+# WebAtelier · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
 
 [![GitHub Pages Live](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-141518.svg)](https://solopez-pedro.github.io/WebAtelier/)
 [![Optical Craft Lab](https://img.shields.io/badge/Interactive%20Lab-Optical%20Craft-2563EB.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html)
 [![Anti-AI Quality Gate](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/anti-ai-quality-gate.yml)
 [![Deploy GitHub Pages](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml/badge.svg)](https://github.com/solopez-pedro/WebAtelier/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/Version-2.8.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
+[![Version](https://img.shields.io/badge/Version-2.9.0-141518.svg)](https://solopez-pedro.github.io/WebAtelier/news.html)
 [![Antigravity Native](https://img.shields.io/badge/Antigravity-Native%20Plugin-2563EB.svg)](#instalación-y-uso)
 [![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA%20%2F%20AAA-15803D.svg)](https://solopez-pedro.github.io/WebAtelier/showcase.html#lab-wcag)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4E5768.svg)](LICENSE)
 
 > **Sitio en vivo:** [https://solopez-pedro.github.io/WebAtelier/](https://solopez-pedro.github.io/WebAtelier/)  
-> **Laboratorio Interactivo Optical Craft:** [https://solopez-pedro.github.io/WebAtelier/showcase.html](https://solopez-pedro.github.io/WebAtelier/showcase.html)  
+> **Laboratorio Interactivo Optical Craft & Spatial Studio Glass:** [https://solopez-pedro.github.io/WebAtelier/showcase.html](https://solopez-pedro.github.io/WebAtelier/showcase.html)  
 > **Historial de Versiones:** [https://solopez-pedro.github.io/WebAtelier/news.html](https://solopez-pedro.github.io/WebAtelier/news.html)  
 > **Repositorio:** [https://github.com/solopez-pedro/WebAtelier](https://github.com/solopez-pedro/WebAtelier)  
 > **Compatibilidad:** **Google Antigravity (Plugin Nativo: App, CLI `agy`, IDE y Remote Agents)**, Claude Code, Cursor, Codex, Pi y agentes compatibles con Agent Skills.
 
-**WebAtelier v2.8.0 ("Antigravity Native & Automated Craft")** evoluciona la filosofía **Optical Craft & Luminous Glass** hacia un **plugin nativo multiproveedor para Google Antigravity** y un conjunto de **auditores CLI cero-dependencias** para cualquier agente. Combina una **única fuente de tokens semánticos**, **3 skills modulares**, **subagente auditor independiente de solo lectura**, **hooks de ciclo de vida en tiempo real**, **temas adaptativos claro/oscuro**, **CSS Modern Baseline (2025/2026)**, **28 reglas Anti-AI** y **18 dimensiones de QA**.
+**WebAtelier v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")** amplía el plugin nativo de Google Antigravity y la filosofía **Optical Craft & Luminous Glass** con un lenguaje espacial táctil para dashboards, telemetría, IoT, movilidad y configuradores 3D. Combina **Atmospheric Horizon Dissolve con Atmospheric Contrast Scrim (WCAG 2.2 AA)**, **Studio Floor 3D con `THREE.ShadowMaterial` y callouts flotantes de vidrio**, **micro-telemetría cero-dependencias CSS/SVG**, **docks cápsula flotantes con semántica sólido/trazo** y una **única fuente de tokens semánticos** verificada por auditores CLI.
+
+---
+
+## Novedades de v2.9.0: Spatial Studio Glass & Micro-Telemetry
+
+* **Nuevo módulo dedicado [`references/spatial-studio-glass.md`](references/spatial-studio-glass.md)** (enlazado desde `references/optical-craft-and-lighting.md` §8 y `SKILL.md`):
+  * **Atmospheric Horizon Dissolve + Atmospheric Contrast Scrim:** disolución en niebla con `mask-image` hacia la placa de vidrio inferior y velo direccional obligatorio verificado `>= 4.5:1` en `npm run audit:wcag`.
+  * **Zero-Dependency Micro-Telemetry:** arco de trayectoria SVG con marcador de vidrio, barra de espectro continuo con *glass thumb* translúcido, barra fina de alto contraste y métricas bicolores (`valor` en tinta primaria + `unidad` atenuada con `tabular-nums`).
+  * **Floating Capsule Docks & Icon Semantics:** Arquetipo A (cápsula + FAB circular separado) y Arquetipo B (barra con FAB central elevado), con ícono activo en relleno sólido e inactivo en trazo `1.5px`, targets `>= 44×44px` y navegación única en el DOM.
+  * **Media & Map Harmonization:** mini-mapas y previews en paleta neutra con radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{pad})$).
+* **Studio Floor 3D + Glass HUD Callouts (`references/motion-3d.md` §7 y `scripts/landing-3d.js`):** escenario Three.js transparente (`alpha: true`) apoyado sobre el piso luminoso del estudio con `THREE.ShadowMaterial` (sombra de contacto real adaptada a claro/oscuro) y 2 callouts flotantes de vidrio sincronizados con los materiales, conservando `dispose()`, `IntersectionObserver` y `prefers-reduced-motion`.
+* **6.º Arquetipo Estético Oficial (`references/design-brainstorming.md`):** *Spatial Studio Glass* para dashboards, telemetría, IoT, movilidad y configuradores 3D.
+* **Laboratorio 6 en Vivo ([`showcase.html#lab-telemetry`](https://solopez-pedro.github.io/WebAtelier/showcase.html#lab-telemetry)):** prueba interactiva de *Atmospheric Contrast Scrim*, trayectoria SVG, *glass thumb* espectral, barra fina, mini-mapa neutro concéntrico y docks flotantes Arquetipo A/B.
 
 ---
 

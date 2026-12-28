@@ -1,6 +1,6 @@
 # AGENTS.md — Contrato del Repositorio WebAtelier
 
-> **Repositorio:** `solopez-pedro/WebAtelier` · **Versión activa:** `2.8.0` ("Antigravity Native & Automated Craft")  
+> **Repositorio:** `solopez-pedro/WebAtelier` · **Versión activa:** `2.9.0` ("Spatial Studio Glass & Micro-Telemetry")  
 > **Compatibilidad:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents), Claude Code, Cursor, Codex y Pi.
 
 ---

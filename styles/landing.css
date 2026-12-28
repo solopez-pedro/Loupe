@@ -836,7 +836,7 @@ a.metric-chip {
   }
 }
 
-/* Escenario 3D Apple Design */
+/* Escenario 3D Studio Floor + Glass HUD Callouts (v2.9.0) */
 .hero-3d-wrapper {
   width: 100%;
   min-width: 0;
@@ -847,12 +847,24 @@ a.metric-chip {
   justify-content: center;
 }
 
+.studio-floor-shell {
+  width: 100%;
+  position: relative;
+  border-radius: var(--radius-outer);
+  background:
+    var(--studio-floor-vignette),
+    var(--studio-floor-bg);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  overflow: hidden;
+}
+
 .hero-3d-stage {
   width: 100%;
   height: 320px;
   position: relative;
   border-radius: var(--radius-outer);
-  background: radial-gradient(circle at center, var(--bg-surface) 0%, transparent 72%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,9 +876,82 @@ a.metric-chip {
   cursor: grabbing;
 }
 
+.studio-hud-callout {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface-elevated);
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bg-surface-elevated) 62%, transparent) 0%,
+    transparent 68%
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-hud-callout--ring {
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.studio-hud-callout--pill {
+  left: var(--space-4);
+  bottom: var(--space-4);
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.studio-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--success-solid);
+  flex-shrink: 0;
+}
+
 @media (min-width: 768px) {
   .hero-3d-stage {
     height: 420px;
+  }
+
+  .studio-hud-callout--ring {
+    top: var(--space-5);
+    right: var(--space-5);
+    width: 64px;
+    height: 64px;
+    font-size: 0.92rem;
+  }
+
+  .studio-hud-callout--pill {
+    left: var(--space-5);
+    bottom: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .studio-hud-callout {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-image: none;
+    background-color: var(--bg-surface-elevated);
   }
 }
 

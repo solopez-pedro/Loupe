@@ -756,13 +756,447 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Respeto a prefers-reduced-transparency
+   8. Lab 6 · Spatial Studio Glass & Micro-Telemetry (v2.9.0)
+   -------------------------------------------------------------------------- */
+.telemetry-specimen-surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-outer);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+  padding: var(--radius-card-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.horizon-atmosphere {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 210px;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 74% at 18% 18%, var(--horizon-sky-glow), transparent 68%),
+    linear-gradient(180deg, var(--horizon-sky-start) 0%, var(--horizon-sky-mid) 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.32) 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.32) 80%, transparent 100%);
+}
+
+.horizon-scrim {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 196px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--horizon-scrim-top) 0%,
+    var(--horizon-scrim-mid) 58%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-normal) ease;
+}
+
+.telemetry-specimen-surface.has-scrim .horizon-scrim {
+  opacity: 1;
+}
+
+.horizon-header-block {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  color: var(--horizon-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.horizon-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.horizon-metric-bicolor {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.horizon-metric-value {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--horizon-text);
+}
+
+.horizon-metric-unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--horizon-text);
+  opacity: 0.88;
+}
+
+.horizon-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--horizon-scrim-top);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--horizon-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trajectory-arc-svg {
+  width: 100%;
+  height: 92px;
+  display: block;
+  overflow: visible;
+}
+
+.trajectory-arc-track {
+  fill: none;
+  stroke: var(--horizon-text);
+  stroke-opacity: 0.56;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.trajectory-glass-node {
+  fill: var(--glass-thumb-bg);
+  stroke: var(--glass-thumb-border);
+  stroke-width: 1.75;
+}
+
+.telemetry-tiles-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 540px) {
+  .telemetry-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.telemetry-tile {
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.telemetry-tile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.metric-bicolor {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-bicolor-value {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.metric-bicolor-unit {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.spectrum-bar {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--spectrum-track);
+  box-shadow: var(--shadow-concave);
+}
+
+.spectrum-glass-thumb {
+  position: absolute;
+  top: 50%;
+  left: clamp(7%, var(--thumb-pos, 42%), 93%);
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-pill);
+  background: var(--glass-thumb-bg);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  border: 1.5px solid var(--glass-thumb-border);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  transition: left var(--duration-normal) var(--ease-apple-spring);
+}
+
+.telemetry-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.telemetry-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-thin-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--progress-thin-track);
+  box-shadow: var(--shadow-concave);
+  overflow: hidden;
+}
+
+.progress-thin-fill {
+  height: 100%;
+  width: var(--progress-pct, 68%);
+  border-radius: var(--radius-pill);
+  background: var(--progress-thin-fill);
+  transition: width var(--duration-normal) var(--ease-apple-spring);
+}
+
+/* Media & Map Harmonization (Paleta neutra + radios concéntricos) */
+.telemetry-map-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--radius-card-pad);
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+}
+
+.telemetry-map-info {
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.telemetry-map-frame {
+  border-radius: max(4px, calc(var(--radius-inner) - var(--radius-card-pad)));
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--map-land);
+  aspect-ratio: 16 / 10;
+}
+
+.telemetry-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Floating Capsule Docks & Icon Semantics */
+.telemetry-dock-stage {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-2);
+  display: flex;
+  justify-content: center;
+}
+
+.dock-row-detached {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+
+.dock-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px;
+  min-height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.dock-bar-centered {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(44px, 1fr)) 56px repeat(2, minmax(44px, 1fr));
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 340px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-outer);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.dock-bar-centered .dock-capsule {
+  display: contents;
+}
+
+.dock-item-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--duration-normal) ease, background-color var(--duration-normal) ease, transform 140ms var(--ease-apple-press);
+}
+
+.dock-item-btn .icon-solid {
+  display: none;
+}
+
+.dock-item-btn .icon-stroke {
+  display: block;
+}
+
+.dock-item-btn[aria-pressed="true"] {
+  color: var(--text-primary);
+}
+
+.dock-item-btn[aria-pressed="true"] .icon-solid {
+  display: block;
+}
+
+.dock-item-btn[aria-pressed="true"] .icon-stroke {
+  display: none;
+}
+
+.dock-item-btn:active,
+.dock-fab-btn:active {
+  transform: scale(0.95);
+}
+
+.dock-fab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duration-normal) ease, color var(--duration-normal) ease, transform 140ms var(--ease-apple-press);
+}
+
+.dock-bar-centered .dock-fab-btn {
+  margin-top: -16px;
+  justify-self: center;
+  order: 0;
+}
+
+.dock-bar-centered .dock-item-btn[data-dock-slot="0"] { order: -2; }
+.dock-bar-centered .dock-item-btn[data-dock-slot="1"] { order: -1; }
+.dock-bar-centered .dock-item-btn[data-dock-slot="2"] { order: 1; }
+.dock-bar-centered .dock-item-btn[data-dock-slot="3"] { order: 2; }
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-item-btn:hover {
+    background: var(--bg-surface-recessed);
+    color: var(--text-primary);
+  }
+
+  .dock-fab-btn:hover {
+    background: var(--control-active-bg);
+    color: var(--control-active-text);
+  }
+}
+
+.telemetry-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.telemetry-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-range {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   9. Respeto a prefers-reduced-transparency
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   .lab-shell,
   .glass-specimen,
   .optical-icon-card,
-  .wcag-pair-card {
+  .wcag-pair-card,
+  .telemetry-tile,
+  .telemetry-map-card,
+  .dock-capsule,
+  .dock-bar-centered,
+  .dock-fab-btn,
+  .spectrum-glass-thumb {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background-image: none;
