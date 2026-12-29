@@ -1,5 +1,5 @@
 /**
- * Test Suite de Validación para el Auditor Loupe v1.0.0 (24 bloques)
+ * Test Suite de Validación para el Auditor Loupe v1.1.0 (26 bloques)
  * Valida:
  *  - Huellas de IA en DOM (degradados en titulares, emojis, badges AI-Powered, halos neón, Dead UI href="#")
  *  - Input UX (input[type="number"] en montos/cantidades y value usado como placeholder destructivo)
@@ -10,6 +10,8 @@
  *    exclusión DOM [data-loupe-ignore="true"], consistencia passed/totalIssues y hook PostToolUse
  *  - Loupe v1.0.0: audit-concentric, audit-tokens (3-way hex sync), paridad 100% loupe-ignore (HTML/CSS/DOM/PostToolUse)
  *    y modo incremental CLI audit-files.js --changed
+ *  - Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion"): blur-budget (CSS + DOM <= 10 superficies blur)
+ *    y no-layout-morph-transition (prohibido animar width/height en morph/menu/popover/pill/lens/drawer/toast/dropdown)
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,6 +36,8 @@ global.window = {
     backgroundClip: (el.dataset && el.dataset.clip) || 'initial',
     webkitTextFillColor: el.dataset && el.dataset.transparent ? 'transparent' : 'currentColor',
     boxShadow: (el.style && el.style.boxShadow) || (el.dataset && el.dataset.boxShadow) || 'none',
+    backdropFilter: (el.style && el.style.backdropFilter) || (el.dataset && el.dataset.backdropFilter) || 'none',
+    webkitBackdropFilter: (el.style && el.style.webkitBackdropFilter) || (el.dataset && el.dataset.webkitBackdropFilter) || 'none',
     borderTopLeftRadius: (el.style && (el.style.borderTopLeftRadius || el.style.borderRadius)) || '',
     borderRadius: (el.style && el.style.borderRadius) || '',
     padding: (el.style && el.style.padding) || '',
@@ -908,22 +912,22 @@ try {
     tokensCss,
     `
     :root, [data-theme="light"] {
-      --bg-main: #f4f6fa;
-      --bg-surface-solid: #ffffff;
-      --text-primary: #141518;
-      --text-secondary: #475061;
-      --text-tertiary: #505a6c;
-      --accent: #2563eb;
+      --bg-main: #ecf1f6;
+      --bg-surface-solid: #f7f9fc;
+      --text-primary: #101522;
+      --text-secondary: #465164;
+      --text-tertiary: #556277;
+      --accent: #1d5ce6;
       --success-solid: #116932;
       --danger-solid: #b91c1c;
-      --warning-solid: #b45309;
+      --warning-solid: #9a4408;
     }
     [data-theme="dark"] {
-      --bg-main: #0b0d12;
-      --text-primary: #f4f6fa;
-      --text-secondary: #a7b0c0;
-      --text-tertiary: #8e99ad;
-      --accent: #60a5fa;
+      --bg-main: #090c12;
+      --text-primary: #f2f6fa;
+      --text-secondary: #a4b1c4;
+      --text-tertiary: #8b99af;
+      --accent: #5ea0ff;
       --success-solid: #4ade80;
       --danger-solid: #f87171;
       --warning-solid: #fbbf24;
@@ -937,17 +941,17 @@ try {
     settings: {
       color: {
         palette: [
-          { slug: 'surface-primary', color: '#F4F6FA' },
-          { slug: 'surface-secondary', color: '#FFFFFF' },
-          { slug: 'ink-primary', color: '#141518' },
-          { slug: 'ink-secondary', color: '#475061' },
-          { slug: 'ink-tertiary', color: '#505A6C' },
-          { slug: 'brand-accent', color: '#2563EB' },
+          { slug: 'surface-primary', color: '#ECF1F6' },
+          { slug: 'surface-secondary', color: '#F7F9FC' },
+          { slug: 'ink-primary', color: '#101522' },
+          { slug: 'ink-secondary', color: '#465164' },
+          { slug: 'ink-tertiary', color: '#556277' },
+          { slug: 'brand-accent', color: '#1D5CE6' },
           { slug: 'status-success', color: '#116932' },
           { slug: 'status-danger', color: '#B91C1C' },
-          { slug: 'status-warning', color: '#B45309' },
-          { slug: 'surface-dark', color: '#0B0D12' },
-          { slug: 'brand-accent-dark', color: '#60A5FA' }
+          { slug: 'status-warning', color: '#9A4408' },
+          { slug: 'surface-dark', color: '#090C12' },
+          { slug: 'brand-accent-dark', color: '#5EA0FF' }
         ]
       }
     }
@@ -957,17 +961,17 @@ try {
   fs.writeFileSync(
     lightTheme,
     JSON.stringify({
-      name: 'Loupe Optical Craft (Light)',
+      name: 'Loupe Industrial Ice-Glass (Light)',
       light: true,
       colors: {
-        bg: '#f4f6fa',
-        fg: '#141518',
-        secondary: '#475061',
-        muted: '#505a6c',
-        accent: '#2563eb',
+        bg: '#ecf1f6',
+        fg: '#101522',
+        secondary: '#465164',
+        muted: '#556277',
+        accent: '#1d5ce6',
         addFg: '#116932',
         removeFg: '#b91c1c',
-        warning: '#b45309'
+        warning: '#9a4408'
       }
     }),
     'utf8'
@@ -976,14 +980,14 @@ try {
   fs.writeFileSync(
     darkTheme,
     JSON.stringify({
-      name: 'Loupe Optical Craft (Dark)',
+      name: 'Loupe Industrial Ice-Glass (Dark)',
       light: false,
       colors: {
-        bg: '#0b0d12',
-        fg: '#f4f6fa',
-        secondary: '#a7b0c0',
-        muted: '#8e99ad',
-        accent: '#60a5fa',
+        bg: '#090c12',
+        fg: '#f2f6fa',
+        secondary: '#a4b1c4',
+        muted: '#8b99af',
+        accent: '#5ea0ff',
         addFg: '#4ade80',
         removeFg: '#f87171',
         warning: '#fbbf24'
@@ -1210,4 +1214,129 @@ try {
   fs.rmSync(tmpGitDir, { recursive: true, force: true });
 }
 
-console.log('\n✓ Test Suite de Loupe v1.0.0 superada (24/24 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, Anti-Slop, single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, audit-concentric, audit-tokens (3-way sync), paridad loupe-ignore (HTML/CSS/DOM/PostToolUse) y audit-files --changed.');
+// ============================================================================
+// Casos 25–26 (Loupe v1.1.0): Industrial Ice-Glass & Liquid Lens Motion
+// (blur-budget CSS + DOM y no-layout-morph-transition)
+// ============================================================================
+
+// Caso 25: blur-budget (CSS > 10 active blur rules + DOM > 10 visible blur nodes vs clean <= 10)
+const dirtyBlurCssSource = Array.from(
+  { length: 12 },
+  (_, idx) => `.ice-layer-${idx + 1} { backdrop-filter: blur(18px) saturate(160%); }`
+).join('\n');
+const dirtyBlurCss = auditCssSource(dirtyBlurCssSource, 'dirty-blur.css', { checkReducedMotion: false });
+
+const cleanBlurCssSource = `
+  ${Array.from(
+    { length: 10 },
+    (_, idx) =>
+      `.ice-panel-${idx + 1} { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }`
+  ).join('\n  ')}
+  .solid-reset-1 { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .solid-reset-2 { backdrop-filter: none; }
+  @media (prefers-reduced-transparency: reduce) {
+    .reduced-1 { backdrop-filter: blur(4px); }
+    .reduced-2 { backdrop-filter: blur(2px); }
+  }
+  /* loupe-ignore-start */
+  .ignored-specimen-1 { backdrop-filter: blur(24px); }
+  .ignored-specimen-2 { backdrop-filter: blur(24px); }
+  /* loupe-ignore-end */
+`;
+const cleanBlurCss = auditCssSource(cleanBlurCssSource, 'clean-blur.css', { checkReducedMotion: false });
+
+const makeBlurDomNode = (overrides = {}) => ({
+  tagName: 'DIV',
+  style: { backdropFilter: 'blur(18px) saturate(160%)', ...(overrides.style || {}) },
+  dataset: overrides.dataset || {},
+  hidden: overrides.hidden || false,
+  inert: overrides.inert || false,
+  getAttribute: (k) => (overrides.attrs && overrides.attrs[k] !== undefined ? overrides.attrs[k] : null)
+});
+
+const dirtyBlurDom = {
+  querySelectorAll: (sel) =>
+    sel === '*' ? Array.from({ length: 11 }, () => makeBlurDomNode()) : [],
+  body: { innerText: 'Superficies glass.' }
+};
+
+const cleanBlurDom = {
+  querySelectorAll: (sel) =>
+    sel === '*'
+      ? [
+          ...Array.from({ length: 10 }, () => makeBlurDomNode()),
+          makeBlurDomNode({ style: { display: 'none' } }),
+          makeBlurDomNode({ style: { visibility: 'hidden' } }),
+          makeBlurDomNode({ inert: true }),
+          makeBlurDomNode({ hidden: true }),
+          makeBlurDomNode({ attrs: { 'aria-hidden': 'true' } }),
+          withIgnoredParent(makeBlurDomNode())
+        ]
+      : [],
+  body: { innerText: 'Superficies glass dentro de presupuesto.' }
+};
+
+const dirtyBlurDomRes = runLoupeDomAudit(dirtyBlurDom);
+const cleanBlurDomRes = runLoupeDomAudit(cleanBlurDom);
+
+if (
+  dirtyBlurCss.passed !== false ||
+  dirtyBlurCss.activeBlurRuleCount !== 12 ||
+  dirtyBlurCss.issues.filter((i) => i.rule === 'blur-budget' && i.severity === 'HIGH').length !== 1 ||
+  cleanBlurCss.passed !== true ||
+  cleanBlurCss.activeBlurRuleCount !== 10 ||
+  cleanBlurCss.totalIssues !== 0 ||
+  dirtyBlurDomRes.passed !== false ||
+  dirtyBlurDomRes.visibleBlurCount !== 11 ||
+  dirtyBlurDomRes.issues.filter((i) => i.rule === 'blur-budget' && i.severity === 'HIGH').length !== 1 ||
+  cleanBlurDomRes.passed !== true ||
+  cleanBlurDomRes.visibleBlurCount !== 10 ||
+  cleanBlurDomRes.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 25): blur-budget debe rechazar > 10 reglas CSS / nodos DOM visibles con backdrop-filter: blur y aprobar <= 10 (deduplicando -webkit-, excluyendo none, reduced-transparency, nodos ocultos/inert e ignorados).');
+  console.error({ dirtyBlurCss, cleanBlurCss, dirtyBlurDomRes, cleanBlurDomRes });
+  process.exit(1);
+}
+
+// Caso 26: no-layout-morph-transition (prohibido animar width/height en morph/menu/popover/pill/lens/drawer/toast/dropdown)
+const dirtyMorphCss = auditCssSource(
+  `
+  .morph-menu { transition: width 280ms ease, height 280ms ease; }
+  .action-toast { transition-property: max-height, opacity; }
+  .lens-popover { transition: min-width 220ms ease; }
+  `,
+  'dirty-morph.css',
+  { checkReducedMotion: false }
+);
+
+const cleanMorphCss = auditCssSource(
+  `
+  .morph-menu {
+    transition: transform 280ms var(--spring-snappy), clip-path 280ms var(--spring-snappy), opacity 200ms ease;
+  }
+  .dynamic-pill {
+    transition: stroke-width 180ms ease, border-width 180ms ease, opacity 200ms ease;
+  }
+  .progress-thin-fill {
+    transition: width 240ms var(--spring-snappy);
+  }
+  /* loupe-ignore-start */
+  .morph-menu-specimen { transition: width 280ms ease, height 280ms ease; }
+  /* loupe-ignore-end */
+  `,
+  'clean-morph.css',
+  { checkReducedMotion: false }
+);
+
+if (
+  dirtyMorphCss.passed !== false ||
+  dirtyMorphCss.issues.filter((i) => i.rule === 'no-layout-morph-transition' && i.severity === 'HIGH').length !== 3 ||
+  cleanMorphCss.passed !== true ||
+  cleanMorphCss.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 26): no-layout-morph-transition debe detectar transiciones de width/height/min-*/max-* en morph/menu/popover/pill/lens/drawer/toast/dropdown y aprobar transform/clip-path/stroke-width/border-width/ignorados.');
+  console.error({ dirtyMorphCss, cleanMorphCss });
+  process.exit(1);
+}
+
+console.log('\n✓ Test Suite de Loupe v1.1.0 superada (26/26 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, Anti-Slop, single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, audit-concentric, audit-tokens (3-way sync), paridad loupe-ignore (HTML/CSS/DOM/PostToolUse), audit-files --changed, blur-budget y no-layout-morph-transition.');

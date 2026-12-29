@@ -1,8 +1,8 @@
-# Loupe · Precision Optical Instrument & Antigravity Native Design System Skill
+# Loupe · Industrial Ice-Glass, Liquid Lens Motion & Antigravity Native Design System Skill
 
-> Loupe (`loupe-design` v1.0.0) es una Skill y plugin nativo multiproveedor de ingeniería de precisión óptica y disciplina Anti-Slop para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft y vidrio espacial (`<= 10` superficies `backdrop-filter`), navegación única en el DOM (`styles/loupe-chrome.css` + `scripts/loupe-chrome.js`), el inspector óptico en vivo Modo Lupa (`scripts/loupe-overlay.js`), auditoría matemática de radios concéntricos (`audit-concentric`, `±2px`), paridad triple de tokens (`npm run audit:tokens`), auditoría incremental por diff (`npm run audit:files -- --changed`), contraste WCAG 2.2 AA/AAA con composición alpha, transiciones nativas `@view-transition`, hooks de ciclo de vida, subagente auditor de solo lectura (`agents/loupe-auditor.md`), WordPress FSE (`configs/theme.json` v3), Three.js WebGL y SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
+> Loupe (`loupe-design` v1.1.0) es una Skill y plugin nativo multiproveedor de ingeniería de precisión óptica y disciplina Anti-Slop para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft, el 7.º arquetipo Industrial Ice-Glass (Óptica Glacial `#ECF1F6` / Cámara Oscura `#090C12`, cero tintes cálidos ni durazno), Liquid Lens Motion compositor-only (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), navegación única en el DOM (`styles/loupe-chrome.css` + `scripts/loupe-chrome.js`), el inspector óptico en vivo Modo Lupa (`scripts/loupe-overlay.js`), auditoría matemática de radios concéntricos (`audit-concentric`, `±2px`), `blur-budget` (`<= 10`), `no-layout-morph-transition`, paridad triple de tokens (`npm run audit:tokens`), auditoría incremental por diff (`npm run audit:files -- --changed`), contraste WCAG 2.2 AA/AAA con composición alpha, transiciones nativas `@view-transition`, hooks de ciclo de vida, subagente auditor de solo lectura (`agents/loupe-auditor.md`), WordPress FSE (`configs/theme.json` v3), Three.js UI Material Bench WebGL y SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
 
-- Versión: 1.0.0 ("Precision Optical Instrument")
+- Versión: 1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
 - Paquete npm: `loupe-design`
 - Mantenido por: @solopez-pedro (https://github.com/solopez-pedro)
 - Licencia: MIT License
@@ -12,30 +12,27 @@
 - Registro de Cambios: https://solopez-pedro.github.io/Loupe/news.html
 - Mapa del Sitio (SEO/GEO): https://solopez-pedro.github.io/Loupe/sitemap.xml
 
-## Pilares Fundamentales de Loupe v1.0.0 (Precision Optical Instrument)
+## Pilares Fundamentales de Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion)
 
 1. **Plugin Nativo de Google Antigravity + Paridad Multi-Agente:**
-   - Manifiesto `.antigravity-plugin/plugin.json` (`name: "loupe"`, `version: "1.0.0"`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 24 KB`, `description <= 1024` chars con negative triggers) en la raíz para compatibilidad directa con Claude Code, Cursor, Codex y Pi.
+   - Manifiesto `.antigravity-plugin/plugin.json` (`name: "loupe"`, `version: "1.1.0"`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 16 KB`, `description <= 1024` chars con negative triggers) en la raíz para compatibilidad directa con Claude Code, Cursor, Codex y Pi.
    - Tres skills modulares invocables por slash command: `/loupe` (flujo completo con estudio de referencias reales y pase sustractivo), `/loupe-audit` (auditoría quirúrgica automatizada y semántica) y `/loupe-mem` (memoria persistente y reporte claro).
    - Hooks nativos en `hooks.json`: `SessionStart`, `PostToolUse` (auditoría instantánea de `.html`/`.css` con paridad total de `loupe-ignore`) y `Stop` (guardia anti-bucle `continuationActive`).
    - Subagente independiente de solo lectura (`agents/loupe-auditor.md` con `view_file`) y temas adaptativos claro/oscuro (`themes/loupe-optical-light.json` y `themes/loupe-optical-dark.json`) sincronizados con `styles/loupe-tokens.css` y verificados WCAG 2.2 AA.
-2. **Única Fuente de Verdad Óptica y Paridad Triple (`styles/loupe-tokens.css`, `scripts/audit-tokens.js`):**
-   - `styles/loupe-tokens.css` centraliza tokens de color, radios concéntricos, física de luz arriba-izquierda, *Optical Padding Compensation* y *Calibrated Physical Easing* (`--ease-loupe-out`, `--ease-loupe-spring`, `--ease-loupe-press`).
-   - `styles/loupe-chrome.css` y `scripts/loupe-chrome.js` comparten cabecera canónica de un único `<nav id="primary-nav">` (`< 880px` panel accesible con `inert`, trampa de foco y `--header-height` dinámico), persistencia `localStorage` (`loupe-theme`, `loupe-font`), `favicon.svg` geométrico adaptativo y `@view-transition` progresivo.
+2. **Única Fuente de Verdad Industrial Ice-Glass y Paridad Triple (`styles/loupe-tokens.css`, `scripts/audit-tokens.js`):**
+   - `styles/loupe-tokens.css` centraliza tokens glaciales (**Óptica Glacial** `#ECF1F6` / `#F7F9FC` / `#101522` / `#1D5CE6` y **Cámara Oscura** `#090C12` / `#111622` / `#F2F6FA` / `#5EA0FF`, cero tintes cálidos/durazno), radios concéntricos, física de luz arriba-izquierda, *Optical Padding Compensation* y curvas calibradas `--spring-snappy`, `--spring-fluid`, `--duration-lens`, `--lens-*` y `--pill-*`.
+   - `styles/loupe-chrome.css` y `scripts/loupe-chrome.js` comparten cabecera canónica de un único `<nav id="primary-nav">` (`< 880px` panel accesible con `inert`, trampa de foco y `--header-height` dinámico), micro-chips cóncavos `.tech-chip`, `.loupe-dynamic-pill` (`CLS = 0`), persistencia `localStorage` (`loupe-theme`, `loupe-font`), `favicon.svg` y `@view-transition` progresivo.
    - `npm run audit:tokens` verifica paridad hexadecimal exacta en 3 vías entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`.
-3. **Inspector en Vivo Modo Lupa (`scripts/loupe-overlay.js`):**
-   - Capa de inspección óptica cero-dependencias (desactivada por defecto, `CLS = 0`), activable vía botón `[data-loupe-toggle]` o tecla `L` (cierre con `Esc`).
-   - Mide en tiempo real radios concéntricos (`R_interno <= max(4px, R_externo - pad) + 2px`), zonas táctiles `< 44×44px` y carriles verticales Gestalt directamente sobre el DOM renderizado.
-4. **Blindaje Anti-Slop y Auditores CLI Deterministas (`scripts/loupe-auditor.js`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
-   - Detecta de forma determinista `audit-concentric`, `single-dom-nav`, `no-inline-literal-color`, `valid-label-for`, `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, halos neón imposibles, enlaces muertos `href="#"`, deriva visual entre páginas y ergonomía CSS (`100dvh`, `@media (hover: hover)`, `prefers-reduced-motion`).
-   - Paridad 100% de marcadores de exclusión educativa: `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */` y `data-loupe-ignore="true"`.
-   - Auditoría incremental rápida por diff de git mediante `npm run audit:files -- --changed` y verificación matemática WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`).
-5. **Optical Craft, Vidrio Espacial, Three.js WebGL y Diseño Adaptable Universal:**
-   - Fuente de luz única arriba-izquierda (convexo vs. cóncavo), vidrio físico de 4 capas (`<= 10` superficies blur por vista), centrado óptico de glifos asimétricos, ancla Obsidiana (`> 16:1`), disolución atmosférica con velo AA, micro-telemetría nativa CSS/SVG y barras cápsula flotantes (`>= 44×44px`).
-   - Three.js WebGL con piso escénico transparente (`alpha: true` + `THREE.ShadowMaterial`), pausa automática fuera de pantalla y liberación de VRAM en `pagehide`.
-   - Adaptabilidad universal: móviles (`>= 44×44px`, `100dvh`, `safe-area-inset-*`), escritorio y Smart TV 10-foot UI (`min-width: 1920px`).
-6. **WordPress FSE, Input UX, Memoria Persistente y Migración Limpia (`--clean-legacy`):**
-   - `configs/theme.json` v3 sincronizado, formato numérico en vivo, memoria persistente en `AGENTS.md`, `HANDOFF.md`, `DESIGN-SPEC.md` y `docs/memory/`, e instalador cero-dependencias con limpieza opcional de instalaciones heredadas (`--clean-legacy`).
+3. **Liquid Lens Motion (`references/liquid-lens-motion.md`, `scripts/liquid-lens.js`):**
+   - Módulo ESM cero-dependencias con 3 arquetipos reutilizables estrictamente compositor-only (`transform`, `clip-path`, `opacity`) basados en los invariantes verificados `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) y `1379141033` (*Linear Issue Actions Popup*): *Sliding Liquid Lens* (*squash & stretch* acotado `<= 1.08/0.94`), *Morphing Glass Menu* (FLIP + `clip-path`, filas `>= 44×44px` y restauración exacta de foco) y *Dynamic Pill / Action Toast* (`aria-live="polite"`, `CLS = 0`).
+4. **Inspector en Vivo Modo Lupa (`scripts/loupe-overlay.js`):**
+   - Capa de inspección óptica cero-dependencias (desactivada por defecto, `CLS = 0`), activable vía botón `[data-loupe-toggle]` o tecla `L` (cierre con `Esc`), que mide en tiempo real radios concéntricos (`±2px`), zonas táctiles `< 44×44px` y carriles verticales Gestalt.
+5. **Blindaje Anti-Slop y Auditores CLI Deterministas (`scripts/loupe-auditor.js`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
+   - Detecta de forma determinista **`blur-budget`** (`<= 10` superficies activas `backdrop-filter: blur()` por vista en CSS y DOM), **`no-layout-morph-transition`** (cero animaciones de `width`/`height` en menús, popovers, píldoras o lentes), `audit-concentric`, `single-dom-nav`, `no-inline-literal-color`, `valid-label-for`, `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, halos neón imposibles, enlaces muertos `href="#"`, deriva visual y ergonomía CSS (`100dvh`, `@media (hover: hover)`, `prefers-reduced-motion`).
+   - Paridad 100% de exclusiones educativas (`<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */`, `data-loupe-ignore="true"`), diff incremental `--changed` y verificación matemática WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`).
+6. **UI Material Bench 3D, Vidrio Espacial, WordPress FSE y Memoria Persistente:**
+   - Three.js WebGL con lente biconvexa + aro mecanizado sobre `THREE.ShadowMaterial`, 4 presets de material UI (*Cristal Óptico*, *Vidrio Glacial*, *Gel Fluido*, *Aluminio Frío*), controles `IOR`/`Difusión`/`Luz`, fotograma único estático bajo `prefers-reduced-motion: reduce`, pausa con `IntersectionObserver` y `dispose()` en `pagehide`.
+   - Adaptabilidad universal (móviles `>= 44×44px`, escritorio y Smart TV 10-foot UI `min-width: 1920px`), `configs/theme.json` v3 sincronizado, memoria persistente (`AGENTS.md`, `HANDOFF.md`, `DESIGN-SPEC.md`, `docs/memory/`) e instalador multi-agente (`--clean-legacy`).
 
 ## Comandos Rápidos de Instalación y Auditoría
 
@@ -44,7 +41,7 @@
 - Auditoría CLI real de archivos HTML/CSS y deriva: `npm run audit:files`
 - Auditoría incremental sobre archivos modificados en git: `npm run audit:files -- --changed`
 - Verificación de paridad triple de tokens (CSS / theme.json / temas): `npm run audit:tokens`
-- Verificación matemática WCAG 2.2 AA (claro, oscuro, pares de componentes y temas): `npm run audit:wcag`
+- Verificación matemática WCAG 2.2 AA (Óptica Glacial, Cámara Oscura, Liquid Lens y temas): `npm run audit:wcag`
 - Validación de compatibilidad Antigravity Native: `npm run validate:antigravity`
 - Suite unitaria completa: `npm test`
 - Auditoría multi-viewport en pantalla (desbordamiento, táctil y `audit-concentric`): `npm run audit:screen`

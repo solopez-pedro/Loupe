@@ -1,20 +1,56 @@
 /**
- * Loupe v1.0.0 — Laboratorio Interactivo de Precisión Óptica y Vidrio Espacial
+ * Loupe v1.1.0 — Laboratorio Interactivo Industrial Ice-Glass & Liquid Lens
  * Inicializa la cabecera única compartida (scripts/loupe-chrome.js), el
- * inspector óptico Modo Lupa (scripts/loupe-overlay.js) y los 6 laboratorios
- * interactivos sin controles inertes.
+ * inspector óptico Modo Lupa (scripts/loupe-overlay.js), el motor Liquid Lens
+ * a 60 fps (scripts/liquid-lens.js) y los 7 laboratorios interactivos sin
+ * controles inertes.
  */
 import { initLoupeChrome } from './loupe-chrome.js';
 import { initLoupeOverlay } from './loupe-overlay.js';
 import { runLoupeDomAudit } from './loupe-auditor.js';
 import { compositeOver, contrastRatio, parseCssColor } from './lib/wcag-contrast.js';
+import {
+  SPRING_PRESETS,
+  isReducedMotionPreferred,
+  createSlidingLens,
+  createMorphingMenu,
+  createDynamicPill
+} from './liquid-lens.js';
+
+async function copyTextWithFallback(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 1. Cabecera Única Compartida, Tema, Lectura e Inspector Modo Lupa
   // ==========================================================================
+  let slidingLensCtrl = null;
+
   initLoupeChrome({
-    onThemeChange: () => requestAnimationFrame(updateWcagReadouts)
+    onThemeChange: () => requestAnimationFrame(updateWcagReadouts),
+    onFontChange: () => requestAnimationFrame(() => slidingLensCtrl?.syncLayout?.())
   });
 
   const loupeOverlay = initLoupeOverlay();
@@ -26,7 +62,205 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 2. Lab 1 · Inspector de 4 Capas de Vidrio Físico
+  // 1B. Lab 1 (Insignia v1.1.0) · Liquid Lens & Morphing UI (60 fps Compositor)
+  // ==========================================================================
+  const backdropTrack = document.getElementById('liquid-backdrop-track');
+  const backdropToggleBtn = document.getElementById('btn-toggle-backdrop');
+  const liquidActiveChip = document.getElementById('liquid-active-chip');
+  const liquidReadoutEyebrow = document.getElementById('liquid-readout-eyebrow');
+  const liquidReadoutCopy = document.getElementById('liquid-readout-copy');
+  const liquidDockEl = document.getElementById('liquid-lens-dock');
+  const liquidThumbEl = document.getElementById('liquid-lens-thumb');
+  const liquidMorphTrigger = document.getElementById('liquid-morph-trigger');
+  const liquidMorphMenu = document.getElementById('liquid-morph-menu');
+  const liquidPillEl = document.getElementById('liquid-dynamic-pill');
+  const springPresetButtons = document.querySelectorAll('[data-spring-preset]');
+  const paramStiffnessEl = document.getElementById('param-stiffness');
+  const paramDampingEl = document.getElementById('param-damping');
+  const paramIorEl = document.getElementById('param-ior');
+  const paramStretchEl = document.getElementById('param-stretch');
+  const copySpringBtn = document.getElementById('btn-copy-spring');
+
+  const LENS_TAB_DETAILS = {
+    Resumen: {
+      eyebrow: 'Espécimen A · Lente deslizante con física de resorte',
+      copy: 'Haz clic, arrastra sobre la cápsula o usa las flechas del teclado para deslizar el lente con compresión acotada (scaleX <= 1.08) y bisel prismático solo en el foco activo.'
+    },
+    Capas: {
+      eyebrow: 'Presupuesto de desenfoque GPU (blur-budget <= 10)',
+      copy: 'El cristal esmerilado se reserva exclusivamente a la cápsula, el lente activo y el menú flotante; las tarjetas estáticas emplean superficies sólidas para sostener 60 fps.'
+    },
+    Óptica: {
+      eyebrow: 'Refracción progresiva + borde especular arriba-izquierda',
+      copy: 'El lente combina backdrop-filter (--lens-blur), filtro SVG progresivo de desplazamiento y realce especular direccional manteniendo contraste WCAG 2.2 AA en claro y oscuro.'
+    },
+    Ajustes: {
+      eyebrow: 'Degradación inmediata ante prefers-reduced-motion',
+      copy: 'Bajo el perfil Sin Movimiento o preferencia del sistema, el bucle rAF se cancela al instante y toda transición pasa a cambio inmediato sin deformación ni desplazamiento.'
+    }
+  };
+
+  let activeSpringKey = isReducedMotionPreferred() ? 'reduced' : 'snappy';
+  let backdropPaused = isReducedMotionPreferred();
+
+  function renderBackdropState() {
+    if (backdropTrack) {
+      backdropTrack.classList.toggle('is-paused', backdropPaused);
+    }
+    if (backdropToggleBtn) {
+      backdropToggleBtn.setAttribute('aria-pressed', String(backdropPaused));
+      backdropToggleBtn.textContent = backdropPaused ? 'Mover fondo' : 'Pausar fondo';
+    }
+  }
+
+  if (backdropToggleBtn) {
+    backdropToggleBtn.addEventListener('click', () => {
+      backdropPaused = !backdropPaused;
+      renderBackdropState();
+    });
+  }
+  renderBackdropState();
+
+  const dynamicPillCtrl = createDynamicPill({
+    element: liquidPillEl,
+    preset: activeSpringKey,
+    defaultDuration: 3000
+  });
+
+  slidingLensCtrl = createSlidingLens({
+    container: liquidDockEl,
+    itemSelector: '.liquid-dock-tab',
+    lensElement: liquidThumbEl,
+    activeAttr: 'aria-selected',
+    preset: activeSpringKey,
+    enableDrag: true,
+    onChange: ({ value }) => {
+      const label = value || 'Resumen';
+      const detail = LENS_TAB_DETAILS[label] || LENS_TAB_DETAILS.Resumen;
+      if (liquidActiveChip) liquidActiveChip.textContent = `VISTA · ${label.toUpperCase()}`;
+      if (liquidReadoutEyebrow) liquidReadoutEyebrow.textContent = detail.eyebrow;
+      if (liquidReadoutCopy) liquidReadoutCopy.textContent = detail.copy;
+      dynamicPillCtrl.show(`Vista activa · ${label}`);
+      refreshLoupeIfActive();
+    }
+  });
+
+  const morphingMenuCtrl = createMorphingMenu({
+    trigger: liquidMorphTrigger,
+    menu: liquidMorphMenu,
+    itemSelector: '.liquid-morph-item',
+    preset: activeSpringKey,
+    onOpen: () => {
+      refreshLoupeIfActive();
+    },
+    onClose: () => {
+      refreshLoupeIfActive();
+    },
+    onSelect: async ({ value }) => {
+      if (value === 'Exportar tokens') {
+        const snippet = [
+          ':root {',
+          '  --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);',
+          '  --spring-fluid: cubic-bezier(0.16, 1, 0.3, 1);',
+          '  --lens-blur: blur(20px) saturate(175%);',
+          '  --lens-surface: rgba(248, 251, 255, 0.64);',
+          '}'
+        ].join('\n');
+        await copyTextWithFallback(snippet);
+        dynamicPillCtrl.show('Acción aplicada · Tokens CSS copiados');
+      } else if (value === 'Modo Lupa') {
+        const toggleBtn = document.querySelector('[data-loupe-toggle]');
+        if (toggleBtn) toggleBtn.click();
+        const isOn = loupeOverlay && loupeOverlay.isActive();
+        dynamicPillCtrl.show(isOn ? 'Acción aplicada · Modo Lupa activo' : 'Acción aplicada · Modo Lupa cerrado');
+      } else if (value === 'Esquema de color') {
+        const isDark =
+          document.documentElement.getAttribute('data-theme') === 'dark' ||
+          (!document.documentElement.getAttribute('data-theme') &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const nextTheme = isDark ? 'light' : 'dark';
+        const themeBtn = document.querySelector(`[data-set-theme="${nextTheme}"]`);
+        if (themeBtn) {
+          themeBtn.click();
+        } else {
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          requestAnimationFrame(updateWcagReadouts);
+        }
+        dynamicPillCtrl.show(`Acción aplicada · Esquema ${nextTheme === 'dark' ? 'Cámara Oscura' : 'Óptica Glacial'}`);
+      } else if (value === 'Copiar receta') {
+        const recipe =
+          "import { createSlidingLens, createMorphingMenu, createDynamicPill } from './scripts/liquid-lens.js';";
+        await copyTextWithFallback(recipe);
+        dynamicPillCtrl.show('Acción aplicada · Receta Liquid Lens copiada');
+      } else {
+        dynamicPillCtrl.show(`Acción aplicada · ${value}`);
+      }
+    }
+  });
+
+  function applySpringPreset(presetKey, { announce = false } = {}) {
+    const presetObj = SPRING_PRESETS[presetKey] || SPRING_PRESETS.snappy;
+    activeSpringKey = presetObj.id;
+
+    slidingLensCtrl.setPreset(activeSpringKey);
+    morphingMenuCtrl.setPreset(activeSpringKey);
+    dynamicPillCtrl.setPreset(activeSpringKey);
+
+    springPresetButtons.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-spring-preset') === activeSpringKey;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    if (paramStiffnessEl) paramStiffnessEl.textContent = String(presetObj.stiffness);
+    if (paramDampingEl) paramDampingEl.textContent = String(presetObj.damping);
+    if (paramIorEl) paramIorEl.textContent = presetObj.ior.toFixed(2);
+    if (paramStretchEl) paramStretchEl.textContent = `${presetObj.maxStretch.toFixed(2)}x`;
+
+    if (announce) {
+      if (activeSpringKey === 'reduced' && !backdropPaused) {
+        backdropPaused = true;
+        renderBackdropState();
+      }
+      dynamicPillCtrl.show(`Física activa · ${presetObj.label}`);
+    }
+  }
+
+  springPresetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-spring-preset') || 'snappy';
+      applySpringPreset(key, { announce: true });
+    });
+  });
+
+  if (copySpringBtn) {
+    copySpringBtn.addEventListener('click', async () => {
+      const presetObj = SPRING_PRESETS[activeSpringKey] || SPRING_PRESETS.snappy;
+      const payload = JSON.stringify(presetObj, null, 2);
+      const copied = await copyTextWithFallback(payload);
+      dynamicPillCtrl.show(
+        copied
+          ? `Parámetros copiados · ${presetObj.label}`
+          : `Perfil activo · stiffness ${presetObj.stiffness}, damping ${presetObj.damping}`
+      );
+    });
+  }
+
+  applySpringPreset(activeSpringKey, { announce: false });
+
+  window.addEventListener(
+    'pagehide',
+    () => {
+      slidingLensCtrl?.destroy?.();
+      morphingMenuCtrl?.destroy?.();
+      dynamicPillCtrl?.destroy?.();
+    },
+    { once: true }
+  );
+
+  // ==========================================================================
+  // 2. Lab 2 · Inspector de 4 Capas de Vidrio Físico (Industrial Ice-Glass)
   // ==========================================================================
   const glassSpecimen = document.getElementById('glass-specimen');
   const glassLayerCount = document.getElementById('glass-layer-count');
@@ -45,13 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderGlassLab() {
     if (!glassSpecimen) return;
     const isFlat = glassState.variant === 'flat';
-    const isWarm = glassState.variant === 'warm';
+    const isIce = glassState.variant === 'ice';
 
     glassSpecimen.classList.toggle('is-flat-antipattern', isFlat);
-    glassSpecimen.classList.toggle('is-warm', isWarm);
+    glassSpecimen.classList.toggle('is-ice', isIce);
     glassSpecimen.classList.toggle('has-blur', !isFlat && glassState.blur);
     glassSpecimen.classList.toggle('has-specular', !isFlat && glassState.specular);
-    glassSpecimen.classList.toggle('has-refraction', !isFlat && !isWarm && glassState.refraction);
+    glassSpecimen.classList.toggle('has-refraction', !isFlat && !isIce && glassState.refraction);
 
     const shadows = [];
     if (!isFlat && glassState.specular) shadows.push('var(--specular-rim)');
@@ -87,12 +321,12 @@ document.addEventListener('DOMContentLoaded', () => {
           'box-shadow: none;';
       } else {
         const lines = [
-          isWarm ? 'background: var(--bg-surface-warm);' : 'background-color: var(--bg-surface);',
+          isIce ? 'background: var(--bg-surface-ice);' : 'background-color: var(--bg-surface);',
           glassState.blur ? 'backdrop-filter: var(--glass-blur);' : '/* Capa 1 desactivada: sin desenfoque */',
           glassState.specular ? 'border: 1px solid var(--border-hairline);' : '/* Capa 2 desactivada: sin borde especular */',
-          glassState.refraction && !isWarm
+          glassState.refraction && !isIce
             ? 'background-image: linear-gradient(145deg, var(--bg-surface-elevated) 0%, transparent 64%);'
-            : (isWarm ? '/* Velo cálido protagonista activo */' : '/* Capa 3 desactivada: sin refracción */'),
+            : (isIce ? '/* Velo glacial Industrial Ice-Glass activo */' : '/* Capa 3 desactivada: sin refracción */'),
           shadows.length ? `box-shadow: ${shadows.join(', ')};` : 'box-shadow: none;'
         ];
         glassCssReadout.textContent = lines.join('\n');
@@ -123,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGlassLab();
 
   // ==========================================================================
-  // 3. Lab 2 · Fuente de Luz Única y Auditor en Vivo de Halos Neón
+  // 3. Lab 3 · Fuente de Luz Única y Auditor en Vivo de Halos Neón
   // ==========================================================================
   const lightingTile = document.getElementById('lighting-tile');
   const lightingTitle = document.getElementById('lighting-tile-title');
@@ -202,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLightingMode('convex');
 
   // ==========================================================================
-  // 4. Lab 3 · Calculadora Interactiva de Radios Concéntricos
+  // 4. Lab 4 · Calculadora Interactiva de Radios Concéntricos
   // ==========================================================================
   const outerSlider = document.getElementById('slider-outer-radius');
   const padSlider = document.getElementById('slider-card-padding');
@@ -271,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderConcentricLab();
 
   // ==========================================================================
-  // 5. Lab 4 · Centrado Óptico de Íconos Asimétricos (Cero Controles Inertes)
+  // 5. Lab 5 · Centrado Óptico de Íconos Asimétricos (Cero Controles Inertes)
   // ==========================================================================
   const opticalRow = document.getElementById('optical-icons-row');
   const opticalModeButtons = document.querySelectorAll('[data-optical-mode]');
@@ -367,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderOpticalReadout();
 
   // ==========================================================================
-  // 6. Lab 5 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
+  // 6. Lab 6 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
   //    (Motor compartido con scripts/audit-wcag.js vía scripts/lib/wcag-contrast.js)
   // ==========================================================================
   function updateWcagReadouts() {
@@ -411,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWcagReadouts();
 
   // ==========================================================================
-  // 7. Lab 6 · Vidrio Espacial y Micro-Telemetría Nativa
+  // 7. Lab 7 · Vidrio Espacial y Micro-Telemetría Nativa
   // ==========================================================================
   const telemetrySurface = document.getElementById('telemetry-specimen-surface');
   const scrimToggleBtn = document.getElementById('scrim-toggle-btn');

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.0.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
+ * Loupe v1.1.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
  * Validates all Antigravity customization contracts (schema, token budgets, 24KB body limits,
- * hook stdin/stdout camelCase contracts, read-only subagent tools, and adaptive themes).
+ * hook stdin/stdout camelCase contracts, read-only subagent tools, references, and adaptive themes).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,7 +93,7 @@ function validatePluginManifest() {
       !/^(Antigravity|Gemini|Claude|Cursor)\b/i.test(manifest.displayName),
     'plugin.json: displayName inválido (no debe comenzar con nombres de cliente)'
   );
-  check(manifest.version === '1.0.0', `plugin.json: version debe ser "1.0.0" (actual: "${manifest.version}")`);
+  check(manifest.version === '1.1.0', `plugin.json: version debe ser "1.1.0" (actual: "${manifest.version}")`);
   check(typeof manifest.description === 'string' && manifest.description.length > 10, 'plugin.json: falta description');
   check(
     !manifest.suggestedPrompts || (Array.isArray(manifest.suggestedPrompts) && manifest.suggestedPrompts.length <= 3),
@@ -339,16 +339,27 @@ function validateHooks() {
   );
 }
 
+function validateReferences() {
+  const requiredRefs = ['references/liquid-lens-motion.md'];
+  for (const refPath of requiredRefs) {
+    check(fs.existsSync(refPath), `Falta referencia obligatoria v1.1.0: ${refPath}`);
+    if (!fs.existsSync(refPath)) continue;
+    const size = fs.statSync(refPath).size;
+    check(size > 100, `${refPath}: está vacío o incompleto (${size} bytes)`);
+  }
+}
+
 validatePluginManifest();
 validateWorkspaceDiscovery();
 validateSkills();
+validateReferences();
 validateRules();
 validateSubagent();
 validateThemes();
 validateHooks();
 
 console.log('\n============================================================');
-console.log('  Loupe v1.0.0 · Validador de Compatibilidad Antigravity');
+console.log('  Loupe v1.1.0 · Validador de Compatibilidad Antigravity');
 console.log('============================================================\n');
 
 if (warnings.length > 0) {
@@ -358,9 +369,10 @@ if (warnings.length > 0) {
 }
 
 if (errors.length === 0) {
-  console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.0.0")');
+  console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.1.0")');
   console.log('✓ .agents/skills.json y .agents/agents.json válidos');
   console.log('✓ 4 archivos SKILL.md (< 24 KB, description <= 1024 chars, negative triggers)');
+  console.log('✓ Referencia obligatoria references/liquid-lens-motion.md verificada');
   console.log('✓ AGENTS.md y rules/AGENTS.md válidos (< 24 KB)');
   console.log('✓ Subagente solo lectura agents/loupe-auditor.md válido (view_file, sin read_file)');
   console.log('✓ Temas adaptativos Loupe Optical Light & Dark válidos (WCAG 2.2 AA)');

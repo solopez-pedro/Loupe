@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Laboratorio · Precisión Óptica y Vidrio Espacial · Loupe v1.0.0</title>
-  <meta name="description" content="Laboratorio interactivo de Loupe v1.0.0: prueba en vivo vidrio físico de 4 capas, fuente de luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa y Modo Lupa." />
+  <title>Laboratorio · Industrial Ice-Glass y Liquid Lens · Loupe v1.1.0</title>
+  <meta name="description" content="Laboratorio interactivo de Loupe v1.1.0: prueba en vivo Liquid Lens y Morphing UI a 60 fps, Industrial Ice-Glass en 4 capas, fuente de luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa y Modo Lupa." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="Laboratorio · Precisión Óptica y Vidrio Espacial · Loupe v1.0.0" />
-  <meta property="og:description" content="Demostración interactiva de Loupe v1.0.0: vidrio físico de 4 capas, luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría CSS/SVG y Modo Lupa." />
+  <meta property="og:title" content="Laboratorio · Industrial Ice-Glass y Liquid Lens · Loupe v1.1.0" />
+  <meta property="og:description" content="Demostración interactiva de Loupe v1.1.0: Liquid Lens a 60 fps, Industrial Ice-Glass en 4 capas, luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría CSS/SVG y Modo Lupa." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
-  <!-- Estilos Centrales de Loupe v1.0.0 (única fuente de verdad de tokens y chrome) -->
-  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.0.0" />
-  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.0.0" />
-  <link rel="stylesheet" href="styles/showcase.css?v=1.0.0" />
+  <!-- Estilos Centrales de Loupe v1.1.0 (única fuente de verdad de tokens y chrome) -->
+  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.1.0" />
+  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.1.0" />
+  <link rel="stylesheet" href="styles/showcase.css?v=1.1.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Loupe v1.0.0 · Laboratorio de Precisión Óptica y Vidrio Espacial",
+    "name": "Loupe v1.1.0 · Laboratorio de Industrial Ice-Glass y Liquid Lens Motion",
     "url": "https://solopez-pedro.github.io/Loupe/showcase.html",
-    "description": "Laboratorio interactivo de Loupe v1.0.0 para comprobar en tiempo real vidrio físico de 4 capas, iluminación direccional arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa e inspector Modo Lupa.",
+    "description": "Laboratorio interactivo de Loupe v1.1.0 para comprobar en tiempo real física Liquid Lens a 60 fps, Morphing Glass Menu, Dynamic Pill, vidrio Industrial Ice-Glass en 4 capas, iluminación direccional arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa e inspector Modo Lupa.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Loupe",
@@ -54,7 +54,7 @@
           <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
         </svg>
         <span>Loupe</span>
-        <span class="brand-badge">v1.0.0</span>
+        <span class="brand-badge">v1.1.0</span>
       </a>
 
       <!-- Navegación Semántica Única (en línea >= 880px, panel desplegable < 880px) -->
@@ -133,22 +133,23 @@
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             <circle cx="11" cy="11" r="2"></circle>
           </svg>
-          Loupe v1.0.0 · Instrumento Óptico de Precisión
+          Loupe v1.1.0 · Industrial Ice-Glass &amp; Liquid Lens
         </p>
-        <h1 id="showcase-title">Laboratorio de Precisión Óptica y Vidrio Espacial</h1>
+        <h1 id="showcase-title">Laboratorio de Precisión Óptica y Movimiento Liquid Lens</h1>
         <p class="section-lead-centered">
-          Comprueba directamente las reglas físicas de Loupe: vidrio de cuatro capas, fuente de luz única arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA y micro-telemetría nativa. Activa el Modo Lupa con la tecla L para inspeccionar esta misma página.
+          Comprueba en vivo la física óptica de Loupe v1.1.0: lente líquido deslizante a 60 fps en el hilo compositor, menú morphing con retorno exacto de foco, vidrio Industrial Ice-Glass en cuatro capas, luz única, radios concéntricos y contraste WCAG 2.2 AA. Pulsa L para activar el Modo Lupa.
         </p>
       </header>
 
       <div class="showcase-toolbar">
         <nav class="showcase-jump-bar" aria-label="Experimentos del laboratorio">
-          <a href="#lab-glass" class="showcase-jump-link">1. Vidrio Físico</a>
-          <a href="#lab-lighting" class="showcase-jump-link">2. Luz Única</a>
-          <a href="#lab-concentric" class="showcase-jump-link">3. Radios Concéntricos</a>
-          <a href="#lab-optical" class="showcase-jump-link">4. Centrado Óptico</a>
-          <a href="#lab-wcag" class="showcase-jump-link">5. Contraste AA</a>
-          <a href="#lab-telemetry" class="showcase-jump-link">6. Telemetría Espacial</a>
+          <a href="#lab-liquid-lens" class="showcase-jump-link">1. Liquid Lens</a>
+          <a href="#lab-glass" class="showcase-jump-link">2. Vidrio Físico</a>
+          <a href="#lab-lighting" class="showcase-jump-link">3. Luz Única</a>
+          <a href="#lab-concentric" class="showcase-jump-link">4. Concéntricos</a>
+          <a href="#lab-optical" class="showcase-jump-link">5. Centrado</a>
+          <a href="#lab-wcag" class="showcase-jump-link">6. Contraste AA</a>
+          <a href="#lab-telemetry" class="showcase-jump-link">7. Telemetría</a>
         </nav>
 
         <button
@@ -169,12 +170,293 @@
       </div>
     </section>
 
-    <!-- Lab 1: Vidrio Físico en Cuatro Capas -->
+    <!-- Lab 1 (Insignia v1.1.0): Liquid Lens & Morphing UI -->
+    <section id="lab-liquid-lens" class="section-wrapper section-centered lab-section" aria-labelledby="lab-liquid-lens-heading">
+      <header class="section-header-centered">
+        <h2 id="lab-liquid-lens-heading">1. Liquid Lens &amp; Morphing UI</h2>
+        <p class="section-lead-centered">
+          Arrastra la cápsula con puntero, cambia pestañas con teclado o despliega el menú contextual desde el botón circular. Todo corre en el hilo compositor (transform, clip-path y opacity) sin reflows y respetando el presupuesto de desenfoque.
+        </p>
+      </header>
+
+      <!-- Filtro SVG progresivo para refracción óptica en borde del lente (respaldo nítido con --lens-blur) -->
+      <svg class="liquid-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="loupe-lens-refract" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="lab-shell">
+        <div class="liquid-lab-layout">
+          <div class="liquid-stage-header">
+            <div class="liquid-stage-chips">
+              <span class="tech-chip">60 FPS · COMPOSITOR GPU</span>
+              <span class="tech-chip" id="liquid-active-chip">VISTA · RESUMEN</span>
+            </div>
+            <button type="button" class="btn-secondary liquid-backdrop-toggle" id="btn-toggle-backdrop" aria-pressed="false">
+              Pausar fondo
+            </button>
+          </div>
+
+          <!-- Escenario de Refracción Real: tarjetas tipográficas + bandas glaciales deslizándose detrás del cristal -->
+          <div class="liquid-refraction-stage" id="liquid-refraction-stage">
+            <div class="liquid-backdrop-clip" aria-hidden="true">
+              <div class="liquid-backdrop-track" id="liquid-backdrop-track">
+                <div class="liquid-backdrop-strip">
+                  <div class="liquid-bg-band liquid-bg-band--glacial">
+                    <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
+                    <strong class="liquid-bg-numeral">420</strong>
+                    <span class="liquid-bg-caption">Rigidez calibrada</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--cobalt">
+                    <span class="liquid-bg-code">OPTIC-RIM</span>
+                    <strong class="liquid-bg-numeral">AA+</strong>
+                    <span class="liquid-bg-caption">Contraste verificado</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--frost">
+                    <span class="liquid-bg-code">BLUR-BUDGET</span>
+                    <strong class="liquid-bg-numeral">&le; 10</strong>
+                    <span class="liquid-bg-caption">Superficies activas</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--slate">
+                    <span class="liquid-bg-code">COMPOSITOR</span>
+                    <strong class="liquid-bg-numeral">0 ms</strong>
+                    <span class="liquid-bg-caption">Reflow por cuadro</span>
+                  </div>
+                </div>
+                <div class="liquid-backdrop-strip">
+                  <div class="liquid-bg-band liquid-bg-band--glacial">
+                    <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
+                    <strong class="liquid-bg-numeral">420</strong>
+                    <span class="liquid-bg-caption">Rigidez calibrada</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--cobalt">
+                    <span class="liquid-bg-code">OPTIC-RIM</span>
+                    <strong class="liquid-bg-numeral">AA+</strong>
+                    <span class="liquid-bg-caption">Contraste verificado</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--frost">
+                    <span class="liquid-bg-code">BLUR-BUDGET</span>
+                    <strong class="liquid-bg-numeral">&le; 10</strong>
+                    <span class="liquid-bg-caption">Superficies activas</span>
+                  </div>
+                  <div class="liquid-bg-band liquid-bg-band--slate">
+                    <span class="liquid-bg-code">COMPOSITOR</span>
+                    <strong class="liquid-bg-numeral">0 ms</strong>
+                    <span class="liquid-bg-caption">Reflow por cuadro</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="liquid-stage-foreground">
+              <!-- Espécimen C: Dynamic Pill / Action Toast anclada (CLS = 0, aria-live="polite") -->
+              <div
+                class="loupe-dynamic-pill loupe-dynamic-pill--stage"
+                id="liquid-dynamic-pill"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <span class="loupe-dynamic-pill-dot" aria-hidden="true"></span>
+                <span data-pill-text>Vista activa · Resumen</span>
+              </div>
+
+              <!-- Panel de estado sincronizado con el destino activo del Dock -->
+              <div class="liquid-stage-readout" id="liquid-stage-readout" aria-live="polite">
+                <div class="liquid-readout-eyebrow" id="liquid-readout-eyebrow">Espécimen A · Lente deslizante con física de resorte</div>
+                <p class="liquid-readout-copy" id="liquid-readout-copy">
+                  Haz clic, arrastra sobre la cápsula o usa las flechas del teclado para deslizar el lente con compresión acotada (scaleX &le; 1.08) y bisel prismático solo en el foco activo.
+                </p>
+              </div>
+
+              <!-- Espécimen A (Floating Capsule Dock + Lente Deslizante) + Espécimen B (Botón '+' -> Morphing Glass Menu) -->
+              <div class="liquid-dock-assembly">
+                <div
+                  class="liquid-dock-capsule"
+                  id="liquid-lens-dock"
+                  role="tablist"
+                  aria-label="Destinos del dock Liquid Lens"
+                >
+                  <span class="liquid-lens-thumb" id="liquid-lens-thumb" data-lens-thumb aria-hidden="true"></span>
+
+                  <button
+                    type="button"
+                    class="liquid-dock-tab is-active"
+                    role="tab"
+                    id="lens-tab-resumen"
+                    data-lens-tab="Resumen"
+                    aria-selected="true"
+                    tabindex="0"
+                  >
+                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 3.2 4 9.6V20a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1V9.6l-8-6.4Z"></path>
+                    </svg>
+                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"></path>
+                    </svg>
+                    <span class="liquid-dock-label">Resumen</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="liquid-dock-tab"
+                    role="tab"
+                    id="lens-tab-capas"
+                    data-lens-tab="Capas"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2.5 2.5 7.5 12 12.5l9.5-5L12 2.5Zm-9.5 9.2 9.5 5 9.5-5-1.7-.9L12 14.9l-7.8-4.1-1.7.9Zm0 4.3 9.5 5 9.5-5-1.7-.9L12 19.2l-7.8-4.1-1.7.9Z"></path>
+                    </svg>
+                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 3 2.5 8 12 13 21.5 8 12 3"></polygon>
+                      <polyline points="2.5 12.5 12 17.5 21.5 12.5"></polyline>
+                      <polyline points="2.5 17 12 22 21.5 17"></polyline>
+                    </svg>
+                    <span class="liquid-dock-label">Capas</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="liquid-dock-tab"
+                    role="tab"
+                    id="lens-tab-optica"
+                    data-lens-tab="Óptica"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm0 13a4 4 0 1 1 4-4 4 4 0 0 1-4 4Z"></path>
+                    </svg>
+                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5"></circle>
+                      <circle cx="12" cy="12" r="3.2"></circle>
+                    </svg>
+                    <span class="liquid-dock-label">Óptica</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="liquid-dock-tab"
+                    role="tab"
+                    id="lens-tab-ajustes"
+                    data-lens-tab="Ajustes"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M4 7a1 1 0 0 1 1-1h6.2a2.8 2.8 0 0 1 5.6 0H19a1 1 0 1 1 0 2h-2.2a2.8 2.8 0 0 1-5.6 0H5a1 1 0 0 1-1-1Zm0 10a1 1 0 0 1 1-1h2.2a2.8 2.8 0 0 1 5.6 0H19a1 1 0 1 1 0 2h-6.2a2.8 2.8 0 0 1-5.6 0H5a1 1 0 0 1-1-1Z"></path>
+                    </svg>
+                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="4" y1="7" x2="11" y2="7"></line>
+                      <line x1="17" y1="7" x2="20" y2="7"></line>
+                      <circle cx="14" cy="7" r="2.5"></circle>
+                      <line x1="4" y1="17" x2="7" y2="17"></line>
+                      <line x1="13" y1="17" x2="20" y2="17"></line>
+                      <circle cx="10" cy="17" r="2.5"></circle>
+                    </svg>
+                    <span class="liquid-dock-label">Ajustes</span>
+                  </button>
+                </div>
+
+                <!-- Espécimen B: Botón circular '+' separado -> Morphing Glass Menu (FLIP + clip-path) -->
+                <div class="liquid-morph-anchor">
+                  <button
+                    type="button"
+                    class="liquid-dock-fab"
+                    id="liquid-morph-trigger"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="liquid-morph-menu"
+                    aria-label="Abrir menú contextual de acciones ópticas"
+                    title="Abrir menú Morphing Glass"
+                  >
+                    <svg class="liquid-fab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </button>
+
+                  <div
+                    class="liquid-morph-menu"
+                    id="liquid-morph-menu"
+                    role="menu"
+                    aria-labelledby="liquid-morph-trigger"
+                    hidden
+                  >
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Exportar tokens">
+                      <span>Exportar tokens CSS</span>
+                      <span class="liquid-morph-hint">CSS</span>
+                    </button>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Modo Lupa">
+                      <span>Alternar Modo Lupa</span>
+                      <span class="liquid-morph-hint">L</span>
+                    </button>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Esquema de color">
+                      <span>Cambiar esquema de color</span>
+                      <span class="liquid-morph-hint">Tema</span>
+                    </button>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Copiar receta">
+                      <span>Copiar receta Liquid Lens</span>
+                      <span class="liquid-morph-hint">ESM</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calibrador de Sensación Física -->
+          <div class="liquid-calibrator">
+            <div class="liquid-calibrator-presets">
+              <div class="lab-group-label">Calibrador de Sensación Física</div>
+              <div class="lab-segmented" role="group" aria-label="Perfil de física de resorte Liquid Lens">
+                <button type="button" class="lab-seg-btn active" data-spring-preset="snappy" aria-pressed="true">Preciso (Snappy)</button>
+                <button type="button" class="lab-seg-btn" data-spring-preset="fluid" aria-pressed="false">Fluido (Liquid)</button>
+                <button type="button" class="lab-seg-btn" data-spring-preset="reduced" aria-pressed="false">Sin Movimiento (Reduced)</button>
+              </div>
+            </div>
+
+            <div class="liquid-calibrator-telemetry">
+              <div class="liquid-params-grid" id="liquid-params-readout" aria-live="polite">
+                <div class="liquid-param-cell">
+                  <span class="liquid-param-key">stiffness</span>
+                  <span class="liquid-param-val" id="param-stiffness">420</span>
+                </div>
+                <div class="liquid-param-cell">
+                  <span class="liquid-param-key">damping</span>
+                  <span class="liquid-param-val" id="param-damping">32</span>
+                </div>
+                <div class="liquid-param-cell">
+                  <span class="liquid-param-key">IOR</span>
+                  <span class="liquid-param-val" id="param-ior">1.52</span>
+                </div>
+                <div class="liquid-param-cell">
+                  <span class="liquid-param-key">stretch</span>
+                  <span class="liquid-param-val" id="param-stretch">1.05x</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-secondary liquid-copy-params-btn" id="btn-copy-spring">
+                Copiar parámetros
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab 2: Vidrio Físico en Cuatro Capas -->
     <section id="lab-glass" class="section-wrapper section-centered lab-section" aria-labelledby="lab-glass-heading">
       <header class="section-header-centered">
-        <h2 id="lab-glass-heading">1. Vidrio Físico en Cuatro Capas</h2>
+        <h2 id="lab-glass-heading">2. Vidrio Físico en Cuatro Capas</h2>
         <p class="section-lead-centered">
-          Activa o desactiva cada capa física para comprobar por qué el vidrio real nunca se logra reduciendo solo la opacidad.
+          Activa o desactiva cada capa física para comprobar por qué el vidrio Industrial Ice-Glass nunca se logra reduciendo solo la opacidad.
         </p>
       </header>
 
@@ -183,7 +465,7 @@
           <div class="lab-group-label">Variante de superficie</div>
           <div class="lab-segmented" role="group" aria-label="Variante de superficie de vidrio">
             <button type="button" class="lab-seg-btn active" data-glass-variant="neutral" aria-pressed="true">Vidrio Neutro</button>
-            <button type="button" class="lab-seg-btn" data-glass-variant="warm" aria-pressed="false">Vidrio Cálido</button>
+            <button type="button" class="lab-seg-btn" data-glass-variant="ice" aria-pressed="false">Vidrio Glacial</button>
             <button type="button" class="lab-seg-btn" data-glass-variant="flat" aria-pressed="false">Solo Opacidad</button>
           </div>
 
@@ -223,7 +505,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
               <div class="glass-specimen-kpi">99.4%</div>
               <p class="glass-specimen-desc">
-                El borde especular superior-izquierdo separa el cristal del lienzo alabastro mientras el texto conserva contraste WCAG AAA.
+                El borde especular superior-izquierdo separa el cristal del lienzo glacial mientras el texto conserva contraste WCAG AAA.
               </p>
             </article>
           </div>
@@ -231,10 +513,10 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 2: Ley de Fuente de Luz Única y Detector de Halos Neón -->
+    <!-- Lab 3: Ley de Fuente de Luz Única y Detector de Halos Neón -->
     <section id="lab-lighting" class="section-wrapper section-centered lab-section" aria-labelledby="lab-lighting-heading">
       <header class="section-header-centered">
-        <h2 id="lab-lighting-heading">2. Fuente de Luz Única y Prohibición de Halos Neón</h2>
+        <h2 id="lab-lighting-heading">3. Fuente de Luz Única y Prohibición de Halos Neón</h2>
         <p class="section-lead-centered">
           Alterna entre relieve convexo, cavidad cóncava y halo neón artificial. El auditor DOM real de Loupe evalúa cada sombra al instante.
         </p>
@@ -281,10 +563,10 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 3: Calculadora Interactiva de Radios Concéntricos -->
+    <!-- Lab 4: Calculadora Interactiva de Radios Concéntricos -->
     <section id="lab-concentric" class="section-wrapper section-centered lab-section" aria-labelledby="lab-concentric-heading">
       <header class="section-header-centered">
-        <h2 id="lab-concentric-heading">3. Radios Concéntricos Estrictos</h2>
+        <h2 id="lab-concentric-heading">4. Radios Concéntricos Estrictos</h2>
         <p class="section-lead-centered">
           Ajusta el radio exterior y el margen interno para comprobar cómo la fórmula mantiene curvas paralelas sin pellizcos visuales.
         </p>
@@ -334,10 +616,10 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 4: Centrado Óptico y Alineación por Carriles Gestalt -->
+    <!-- Lab 5: Centrado Óptico y Alineación por Carriles Gestalt -->
     <section id="lab-optical" class="section-wrapper section-centered lab-section" aria-labelledby="lab-optical-heading">
       <header class="section-header-centered">
-        <h2 id="lab-optical-heading">4. Centrado Óptico y Carriles Gestalt</h2>
+        <h2 id="lab-optical-heading">5. Centrado Óptico y Carriles Gestalt</h2>
         <p class="section-lead-centered">
           Selecciona cualquier glifo, activa la retícula y alterna entre centro geométrico y compensación óptica junto a carriles verticales alineados.
         </p>
@@ -417,7 +699,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>
               </span>
               <span class="gestalt-label-lane">Radios concéntricos estrictos</span>
-              <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--warm gestalt-bar-fill--92"></span></span>
+              <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--ice gestalt-bar-fill--92"></span></span>
               <span class="gestalt-metric-lane">28 → 18px</span>
             </div>
           </div>
@@ -437,7 +719,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </span>
               <span class="gestalt-label-lane">Cero deriva visual entre páginas</span>
-              <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--warm gestalt-bar-fill--100"></span></span>
+              <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--ice gestalt-bar-fill--100"></span></span>
               <span class="gestalt-metric-lane">100%</span>
             </div>
           </div>
@@ -445,12 +727,12 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 5: Ancla Obsidiana y Medidor Matemático WCAG 2.2 AA en Vivo -->
+    <!-- Lab 6: Ancla Obsidiana y Medidor Matemático WCAG 2.2 AA en Vivo -->
     <section id="lab-wcag" class="section-wrapper section-centered lab-section" aria-labelledby="lab-wcag-heading">
       <header class="section-header-centered">
-        <h2 id="lab-wcag-heading">5. Ancla Obsidiana y Contraste WCAG 2.2 AA en Vivo</h2>
+        <h2 id="lab-wcag-heading">6. Ancla Obsidiana y Contraste WCAG 2.2 AA en Vivo</h2>
         <p class="section-lead-centered">
-          Cambia el esquema de color para comprobar el contraste real recalculado sobre los tokens activos de esta página.
+          Cambia el esquema de color para comprobar el contraste real recalculado sobre los tokens Industrial Ice-Glass activos de esta página.
         </p>
       </header>
 
@@ -539,15 +821,15 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </svg>
             </span>
           </a>
-          <a href="news.html" class="btn-secondary">Ver Registro de Cambios v1.0.0</a>
+          <a href="news.html" class="btn-secondary">Ver Registro de Cambios v1.1.0</a>
         </div>
       </div>
     </section>
 
-    <!-- Lab 6: Vidrio Espacial y Micro-Telemetría Nativa -->
+    <!-- Lab 7: Vidrio Espacial y Micro-Telemetría Nativa -->
     <section id="lab-telemetry" class="section-wrapper section-centered lab-section" aria-labelledby="lab-telemetry-heading">
       <header class="section-header-centered">
-        <h2 id="lab-telemetry-heading">6. Vidrio Espacial y Micro-Telemetría Nativa</h2>
+        <h2 id="lab-telemetry-heading">7. Vidrio Espacial y Micro-Telemetría Nativa</h2>
         <p class="section-lead-centered">
           Experimenta en vivo la disolución atmosférica con velo de contraste AA, micro-visualizaciones nativas CSS y SVG sin librerías, mini-mapa neutro concéntrico y barras cápsula flotantes con semántica de íconos sólido y trazo.
         </p>
@@ -727,9 +1009,9 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>Loupe v1.0.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).
+        <strong>Loupe v1.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).
         <div class="footer-meta">
-          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Precisión Óptica v1.0.
+          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Industrial Ice-Glass v1.1.
         </div>
         <div class="footer-badge-wrap">
           <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Grado A+ verificado">
@@ -748,7 +1030,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   </footer>
 
   <!-- 5. Motor Interactivo del Laboratorio -->
-  <script type="module" src="scripts/showcase.js?v=1.0.0"></script>
+  <script type="module" src="scripts/showcase.js?v=1.1.0"></script>
 
 </body>
 </html>

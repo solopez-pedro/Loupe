@@ -12,18 +12,18 @@
       "defaultPalette": false,
       "gradients": [],
       "palette": [
-        { "name": "Obsidian Ink", "slug": "ink-primary", "color": "#141518" },
-        { "name": "Slate Ink Secondary", "slug": "ink-secondary", "color": "#475061" },
-        { "name": "Slate Ink Tertiary", "slug": "ink-tertiary", "color": "#505A6C" },
-        { "name": "Alabaster Canvas", "slug": "surface-primary", "color": "#F4F6FA" },
-        { "name": "Elevated Pure Surface", "slug": "surface-secondary", "color": "#FFFFFF" },
-        { "name": "Obsidian Dark Canvas", "slug": "surface-dark", "color": "#0B0D12" },
-        { "name": "Optical Cobalt Accent", "slug": "brand-accent", "color": "#2563EB" },
-        { "name": "Optical Cobalt Dark Accent", "slug": "brand-accent-dark", "color": "#60A5FA" },
+        { "name": "Obsidian Ink", "slug": "ink-primary", "color": "#101522" },
+        { "name": "Slate Ink Secondary", "slug": "ink-secondary", "color": "#465164" },
+        { "name": "Slate Ink Tertiary", "slug": "ink-tertiary", "color": "#556277" },
+        { "name": "Glacial Ice Canvas", "slug": "surface-primary", "color": "#ECF1F6" },
+        { "name": "Machined Aluminum Surface", "slug": "surface-secondary", "color": "#F7F9FC" },
+        { "name": "Darkroom Obsidian Canvas", "slug": "surface-dark", "color": "#090C12" },
+        { "name": "Optical Cobalt Accent", "slug": "brand-accent", "color": "#1D5CE6" },
+        { "name": "Optical Ice Accent Dark", "slug": "brand-accent-dark", "color": "#5EA0FF" },
         { "name": "Verified Success Green", "slug": "status-success", "color": "#116932" },
         { "name": "Exception Crimson", "slug": "status-danger", "color": "#B91C1C" },
-        { "name": "Optical Caution Amber", "slug": "status-warning", "color": "#B45309" },
-        { "name": "Neutral Hairline", "slug": "border-hairline", "color": "#DADDE2" }
+        { "name": "Optical Caution Amber", "slug": "status-warning", "color": "#9A4408" },
+        { "name": "Glacial Hairline", "slug": "border-hairline", "color": "#D2DBE6" }
       ]
     },
     "layout": {

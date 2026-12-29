@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "loupe",
   "displayName": "Loupe",
-  "version": "1.0.0",
-  "description": "Loupe v1.0.0 (Precision Optical Instrument): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Spatial Studio Glass, Anti-Slop guardrails & subtractive discipline, single-DOM navigation, <=10 blur budget, concentric radii & token parity audits, WCAG 2.2 AA contrast, Modo Lupa overlay, universal responsive UX, WordPress FSE, Three.js Studio Floor 3D, and persistent repository memory.",
+  "version": "1.1.0",
+  "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Industrial Ice-Glass, compositor-only Liquid Lens motion, Spatial Studio Glass, Anti-Slop guardrails, single-DOM navigation, blur-budget (<=10), no-layout-morph-transition, concentric radii & token parity audits, WCAG 2.2 AA contrast, Modo Lupa overlay, Three.js UI Material Bench, WordPress FSE, and persistent repository memory.",
   "author": {
     "name": "solopez-pedro",
     "url": "https://github.com/solopez-pedro"
@@ -18,8 +18,9 @@
   "keywords": [
     "loupe",
     "loupe-design",
+    "industrial-ice-glass",
+    "liquid-lens-motion",
     "optical-craft",
-    "luminous-glass",
     "apple-design",
     "anti-ai-design",
     "wcag",
@@ -30,8 +31,8 @@
     "geo"
   ],
   "suggestedPrompts": [
-    "Usa /loupe para diseñar una landing con Optical Craft y Liquid Glass (presenta DESIGN-SPEC.md antes de programar)",
-    "Usa /loupe-audit para auditar este sitio contra huellas Anti-Slop, radios concéntricos, paridad de tokens, Dead UI y contraste WCAG 2.2 AA",
+    "Usa /loupe para diseñar una interfaz con Industrial Ice-Glass y Liquid Lens Motion (presenta DESIGN-SPEC.md antes de programar)",
+    "Usa /loupe-audit para auditar este sitio contra Anti-Slop, blur-budget, no-layout-morph-transition, radios concéntricos, paridad de tokens y WCAG 2.2 AA",
     "Usa /loupe-mem para inicializar la memoria persistente (AGENTS.md, HANDOFF.md y docs/memory) en este proyecto"
   ],
   "skills": ["./skills"],

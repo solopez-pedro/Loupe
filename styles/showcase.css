@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Loupe v1.0.0 — Laboratorio Interactivo de Precisión Óptica y Vidrio Espacial
+   Loupe v1.1.0 — Laboratorio Interactivo Industrial Ice-Glass & Liquid Lens
    Solo estilos específicos de showcase.html. Cabecera única, panel móvil,
-   botones base, pie y guardarraíles provienen de styles/loupe-tokens.css y
-   styles/loupe-chrome.css (desacoplado de styles/landing.css).
+   botones base, píldora dinámica, pie y guardarraíles provienen de
+   styles/loupe-tokens.css y styles/loupe-chrome.css.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -22,7 +22,7 @@
 
 .showcase-toolbar {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: var(--space-6) auto 0 auto;
   display: flex;
   flex-direction: column;
@@ -44,8 +44,8 @@
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
-  gap: var(--space-1);
-  padding: 6px;
+  gap: 2px;
+  padding: 5px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -78,9 +78,9 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
@@ -100,7 +100,7 @@
   flex-shrink: 0;
   padding-inline-start: 12px;
   padding-inline-end: 16px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -108,6 +108,589 @@
     background: var(--bg-surface-elevated);
     color: var(--text-primary);
     box-shadow: var(--specular-rim), var(--shadow-convex);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1B. Lab 1 (Insignia v1.1.0) · Liquid Lens & Morphing UI (60 fps Compositor)
+   -------------------------------------------------------------------------- */
+.liquid-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-lab-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.liquid-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.liquid-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.liquid-backdrop-toggle {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: 0.82rem;
+}
+
+.liquid-backdrop-toggle[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+/* Escenario de Refracción Real: padding: 0 en marco redondeado exterior para concentricidad estricta */
+.liquid-refraction-stage {
+  position: relative;
+  border-radius: var(--radius-outer);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-main);
+  box-shadow: var(--shadow-concave);
+  min-height: 368px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.liquid-backdrop-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes liquid-backdrop-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.liquid-backdrop-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: liquid-backdrop-drift 22s linear infinite;
+}
+
+.liquid-backdrop-track.is-paused {
+  animation-play-state: paused;
+}
+
+.liquid-backdrop-strip {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  flex-shrink: 0;
+}
+
+.liquid-bg-band {
+  width: 210px;
+  border-radius: 14px;
+  padding: var(--space-5);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-bg-band--glacial {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--viz-bar-ice-start) 52%, var(--bg-main)) 0%,
+    var(--bg-surface-solid) 100%
+  );
+}
+
+.liquid-bg-band--cobalt {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) 38%, var(--bg-main)) 0%,
+    color-mix(in srgb, var(--viz-bar-cool) 44%, var(--bg-surface-solid)) 100%
+  );
+}
+
+.liquid-bg-band--frost {
+  background: linear-gradient(
+    155deg,
+    var(--bg-surface-solid) 0%,
+    color-mix(in srgb, var(--viz-bar-cool) 58%, var(--bg-main)) 100%
+  );
+}
+
+.liquid-bg-band--slate {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--text-primary) 16%, var(--bg-main)) 0%,
+    color-mix(in srgb, var(--accent) 22%, var(--bg-surface-solid)) 100%
+  );
+}
+
+.liquid-bg-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-bg-numeral {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+  opacity: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-bg-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.liquid-stage-foreground {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 72px var(--space-3) var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .liquid-stage-foreground {
+    padding: 76px var(--space-6) var(--space-6);
+  }
+}
+
+/* Espécimen C: Dynamic Pill anclada dentro del escenario (CLS = 0, sin animar width/height) */
+.loupe-dynamic-pill--stage {
+  position: absolute;
+  top: var(--space-4);
+  bottom: auto;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 20;
+  max-width: calc(100% - 24px);
+  transform: translate3d(0, -10px, 0) scale(0.94);
+}
+
+.loupe-dynamic-pill--stage.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.loupe-dynamic-pill--stage[data-spring-preset="fluid"] {
+  transition:
+    transform 380ms var(--spring-fluid),
+    opacity 220ms var(--ease-loupe-out),
+    clip-path 380ms var(--spring-fluid),
+    visibility 220ms linear;
+}
+
+.loupe-dynamic-pill--stage[data-spring-preset="reduced"] {
+  transition: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 9999px);
+}
+
+.liquid-stage-readout {
+  width: 100%;
+  max-width: 540px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.liquid-readout-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.liquid-readout-copy {
+  margin: 0 auto;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* Espécimen A + B: Floating Capsule Dock + Lente Deslizante + Botón '+' Morphing */
+.liquid-dock-assembly {
+  position: relative;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+@media (min-width: 560px) {
+  .liquid-dock-assembly {
+    gap: var(--space-3);
+  }
+}
+
+.liquid-dock-capsule,
+.liquid-dock-fab {
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.liquid-dock-capsule {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(46px, 1fr);
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-dock-capsule.is-dragging {
+  cursor: grabbing;
+}
+
+/* Lente Deslizante Activo: único elemento con micro-dispersión prismática --lens-dispersion-border */
+.liquid-lens-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: var(--lens-surface);
+  backdrop-filter: var(--lens-blur);
+  -webkit-backdrop-filter: var(--lens-blur);
+  box-shadow: var(--lens-specular), var(--shadow-convex);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+@supports (backdrop-filter: blur(1px) url(#loupe-lens-refract)) {
+  .liquid-lens-thumb {
+    backdrop-filter: var(--lens-blur) url(#loupe-lens-refract);
+  }
+}
+
+.liquid-lens-thumb[data-ready="true"] {
+  opacity: 1;
+}
+
+.liquid-lens-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--lens-dispersion-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-dock-tab {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+@media (min-width: 560px) {
+  .liquid-dock-capsule {
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .liquid-dock-tab {
+    flex-direction: row;
+    gap: 7px;
+    min-width: 44px;
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 0.84rem;
+  }
+}
+
+.liquid-dock-tab .icon-solid {
+  display: none;
+}
+
+.liquid-dock-tab .icon-stroke {
+  display: block;
+}
+
+.liquid-dock-tab[aria-selected="true"] {
+  color: var(--text-primary);
+}
+
+.liquid-dock-tab[aria-selected="true"] .icon-solid {
+  display: block;
+}
+
+.liquid-dock-tab[aria-selected="true"] .icon-stroke {
+  display: none;
+}
+
+/* Espécimen B: Botón circular '+' y Morphing Glass Menu (FLIP transform + clip-path + opacity) */
+.liquid-morph-anchor {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.liquid-dock-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--spring-snappy);
+}
+
+@media (min-width: 560px) {
+  .liquid-dock-fab {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.liquid-dock-fab:active {
+  transform: scale(0.94);
+}
+
+.liquid-fab-icon {
+  transition: transform 220ms var(--spring-snappy);
+}
+
+.liquid-dock-fab[aria-expanded="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+.liquid-dock-fab[aria-expanded="true"] .liquid-fab-icon {
+  transform: rotate(45deg);
+}
+
+/* Concentricidad exacta: 20px exterior - 6px padding = 14px en cada fila */
+.liquid-morph-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  z-index: 30;
+  width: min(264px, calc(100vw - 56px));
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--lens-blur);
+  -webkit-backdrop-filter: var(--lens-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: center center;
+  will-change: transform, clip-path, opacity;
+}
+
+.liquid-morph-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.liquid-morph-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+/* Calibrador de Sensación Física */
+.liquid-calibrator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim);
+}
+
+@media (min-width: 900px) {
+  .liquid-calibrator {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: var(--space-5);
+  }
+}
+
+.liquid-calibrator-presets,
+.liquid-calibrator-telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .liquid-calibrator-telemetry {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.liquid-params-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.liquid-param-cell {
+  padding: var(--space-2) var(--space-2);
+  border-radius: 6px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.liquid-param-key {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.liquid-param-val {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-copy-params-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  font-size: 0.84rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-dock-tab:not([aria-selected="true"]):hover {
+    color: var(--text-primary);
+  }
+
+  .liquid-dock-fab:not([aria-expanded="true"]):hover {
+    background: var(--bg-surface-elevated);
+    transform: translateY(-1px);
+  }
+
+  .liquid-morph-item:hover {
+    background: var(--bg-surface-recessed);
   }
 }
 
@@ -287,7 +870,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Lab 1 · Inspector de 4 Capas de Vidrio Físico
+   4. Lab 2 · Inspector de 4 Capas de Vidrio Físico (Industrial Ice-Glass)
    -------------------------------------------------------------------------- */
 .layer-toggles-grid {
   display: grid;
@@ -354,12 +937,12 @@
   background-color: var(--bg-main);
   background-image:
     radial-gradient(circle at 18% 22%, var(--bg-ambient-cool) 0%, transparent 56%),
-    radial-gradient(circle at 82% 78%, var(--bg-ambient-warm) 0%, transparent 58%),
+    radial-gradient(circle at 82% 78%, var(--bg-ambient-frost) 0%, transparent 58%),
     linear-gradient(
       135deg,
       color-mix(in srgb, var(--viz-bar-cool) 28%, transparent) 0%,
       transparent 48%,
-      color-mix(in srgb, var(--viz-bar-warm-start) 26%, transparent) 100%
+      color-mix(in srgb, var(--viz-bar-ice-start) 26%, transparent) 100%
     );
   overflow: hidden;
   display: flex;
@@ -405,8 +988,8 @@
   );
 }
 
-.glass-specimen.is-warm {
-  background: var(--bg-surface-warm);
+.glass-specimen.is-ice {
+  background: var(--bg-surface-ice);
 }
 
 .glass-specimen.is-flat-antipattern {
@@ -474,7 +1057,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Lab 2 · Luz Única Arriba-Izquierda (Convexo vs Cóncavo vs Halo Neón)
+   5. Lab 3 · Luz Única Arriba-Izquierda (Convexo vs Cóncavo vs Halo Neón)
    -------------------------------------------------------------------------- */
 .lighting-specimen-stage {
   --stage-pad: 12px;
@@ -577,7 +1160,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Lab 3 · Calculadora Interactiva de Radios Concéntricos
+   6. Lab 4 · Calculadora Interactiva de Radios Concéntricos
    -------------------------------------------------------------------------- */
 .slider-field {
   display: flex;
@@ -623,7 +1206,7 @@
 }
 
 .concentric-preview-inner {
-  background: var(--bg-surface-warm);
+  background: var(--bg-surface-ice);
   border: 1px solid var(--border-hairline);
   border-radius: 18px;
   padding: var(--space-6);
@@ -642,7 +1225,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Lab 4 · Centrado Óptico de Íconos Asimétricos y Carriles Gestalt
+   7. Lab 5 · Centrado Óptico de Íconos Asimétricos y Carriles Gestalt
    -------------------------------------------------------------------------- */
 .optical-controls-bar {
   display: flex;
@@ -865,8 +1448,8 @@
   width: 92%;
 }
 
-.gestalt-bar-fill--warm {
-  background: linear-gradient(90deg, var(--viz-bar-warm-start), var(--viz-bar-warm-end));
+.gestalt-bar-fill--ice {
+  background: linear-gradient(90deg, var(--viz-bar-ice-start), var(--viz-bar-ice-end));
 }
 
 .gestalt-metric-lane {
@@ -879,7 +1462,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Lab 5 · Contraste WCAG 2.2 AA en Vivo y Ancla Obsidiana
+   8. Lab 6 · Contraste WCAG 2.2 AA en Vivo y Ancla Obsidiana
    -------------------------------------------------------------------------- */
 .wcag-grid {
   display: grid;
@@ -971,7 +1554,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. Lab 6 · Vidrio Espacial y Micro-Telemetría Nativa
+   9. Lab 7 · Vidrio Espacial y Micro-Telemetría Nativa
    -------------------------------------------------------------------------- */
 /* Superficie empotrada concéntrica: 14px exterior con padding 8px -> 6px interior */
 .telemetry-specimen-surface {
@@ -1407,6 +1990,10 @@
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   .showcase-jump-bar,
+  .liquid-dock-capsule,
+  .liquid-dock-fab,
+  .liquid-lens-thumb,
+  .liquid-morph-menu,
   .glass-specimen,
   .dock-capsule,
   .dock-bar-centered,
@@ -1418,16 +2005,27 @@
     background-color: var(--bg-surface-elevated);
   }
 
-  .glass-specimen.is-warm,
+  .glass-specimen.is-ice,
   .concentric-preview-inner {
-    background: var(--bg-surface-warm);
+    background: var(--bg-surface-ice);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .liquid-backdrop-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
   .showcase-jump-link,
   .lab-seg-btn,
   .layer-toggle-btn,
+  .liquid-lens-thumb,
+  .liquid-dock-tab,
+  .liquid-dock-fab,
+  .liquid-fab-icon,
+  .liquid-morph-item,
+  .loupe-dynamic-pill--stage,
   .glass-specimen,
   .lighting-tile,
   .concentric-preview-outer,

@@ -1,23 +1,23 @@
 # AGENTS.md — Contrato del Repositorio Loupe
 
-> **Repositorio:** `solopez-pedro/Loupe` · **Paquete npm:** `loupe-design` · **Versión activa:** `1.0.0` ("Precision Optical Instrument")  
+> **Repositorio:** `solopez-pedro/Loupe` · **Paquete npm:** `loupe-design` · **Versión activa:** `1.1.0` ("Industrial Ice-Glass & Liquid Lens Motion")  
 > **Compatibilidad:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents), Claude Code, Cursor, Codex y Pi.
 
 ---
 
 ## 1. Stack, Runtime y Gestor de Paquetes
 * **Runtime:** Node.js 20+ (ESM `"type": "module"`) y Bun compatible (`bun.lock`).
-* **Frontend Showcase:** HTML5 semántico (`index.html`, `showcase.html`, `news.html`, `sitemap.xml`, `favicon.svg`), CSS modular sin frameworks externos (`styles/loupe-tokens.css` como única fuente de tokens y `styles/loupe-chrome.css` para la cabecera compartida), JavaScript ES Modules nativos (`scripts/`, incluido `scripts/loupe-chrome.js` para cabecera única `<nav>` + persistencia `localStorage` bajo `loupe-theme` y `loupe-font`, y `scripts/loupe-overlay.js` para el Modo Lupa interactivo) y Three.js (CDN ESM en `scripts/landing-3d.js`).
-* **Dependencias de desarrollo:** únicamente `playwright` (opcional para auditoría visual headless y capturas). Todos los auditores CLI, hooks y el instalador son **cero dependencias**.
+* **Frontend Showcase:** HTML5 semántico (`index.html`, `showcase.html`, `news.html`, `sitemap.xml`, `favicon.svg`), CSS modular sin frameworks externos (`styles/loupe-tokens.css` como única fuente de tokens **Industrial Ice-Glass** y `styles/loupe-chrome.css` para la cabecera compartida, `.tech-chip` y `.loupe-dynamic-pill`), JavaScript ES Modules nativos (`scripts/`, incluido `scripts/loupe-chrome.js` para cabecera única `<nav>` + persistencia `localStorage` bajo `loupe-theme` y `loupe-font`, `scripts/loupe-overlay.js` para el Modo Lupa interactivo y `scripts/liquid-lens.js` para los 3 arquetipos *Liquid Lens*) y Three.js (CDN ESM en `scripts/landing-3d.js`, patrón *UI Material Bench*).
+* **Dependencias de desarrollo:** únicamente `playwright` (opcional para auditoría visual headless y capturas). Todos los auditores CLI, hooks, `scripts/liquid-lens.js` y el instalador son **cero dependencias**.
 
 ## 2. Comandos Obligatorios de Validación
 Ejecutar siempre antes de declarar una unidad de trabajo terminada o abrir un PR:
 
 ```bash
-npm test                     # Suite unitaria del auditor Anti-Slop, concéntricos, Input UX, CSS/HTML, deriva y WCAG
+npm test                     # Suite unitaria Anti-Slop, concéntricos, blur-budget, no-layout-morph-transition, Input UX, deriva y WCAG
 npm run audit:files          # Auditoría CLI real de index.html, showcase.html, news.html y styles/*.css (admite -- --changed)
 npm run audit:tokens         # Paridad 100% entre styles/loupe-tokens.css, configs/theme.json y themes/loupe-optical-*.json
-npm run audit:wcag           # Verificación matemática WCAG 2.2 AA/AAA con composición alpha (claro, oscuro y temas)
+npm run audit:wcag           # Verificación matemática WCAG 2.2 AA/AAA con composición alpha (Óptica Glacial, Cámara Oscura, Liquid Lens y temas)
 npm run validate:antigravity # Valida plugin.json, .agents/*.json, skills (<24KB), rules, subagente, temas y hooks
 npm run audit:syntax         # Verificación de sintaxis JS de scripts y hooks
 npm run validate:theme-json  # Valida configs/theme.json (WordPress FSE v3)

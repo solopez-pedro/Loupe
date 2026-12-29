@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.0.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Multi-Layer Alpha Compositing)
+ * Loupe v1.1.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Multi-Layer Alpha Compositing)
  * Audits light and dark semantic token pairs from styles/loupe-tokens.css (and optional
  * Antigravity theme JSON files in themes/) with zero external dependencies.
  *
@@ -13,6 +13,19 @@ import { evaluateContrastPair } from './lib/wcag-contrast.js';
 
 function stripCssComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+function resolveTokenValue(tokens, rawValue, depth = 0) {
+  if (!rawValue || typeof rawValue !== 'string' || depth > 8) return rawValue;
+  const trimmed = rawValue.trim();
+  const varMatch = trimmed.match(/^var\(\s*(--[a-z0-9-]+)(?:\s*,\s*([^)]+))?\s*\)$/i);
+  if (!varMatch) return trimmed;
+  const refName = varMatch[1];
+  const fallback = varMatch[2] ? varMatch[2].trim() : null;
+  if (tokens[refName]) {
+    return resolveTokenValue(tokens, tokens[refName], depth + 1);
+  }
+  return fallback ? resolveTokenValue(tokens, fallback, depth + 1) : trimmed;
 }
 
 /**
@@ -91,8 +104,11 @@ export function auditTokenFile(cssPath) {
     { label: 'Warning Status on Elevated Glass (--warning-solid / --bg-surface-elevated)', fg: '--warning-solid', bg: '--bg-surface-elevated', threshold: 4.5 },
     { label: 'Stage Caption on Ambient Cool (--text-tertiary / --bg-ambient-cool / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-ambient-cool'], threshold: 4.5 },
     { label: 'Stage Caption on Recessed Surface (--text-tertiary / --bg-surface-recessed / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-surface-recessed'], threshold: 4.5 },
-    { label: 'Tertiary Ink on Warm Surface (--text-tertiary / --bg-surface-warm / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-surface-warm'], threshold: 4.5 },
-    { label: 'Success Status on Warm Surface (--success-solid / --bg-surface-warm / --bg-main)', fg: '--success-solid', stack: ['--bg-main', '--bg-surface-warm'], threshold: 4.5 },
+    { label: 'Tertiary Ink on Ice Surface (--text-tertiary / --bg-surface-ice / --bg-main)', fg: '--text-tertiary', stack: ['--bg-main', '--bg-surface-ice'], threshold: 4.5 },
+    { label: 'Success Status on Ice Surface (--success-solid / --bg-surface-ice / --bg-main)', fg: '--success-solid', stack: ['--bg-main', '--bg-surface-ice'], threshold: 4.5 },
+    { label: 'Liquid Lens Active Ink (--text-primary / --lens-surface / --bg-main)', fg: '--text-primary', stack: ['--bg-main', '--lens-surface'], threshold: 4.5 },
+    { label: 'Morphing Glass Menu Primary Ink (--text-primary / --bg-surface-elevated / --bg-main)', fg: '--text-primary', stack: ['--bg-main', '--bg-surface-elevated'], threshold: 4.5 },
+    { label: 'Dynamic Pill / Action Toast (--pill-text / --pill-bg / --bg-main)', fg: '--pill-text', stack: ['--bg-main', '--pill-bg'], threshold: 4.5 },
     { label: 'Atmospheric Horizon Top Scrim (--horizon-text / --horizon-scrim-top / --horizon-sky-start)', fg: '--horizon-text', bg: '--horizon-scrim-top', base: '--horizon-sky-start', threshold: 4.5 },
     { label: 'Atmospheric Horizon Mid Scrim (--horizon-text / --horizon-scrim-mid / --horizon-sky-mid)', fg: '--horizon-text', stack: ['--horizon-sky-mid', '--horizon-scrim-mid'], threshold: 4.5 },
     { label: 'Atmospheric Horizon Muted Mid Scrim (--horizon-text-muted / --horizon-scrim-mid / --horizon-sky-mid)', fg: '--horizon-text-muted', stack: ['--horizon-sky-mid', '--horizon-scrim-mid'], threshold: 4.5 }
@@ -108,19 +124,20 @@ export function auditTokenFile(cssPath) {
         return Boolean(tokens[spec.bg]);
       })
       .map((spec) => {
+        const fgVal = resolveTokenValue(tokens, tokens[spec.fg]);
         if (Array.isArray(spec.stack)) {
           return evaluateContrastPair({
             label: spec.label,
-            fg: tokens[spec.fg],
-            bgStack: spec.stack.map((tokenName) => tokens[tokenName]),
+            fg: fgVal,
+            bgStack: spec.stack.map((tokenName) => resolveTokenValue(tokens, tokens[tokenName])),
             threshold: spec.threshold
           });
         }
         return evaluateContrastPair({
           label: spec.label,
-          fg: tokens[spec.fg],
-          bg: tokens[spec.bg],
-          baseBg: (spec.base && tokens[spec.base]) || tokens['--bg-main'] || null,
+          fg: fgVal,
+          bg: resolveTokenValue(tokens, tokens[spec.bg]),
+          baseBg: resolveTokenValue(tokens, (spec.base && tokens[spec.base]) || tokens['--bg-main'] || null),
           threshold: spec.threshold
         });
       });
@@ -197,7 +214,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  Loupe v1.0.0 · Auditor Matemático WCAG 2.2 AA/AAA');
+  console.log('  Loupe v1.1.0 · Auditor Matemático WCAG 2.2 AA/AAA');
   console.log(`  Tokens: ${cssTarget}`);
   console.log('============================================================');
 

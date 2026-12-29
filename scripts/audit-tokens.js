@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.0.0 - Cross-Source Token Synchronization Auditor (Zero Dependencies)
+ * Loupe v1.1.0 - Cross-Source Token Synchronization Auditor (Zero Dependencies)
  * Verifies exact (case-insensitive hex) parity across:
  *   1. styles/loupe-tokens.css (Light & Dark CSS Custom Properties)
  *   2. configs/theme.json (WordPress FSE v3 Palette)
@@ -181,7 +181,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  Loupe v1.0.0 · Auditor de Sincronía de Tokens (3 Fuentes)');
+  console.log('  Loupe v1.1.0 · Auditor de Sincronía de Tokens (3 Fuentes)');
   console.log('  CSS · WordPress theme.json · Antigravity Optical Themes');
   console.log('============================================================\n');
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.0.0 - CLI Static HTML/CSS, Anti-Slop & Cross-Page Visual Drift Auditor
+ * Loupe v1.1.0 - CLI Static HTML/CSS, Anti-Slop & Cross-Page Visual Drift Auditor
  * Runs real static Anti-Slop (single-dom-nav, no-inline-literal-color, valid-label-for,
- * Unslop rules), Optical Craft, Input UX, Mobile-Native, and cross-page token drift checks
- * on actual project files (zero external deps).
+ * Unslop rules, blur-budget, no-layout-morph-transition), Optical Craft, Input UX, Mobile-Native,
+ * and cross-page token drift checks on actual project files (zero external deps).
  *
  * Usage:
  *   node scripts/audit-files.js [file_or_dir ...] [--changed] [--json] [--no-drift] [--token-sheet=name.css]
@@ -227,7 +227,7 @@ if (isCli) {
         process.exit(0);
       }
       console.log('\n============================================================');
-      console.log('  Loupe v1.0.0 · Auditor CLI Anti-Slop HTML/CSS (--changed)');
+      console.log('  Loupe v1.1.0 · Auditor CLI Anti-Slop HTML/CSS (--changed)');
       console.log('============================================================\n');
       console.log('✓ 0 archivos HTML/CSS modificados (árbol de trabajo y diff limpios).');
       console.log('');
@@ -244,7 +244,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log(`  Loupe v1.0.0 · Auditor CLI Anti-Slop HTML/CSS${changedMode ? ' (--changed)' : ''}`);
+  console.log(`  Loupe v1.1.0 · Auditor CLI Anti-Slop HTML/CSS${changedMode ? ' (--changed)' : ''}`);
   console.log(`  Analizados: ${report.filesScanned.html} HTML · ${report.filesScanned.css} CSS`);
   console.log('============================================================\n');
 
@@ -267,7 +267,7 @@ if (isCli) {
   );
   console.log(
     report.passed
-      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop, Single-Nav, Dead UI, Input UX, CLS o deriva crítica.'
+      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop, Single-Nav, Dead UI, Input UX, CLS, blur-budget, layout morph o deriva crítica.'
       : '  ✗ RECHAZADO: Corrige los hallazgos CRITICAL_REJECT / HIGH antes de entregar.'
   );
   console.log('------------------------------------------------------------\n');

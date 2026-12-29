@@ -22,28 +22,38 @@ Toda interfaz declara una **única dirección de luz** que rige la totalidad de 
 
 ### 1.3 Tokens Exactos de Iluminación Física (Modo Claro y Modo Oscuro)
 
-Los siguientes tokens corresponden al contrato oficial de Loupe (`styles/loupe-tokens.css` y `DESIGN-SPEC.md`) y deben consumirse siempre por variable semántica, nunca por valores literales repetidos:
+Los siguientes tokens corresponden al contrato oficial de Loupe v1.1.0 (`styles/loupe-tokens.css` y `DESIGN-SPEC.md` — **Industrial Ice-Glass**) y deben consumirse siempre por variable semántica, nunca por valores literales repetidos:
 
 ```css
 :root {
-  /* Física de Luz Única (Arriba-Izquierda) — Modo Claro */
-  --glass-blur: blur(22px) saturate(165%);
-  --border-hairline: rgba(20, 21, 24, 0.075);
-  --border-hairline-strong: rgba(20, 21, 24, 0.14);
-  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
-  --shadow-convex: 0 2px 6px rgba(20, 21, 24, 0.04), 0 14px 32px rgba(20, 21, 24, 0.065);
-  --shadow-floating: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10);
-  --shadow-concave: inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+  /* Física de Luz Única (Arriba-Izquierda) — Modo Claro (Óptica Glacial) */
+  --glass-blur: blur(20px) saturate(165%);
+  --lens-blur: blur(20px) saturate(175%);
+  --lens-surface: rgba(248, 251, 255, 0.64);
+  --lens-specular: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(16, 21, 34, 0.07);
+  --lens-dispersion-border: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(164, 212, 255, 0.56) 46%, rgba(196, 188, 255, 0.34) 76%, rgba(255, 255, 255, 0.88) 100%);
+  --border-hairline: rgba(16, 21, 34, 0.08);
+  --border-hairline-strong: rgba(16, 21, 34, 0.15);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.72);
+  --shadow-convex: 0 2px 6px rgba(16, 21, 34, 0.045), 0 14px 32px rgba(16, 21, 34, 0.07);
+  --shadow-floating: 0 4px 12px rgba(16, 21, 34, 0.065), 0 18px 40px rgba(16, 21, 34, 0.11);
+  --shadow-concave: inset 1px 2px 4px rgba(16, 21, 34, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.88);
+  --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --spring-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="dark"] {
-  /* Física de Luz Única (Arriba-Izquierda) — Modo Oscuro */
-  --border-hairline: rgba(244, 246, 250, 0.10);
-  --border-hairline-strong: rgba(244, 246, 250, 0.18);
-  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.08);
-  --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.32), 0 18px 36px rgba(0, 0, 0, 0.42);
-  --shadow-floating: 0 6px 16px rgba(0, 0, 0, 0.42), 0 22px 48px rgba(0, 0, 0, 0.56);
-  --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  /* Física de Luz Única (Arriba-Izquierda) — Modo Oscuro (Cámara Oscura) */
+  --lens-blur: blur(20px) saturate(180%);
+  --lens-surface: rgba(26, 35, 52, 0.68);
+  --lens-specular: inset 0 1px 0 rgba(198, 222, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  --lens-dispersion-border: linear-gradient(135deg, rgba(198, 222, 255, 0.42) 0%, rgba(94, 160, 255, 0.46) 46%, rgba(164, 184, 255, 0.26) 76%, rgba(198, 222, 255, 0.32) 100%);
+  --border-hairline: rgba(198, 222, 255, 0.11);
+  --border-hairline-strong: rgba(198, 222, 255, 0.20);
+  --specular-rim: inset 0 1px 0 rgba(198, 222, 255, 0.16), inset 1px 0 0 rgba(198, 222, 255, 0.09);
+  --shadow-convex: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 36px rgba(0, 0, 0, 0.44);
+  --shadow-floating: 0 6px 16px rgba(0, 0, 0, 0.44), 0 22px 48px rgba(0, 0, 0, 0.58);
+  --shadow-concave: inset 1px 2px 5px rgba(0, 0, 0, 0.50), inset 0 -1px 0 rgba(198, 222, 255, 0.09);
 }
 ```
 
@@ -127,8 +137,8 @@ Los siguientes tokens corresponden al contrato oficial de Loupe (`styles/loupe-t
 }
 ```
 
-### 2.1 Velos Ambientales Controlados
-El vidrio físico necesita atmósfera detrás para revelar su profundidad. En lugar de degradados morado-azul saturados (prohibidos por Anti-AI Design), se proyectan como máximo **dos velos de luz ambiental de baja saturación** detrás de las capas translúcidas:
+### 2.1 Velos Ambientales Controlados (Óptica Glacial)
+El vidrio físico necesita atmósfera detrás para revelar su profundidad. En lugar de degradados morado-azul saturados o tintes cálidos/durazno (evitados en Industrial Ice-Glass), se proyectan como máximo **dos velos de bruma cenital fría de baja saturación** detrás de las capas translúcidas:
 
 ```css
 .ambient-canvas {
@@ -138,13 +148,13 @@ El vidrio físico necesita atmósfera detrás para revelar su profundidad. En lu
   z-index: -1;
   background:
     radial-gradient(48% 42% at 18% 12%, var(--bg-ambient-cool), transparent 72%),
-    radial-gradient(44% 38% at 84% 22%, var(--bg-ambient-warm), transparent 74%),
+    radial-gradient(44% 38% at 84% 22%, var(--bg-ambient-frost), transparent 74%),
     var(--bg-main);
 }
 ```
 
 * Los velos llevan siempre `pointer-events: none`, saturación contenida y **nunca** compiten con la legibilidad del texto.
-* Dentro de una grilla Bento, se permite como máximo **1 tarjeta protagonista** con tinte cálido suave (`--bg-surface-warm`) para establecer ancla visual sin romper la sobriedad del lienzo.
+* Dentro de una grilla Bento, se permite como máximo **1 tarjeta protagonista** con superficie glacial translúcida (`--bg-surface-ice`) para establecer ancla visual sin romper la sobriedad industrial del lienzo.
 
 ### 2.2 Límite Anti-AI del Vidrio
 El *Liquid Glass* se reserva exclusivamente para:
@@ -335,15 +345,15 @@ En píldoras y botones que combinan un ícono inicial (*leading*) o final (*trai
 En composiciones luminosas de vidrio físico, los controles interactivos primarios y los estados seleccionados necesitan un **ancla cromática de alto contraste** que guíe la mirada sin ruido visual.
 
 ### 5.1 Pareja Cromática *Obsidian Ink* (Contraste > 15:1)
-En lugar de rellenos grises ambiguos o gradientes saturados, las píldoras activas, los botones primarios y la pestaña seleccionada de controles segmentados utilizan **Obsidian Ink**:
+En lugar de rellenos grises ambiguos o gradientes saturados, las píldoras activas, los botones primarios y la pestaña seleccionada de controles segmentados utilizan **Obsidian Ink** frío:
 
 | Modo | Fondo Activo (`--control-active-bg`) | Texto Activo (`--control-active-text`) | Contraste Aproximado |
 | :--- | :--- | :--- | :--- |
-| **Modo Claro** | `#141518` (Negro Obsidiana) | `#ffffff` (Blanco Puro) | **18.2 : 1** (WCAG AAA) |
-| **Modo Oscuro** | `#f4f6fa` (Alabastro Luminoso) | `#141518` (Negro Obsidiana) | **16.9 : 1** (WCAG AAA) |
+| **Modo Claro (Óptica Glacial)** | `#101522` (Obsidiana Fría) | `#f7f9fc` (Aluminio Claro) | **17.4 : 1** (WCAG AAA) |
+| **Modo Oscuro (Cámara Oscura)** | `#f2f6fa` (Hielo Luminoso) | `#101522` (Obsidiana Fría) | **16.9 : 1** (WCAG AAA) |
 
 ### 5.2 Patrón de Barra Cápsula y Control Segmentado Accesible
-Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con una píldora activa **convexa** *Obsidian Ink* y targets táctiles $\ge 44\times44\text{px}$:
+Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con una píldora activa **convexa** *Obsidian Ink* (o un lente móvil translúcido según [`references/liquid-lens-motion.md`](liquid-lens-motion.md)) y targets táctiles $\ge 44\times44\text{px}$:
 
 ```css
 /* Barra flotante tipo cápsula (cabecera o dock) */
@@ -387,7 +397,7 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
   color: var(--text-secondary);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease, transform 150ms cubic-bezier(0.2, 0, 0, 1);
+  transition: background-color 180ms ease, color 180ms ease, transform 150ms var(--spring-snappy);
 }
 
 .segmented-btn[aria-pressed="true"],
@@ -395,7 +405,7 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
 .segmented-btn.is-active {
   background: var(--control-active-bg);
   color: var(--control-active-text);
-  box-shadow: 0 2px 6px rgba(20, 21, 24, 0.16);
+  box-shadow: 0 2px 6px rgba(16, 21, 34, 0.16);
 }
 
 .segmented-btn:active {
@@ -424,7 +434,7 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
    ```
 3. **Contraste WCAG 2.2 AA en Claro y Oscuro:**
    * Texto normal $\ge 4.5:1$, texto grande $\ge 3:1$, bordes y controles interactivos $\ge 3:1$, evaluado sobre la superficie resultante (incluyendo el desenfoque del vidrio sobre los velos ambientales).
-   * `--text-tertiary` debe mantenerse siempre sobre `4.5:1` en ambos temas (`#505a6c` sobre alabastro claro; `#8e99ad` sobre oscuro).
+   * `--text-tertiary` debe mantenerse siempre sobre `4.5:1` en ambos temas (`#556277` sobre lienzo glacial `#ecf1f6`; `#8b99af` sobre Cámara Oscura `#090c12`).
 4. **Respeto a `prefers-reduced-motion`:**
    ```css
    @media (prefers-reduced-motion: reduce) {
@@ -540,49 +550,50 @@ Define siempre un fallback hexadecimal/sRGB primero y mejora progresivamente a `
 
 ```css
 :root {
-  --accent: #2563eb;
-  --bg-main: #f4f6fa;
+  --accent: #1d5ce6;
+  --bg-main: #ecf1f6;
 }
 
 @supports (color: oklch(0 0 0)) {
   :root {
-    --accent: oklch(0.546 0.215 262.88);
-    --bg-main: oklch(0.972 0.006 264.5);
+    --accent: oklch(0.518 0.214 261.8);
+    --bg-main: oklch(0.955 0.009 248.0);
   }
 
   [data-theme="dark"] {
-    --accent: oklch(0.707 0.165 254.62);
-    --bg-main: oklch(0.158 0.012 264.5);
+    --accent: oklch(0.706 0.162 254.2);
+    --bg-main: oklch(0.150 0.014 260.0);
   }
 }
 ```
 
 ### 6.5 Curvas Físicas de Desaceleración Calibradas (*Calibrated Physical Easing*)
-En alineación con los invariantes de movimiento de **`21ar/open-ui`** (*start → peak → settle* con seguimiento directo y asentamiento firme), las transiciones de interfaz utilizan **desaceleración física calibrada sin rebote caricaturesco (*zero cartoonish overshoot*)**. Se prohíben curvas elásticas exageradas (`cubic-bezier(..., > 1.05)`) en menús, tabs, popovers y cajones:
+En alineación con los invariantes de movimiento de **`21ar/open-ui`** (`1188853640` y `1379141033`, *start → peak → settle* con seguimiento directo y asentamiento firme), las transiciones de interfaz utilizan **desaceleración física calibrada sin rebote caricaturesco (*zero cartoonish overshoot*)**. Se prohíben curvas elásticas exageradas (`cubic-bezier(..., > 1.05)`) en menús, tabs, popovers y cajones:
 
 | Rol de Movimiento | Curva Canónica | Duración | Uso Recomendado |
 | :--- | :--- | :---: | :--- |
-| **Respuesta Táctil (`--ease-press`)** | `cubic-bezier(0.2, 0, 0, 1)` | `120ms–160ms` | Pulsación `:active`, cambio de pestaña, toggle y foco instantáneo |
-| **Asentamiento Estándar (`--ease-out-quint`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `180ms–240ms` | Apertura de popovers, menús contextuales y deslizamiento de indicadores |
-| **Superficie Espacial (`--ease-drawer`)** | `cubic-bezier(0.32, 0.72, 0, 1)` | `240ms–320ms` | Drawer móvil (`< 880px`), hojas laterales y transiciones de vista |
+| **Respuesta Táctil (`--ease-press`)** | `cubic-bezier(0.2, 0, 0, 1)` | `120ms–160ms` | Pulsación `:active`, toggle y foco instantáneo |
+| **Spring Snappy (`--spring-snappy`)** | `cubic-bezier(0.2, 0.9, 0.25, 1)` | `240ms–320ms` | *Sliding Liquid Lens*, controles segmentados y *Dynamic Pill* |
+| **Spring Fluid (`--spring-fluid`)** | `cubic-bezier(0.16, 1, 0.3, 1)` | `260ms–320ms` | *Morphing Glass Menu* (`clip-path` + `transform`), popovers y drawers |
 | **Salida Ágil (`--ease-exit`)** | `cubic-bezier(0.4, 0, 1, 1)` | `120ms–170ms` | Cierre de popovers/diálogos (~30% más rápido que la entrada) |
 
-* Toda transición debe animar únicamente propiedades de compositor (`transform`, `opacity`, `clip-path`) y colapsar limpiamente bajo `@media (prefers-reduced-motion: reduce)`.
+* Toda transición debe animar únicamente propiedades de compositor (`transform`, `opacity`, `clip-path`) — **nunca** `width`/`height` (`no-layout-morph-transition`) — y colapsar limpiamente bajo `@media (prefers-reduced-motion: reduce)` (`--spring-snappy: linear`, `--spring-fluid: linear`, `--duration-lens: 0ms`).
 
 ---
 
 ## 7. Checklist de Aceptación Óptica (Fases 3, 5, 9 y 10)
 
-Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto en **modo claro y modo oscuro**:
+Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto en **modo claro (*Óptica Glacial*) y modo oscuro (*Cámara Oscura*)**:
 
-- [ ] **Luz única coherente:** Todas las superficies elevadas iluminan arriba-izquierda (`--specular-rim`) y proyectan sombra abajo-derecha (`--shadow-convex` / `--shadow-floating`); las cavidades se hunden con `--shadow-concave`.
+- [ ] **Luz única coherente:** Todas las superficies elevadas iluminan arriba-izquierda (`--specular-rim`) y proyectan sombra abajo-derecha (`--shadow-convex` / `--shadow-floating`); las cavidades y micro-chips `.tech-chip` se hunden con `--shadow-concave`.
 - [ ] **Cero glow imposible:** Ningún contenedor o botón opaco emite halos neón saturados sin dirección física.
-- [ ] **Liquid Glass de 4 capas:** Todo panel de vidrio combina desenfoque (`backdrop-filter`), borde especular + *hairline*, refracción interna sutil y elevación multi-stop, aplicado solo con jerarquía espacial (`<= 10` superficies por vista).
+- [ ] **Liquid Glass de 4 capas y `blur-budget`:** Todo panel de vidrio combina desenfoque (`backdrop-filter`), borde especular + *hairline*, refracción interna sutil y elevación multi-stop, aplicado solo con jerarquía espacial (`<= 10` superficies activas por vista).
+- [ ] **Liquid Lens Motion & `no-layout-morph-transition`:** Docks deslizantes, menús morphing y píldoras dinámicas usan únicamente `transform`, `clip-path` y `opacity` (`--spring-snappy`, `--spring-fluid`, cero animaciones de `width`/`height`, *squash & stretch* acotado `<= 1.08/0.94`, restauración exacta de foco).
 - [ ] **Alineación por carriles y Gestalt:** Listas y paneles respetan carriles verticales consistentes (`tabular-nums` en valores), `gap_interno` (`8–12px`) $<$ `gap_externo` (`20–28px`) y simetría de espaciado entre hermanos.
 - [ ] **Radios concéntricos estrictos (`audit-concentric`):** Todo elemento anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$.
 - [ ] **Jerarquía < 1s, centrado óptico y compensación de padding:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`); píldoras y botones con ícono compensan `padding-inline` (`12px` lado ícono / `16px` lado texto).
 - [ ] **CSS Modern Baseline y desaceleración física calibrada:** Popovers/modales usan Popover API/`<dialog>` + `@starting-style`, curvas físicas sin overshoot caricaturesco (`21ar/open-ui`), reveals simples usan `animation-timeline: view()` con guardia `prefers-reduced-motion`, y `oklch()` incluye fallback sRGB.
-- [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* (contraste > 15:1), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas y `prefers-reduced-motion` elimina movimiento no esencial.
+- [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* frío (`> 16:1`), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas (`--lens-surface`, `--pill-bg`/`--pill-text`, `--bg-surface-ice`) y `prefers-reduced-motion` / `prefers-reduced-transparency` degradan limpiamente.
 - [ ] **Spatial Studio Glass & Micro-Telemetry:** Cabeceras atmosféricas disueltas llevan *Atmospheric Contrast Scrim* `>= 4.5:1`, micro-visualizaciones usan CSS/SVG nativo con `tabular-nums`, docks flotantes aplican ícono activo sólido / inactivo trazo `1.5px` y mini-mapas mantienen paleta neutra + radios concéntricos.
 
 ---
@@ -595,4 +606,14 @@ Para interfaces de dashboards, telemetría, IoT, movilidad y configuradores 3D d
 2. **Zero-Dependency Micro-Telemetry:** arcos de trayectoria SVG con marcador de vidrio, barras de espectro continuo con *glass thumb*, barras finas de alto contraste y métricas bicolores (`valor` + `unidad` con `tabular-nums`).
 3. **Floating Capsule Docks & Icon Semantics:** Arquetipo A (cápsula + FAB circular separado) y Arquetipo B (barra con FAB central elevado), con semántica activo-sólido / inactivo-trazo `1.5px`, targets `>= 44×44px` y navegación única en el DOM.
 4. **Media & Map Harmonization:** previews y mini-mapas en paleta neutra con radios concéntricos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$).
+
+---
+
+## 9. Extensión de Movimiento Óptico: Liquid Lens Motion (`v1.1.0`)
+
+Para controles interactivos de cristal en movimiento y microinteracciones táctiles de 60 fps, consulta el módulo dedicado [`references/liquid-lens-motion.md`](liquid-lens-motion.md) y su implementación reutilizable cero-dependencias en `scripts/liquid-lens.js`:
+
+1. **Sliding Liquid Lens (Capsule Dock / Segmented Controls):** lente deslizante con *squash & stretch* acotado (`<= 1.08 / >= 0.94`), refracción SVG progresiva + fallback `--lens-blur`, `--lens-specular` y micro-dispersión `--lens-dispersion-border` solo en el borde activo (`21ar/open-ui` `1188853640`).
+2. **Morphing Glass Menu (Button → Popover/Menu):** transición continua FLIP + `clip-path` + `transform` (cero animaciones de `width`/`height`), filas clickeables `>= 44×44px` y restauración exacta del foco (`21ar/open-ui` `1379141033`).
+3. **Dynamic Pill / Action Toast:** cápsula de estado anclada con `aria-live="polite"`, `CLS = 0` y curvas `--spring-snappy` / `--spring-fluid`.
 
