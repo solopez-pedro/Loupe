@@ -33,13 +33,13 @@ Todo contenido debe incluir marcado JSON-LD nativo en la cabecera `<head>` para 
   "dateModified": "2026-10-21T10:30:00-03:00",
   "author": {
     "@type": "Person",
-    "name": "Equipo Editorial WebAtelier",
+    "name": "Equipo Editorial Loupe",
     "jobTitle": "Lead Digital Architect",
     "url": "https://ejemplo.com/autor/equipo-editorial"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "WebAtelier",
+    "name": "Loupe",
     "logo": {
       "@type": "ImageObject",
       "url": "https://ejemplo.com/assets/logo.png"

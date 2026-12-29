@@ -1,22 +1,23 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "web-atelier",
-  "displayName": "WebAtelier",
-  "version": "3.1.0",
-  "description": "WebAtelier v3.1 (Craft Revamp): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Spatial Studio Glass, Anti-Slop v3.1 guardrails & subtractive discipline, single-DOM navigation, <=10 blur budget, WCAG 2.2 AA component-pair verification, CLS = 0 media checks, universal responsive UX, WordPress FSE, Three.js Studio Floor 3D, and persistent repository memory.",
+  "name": "loupe",
+  "displayName": "Loupe",
+  "version": "1.0.0",
+  "description": "Loupe v1.0.0 (Precision Optical Instrument): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Spatial Studio Glass, Anti-Slop guardrails & subtractive discipline, single-DOM navigation, <=10 blur budget, concentric radii & token parity audits, WCAG 2.2 AA contrast, Modo Lupa overlay, universal responsive UX, WordPress FSE, Three.js Studio Floor 3D, and persistent repository memory.",
   "author": {
     "name": "solopez-pedro",
     "url": "https://github.com/solopez-pedro"
   },
-  "homepage": "https://solopez-pedro.github.io/WebAtelier/",
+  "homepage": "https://solopez-pedro.github.io/Loupe/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solopez-pedro/WebAtelier.git"
+    "url": "https://github.com/solopez-pedro/Loupe.git"
   },
   "license": "MIT",
   "category": "Frontend & Design",
   "keywords": [
-    "web-atelier",
+    "loupe",
+    "loupe-design",
     "optical-craft",
     "luminous-glass",
     "apple-design",
@@ -29,9 +30,9 @@
     "geo"
   ],
   "suggestedPrompts": [
-    "Usa /web-atelier para diseñar una landing con Optical Craft y Liquid Glass (presenta DESIGN-SPEC.md antes de programar)",
-    "Usa /web-atelier-audit para auditar este sitio contra huellas Anti-AI, glow imposible, Dead UI y contraste WCAG 2.2 AA",
-    "Usa /web-atelier-memory para inicializar la memoria persistente (AGENTS.md, HANDOFF.md y docs/memory) en este proyecto"
+    "Usa /loupe para diseñar una landing con Optical Craft y Liquid Glass (presenta DESIGN-SPEC.md antes de programar)",
+    "Usa /loupe-audit para auditar este sitio contra huellas Anti-Slop, radios concéntricos, paridad de tokens, Dead UI y contraste WCAG 2.2 AA",
+    "Usa /loupe-mem para inicializar la memoria persistente (AGENTS.md, HANDOFF.md y docs/memory) en este proyecto"
   ],
   "skills": ["./skills"],
   "rules": ["./rules"],

@@ -9,7 +9,7 @@ La mayoría de los reportes donde una interfaz se siente "torpe" en el teléfono
 
 ## 2. Matriz de Síntomas Móviles y Soluciones Obligatorias
 
-| Defecto Común en Móvil | Causa Técnica | Solución Canónica WebAtelier |
+| Defecto Común en Móvil | Causa Técnica | Solución Canónica Loupe |
 | :--- | :--- | :--- |
 | **Hover pegado (*Sticky Hover*)** | En pantallas táctiles no hay cursor; el navegador simula un hover en el primer toque y lo deja activo. | Encapsular todo `:hover` dentro de `@media (hover: hover) and (pointer: fine)`. |
 | **Parpadeo gris al pulsar (*Tap Flash*)** | WebKit/Blink añade un resaltado gris semitransparente predeterminado en cada toque. | Inyectar `-webkit-tap-highlight-color: transparent;` en todos los controles interactivos. |
@@ -25,7 +25,7 @@ La mayoría de los reportes donde una interfaz se siente "torpe" en el teléfono
 
 ## 3. Implementación Canónica en Código CSS
 
-Las siguientes reglas están integradas en la arquitectura base de WebAtelier:
+Las siguientes reglas están integradas en la arquitectura base de Loupe:
 
 ```css
 /* 1. Viewport Dinámico y Reseteo Táctil Global */

@@ -1,14 +1,14 @@
 /**
- * WebAtelier v3.1.0 - Engine 3D Interactivo Studio Floor (Three.js WebGL)
+ * Loupe v1.0.0 — Escenario 3D Interactivo Studio Floor (Three.js WebGL)
  * Renderizado físico de materiales Liquid Glass sobre piso de estudio con
  * sombra de contacto, pausa real fuera de pantalla y en prefers-reduced-motion,
- * sincronización con webatelier:themechange, descarte completo de VRAM y
+ * sincronización con loupe:themechange, descarte completo de VRAM y
  * fallback estático SVG si WebGL o el CDN no están disponibles.
  */
 
 const THREE_CDN_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// Presets de Materiales alineados con la paleta Optical Craft v3.1
+// Presets de materiales alineados con la paleta óptica de Loupe v1.0.0
 const MATERIAL_PRESETS = {
   glass: {
     name: 'Cristal Óptico (Liquid Glass)',
@@ -143,7 +143,7 @@ function renderStaticFallback(container, initialPresetKey = 'glass') {
   };
 }
 
-export function initApple3DExperience(containerId = 'hero-3d-stage') {
+export function initLoupeStage(containerId = 'hero-3d-stage') {
   const container = document.getElementById(containerId);
   if (!container) return () => {};
 
@@ -199,7 +199,7 @@ function mountThreeScene(THREE, container) {
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
-  // Iluminación de Estudio Coherente (Fuente de Luz Única Arriba-Izquierda)
+  // Iluminación de estudio coherente (fuente de luz única arriba-izquierda)
   const ambientLight = new THREE.AmbientLight(0xf4f6fa, 0.85);
   scene.add(ambientLight);
 
@@ -224,7 +224,7 @@ function mountThreeScene(THREE, container) {
   rimLight.position.set(0.8, 3.2, -3.2);
   scene.add(rimLight);
 
-  // Piso de Estudio Invisible con ShadowMaterial (Sombra de Contacto Real)
+  // Piso de estudio invisible con ShadowMaterial (sombra de contacto real)
   const floorGeometry = new THREE.PlaneGeometry(12, 12);
   const floorMaterial = new THREE.ShadowMaterial({
     opacity: isDarkThemeActive() ? 0.36 : 0.18
@@ -235,7 +235,7 @@ function mountThreeScene(THREE, container) {
   studioFloor.receiveShadow = true;
   scene.add(studioFloor);
 
-  // Geometría y Material Físico (Paleta Optical Craft v3.1)
+  // Geometría y material físico (paleta Loupe v1.0.0)
   const group = new THREE.Group();
   group.position.y = 0.08;
   scene.add(group);
@@ -267,7 +267,7 @@ function mountThreeScene(THREE, container) {
   outerMesh.castShadow = true;
   group.add(outerMesh);
 
-  // Control real de bucle (0 FPS idle fuera de pantalla o con prefers-reduced-motion)
+  // Control real de bucle (0 FPS en reposo fuera de pantalla o con prefers-reduced-motion)
   const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReducedMotion = reducedMotionMedia.matches;
   let isVisible = true;
@@ -323,7 +323,7 @@ function mountThreeScene(THREE, container) {
   }
   reducedMotionMedia.addEventListener('change', onReducedMotionChange);
 
-  // Sincronización de sombra de contacto con webatelier:themechange y sistema
+  // Sincronización de sombra de contacto con loupe:themechange y sistema
   function syncShadowTheme(event) {
     const dark =
       event && event.detail && event.detail.effective
@@ -334,7 +334,7 @@ function mountThreeScene(THREE, container) {
     if (prefersReducedMotion) renderFrame();
   }
 
-  window.addEventListener('webatelier:themechange', syncShadowTheme);
+  window.addEventListener('loupe:themechange', syncShadowTheme);
 
   const themeObserver = new MutationObserver(() => syncShadowTheme());
   themeObserver.observe(document.documentElement, {
@@ -345,7 +345,7 @@ function mountThreeScene(THREE, container) {
   const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
   colorSchemeMedia.addEventListener('change', syncShadowTheme);
 
-  // Cambio de Material en Tiempo Real (Configurador + Callouts HUD)
+  // Cambio de material en tiempo real (configurador e indicadores HUD)
   window.change3DProductMaterial = function change3DProductMaterial(presetKey) {
     const preset = MATERIAL_PRESETS[presetKey];
     if (!preset) return;
@@ -374,7 +374,7 @@ function mountThreeScene(THREE, container) {
     }
   };
 
-  // Interacción Puntero y Táctil (listeners nombrados para limpieza exacta)
+  // Interacción puntero y táctil (listeners nombrados para limpieza exacta)
   function onMouseMove(e) {
     if (isDragging || prefersReducedMotion) return;
     const normX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -416,7 +416,7 @@ function mountThreeScene(THREE, container) {
   window.addEventListener('touchmove', onTouchMove, { passive: true });
   window.addEventListener('touchend', onTouchEnd, { passive: true });
 
-  // Adaptación Responsive
+  // Adaptación al tamaño del contenedor
   const resizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
       const newWidth = entry.contentRect.width;
@@ -431,7 +431,7 @@ function mountThreeScene(THREE, container) {
   });
   resizeObserver.observe(container);
 
-  // Pausa Real Fuera de Pantalla (cancelAnimationFrame + reinicio al entrar)
+  // Pausa real fuera de pantalla (cancelAnimationFrame + reinicio al entrar)
   const visibilityObserver = new IntersectionObserver(
     ([entry]) => {
       isVisible = entry.isIntersecting;
@@ -462,7 +462,7 @@ function mountThreeScene(THREE, container) {
     return { btn, onClick };
   });
 
-  // Render inicial: 1 frame estático en reduced-motion, o bucle vivo si es visible
+  // Render inicial: 1 cuadro estático en reduced-motion, o bucle activo si es visible
   if (prefersReducedMotion) {
     renderFrame();
   } else {
@@ -476,7 +476,7 @@ function mountThreeScene(THREE, container) {
     container.removeEventListener('touchstart', onTouchStart);
     window.removeEventListener('touchmove', onTouchMove);
     window.removeEventListener('touchend', onTouchEnd);
-    window.removeEventListener('webatelier:themechange', syncShadowTheme);
+    window.removeEventListener('loupe:themechange', syncShadowTheme);
 
     materialHandlers.forEach(({ btn, onClick }) => {
       btn.removeEventListener('click', onClick);
@@ -506,7 +506,7 @@ function mountThreeScene(THREE, container) {
 }
 
 /**
- * 3D Perspective Tilt para Tarjetas Bento (respeta hover:none y prefers-reduced-motion)
+ * Inclinación 3D en perspectiva para tarjetas Bento (respeta hover:none y prefers-reduced-motion)
  */
 export function initBento3DTilt() {
   if (window.matchMedia('(hover: none)').matches) return;

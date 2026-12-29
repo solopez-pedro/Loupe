@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - Antigravity SessionStart Hook
+ * Loupe v1.0.0 - Antigravity SessionStart Hook
  * Checks for project memory artifacts (AGENTS.md, HANDOFF.md, DESIGN-SPEC.md, docs/memory/)
  * and injects a concise reading-protocol reminder into the session startup trajectory.
  */
@@ -49,12 +49,12 @@ async function main() {
     }
 
     const lines = [
-      'WebAtelier v3.1.0 Memory Protocol (SessionStart):',
+      'Loupe v1.0.0 Memory Protocol (SessionStart):',
       present.length > 0
         ? `- Memoria presente en el workspace: ${present.join(', ')}. Lee AGENTS.md, las últimas 3 entradas de HANDOFF.md, DESIGN-SPEC.md y docs/memory/ antes de escribir código UI.`
-        : '- No se detectó memoria persistente de WebAtelier en este workspace.',
+        : '- No se detectó memoria persistente de Loupe en este workspace.',
       missing.length > 0
-        ? `- Archivos faltantes o vacíos: ${missing.join(', ')}. Si trabajas con WebAtelier, inicializa la memoria con /web-atelier-memory o node scripts/install.js --init-memory antes de la Fase 3.`
+        ? `- Archivos faltantes o vacíos: ${missing.join(', ')}. Si trabajas con Loupe, inicializa la memoria con /loupe-mem o node scripts/install.js --init-memory antes de la Fase 3.`
         : '- Memoria completa detectada. Recuerda cerrar cada unidad de trabajo UI actualizando HANDOFF.md.'
     ];
 

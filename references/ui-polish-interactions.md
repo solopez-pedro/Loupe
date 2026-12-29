@@ -14,7 +14,7 @@ En el software y la web contemporánea, donde la mayoría de los productos son "
 
 Al auditar o refactorizar cualquier componente interactivo, la Skill debe evaluar las decisiones bajo esta tabla comparativa:
 
-| Antipatrón Débil (Antes) | Estándar WebAtelier (Después) | Razón Técnica de Ingeniería |
+| Antipatrón Débil (Antes) | Estándar Loupe (Después) | Razón Técnica de Ingeniería |
 | :--- | :--- | :--- |
 | `transition: all 300ms ease;` | `transition: transform 200ms ease-out, opacity 180ms ease;` | Especificar propiedades exactas para evitar animar involuntariamente el layout (*reflows*). |
 | Elemento aparece de `scale(0)` | Aparece de `scale(0.96); opacity: 0;` | En el mundo físico nada surge de la nada; una escala desde 0.96 transmite profundidad natural. |
@@ -190,7 +190,7 @@ Los selectores de tema, filtros y barras flotantes combinan un track cóncavo en
 
 ## 4. Transiciones Nativas entre Páginas (View Transitions API)
 
-WebAtelier implementa transiciones de navegación fluidas utilizando la **View Transitions API** nativa de los navegadores, eliminando librerías pesadas como Barba.js:
+Loupe implementa transiciones de navegación fluidas utilizando la **View Transitions API** nativa de los navegadores, eliminando librerías pesadas como Barba.js:
 
 ```javascript
 export function navigateWithViewTransition(url) {

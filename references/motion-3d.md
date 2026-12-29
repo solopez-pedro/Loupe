@@ -229,7 +229,7 @@ export function enableBentoCard3DTilt(selector = '.bento-card') {
 
 ---
 
-## 7. Patrón "Studio Floor 3D + Glass HUD Callouts" (WebAtelier v2.9.0)
+## 7. Patrón "Studio Floor 3D + Glass HUD Callouts" (Loupe)
 
 Para presentar objetos 3D en dashboards, configuradores de producto, movilidad o dispositivos físicos **sin encerrar la pieza en una caja oscura artificial**, apoya el modelo sobre el propio piso luminoso de la tarjeta mediante un canvas transparente (`alpha: true`), sombra de contacto real (`THREE.ShadowMaterial`) y 1–2 callouts flotantes de *Liquid Glass*.
 

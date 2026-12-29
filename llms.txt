@@ -1,42 +1,50 @@
-# WebAtelier · Digital Studio Skill & Antigravity Native Plugin for Premium Web Architecture
+# Loupe · Precision Optical Instrument & Antigravity Native Design System Skill
 
-> WebAtelier es una Skill y plugin nativo multiproveedor de grado de estudio de diseño para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft & Spatial Studio Glass (`<= 10` superficies blur), el Catálogo Anti-Slop v3.1 (10 reglas de disciplina sustractiva, navegación única en el DOM vía `scripts/site-chrome.js`, cero estilos inline, CLS = 0, cero modales anidados, badges solo para excepciones, filas clickeables completas, copy llano y un único skeleton), protocolo opcional de referencias reales `21ar/open-ui`, CSS Modern Baseline (2025/2026), auditores CLI cero-dependencias (Anti-Slop, Input UX, deriva visual/inline y pares de componentes WCAG 2.2 AA), hooks de ciclo de vida, subagente auditor de solo lectura, WordPress FSE, Three.js Studio Floor 3D, diseño adaptable universal y SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
+> Loupe (`loupe-design` v1.0.0) es una Skill y plugin nativo multiproveedor de ingeniería de precisión óptica y disciplina Anti-Slop para agentes de inteligencia artificial (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). Combina Apple Design (HIG), Optical Craft y vidrio espacial (`<= 10` superficies `backdrop-filter`), navegación única en el DOM (`styles/loupe-chrome.css` + `scripts/loupe-chrome.js`), el inspector óptico en vivo Modo Lupa (`scripts/loupe-overlay.js`), auditoría matemática de radios concéntricos (`audit-concentric`, `±2px`), paridad triple de tokens (`npm run audit:tokens`), auditoría incremental por diff (`npm run audit:files -- --changed`), contraste WCAG 2.2 AA/AAA con composición alpha, transiciones nativas `@view-transition`, hooks de ciclo de vida, subagente auditor de solo lectura (`agents/loupe-auditor.md`), WordPress FSE (`configs/theme.json` v3), Three.js WebGL y SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
 
-- Versión: 3.1.0 ("Craft Revamp — Verified Zero-Slop & Single-DOM Chrome")
+- Versión: 1.0.0 ("Precision Optical Instrument")
+- Paquete npm: `loupe-design`
 - Mantenido por: @solopez-pedro (https://github.com/solopez-pedro)
 - Licencia: MIT License
-- Repositorio: https://github.com/solopez-pedro/WebAtelier
-- Sitio Web: https://solopez-pedro.github.io/WebAtelier/
-- Laboratorio Optical Craft & Spatial Studio Glass: https://solopez-pedro.github.io/WebAtelier/showcase.html
-- Mapa del Sitio (SEO/GEO): https://solopez-pedro.github.io/WebAtelier/sitemap.xml
+- Repositorio: https://github.com/solopez-pedro/Loupe
+- Sitio Web: https://solopez-pedro.github.io/Loupe/
+- Laboratorio Óptico y Modo Lupa: https://solopez-pedro.github.io/Loupe/showcase.html
+- Registro de Cambios: https://solopez-pedro.github.io/Loupe/news.html
+- Mapa del Sitio (SEO/GEO): https://solopez-pedro.github.io/Loupe/sitemap.xml
 
-## Pilares Fundamentales de WebAtelier v3.1.0 (Craft Revamp)
+## Pilares Fundamentales de Loupe v1.0.0 (Precision Optical Instrument)
 
 1. **Plugin Nativo de Google Antigravity + Paridad Multi-Agente:**
-   - Manifiesto `.antigravity-plugin/plugin.json` (`3.1.0`, sin colisionar con `.claude-plugin/` ni `.cursor-plugin/`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 24 KB`, `description <= 1024` chars con negative triggers) en la raíz para retrocompatibilidad total con Claude Code, Cursor, Codex y Pi.
-   - Tres skills modulares invocables por slash command: `/web-atelier` (10 fases completas con *Study real apps* y Pase Sustractivo en 2 rondas), `/web-atelier-audit` (auditoría quirúrgica automatizada + semántica) y `/web-atelier-memory` (memoria persistente y reporte simple).
-   - Hooks nativos en `hooks.json`: `SessionStart`, `PostToolUse` (auditoría instantánea Anti-Slop v3.1 de `.html`/`.css`) y `Stop` (guardia anti-bucle `continuationActive`).
-   - Subagente independiente de solo lectura (`agents/webatelier-auditor.md` con `view_file`) y temas adaptativos claro/oscuro (`themes/webatelier-optical-{light,dark}.json`) verificados WCAG 2.2 AA.
-2. **Brainstorming, *Study Real Apps* (`21ar/open-ui`) y Concepción Creativa:** Descubrimiento guiado en 6 arquetipos oficiales (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury, *Luminous Atmospheric Glass* y *Spatial Studio Glass*), protocolo opcional y de solo lectura `21ar/open-ui` para estudiar convenciones de apps reales sin bloquear flujos offline, desafío anti-cliché y aprobación obligatoria (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
-3. **Optical Craft, Spatial Studio Glass & Presupuesto de Vidrio (`references/optical-craft-and-lighting.md`, `references/spatial-studio-glass.md`):**
-   - Fuente de luz única arriba-izquierda (convexo vs. cóncavo), Liquid Glass físico de 4 capas con límite duro de `<= 10` superficies `backdrop-filter: blur()` por vista, alineación por carriles Gestalt, radios concéntricos estrictos, centrado óptico de íconos asimétricos y ancla *Obsidian Ink* (`> 16:1`).
-   - Atmospheric Horizon Dissolve con *Atmospheric Contrast Scrim* top/mid (`>= 4.5:1`), micro-telemetría nativa CSS/SVG, Floating Capsule Docks (activo sólido / inactivo trazo `1.5px`, `>= 44×44px`) y armonización neutra de mini-mapas.
-   - CSS Modern Baseline (2025/2026) sin JS extra: Popover API + `<dialog>` + `@starting-style`, CSS Anchor Positioning, Scroll-Driven Animations (`animation-timeline: view()`) con `prefers-reduced-motion` y `oklch()` con fallback sRGB.
-4. **Blindaje Anti-Slop v3.1 & Auditores CLI Reales (`references/anti-ai-design.md`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
-   - Catálogo Anti-Slop v3.1 organizado en 5 categorías (Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, Arquitectura y Código), cubriendo navegación única en el DOM, cero estilos `style="..."` inline, presupuesto de blur y las reglas automatizadas (`no-colored-left-border`, `no-layout-shift-media` `CLS = 0`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) junto a las reglas semánticas (Pase Sustractivo en 2 rondas, *Study real apps* y *Use one skeleton*).
-   - Verificación matemática de contraste WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`), incluyendo pares de componentes verificados (pills de excepción, estados `.is-copied`, `--text-tertiary` y *Atmospheric Contrast Scrim* top/mid).
-5. **Cabecera Canónica Single-DOM (`scripts/site-chrome.js`) & Inspección Visual Dual (Fases 8–10):**
-   - Un único `<nav id="primary-nav">` compartido en las 3 páginas del showcase (`< 880px` drawer con `inert`, focus trap, `--header-height` dinámico y persistencia `localStorage` de tema y tamaño de lectura).
-   - Browser subagent nativo de Antigravity para vista previa multi-viewport y estilos computados en vivo; `scripts/audit-screen.js` para CI y otros agentes.
-6. **Diseño Adaptable Universal (3 Dimensiones):** Móviles (`>= 44×44px`, `100dvh`, `safe-area-inset-*`, Drawer `< 880px`), PC/Laptop y Smart TV 10-foot UI (`:focus-visible` ampliado en `min-width: 1920px`).
-7. **Studio Floor 3D, WordPress FSE, Input UX, SEO/AEO/GEO/LLMO, Memoria Persistente y Reporte en Lenguaje Simple:** Three.js WebGL/WebGPU con patrón *Studio Floor 3D + Glass HUD Callouts* (`alpha: true` + `ShadowMaterial` + `dispose()` en `pagehide`), Block Themes + `theme.json` v3, formato de miles en vivo, `sitemap.xml` + `robots.txt` + JSON-LD, `AGENTS.md` + `HANDOFF.md` + `docs/memory/` activos en el repo, y entrega final en lenguaje claro sin tecnicismos.
+   - Manifiesto `.antigravity-plugin/plugin.json` (`name: "loupe"`, `version: "1.0.0"`), autodescubrimiento en workspace y Remote Agents vía `.agents/skills.json` y `.agents/agents.json`, y `SKILL.md` optimizado (`< 24 KB`, `description <= 1024` chars con negative triggers) en la raíz para compatibilidad directa con Claude Code, Cursor, Codex y Pi.
+   - Tres skills modulares invocables por slash command: `/loupe` (flujo completo con estudio de referencias reales y pase sustractivo), `/loupe-audit` (auditoría quirúrgica automatizada y semántica) y `/loupe-mem` (memoria persistente y reporte claro).
+   - Hooks nativos en `hooks.json`: `SessionStart`, `PostToolUse` (auditoría instantánea de `.html`/`.css` con paridad total de `loupe-ignore`) y `Stop` (guardia anti-bucle `continuationActive`).
+   - Subagente independiente de solo lectura (`agents/loupe-auditor.md` con `view_file`) y temas adaptativos claro/oscuro (`themes/loupe-optical-light.json` y `themes/loupe-optical-dark.json`) sincronizados con `styles/loupe-tokens.css` y verificados WCAG 2.2 AA.
+2. **Única Fuente de Verdad Óptica y Paridad Triple (`styles/loupe-tokens.css`, `scripts/audit-tokens.js`):**
+   - `styles/loupe-tokens.css` centraliza tokens de color, radios concéntricos, física de luz arriba-izquierda, *Optical Padding Compensation* y *Calibrated Physical Easing* (`--ease-loupe-out`, `--ease-loupe-spring`, `--ease-loupe-press`).
+   - `styles/loupe-chrome.css` y `scripts/loupe-chrome.js` comparten cabecera canónica de un único `<nav id="primary-nav">` (`< 880px` panel accesible con `inert`, trampa de foco y `--header-height` dinámico), persistencia `localStorage` (`loupe-theme`, `loupe-font`), `favicon.svg` geométrico adaptativo y `@view-transition` progresivo.
+   - `npm run audit:tokens` verifica paridad hexadecimal exacta en 3 vías entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`.
+3. **Inspector en Vivo Modo Lupa (`scripts/loupe-overlay.js`):**
+   - Capa de inspección óptica cero-dependencias (desactivada por defecto, `CLS = 0`), activable vía botón `[data-loupe-toggle]` o tecla `L` (cierre con `Esc`).
+   - Mide en tiempo real radios concéntricos (`R_interno <= max(4px, R_externo - pad) + 2px`), zonas táctiles `< 44×44px` y carriles verticales Gestalt directamente sobre el DOM renderizado.
+4. **Blindaje Anti-Slop y Auditores CLI Deterministas (`scripts/loupe-auditor.js`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
+   - Detecta de forma determinista `audit-concentric`, `single-dom-nav`, `no-inline-literal-color`, `valid-label-for`, `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, halos neón imposibles, enlaces muertos `href="#"`, deriva visual entre páginas y ergonomía CSS (`100dvh`, `@media (hover: hover)`, `prefers-reduced-motion`).
+   - Paridad 100% de marcadores de exclusión educativa: `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */` y `data-loupe-ignore="true"`.
+   - Auditoría incremental rápida por diff de git mediante `npm run audit:files -- --changed` y verificación matemática WCAG 2.2 AA/AAA con composición alpha (`scripts/lib/wcag-contrast.js`).
+5. **Optical Craft, Vidrio Espacial, Three.js WebGL y Diseño Adaptable Universal:**
+   - Fuente de luz única arriba-izquierda (convexo vs. cóncavo), vidrio físico de 4 capas (`<= 10` superficies blur por vista), centrado óptico de glifos asimétricos, ancla Obsidiana (`> 16:1`), disolución atmosférica con velo AA, micro-telemetría nativa CSS/SVG y barras cápsula flotantes (`>= 44×44px`).
+   - Three.js WebGL con piso escénico transparente (`alpha: true` + `THREE.ShadowMaterial`), pausa automática fuera de pantalla y liberación de VRAM en `pagehide`.
+   - Adaptabilidad universal: móviles (`>= 44×44px`, `100dvh`, `safe-area-inset-*`), escritorio y Smart TV 10-foot UI (`min-width: 1920px`).
+6. **WordPress FSE, Input UX, Memoria Persistente y Migración Limpia (`--clean-legacy`):**
+   - `configs/theme.json` v3 sincronizado, formato numérico en vivo, memoria persistente en `AGENTS.md`, `HANDOFF.md`, `DESIGN-SPEC.md` y `docs/memory/`, e instalador cero-dependencias con limpieza opcional de instalaciones heredadas (`--clean-legacy`).
 
 ## Comandos Rápidos de Instalación y Auditoría
 
-- Instalar plugin en Antigravity (CLI): `agy plugin validate --strict ./WebAtelier && agy plugin install ./WebAtelier`
-- Instalador multi-agente sin dependencias: `node scripts/install.js --target antigravity|claude|cursor|all --scope global|project --init-memory`
+- Instalar plugin en Antigravity (CLI): `agy plugin validate --strict ./Loupe && agy plugin install ./Loupe`
+- Instalador multi-agente sin dependencias (con migración opcional): `node scripts/install.js --target antigravity|claude|cursor|all --scope global|project --init-memory --clean-legacy`
 - Auditoría CLI real de archivos HTML/CSS y deriva: `npm run audit:files`
+- Auditoría incremental sobre archivos modificados en git: `npm run audit:files -- --changed`
+- Verificación de paridad triple de tokens (CSS / theme.json / temas): `npm run audit:tokens`
 - Verificación matemática WCAG 2.2 AA (claro, oscuro, pares de componentes y temas): `npm run audit:wcag`
 - Validación de compatibilidad Antigravity Native: `npm run validate:antigravity`
 - Suite unitaria completa: `npm test`
-- Auditoría multi-viewport en pantalla: `npm run audit:screen`
+- Auditoría multi-viewport en pantalla (desbordamiento, táctil y `audit-concentric`): `npm run audit:screen`

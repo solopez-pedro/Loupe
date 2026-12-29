@@ -13,7 +13,7 @@ No se adjuntaron en el cuaderno archivos externos independientes sobre *Apple Hu
 * **Paso 2 (Lectura y Extracción):** Análisis del DOM, etiquetas HTML, clases CSS, metadatos y contenido textual para extraer errores repetitivos de maquetación y patrones exitosos.
 * **Paso 3 (Cruce de Conocimientos):** Cruce de los principios de diseño de Apple con la arquitectura de WordPress para demostrar que un CMS no tiene por qué sacrificar refinamiento visual. Cruce de los requisitos clínicos de interoperabilidad con la accesibilidad web (WCAG 2.2).
 * **Paso 4 (Resolución de Conflictos):** Ante discrepancias entre la facilidad de usar plantillas rápidas y la calidad estética, se prioriza la eliminación de deuda técnica (cero degradados, cero residuos en inglés y cero duplicación de menús).
-* **Paso 5 (Integración Real):** Las lecciones aprendidas de cada portal se tradujeron en reglas de CSS (`styles/anti-ai-reset-and-tokens.css`), configuraciones (`configs/theme.json`) y validaciones automatizadas (`scripts/anti-ai-dom-auditor.js`).
+* **Paso 5 (Integración Real):** Las lecciones aprendidas de cada portal se tradujeron en reglas de CSS (`styles/loupe-tokens.css`), configuraciones (`configs/theme.json`) y validaciones automatizadas (`scripts/loupe-auditor.js`).
 
 ---
 

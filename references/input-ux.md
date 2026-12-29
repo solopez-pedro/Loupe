@@ -295,7 +295,7 @@ Reglas de redacción:
 
 ## 5. Matriz de Síntomas y Soluciones
 
-| Síntoma observado | Causa técnica | Solución canónica WebAtelier |
+| Síntoma observado | Causa técnica | Solución canónica Loupe |
 | :--- | :--- | :--- |
 | El campo muestra `20000` y el usuario pierde la cuenta de los ceros | No hay formateo en vivo | Agrupar en el evento `input` (§2.4). |
 | El cursor salta al final al corregir un dígito intermedio | Se reescribe `value` sin restaurar la selección | Restaurar el cursor contando dígitos previos (§2.4). |

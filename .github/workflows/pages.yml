@@ -1,4 +1,4 @@
-name: Deploy WebAtelier Showcase to GitHub Pages
+name: Deploy Loupe Showcase to GitHub Pages
 
 on:
   push:

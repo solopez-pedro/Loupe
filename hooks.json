@@ -1,5 +1,5 @@
 {
-  "webatelier-memory-check": {
+  "loupe-memory-check": {
     "SessionStart": [
       {
         "type": "command",
@@ -8,7 +8,7 @@
       }
     ]
   },
-  "webatelier-anti-ai-edit-guard": {
+  "loupe-edit-guard": {
     "PostToolUse": [
       {
         "matcher": "write_to_file|replace_file_content|multi_replace_file_content",
@@ -22,7 +22,7 @@
       }
     ]
   },
-  "webatelier-stop-gate": {
+  "loupe-stop-gate": {
     "Stop": [
       {
         "type": "command",

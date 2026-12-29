@@ -4,16 +4,16 @@
 Inspirado en el protocolo de control de calidad donde se contrasta el registro virtual contra la evidencia física real para detectar discrepancias:
 * **Prohibición de Inventar Métricas:** Queda prohibido inventar puntuaciones de Lighthouse, tiempos de milisegundos o porcentajes de aprobación no medidos.
 * **Separación de Estados:** La Skill debe clasificar sus resultados en dos columnas:
-  1. *Validaciones Estáticas Comprobadas:* Sintaxis, reglas CSS, ausencia de degradados, DOM semántico, enlaces válidos, contraste matemático WCAG 2.2 AA (`npm run audit:wcag`), auditoría real de archivos HTML/CSS (`npm run audit:files`) y esquemas JSON-LD.
+  1. *Validaciones Estáticas Comprobadas:* Sintaxis, reglas CSS, ausencia de degradados, DOM semántico, enlaces válidos, paridad de tokens (`npm run audit:tokens`), contraste matemático WCAG 2.2 AA (`npm run audit:wcag`), auditoría real de archivos HTML/CSS (`npm run audit:files`, incluyendo `audit-concentric`) y esquemas JSON-LD.
   2. *Mediciones Pendientes en Servidor Real:* LCP en red real, métricas con CDN activa y auditoría de rastreo en Google Search Console.
 
 ### 1.1 Flujo Dual de Inspección Visual y Auditoría (Fases 8–10)
-WebAtelier adapta sus herramientas de verificación al entorno del agente sin rebajar criterios:
+Loupe adapta sus herramientas de verificación al entorno del agente sin rebajar criterios:
 * **En Google Antigravity (App, CLI, IDE y Remote Agents):**
-  * **Inspección visual multi-viewport:** delega en el **Browser subagent nativo** para abrir la vista previa en vivo, inspeccionar estilos computados (`getComputedStyle`), validar los 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar targets `>= 44×44px` y verificar foco `:focus-visible` sin requerir instalación local de Playwright.
-  * **Auditoría independiente:** invoca el subagente de solo lectura `webatelier-auditor` (o la skill `/web-atelier-audit`) antes de entregar, complementado por los hooks `PostToolUse` y `Stop` de `hooks.json`.
+  * **Inspección visual multi-viewport y Modo Lupa:** delega en el **Browser subagent nativo** para abrir la vista previa en vivo, inspeccionar estilos computados (`getComputedStyle`), validar los 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar targets `>= 44×44px`, activar **Modo Lupa** (`scripts/loupe-overlay.js`) y verificar foco `:focus-visible` sin requerir instalación local de Playwright.
+  * **Auditoría independiente:** invoca el subagente de solo lectura `loupe-auditor` (o la skill `/loupe-audit`) antes de entregar, complementado por los hooks `PostToolUse` y `Stop` de `hooks.json`.
 * **En CI (GitHub Actions) y otros agentes (Claude Code, Cursor, Codex, Pi):**
-  * Ejecuta `npm run audit:files`, `npm run audit:wcag`, `npm test` y `node scripts/audit-screen.js <objetivo>` (Playwright headless cuando está instalado, o fallback estático).
+  * Ejecuta `npm run audit:files` (o `-- --changed`), `npm run audit:tokens`, `npm run audit:wcag`, `npm test` y `node scripts/audit-screen.js <objetivo>` (Playwright headless cuando está instalado, o fallback estático).
 
 ---
 
@@ -21,9 +21,9 @@ WebAtelier adapta sus herramientas de verificación al entorno del agente sin re
 
 | Dimensión | Criterio de Aprobación | Nivel de Riesgo si Falla |
 | :--- | :--- | :---: |
-| **1. Calidad Estética** | Espacio negativo calibrado, cero bordes laterales gruesos de color (`border-left >= 3px` cromáticos), fuente de luz única coherente (arriba-izquierda, convexo vs. cóncavo), radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), alineación por carriles Gestalt y centrado óptico de íconos asimétricos (`references/optical-craft-and-lighting.md`). | MEDIO |
+| **1. Calidad Estética** | Espacio negativo calibrado, cero bordes laterales gruesos de color (`border-left >= 3px` cromáticos), fuente de luz única coherente (arriba-izquierda, convexo vs. cóncavo), radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), compensación óptica de padding, alineación por carriles Gestalt y centrado óptico de íconos asimétricos (`references/optical-craft-and-lighting.md`). | MEDIO |
 | **2. Originalidad de Marca** | Identidad visual única; no parece clon de otra empresa o plantilla comercial. | ALTO |
-| **3. Cumplimiento Anti-Slop v3.0** | Cero degradados en H1–H6, cero neón/glow imposible, cero modales anidados, cero bordes laterales cromáticos decorativos, cero vidrio plano solo-`opacity`, cero emojis en titulares, badges reservados solo a excepciones, copy llano y funcional (*Write plain copy*) y Pase Sustractivo en 2 rondas ejecutado (*Critique it, then delete more*). | **CRITICAL_REJECT** |
+| **3. Cumplimiento Anti-Slop** | Cero degradados en H1–H6, cero neón/glow imposible, cero modales anidados, cero bordes laterales cromáticos decorativos, cero vidrio plano solo-`opacity`, cero emojis en titulares, badges reservados solo a excepciones, copy llano y funcional (*Write plain copy*) y Pase Sustractivo en 2 rondas ejecutado (*Critique it, then delete more*). | **CRITICAL_REJECT** |
 | **4. Tipografía y Jerarquía** | Escala fluida con `clamp()`, colores sólidos y legibilidad editorial impecable. | ALTO |
 | **5. Usabilidad (UX)** | Flujos alineados a convenciones probadas (*Study real apps*), filas navegables clickeables completas (prohibido enlace chico `"Ver"`), divulgación progresiva sin texto extra, un único skeleton de geometría exacta (sin flash de estado vacío), targets táctiles $\ge 44\times44\text{px}$ y localización consistente. | ALTO |
 | **6. Diseño Responsive** | Cero scroll horizontal no deseado y menú único sin duplicar listas en el DOM. | ALTO |

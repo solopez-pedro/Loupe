@@ -1,5 +1,5 @@
 {
-  "name": "WebAtelier Optical Craft (Light)",
+  "name": "Loupe Optical Craft (Light)",
   "base": "light",
   "light": true,
   "paintScreen": true,
@@ -11,32 +11,32 @@
     "accent": "#2563eb",
     "border": "#d0d7e2",
     "userFg": "#141518",
-    "agentFg": "#15803d",
-    "addFg": "#15803d",
+    "agentFg": "#116932",
+    "addFg": "#116932",
     "addBg": "#e6f4ea",
     "addWordBg": "#c8e8d1",
     "removeFg": "#b91c1c",
     "removeBg": "#fdebec",
     "removeWordBg": "#f9cfd2",
-    "lineNum": "#626c7f",
+    "lineNum": "#505a6c",
     "toolFg": "#2563eb",
     "taskHeader": "#141518",
     "error": "#b91c1c",
     "warning": "#b45309",
     "link": "#2563eb",
-    "secondary": "#4e5768",
-    "muted": "#626c7f",
+    "secondary": "#475061",
+    "muted": "#505a6c",
     "hoverBg": "#e8edf6",
     "searchBg": "#dbeafe",
     "searchFocusBg": "#bfdbfe"
   },
   "code": {
     "keyword": "#1d4ed8",
-    "string": "#15803d",
+    "string": "#116932",
     "number": "#b45309",
-    "comment": "#626c7f",
+    "comment": "#505a6c",
     "function": "#141518",
     "type": "#2563eb",
-    "operator": "#4e5768"
+    "operator": "#475061"
   }
 }

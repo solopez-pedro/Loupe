@@ -1,12 +1,12 @@
 # Optical Craft & Physical Lighting: Iluminación Física, Liquid Glass y Correcciones Ópticas
 
-Este módulo define las leyes físicas, ópticas y geométricas que distinguen una interfaz artesanal de estudio (*atelier*) de una plantilla plana o generada por IA. Toda decisión de luz, materialidad, espaciado y curvatura debe obedecer reglas reproducibles y coherentes entre los modos claro y oscuro.
+Este módulo define las leyes físicas, ópticas y geométricas que distinguen una interfaz artesanal de precisión (**Loupe**) de una plantilla plana o generada por IA. Toda decisión de luz, materialidad, espaciado y curvatura debe obedecer reglas reproducibles y coherentes entre los modos claro y oscuro.
 
 ---
 
 ## 1. Ley de Fuente de Luz Única (*Physical Lighting*)
 
-Toda interfaz declara una **única dirección de luz** que rige la totalidad de sus superficies. Por defecto en WebAtelier, la luz proviene de **arriba-izquierda (cenital suave)**. Ningún componente puede contradecir esa dirección proyectando sombras o brillos desde el eje opuesto.
+Toda interfaz declara una **única dirección de luz** que rige la totalidad de sus superficies. Por defecto en Loupe, la luz proviene de **arriba-izquierda (cenital suave)**. Ningún componente puede contradecir esa dirección proyectando sombras o brillos desde el eje opuesto.
 
 ### 1.1 Prohibición de *Glow* Imposible
 * Queda prohibido que un contenedor, botón o tarjeta opaca emita un halo difuso de color hacia el exterior (`box-shadow: 0 0 28px rgba(99, 102, 241, 0.55)`) sin desplazamiento direccional ni justificación física.
@@ -22,7 +22,7 @@ Toda interfaz declara una **única dirección de luz** que rige la totalidad de 
 
 ### 1.3 Tokens Exactos de Iluminación Física (Modo Claro y Modo Oscuro)
 
-Los siguientes tokens corresponden al contrato oficial de WebAtelier v2.7.0 (`DESIGN-SPEC.md` B.2) y deben consumirse siempre por variable semántica, nunca por valores literales repetidos:
+Los siguientes tokens corresponden al contrato oficial de Loupe (`styles/loupe-tokens.css` y `DESIGN-SPEC.md`) y deben consumirse siempre por variable semántica, nunca por valores literales repetidos:
 
 ```css
 :root {
@@ -214,7 +214,7 @@ Los elementos que pertenecen a la misma unidad lógica deben estar visiblemente 
 
 ## 4. Correcciones Ópticas (*Visual Polish*)
 
-La geometría matemática pura suele verse torcida para el ojo humano. Estas tres correcciones son obligatorias en todo sistema de diseño WebAtelier.
+La geometría matemática pura suele verse torcida para el ojo humano. Estas cuatro correcciones son obligatorias en todo sistema de diseño Loupe.
 
 ### 4.1 Radios Concéntricos Estrictos
 Cuando un elemento redondeado vive dentro de otro contenedor redondeado, ambos arcos deben compartir el mismo centro geométrico para evitar esquinas pellizcadas o espacios irregulares:
@@ -296,6 +296,37 @@ Los íconos cuya masa visual se concentra en un extremo (triángulo *Play*, flec
 ```
 
 Alternativamente, en controles de audio o reproducción dedicados puede aplicarse `padding-left: 2px` compensado sobre el contenedor del icono.
+
+### 4.4 Compensación Óptica de *Padding* (*Optical Padding Compensation*)
+En píldoras y botones que combinan un ícono inicial (*leading*) o final (*trailing*) con texto, un `padding-inline` simétrico genera la ilusión de exceso de aire en el lado del ícono (porque el glifo ocupa menos masa sólida y tiene márgenes internos dentro de su `viewBox`). Para equilibrar la masa visual, reduce el *padding* del lado del ícono respecto al lado del texto (regla práctica `12px` lado ícono / `16px` lado texto, o `2px–4px` menos en el extremo del glifo):
+
+```css
+/* Botón o píldora con ícono inicial (leading icon) */
+.pill-leading-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline-start: 12px; /* Lado del ícono compensado */
+  padding-inline-end: 16px;   /* Lado del texto */
+  border-radius: var(--radius-pill);
+}
+
+/* Botón o píldora con ícono final (trailing icon / chevron) */
+.pill-trailing-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline-start: 16px; /* Lado del texto */
+  padding-inline-end: 12px;   /* Lado del ícono compensado */
+  border-radius: var(--radius-pill);
+}
+```
+
+* Esta compensación aplica exclusivamente a contenedores asimétricos (`ícono + etiqueta`). Botones solo-texto o solo-ícono conservan *padding* estrictamente simétrico (§3.3).
 
 ---
 
@@ -393,7 +424,7 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
    ```
 3. **Contraste WCAG 2.2 AA en Claro y Oscuro:**
    * Texto normal $\ge 4.5:1$, texto grande $\ge 3:1$, bordes y controles interactivos $\ge 3:1$, evaluado sobre la superficie resultante (incluyendo el desenfoque del vidrio sobre los velos ambientales).
-   * `--text-tertiary` debe mantenerse siempre sobre `4.5:1` en ambos temas (`#626c7f` sobre alabastro claro; `#8792a5` sobre oscuro).
+   * `--text-tertiary` debe mantenerse siempre sobre `4.5:1` en ambos temas (`#505a6c` sobre alabastro claro; `#8e99ad` sobre oscuro).
 4. **Respeto a `prefers-reduced-motion`:**
    ```css
    @media (prefers-reduced-motion: reduce) {
@@ -414,7 +445,7 @@ Combina un riel **cóncavo** (`--bg-surface-recessed` + `--shadow-concave`) con 
 
 ## 6. CSS Modern Baseline (2025/2026): Artesanía Nativa Sin JS Extra
 
-WebAtelier prioriza primitivas nativas del navegador para reducir JavaScript, evitar librerías de posicionamiento/animación innecesarias y mantener 60fps reales sobre superficies *Liquid Glass*:
+Loupe prioriza primitivas nativas del navegador para reducir JavaScript, evitar librerías de posicionamiento/animación innecesarias y mantener 60fps reales sobre superficies *Liquid Glass*:
 
 ### 6.1 Popover API + `<dialog>` + `@starting-style` (Entrada/Salida Sin JS)
 Combina `popover` o `<dialog>` con `transition-behavior: allow-discrete` y `@starting-style` para transiciones suaves desde `scale(0.96)` (regla Emil Kowalski) respetando `prefers-reduced-motion`:
@@ -466,12 +497,12 @@ Ancla popovers y menús contextuales a su disparador con reposicionamiento autom
 
 ```css
 .trigger-btn {
-  anchor-name: --atelier-trigger;
+  anchor-name: --loupe-trigger;
 }
 
 .anchored-popover {
   position: fixed;
-  position-anchor: --atelier-trigger;
+  position-anchor: --loupe-trigger;
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-block, flip-inline;
   margin-block-start: var(--space-2);
@@ -482,7 +513,7 @@ Ancla popovers y menús contextuales a su disparador con reposicionamiento autom
 Para revelados editoriales simples, sustituye GSAP/ScrollTrigger por animaciones nativas en el hilo compositor, **siempre** condicionadas a `@media (prefers-reduced-motion: no-preference)`:
 
 ```css
-@keyframes atelier-reveal {
+@keyframes loupe-reveal {
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.98);
@@ -496,7 +527,7 @@ Para revelados editoriales simples, sustituye GSAP/ScrollTrigger por animaciones
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal-on-scroll {
-      animation: atelier-reveal linear both;
+      animation: loupe-reveal linear both;
       animation-timeline: view();
       animation-range: entry 10% cover 32%;
     }
@@ -526,6 +557,18 @@ Define siempre un fallback hexadecimal/sRGB primero y mejora progresivamente a `
 }
 ```
 
+### 6.5 Curvas Físicas de Desaceleración Calibradas (*Calibrated Physical Easing*)
+En alineación con los invariantes de movimiento de **`21ar/open-ui`** (*start → peak → settle* con seguimiento directo y asentamiento firme), las transiciones de interfaz utilizan **desaceleración física calibrada sin rebote caricaturesco (*zero cartoonish overshoot*)**. Se prohíben curvas elásticas exageradas (`cubic-bezier(..., > 1.05)`) en menús, tabs, popovers y cajones:
+
+| Rol de Movimiento | Curva Canónica | Duración | Uso Recomendado |
+| :--- | :--- | :---: | :--- |
+| **Respuesta Táctil (`--ease-press`)** | `cubic-bezier(0.2, 0, 0, 1)` | `120ms–160ms` | Pulsación `:active`, cambio de pestaña, toggle y foco instantáneo |
+| **Asentamiento Estándar (`--ease-out-quint`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `180ms–240ms` | Apertura de popovers, menús contextuales y deslizamiento de indicadores |
+| **Superficie Espacial (`--ease-drawer`)** | `cubic-bezier(0.32, 0.72, 0, 1)` | `240ms–320ms` | Drawer móvil (`< 880px`), hojas laterales y transiciones de vista |
+| **Salida Ágil (`--ease-exit`)** | `cubic-bezier(0.4, 0, 1, 1)` | `120ms–170ms` | Cierre de popovers/diálogos (~30% más rápido que la entrada) |
+
+* Toda transición debe animar únicamente propiedades de compositor (`transform`, `opacity`, `clip-path`) y colapsar limpiamente bajo `@media (prefers-reduced-motion: reduce)`.
+
 ---
 
 ## 7. Checklist de Aceptación Óptica (Fases 3, 5, 9 y 10)
@@ -534,17 +577,17 @@ Antes de aprobar una interfaz o cerrar la auditoría final, certifica cada punto
 
 - [ ] **Luz única coherente:** Todas las superficies elevadas iluminan arriba-izquierda (`--specular-rim`) y proyectan sombra abajo-derecha (`--shadow-convex` / `--shadow-floating`); las cavidades se hunden con `--shadow-concave`.
 - [ ] **Cero glow imposible:** Ningún contenedor o botón opaco emite halos neón saturados sin dirección física.
-- [ ] **Liquid Glass de 4 capas:** Todo panel de vidrio combina desenfoque (`backdrop-filter`), borde especular + *hairline*, refracción interna sutil y elevación multi-stop, aplicado solo con jerarquía espacial.
+- [ ] **Liquid Glass de 4 capas:** Todo panel de vidrio combina desenfoque (`backdrop-filter`), borde especular + *hairline*, refracción interna sutil y elevación multi-stop, aplicado solo con jerarquía espacial (`<= 10` superficies por vista).
 - [ ] **Alineación por carriles y Gestalt:** Listas y paneles respetan carriles verticales consistentes (`tabular-nums` en valores), `gap_interno` (`8–12px`) $<$ `gap_externo` (`20–28px`) y simetría de espaciado entre hermanos.
-- [ ] **Radios concéntricos estrictos:** Todo elemento anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$.
-- [ ] **Jerarquía < 1s y centrado óptico:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`).
-- [ ] **CSS Modern Baseline sin JS innecesario:** Popovers/modales usan Popover API/`<dialog>` + `@starting-style`, reveals simples usan `animation-timeline: view()` con guardia `prefers-reduced-motion`, y `oklch()` incluye fallback sRGB.
+- [ ] **Radios concéntricos estrictos (`audit-concentric`):** Todo elemento anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$.
+- [ ] **Jerarquía < 1s, centrado óptico y compensación de padding:** El dato protagonista domina de inmediato sobre título y metadato; íconos asimétricos (*Play*, flechas, chevrons) llevan compensación óptica (`1px–2px`); píldoras y botones con ícono compensan `padding-inline` (`12px` lado ícono / `16px` lado texto).
+- [ ] **CSS Modern Baseline y desaceleración física calibrada:** Popovers/modales usan Popover API/`<dialog>` + `@starting-style`, curvas físicas sin overshoot caricaturesco (`21ar/open-ui`), reveals simples usan `animation-timeline: view()` con guardia `prefers-reduced-motion`, y `oklch()` incluye fallback sRGB.
 - [ ] **Obsidian Ink y accesibilidad universal:** Controles activos usan *Obsidian Ink* (contraste > 15:1), todos los targets miden $\ge 44\times44\text{px}$, el foco `:focus-visible` es nítido y ampliado para Smart TV, WCAG 2.2 AA se cumple en ambos temas y `prefers-reduced-motion` elimina movimiento no esencial.
-- [ ] **Spatial Studio Glass & Micro-Telemetry (v2.9.0):** Cabeceras atmosféricas disueltas llevan *Atmospheric Contrast Scrim* `>= 4.5:1`, micro-visualizaciones usan CSS/SVG nativo con `tabular-nums`, docks flotantes aplican ícono activo sólido / inactivo trazo `1.5px` y mini-mapas mantienen paleta neutra + radios concéntricos.
+- [ ] **Spatial Studio Glass & Micro-Telemetry:** Cabeceras atmosféricas disueltas llevan *Atmospheric Contrast Scrim* `>= 4.5:1`, micro-visualizaciones usan CSS/SVG nativo con `tabular-nums`, docks flotantes aplican ícono activo sólido / inactivo trazo `1.5px` y mini-mapas mantienen paleta neutra + radios concéntricos.
 
 ---
 
-## 8. Extensión Espacial: Spatial Studio Glass & Micro-Telemetry (`v2.9.0`)
+## 8. Extensión Espacial: Spatial Studio Glass & Micro-Telemetry
 
 Para interfaces de dashboards, telemetría, IoT, movilidad y configuradores 3D de producto, consulta el módulo dedicado [`references/spatial-studio-glass.md`](spatial-studio-glass.md), que documenta con patrones CSS/SVG cero-dependencias:
 

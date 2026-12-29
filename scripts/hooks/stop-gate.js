@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - Antigravity Stop Hook
- * Reminds the agent to run the Anti-Slop v3.1 / WCAG audit and update HANDOFF.md after UI file edits,
- * strictly guarded by continuationActive so it never enters an infinite loop.
+ * Loupe v1.0.0 - Antigravity Stop Hook
+ * Reminds the agent to run the Loupe Anti-Slop / WCAG / Token-Sync audits and update HANDOFF.md
+ * after UI file edits, strictly guarded by continuationActive so it never enters an infinite loop.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -72,7 +72,7 @@ async function main() {
       process.stdout.write(
         JSON.stringify({
           decision: 'continue',
-          reason: `WebAtelier v3.1.0 Stop Gate: se detectaron cambios en archivos de interfaz (${sample}) sin actualización de HANDOFF.md. Antes de cerrar el turno, ejecuta la auditoría Anti-Slop v3.1/WCAG (npm run audit:files / npm run audit:wcag si aplica) y registra la entrada de 6 campos en HANDOFF.md.`
+          reason: `Loupe v1.0.0 Stop Gate: se detectaron cambios en archivos de interfaz (${sample}) sin actualización de HANDOFF.md. Antes de cerrar el turno, ejecuta las puertas Loupe (npm run audit:files -- --changed, npm run audit:wcag, npm run audit:tokens si aplica) y registra la entrada de 6 campos en HANDOFF.md.`
         })
       );
       return;

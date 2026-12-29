@@ -1,5 +1,5 @@
 /**
- * WebAtelier - Auditor de Calidad y Cumplimiento Anti-Slop v3.1.0
+ * Loupe v1.0.0 - Motor de Auditoría Anti-Slop, Optical Craft y Radios Concéntricos
  * Motor compartido (Navegador + Node CLI + Antigravity Hooks) sin dependencias externas.
  *
  * Detecta huellas digitales de IA, UI Slop y defectos de ingeniería:
@@ -12,11 +12,12 @@
  * 7. Halos neón / glow imposibles sin física de luz direccional
  * 8. Captura de datos (Input UX): input[type="number"] en montos/cantidades y value destructivo
  * 9. CSS Ergonomics: 100vh sin 100dvh, :hover sin @media (hover: hover), animaciones sin prefers-reduced-motion
- * 10. Deriva visual entre páginas (hoja de tokens compartida y colores hex duplicados fuera de :root)
- * 11. Anti-Slop v3.0: no-colored-left-border, no-layout-shift-media (CLS=0), no-nested-modals,
+ * 10. Deriva visual entre páginas (hoja de tokens compartida loupe-tokens.css y colores hex duplicados fuera de :root)
+ * 11. Anti-Slop: no-colored-left-border, no-layout-shift-media (CLS=0), no-nested-modals,
  *     badge-exception-only, full-row-clickable y plain-ui-copy
- * 12. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT), no-inline-literal-color (HIGH),
- *     valid-label-for (HIGH), exclusión total de [data-audit-ignore="true"] y listas anidadas seguras
+ * 12. Arquitectura & Precisión Óptica: single-dom-nav (CRITICAL_REJECT), no-inline-literal-color (HIGH),
+ *     valid-label-for (HIGH), audit-concentric (HIGH — R_inner <= max(4, R_outer - pad) + 2px),
+ *     y paridad 100% de marcadores de exclusión (<!-- loupe-ignore -->, /* loupe-ignore-start * /, data-loupe-ignore="true").
  */
 
 const NAMED_CHROMATIC_COLORS = {
@@ -63,7 +64,7 @@ const TEMPLATE_RESIDUES = [
 const MONETARY_OR_QTY_REGEX = /(monto|precio|amount|price|salary|sueldo|total|cantidad|qty|quantity|budget|presupuesto|dinero|cost|costo|tarifa|cuota|peso|clp|usd|eur|currency|money|valor)/i;
 const DESTRUCTIVE_VALUE_REGEX = /^(ej\.?:|ejemplo:|e\.g\.?:|por ejemplo|type here|escribe aqu[ií]|ingresa tu|enter your|example:)/i;
 
-// Anti-Slop v3.0 Patterns
+// Anti-Slop Patterns
 const CHROMATIC_VAR_REGEX = /var\(\s*--(?:accent|brand|primary|success|danger|warning|info|error|blue|green|red|orange|purple|indigo|violet|teal|yellow|pink|cyan|emerald|amber|rose|map-pin)[a-z0-9-]*\s*(?:,[^)]+)?\)/i;
 const NORMAL_STATUS_BADGE_REGEX = /^(on\s*time|delivered|active|ok|normal|healthy|completed|done|synced|online|paid|approved|activo|activa|entregado|entregada|a\s*tiempo|al\s*d[ií]a|completado|completada|listo|en\s*l[ií]nea|correcto)$/i;
 const GENERIC_ROW_ACTION_REGEX = /^(view|ver|details|detalles|open|abrir|more|ver\s+m[aá]s|view\s+details|ver\s+detalles)$/i;
@@ -82,6 +83,10 @@ const PLAIN_UI_COPY_PATTERNS = [
   { regex: /\bseamless\s+(?:experience|workflow|integration)\b/i, label: 'seamless experience/workflow' }
 ];
 
+const VOID_HTML_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'
+]);
+
 function getComputedStyleSafe(el) {
   try {
     if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
@@ -89,7 +94,7 @@ function getComputedStyleSafe(el) {
         return window.getComputedStyle(el) || {};
       }
     }
-  } catch (e) {
+  } catch {
     // Fallback for mock DOM nodes outside browser Element hierarchy
   }
   return {};
@@ -227,7 +232,9 @@ function isSaturatedChromaticColor(rgba) {
 }
 
 function parseLengthPx(token) {
-  const match = token.match(/^(-?\d*\.?\d+)(px|rem|em)?$/i);
+  if (typeof token === 'number') return Number.isFinite(token) ? token : null;
+  if (typeof token !== 'string') return null;
+  const match = token.trim().match(/^(-?\d*\.?\d+)(px|rem|em)?$/i);
   if (!match) return null;
   const num = parseFloat(match[1]);
   const unit = (match[2] || 'px').toLowerCase();
@@ -338,6 +345,220 @@ export function isColoredLeftBorder(borderLeftValue, explicitWidth = '', explici
   return isSaturatedChromaticColor(rgba);
 }
 
+/**
+ * Pure concentric radii evaluator (Loupe v1.0.0 — audit-concentric)
+ * Enforces R_inner <= Math.max(4, R_outer - padding) + tolerance (default 2px)
+ * for rounded pairs (R >= 8px) with uniform padding > 0, excluding pills (>= 999px)
+ * and circular shapes (radius >= min(width, height) / 2).
+ */
+export function checkConcentricPair({
+  outerRadius,
+  padding,
+  innerRadius,
+  outerWidth = null,
+  outerHeight = null,
+  innerWidth = null,
+  innerHeight = null,
+  tolerance = 2
+} = {}) {
+  const parseRadiusVal = (val) => {
+    if (typeof val === 'number') return { px: val, isCircular: val >= 999 };
+    if (typeof val !== 'string') return { px: null, isCircular: false };
+    const firstToken = val.trim().split('/')[0].trim().split(/\s+/)[0] || '';
+    if (firstToken.endsWith('%')) {
+      const pct = parseFloat(firstToken);
+      return { px: null, isCircular: Number.isFinite(pct) && pct >= 50 };
+    }
+    const px = parseLengthPx(firstToken);
+    return { px, isCircular: px !== null && px >= 999 };
+  };
+
+  const outerParsed = parseRadiusVal(outerRadius);
+  const innerParsed = parseRadiusVal(innerRadius);
+  const pad = parseLengthPx(padding);
+
+  if (
+    outerParsed.isCircular ||
+    innerParsed.isCircular ||
+    outerParsed.px === null ||
+    innerParsed.px === null ||
+    pad === null
+  ) {
+    return { skipped: true, passed: true, reason: 'non-applicable' };
+  }
+
+  const outerR = outerParsed.px;
+  const innerR = innerParsed.px;
+
+  if (outerR < 8 || innerR < 8 || pad <= 0) {
+    return { skipped: true, passed: true, reason: 'below-threshold' };
+  }
+
+  if (
+    Number.isFinite(outerWidth) &&
+    Number.isFinite(outerHeight) &&
+    outerWidth > 0 &&
+    outerHeight > 0 &&
+    outerR >= Math.min(outerWidth, outerHeight) / 2 - 0.5
+  ) {
+    return { skipped: true, passed: true, reason: 'circular-outer' };
+  }
+
+  if (
+    Number.isFinite(innerWidth) &&
+    Number.isFinite(innerHeight) &&
+    innerWidth > 0 &&
+    innerHeight > 0 &&
+    innerR >= Math.min(innerWidth, innerHeight) / 2 - 0.5
+  ) {
+    return { skipped: true, passed: true, reason: 'circular-inner' };
+  }
+
+  const expectedRadius = Math.max(4, outerR - pad);
+  const allowedMax = expectedRadius + tolerance;
+  const passed = innerR <= allowedMax;
+
+  return {
+    skipped: false,
+    passed,
+    outerRadius: Number(outerR.toFixed(2)),
+    padding: Number(pad.toFixed(2)),
+    innerRadius: Number(innerR.toFixed(2)),
+    expectedRadius: Number(expectedRadius.toFixed(2)),
+    allowedMax: Number(allowedMax.toFixed(2)),
+    delta: Number((innerR - expectedRadius).toFixed(2))
+  };
+}
+
+function extractUniformPaddingPx(el, computed) {
+  const getSide = (prop) => {
+    const raw = (computed && computed[prop]) || (el && el.style && el.style[prop]) || '';
+    return parseLengthPx(raw);
+  };
+
+  const pt = getSide('paddingTop');
+  const pr = getSide('paddingRight');
+  const pb = getSide('paddingBottom');
+  const pl = getSide('paddingLeft');
+
+  if ([pt, pr, pb, pl].every((v) => v !== null)) {
+    const min = Math.min(pt, pr, pb, pl);
+    const max = Math.max(pt, pr, pb, pl);
+    if (min > 0 && max - min <= 2) {
+      return Number(((pt + pr + pb + pl) / 4).toFixed(2));
+    }
+    return null;
+  }
+
+  const shorthand =
+    (computed && computed.padding) ||
+    (el && el.style && el.style.padding) ||
+    (el && el.dataset && el.dataset.padding) ||
+    '';
+
+  if (!shorthand || typeof shorthand !== 'string') return null;
+  const parts = shorthand.trim().split(/\s+/).map(parseLengthPx);
+  if (parts.length === 0 || parts.some((v) => v === null)) return null;
+
+  const min = Math.min(...parts);
+  const max = Math.max(...parts);
+  if (min > 0 && max - min <= 2) {
+    return Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2));
+  }
+  return null;
+}
+
+function extractElementRadiusRaw(el, computed) {
+  return (
+    (computed && (computed.borderTopLeftRadius || computed.borderRadius)) ||
+    (el && el.style && (el.style.borderTopLeftRadius || el.style.borderRadius)) ||
+    (el && el.dataset && el.dataset.borderRadius) ||
+    ''
+  );
+}
+
+function extractElementBox(el) {
+  if (el && typeof el.getBoundingClientRect === 'function') {
+    const rect = el.getBoundingClientRect();
+    if (rect && Number.isFinite(rect.width) && Number.isFinite(rect.height)) {
+      return { width: rect.width, height: rect.height };
+    }
+  }
+  if (el && el.dataset) {
+    const w = parseFloat(el.dataset.width);
+    const h = parseFloat(el.dataset.height);
+    if (Number.isFinite(w) && Number.isFinite(h)) {
+      return { width: w, height: h };
+    }
+  }
+  return { width: null, height: null };
+}
+
+/**
+ * Live DOM Concentric Radii Auditor (Loupe v1.0.0 — audit-concentric)
+ */
+export function auditConcentricRadii(root = document) {
+  const issues = [];
+  if (!root || typeof root.querySelectorAll !== 'function') return issues;
+
+  const nodes = Array.from(root.querySelectorAll('*'));
+  nodes.forEach((el) => {
+    if (!el || isIgnoredNode(el)) return;
+    const parent = el.parentElement;
+    if (!parent || isIgnoredNode(parent)) return;
+
+    const childStyle = getComputedStyleSafe(el);
+    const parentStyle = getComputedStyleSafe(parent);
+
+    if (
+      childStyle.display === 'none' ||
+      childStyle.visibility === 'hidden' ||
+      parentStyle.display === 'none' ||
+      parentStyle.visibility === 'hidden'
+    ) {
+      return;
+    }
+
+    const childBox = extractElementBox(el);
+    const parentBox = extractElementBox(parent);
+    if (
+      (childBox.width !== null && childBox.height !== null && (childBox.width <= 0 || childBox.height <= 0)) ||
+      (parentBox.width !== null && parentBox.height !== null && (parentBox.width <= 0 || parentBox.height <= 0))
+    ) {
+      return;
+    }
+
+    const padding = extractUniformPaddingPx(parent, parentStyle);
+    if (padding === null || padding <= 0) return;
+
+    const outerRadius = extractElementRadiusRaw(parent, parentStyle);
+    const innerRadius = extractElementRadiusRaw(el, childStyle);
+
+    const check = checkConcentricPair({
+      outerRadius,
+      padding,
+      innerRadius,
+      outerWidth: parentBox.width,
+      outerHeight: parentBox.height,
+      innerWidth: childBox.width,
+      innerHeight: childBox.height
+    });
+
+    if (!check.skipped && !check.passed) {
+      issues.push({
+        rule: 'audit-concentric',
+        severity: 'HIGH',
+        dimension: 'Loupe Optical Craft / Radios Concéntricos',
+        element: (el.tagName || 'DIV').toUpperCase(),
+        snippet: `R_inner ${check.innerRadius}px vs. esperado <= ${check.expectedRadius}px (R_outer ${check.outerRadius}px - pad ${check.padding}px)`,
+        reason: `Violación audit-concentric: R_inner actual (${check.innerRadius}px) excede el esperado <= ${check.expectedRadius}px (±2px) para R_outer ${check.outerRadius}px y padding ${check.padding}px.`
+      });
+    }
+  });
+
+  return issues;
+}
+
 function isBlockquoteSelector(selector = '') {
   return /(^|[\s,>+~])blockquote\b/i.test(selector);
 }
@@ -405,6 +626,117 @@ function stripIgnoredBlocks(text, startMarker, endMarker) {
   return text.replace(blockRegex, (match) => maskPreservingNewlines(match));
 }
 
+function stripCssSingleLineIgnores(cssText) {
+  const lines = cssText.split('\n');
+  let skipNextNonEmpty = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (skipNextNonEmpty && line.trim() !== '') {
+      lines[i] = maskPreservingNewlines(line);
+      skipNextNonEmpty = false;
+      continue;
+    }
+    if (/\/\*\s*loupe-ignore\s*\*\//i.test(line)) {
+      const before = line.replace(/\/\*\s*loupe-ignore\s*\*\/[\s\S]*$/i, '').trim();
+      lines[i] = maskPreservingNewlines(line);
+      if (!before) {
+        skipNextNonEmpty = true;
+      }
+    }
+  }
+  return lines.join('\n');
+}
+
+function findBalancedElementEnd(html, openTagStart, tagName, openTagEnd) {
+  const lowerTag = tagName.toLowerCase();
+  if (VOID_HTML_TAGS.has(lowerTag)) return openTagEnd;
+  const openTagText = html.slice(openTagStart, openTagEnd);
+  if (/\/\s*>$/.test(openTagText)) return openTagEnd;
+
+  const tagRegex = new RegExp(`<(\\/?)${lowerTag}\\b[^>]*>`, 'gi');
+  tagRegex.lastIndex = openTagEnd;
+  let depth = 1;
+  let m;
+  while ((m = tagRegex.exec(html)) !== null) {
+    const isClose = m[1] === '/';
+    const isSelf = !isClose && /\/\s*>$/.test(m[0]);
+    if (isClose) {
+      depth--;
+      if (depth === 0) {
+        return m.index + m[0].length;
+      }
+    } else if (!isSelf) {
+      depth++;
+    }
+  }
+  return html.length;
+}
+
+function stripHtmlSingleIgnores(htmlText) {
+  let result = htmlText;
+  const markerRegex = /<!--\s*loupe-ignore\s*-->/gi;
+  const ranges = [];
+  let match;
+
+  while ((match = markerRegex.exec(result)) !== null) {
+    const start = match.index;
+    const end = start + match[0].length;
+    const lineStart = result.lastIndexOf('\n', start - 1) + 1;
+    const beforeOnLine = result.slice(lineStart, start).trim();
+
+    if (beforeOnLine.length > 0) {
+      // Inline trailing comment: mask the whole line
+      const lineEndIdx = result.indexOf('\n', end);
+      ranges.push([lineStart, lineEndIdx === -1 ? result.length : lineEndIdx]);
+      continue;
+    }
+
+    // Leading comment: mask comment + immediately following element (or next non-empty line)
+    let cursor = end;
+    while (cursor < result.length && /\s/.test(result[cursor])) cursor++;
+
+    if (result[cursor] === '<' && result[cursor + 1] !== '/' && result[cursor + 1] !== '!') {
+      const openMatch = result.slice(cursor).match(/^<([a-z][a-z0-9-]*)\b[^>]*>/i);
+      if (openMatch) {
+        const tagEnd = cursor + openMatch[0].length;
+        const elemEnd = findBalancedElementEnd(result, cursor, openMatch[1], tagEnd);
+        ranges.push([start, elemEnd]);
+        continue;
+      }
+    }
+
+    const nextLineEnd = result.indexOf('\n', cursor);
+    ranges.push([start, nextLineEnd === -1 ? result.length : nextLineEnd]);
+  }
+
+  for (let i = ranges.length - 1; i >= 0; i--) {
+    const [s, e] = ranges[i];
+    result = result.slice(0, s) + maskPreservingNewlines(result.slice(s, e)) + result.slice(e);
+  }
+  return result;
+}
+
+function stripDataLoupeIgnoreElements(htmlText) {
+  let result = htmlText;
+  const ignoredTagRegex = /<([a-z][a-z0-9-]*)\b([^>]*\bdata-loupe-ignore\s*=\s*(?:"true"|'true'|true)[^>]*)>/gi;
+  const ranges = [];
+  let match;
+
+  while ((match = ignoredTagRegex.exec(result)) !== null) {
+    const start = match.index;
+    const tagEnd = start + match[0].length;
+    const elemEnd = findBalancedElementEnd(result, start, match[1], tagEnd);
+    ranges.push([start, elemEnd]);
+    ignoredTagRegex.lastIndex = elemEnd;
+  }
+
+  for (let i = ranges.length - 1; i >= 0; i--) {
+    const [s, e] = ranges[i];
+    result = result.slice(0, s) + maskPreservingNewlines(result.slice(s, e)) + result.slice(e);
+  }
+  return result;
+}
+
 const LABELABLE_TAGS = new Set(['button', 'input', 'meter', 'output', 'progress', 'select', 'textarea']);
 
 function isLabelableElement(tagName = '', inputType = '') {
@@ -437,15 +769,32 @@ function findInlineLiteralColor(styleStr = '') {
   return match ? match[0] : null;
 }
 
+function hasPrecedingLoupeIgnoreComment(el) {
+  let prev = el && el.previousSibling;
+  while (prev) {
+    if (prev.nodeType === 3 && (!prev.nodeValue || !prev.nodeValue.trim())) {
+      prev = prev.previousSibling;
+      continue;
+    }
+    if (prev.nodeType === 8 && typeof prev.nodeValue === 'string' && prev.nodeValue.trim().toLowerCase() === 'loupe-ignore') {
+      return true;
+    }
+    break;
+  }
+  return false;
+}
+
 function isIgnoredNode(el) {
   if (!el) return false;
-  if (el.dataset && el.dataset.auditIgnore === 'true') return true;
-  if (typeof el.getAttribute === 'function' && el.getAttribute('data-audit-ignore') === 'true') return true;
-  if (typeof el.closest === 'function' && el.closest('[data-audit-ignore="true"]')) return true;
+  if (el.dataset && el.dataset.loupeIgnore === 'true') return true;
+  if (typeof el.getAttribute === 'function' && el.getAttribute('data-loupe-ignore') === 'true') return true;
+  if (typeof el.closest === 'function' && el.closest('[data-loupe-ignore="true"]')) return true;
+  if (hasPrecedingLoupeIgnoreComment(el)) return true;
   let parent = el.parentElement || el.parentNode;
   while (parent) {
-    if (parent.dataset && parent.dataset.auditIgnore === 'true') return true;
-    if (typeof parent.getAttribute === 'function' && parent.getAttribute('data-audit-ignore') === 'true') return true;
+    if (parent.dataset && parent.dataset.loupeIgnore === 'true') return true;
+    if (typeof parent.getAttribute === 'function' && parent.getAttribute('data-loupe-ignore') === 'true') return true;
+    if (hasPrecedingLoupeIgnoreComment(parent)) return true;
     parent = parent.parentElement || parent.parentNode;
   }
   return false;
@@ -472,7 +821,7 @@ function extractAuditableText(root) {
     try {
       const clone = container.cloneNode(true);
       if (clone && typeof clone.querySelectorAll === 'function') {
-        const removable = clone.querySelectorAll('[data-audit-ignore="true"], script, style, template, noscript, code, pre');
+        const removable = clone.querySelectorAll('[data-loupe-ignore="true"], script, style, template, noscript, code, pre');
         removable.forEach((node) => {
           if (typeof node.remove === 'function') {
             node.remove();
@@ -503,9 +852,9 @@ function summarizeAudit(issues, extra = {}) {
 }
 
 /**
- * 1. Browser / Mock DOM Auditor (v3.1.0)
+ * 1. Browser / Mock DOM Auditor (Loupe v1.0.0)
  */
-export function runAntiAiAndQualityAudit(root = document) {
+export function runLoupeDomAudit(root = document) {
   const issues = [];
 
   // 1. Auditoría de Encabezados (H1-H6)
@@ -616,7 +965,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 5. Detección de Residuos de Plantilla en Texto (excluyendo subárboles [data-audit-ignore="true"])
+  // 5. Detección de Residuos de Plantilla en Texto (excluyendo subárboles [data-loupe-ignore="true"])
   const bodyText = extractAuditableText(root);
   TEMPLATE_RESIDUES.forEach((residue) => {
     if (bodyText.includes(residue)) {
@@ -733,7 +1082,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 10. Anti-Slop v3.0: no-colored-left-border (excluye <blockquote> y rieles neutros < 3px)
+  // 10. Anti-Slop: no-colored-left-border (excluye <blockquote> y rieles neutros < 3px)
   const borderCandidates = root.querySelectorAll(
     '.card, .bento-card, .list-item, .row, li, article, [style*="border-left"], [data-colored-left-border]'
   );
@@ -753,7 +1102,7 @@ export function runAntiAiAndQualityAudit(root = document) {
       issues.push({
         rule: 'no-colored-left-border',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Visual',
+        dimension: 'Loupe Anti-Slop / Visual',
         element: tag || 'DIV',
         snippet: (inlineBorderLeft || `${inlineWidth || compWidth} ${inlineColor || compColor}`).slice(0, 70),
         reason: 'Prohibición Anti-Slop (no-colored-left-border): borde lateral cromático >= 3px decorativo en tarjeta o fila. Usa espaciado o divisor hairline neutro.'
@@ -761,7 +1110,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 11. Anti-Slop v3.0: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
+  // 11. Anti-Slop: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
   root.querySelectorAll('img, video, iframe').forEach((media) => {
     if (isIgnoredNode(media)) return;
     const getAttr = (k) => (media.getAttribute ? media.getAttribute(k) || '' : media[k] || '');
@@ -778,7 +1127,7 @@ export function runAntiAiAndQualityAudit(root = document) {
       issues.push({
         rule: 'no-layout-shift-media',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Estabilidad (CLS = 0)',
+        dimension: 'Loupe Anti-Slop / Estabilidad (CLS = 0)',
         element: (media.tagName || 'IMG').toUpperCase(),
         snippet: (getAttr('src') || getAttr('alt') || media.tagName || 'media').slice(0, 70),
         reason: 'Riesgo de Layout Shift (CLS): medio sin width+height ni aspect-ratio explícito desde el primer render.'
@@ -786,7 +1135,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 12. Anti-Slop v3.0: no-nested-modals (CRITICAL_REJECT)
+  // 12. Anti-Slop: no-nested-modals (CRITICAL_REJECT)
   const nestedModals = root.querySelectorAll(
     'dialog dialog, dialog [role="dialog"], dialog [role="alertdialog"], dialog [aria-modal="true"], [role="dialog"] dialog, [role="dialog"] [role="dialog"], [aria-modal="true"] [aria-modal="true"], dialog [data-open-modal], [role="dialog"] [data-open-modal], [aria-modal="true"] [data-open-modal]'
   );
@@ -795,14 +1144,14 @@ export function runAntiAiAndQualityAudit(root = document) {
     issues.push({
       rule: 'no-nested-modals',
       severity: 'CRITICAL_REJECT',
-      dimension: 'Anti-Slop v3.0 / Interacción',
+      dimension: 'Loupe Anti-Slop / Interacción',
       element: (node.tagName || 'DIALOG').toUpperCase(),
       snippet: (node.textContent || 'modal anidado').trim().slice(0, 60),
       reason: 'Prohibición Anti-Slop (no-nested-modals): modal o disparador de modal anidado dentro de otro modal. Resuelve el flujo inline.'
     });
   });
 
-  // 13. Anti-Slop v3.0: badge-exception-only (solo badges en excepciones, no estados normales)
+  // 13. Anti-Slop: badge-exception-only (solo badges en excepciones, no estados normales)
   root.querySelectorAll('li, tr, .list-row, .list-item').forEach((row) => {
     if (isIgnoredNode(row) || typeof row.querySelectorAll !== 'function') return;
     const badges = row.querySelectorAll('.badge, .status-badge, .status-pill, .pill, [class*="badge-status"]');
@@ -813,7 +1162,7 @@ export function runAntiAiAndQualityAudit(root = document) {
         issues.push({
           rule: 'badge-exception-only',
           severity: 'HIGH',
-          dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+          dimension: 'Loupe Anti-Slop / Copy y Densidad',
           element: (b.tagName || 'SPAN').toUpperCase(),
           snippet: text,
           reason: `Badge de estado normal ("${text}") en fila de lista/tabla. Los badges se reservan estrictamente para excepciones o alertas.`
@@ -822,7 +1171,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     });
   });
 
-  // 14. Anti-Slop v3.0: full-row-clickable (prohibido reemplazar fila clickeable por enlace chico "Ver"/"View")
+  // 14. Anti-Slop: full-row-clickable (prohibido reemplazar fila clickeable por enlace chico "Ver"/"View")
   root.querySelectorAll('li, tr, .list-row, .list-item').forEach((row) => {
     if (isIgnoredNode(row) || typeof row.querySelectorAll !== 'function') return;
     const rowRole = row.getAttribute ? (row.getAttribute('role') || '') : '';
@@ -840,7 +1189,7 @@ export function runAntiAiAndQualityAudit(root = document) {
         issues.push({
           rule: 'full-row-clickable',
           severity: 'HIGH',
-          dimension: 'Anti-Slop v3.0 / Interacción',
+          dimension: 'Loupe Anti-Slop / Interacción',
           element: (interactives[0].tagName || 'A').toUpperCase(),
           snippet: label,
           reason: `Fila navegable reducida a enlace/botón genérico "${label}". Haz clickeable toda la fila con chevron discreto.`
@@ -849,14 +1198,14 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 15. Anti-Slop v3.0: plain-ui-copy (saludos de relleno y copy publicitario en UI)
+  // 15. Anti-Slop: plain-ui-copy (saludos de relleno y copy publicitario en UI)
   if (bodyText) {
     PLAIN_UI_COPY_PATTERNS.forEach(({ regex, label }) => {
       if (regex.test(bodyText)) {
         issues.push({
           rule: 'plain-ui-copy',
           severity: 'HIGH',
-          dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+          dimension: 'Loupe Anti-Slop / Copy y Densidad',
           element: 'BODY',
           snippet: label,
           reason: `Copy de relleno o publicitario detectado ("${label}"). Usa texto llano, literal y funcional.`
@@ -865,7 +1214,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     });
   }
 
-  // 16. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
+  // 16. Single-DOM Navigation: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
   const navNodes = Array.from(root.querySelectorAll('nav')).filter((nav) => !isIgnoredNode(nav));
   const primaryNavs = navNodes.filter((nav) => {
     const getAttr = (k) => (nav.getAttribute ? nav.getAttribute(k) || '' : nav[k] || '');
@@ -883,7 +1232,7 @@ export function runAntiAiAndQualityAudit(root = document) {
       issues.push({
         rule: 'single-dom-nav',
         severity: 'CRITICAL_REJECT',
-        dimension: 'Anti-Slop v3.1 / Arquitectura DOM',
+        dimension: 'Loupe Anti-Slop / Arquitectura DOM',
         element: 'NAV',
         snippet: String(desc).slice(0, 80),
         reason: `Prohibición single-dom-nav: se detectaron ${primaryNavs.length} menús <nav> primarios en el DOM. Usa un único <nav> responsivo en lugar de duplicar desktop + mobile.`
@@ -891,7 +1240,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     });
   }
 
-  // 17. Craft Revamp v3.1: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style inline)
+  // 17. Tokens & Inline CSS: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style inline)
   root.querySelectorAll('[style]').forEach((el) => {
     if (isIgnoredNode(el)) return;
     const styleAttr = typeof el.getAttribute === 'function' ? (el.getAttribute('style') || '') : '';
@@ -900,7 +1249,7 @@ export function runAntiAiAndQualityAudit(root = document) {
       issues.push({
         rule: 'no-inline-literal-color',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.1 / Tokens & Inline CSS',
+        dimension: 'Loupe Anti-Slop / Tokens & Inline CSS',
         element: (el.tagName || 'DIV').toUpperCase(),
         snippet: literalColor,
         reason: `Color literal "${literalColor}" detectado en atributo style inline. Mueve el estilo a la hoja CSS usando tokens semánticos var(--*).`
@@ -908,7 +1257,7 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
-  // 18. Craft Revamp v3.1: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
+  // 18. Accesibilidad Semántica: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
   root.querySelectorAll('label[for]').forEach((label) => {
     if (isIgnoredNode(label)) return;
     const forId = (label.getAttribute ? label.getAttribute('for') || '' : label.htmlFor || '').trim();
@@ -938,26 +1287,35 @@ export function runAntiAiAndQualityAudit(root = document) {
     }
   });
 
+  // 19. Loupe v1.0.0 Optical Craft: audit-concentric (HIGH — radios concéntricos reales en DOM)
+  issues.push(...auditConcentricRadii(root));
+
   return summarizeAudit(issues);
 }
 
+// Exported aliases for ergonomic migration
+export const runAntiAIDomAudit = runLoupeDomAudit;
+export const runAntiAiAndQualityAudit = runLoupeDomAudit;
+
 /**
- * 2. Static CSS Source Auditor (v2.8.0)
+ * 2. Static CSS Source Auditor (Loupe v1.0.0)
  * Audits real CSS files for impossible neon glow, heading background-clip: text,
- * 100vh without 100dvh, unguarded :hover outside @media (hover: hover), and missing
- * prefers-reduced-motion. Respects explicit /* webatelier-audit-ignore-start * / blocks.
+ * 100vh without 100dvh, unguarded :hover outside @media (hover: hover), missing
+ * prefers-reduced-motion, and no-colored-left-border.
+ * Respects explicit /* loupe-ignore-start * / ... /* loupe-ignore-end * / blocks and /* loupe-ignore * /.
  */
 export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
   const { checkReducedMotion = true } = options;
   const issues = [];
 
-  const withoutIgnored = stripIgnoredBlocks(
+  const withoutBlockIgnores = stripIgnoredBlocks(
     cssText,
-    '/* webatelier-audit-ignore-start */',
-    '/* webatelier-audit-ignore-end */'
+    '/* loupe-ignore-start */',
+    '/* loupe-ignore-end */'
   );
+  const withoutSingleIgnores = stripCssSingleLineIgnores(withoutBlockIgnores);
   // Mask remaining CSS comments while preserving line numbers
-  const masked = withoutIgnored.replace(/\/\*[\s\S]*?\*\//g, (m) => maskPreservingNewlines(m));
+  const masked = withoutSingleIgnores.replace(/\/\*[\s\S]*?\*\//g, (m) => maskPreservingNewlines(m));
 
   const hasReducedMotionGuard = /@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(masked);
   let hasAnimationsOrTransitions = false;
@@ -1083,7 +1441,7 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
         firstAnimationLine = lineNumberAt(source, bodyStart + animMatch.index);
       }
 
-      // F. Anti-Slop v3.0: no-colored-left-border (>= 3px chromatic on cards/list rows; blockquote & 1px neutral exempt)
+      // F. Anti-Slop: no-colored-left-border (>= 3px chromatic on cards/list rows; blockquote & 1px neutral exempt)
       if (!isBlockquoteSelector(prelude)) {
         const blShorthand = body.match(/\bborder-left\s*:\s*([^;{}]+)/i);
         const blWidth = body.match(/\bborder-left-width\s*:\s*([^;{}]+)/i);
@@ -1098,7 +1456,7 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
           issues.push({
             rule: 'no-colored-left-border',
             severity: 'HIGH',
-            dimension: 'Anti-Slop v3.0 / Visual',
+            dimension: 'Loupe Anti-Slop / Visual',
             file: fileName,
             line: lineNumberAt(source, bodyStart + matchOffset),
             element: prelude.slice(0, 60),
@@ -1150,29 +1508,55 @@ function stripTags(htmlFragment) {
 }
 
 /**
- * 3. Static HTML Source Auditor (v2.8.0)
+ * 3. Static HTML Source Auditor (Loupe v1.0.0)
  * Audits real HTML files without browser dependencies.
+ * Honors <!-- loupe-ignore-start -->...<!-- loupe-ignore-end -->, <!-- loupe-ignore -->,
+ * and data-loupe-ignore="true" with 100% parity to live DOM.
  */
 export function auditHtmlSource(htmlText, fileName = 'index.html', options = {}) {
   const { checkInlineStyleReducedMotion = false } = options;
   const issues = [];
 
-  const withoutIgnored = stripIgnoredBlocks(
+  const withoutBlockIgnores = stripIgnoredBlocks(
     htmlText,
-    '<!-- webatelier-audit-ignore-start -->',
-    '<!-- webatelier-audit-ignore-end -->'
+    '<!-- loupe-ignore-start -->',
+    '<!-- loupe-ignore-end -->'
   );
-  // Mask HTML comments while preserving line numbers
-  const maskedComments = withoutIgnored.replace(/<!--[\s\S]*?-->/g, (m) => maskPreservingNewlines(m));
+  const withoutSingleIgnores = stripHtmlSingleIgnores(withoutBlockIgnores);
+  // Mask remaining HTML comments while preserving line numbers
+  const maskedComments = withoutSingleIgnores.replace(/<!--[\s\S]*?-->/g, (m) => maskPreservingNewlines(m));
+  // Mask elements carrying data-loupe-ignore="true" (parity with live DOM)
+  const withoutAttrIgnores = stripDataLoupeIgnoreElements(maskedComments);
+
+  // Extract linked stylesheets and scripts before masking <script>/<style> bodies
+  const linkedStylesheets = [];
+  const linkSheetRegex = /<link\b([^>]*)>/gi;
+  let lsMatch;
+  while ((lsMatch = linkSheetRegex.exec(maskedComments)) !== null) {
+    const attrs = parseAttributes(lsMatch[1]);
+    if ((attrs.rel || '').toLowerCase().split(/\s+/).includes('stylesheet') && attrs.href) {
+      linkedStylesheets.push(attrs.href.split('?')[0].trim());
+    }
+  }
+
+  const linkedScripts = [];
+  const scriptSrcRegex = /<script\b([^>]*)>/gi;
+  let scMatch;
+  while ((scMatch = scriptSrcRegex.exec(maskedComments)) !== null) {
+    const attrs = parseAttributes(scMatch[1]);
+    if (attrs.src) {
+      linkedScripts.push(attrs.src.split('?')[0].trim());
+    }
+  }
 
   // Audit inline <style> blocks
   const styleRegex = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
   let styleMatch;
-  while ((styleMatch = styleRegex.exec(maskedComments)) !== null) {
+  while ((styleMatch = styleRegex.exec(withoutAttrIgnores)) !== null) {
     const cssAudit = auditCssSource(styleMatch[1], `${fileName} (<style>)`, {
       checkReducedMotion: checkInlineStyleReducedMotion
     });
-    const baseLine = lineNumberAt(maskedComments, styleMatch.index) - 1;
+    const baseLine = lineNumberAt(withoutAttrIgnores, styleMatch.index) - 1;
     cssAudit.issues.forEach((issue) => {
       issues.push({
         ...issue,
@@ -1182,7 +1566,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
   }
 
   // Mask <script>, <style>, <code>, <pre>, <template> bodies so code examples don't false-trigger
-  const htmlClean = maskedComments.replace(
+  const htmlClean = withoutAttrIgnores.replace(
     /<(script|style|code|pre|template)\b[^>]*>[\s\S]*?<\/\1>/gi,
     (m) => maskPreservingNewlines(m)
   );
@@ -1438,7 +1822,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 8. Anti-Slop v3.0: no-colored-left-border en estilos inline (excluye <blockquote>)
+  // 8. Anti-Slop: no-colored-left-border en estilos inline (excluye <blockquote>)
   const inlineBorderLeftRegex = /<([a-z0-9]+)\b([^>]*style\s*=\s*(?:"[^"]*border-left[^"]*"|'[^']*border-left[^']*')[^>]*)>/gi;
   let blMatch;
   while ((blMatch = inlineBorderLeftRegex.exec(htmlClean)) !== null) {
@@ -1453,7 +1837,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
       issues.push({
         rule: 'no-colored-left-border',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Visual',
+        dimension: 'Loupe Anti-Slop / Visual',
         file: fileName,
         line: lineNumberAt(htmlClean, blMatch.index),
         element: tag,
@@ -1463,7 +1847,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 9. Anti-Slop v3.0: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
+  // 9. Anti-Slop: no-layout-shift-media (CLS = 0 en <img>, <video>, <iframe>)
   const mediaRegex = /<(img|video|iframe)\b([^>]*)>/gi;
   let mediaMatch;
   while ((mediaMatch = mediaRegex.exec(htmlClean)) !== null) {
@@ -1473,7 +1857,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
       issues.push({
         rule: 'no-layout-shift-media',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Estabilidad (CLS = 0)',
+        dimension: 'Loupe Anti-Slop / Estabilidad (CLS = 0)',
         file: fileName,
         line: lineNumberAt(htmlClean, mediaMatch.index),
         element: tag,
@@ -1483,16 +1867,15 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 10. Anti-Slop v3.0: no-nested-modals (CRITICAL_REJECT)
+  // 10. Anti-Slop: no-nested-modals (CRITICAL_REJECT)
   const tagTokenRegex = /<(\/?)([a-z0-9]+)\b([^>]*)>/gi;
-  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
   const openModalStack = [];
   let tokMatch;
   while ((tokMatch = tagTokenRegex.exec(htmlClean)) !== null) {
     const isClose = tokMatch[1] === '/';
     const tagLower = tokMatch[2].toLowerCase();
     const attrStr = tokMatch[3] || '';
-    const isSelfClosing = voidTags.has(tagLower) || /\/\s*$/.test(attrStr);
+    const isSelfClosing = VOID_HTML_TAGS.has(tagLower) || /\/\s*$/.test(attrStr);
 
     if (isClose) {
       for (let idx = openModalStack.length - 1; idx >= 0; idx--) {
@@ -1517,7 +1900,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
         issues.push({
           rule: 'no-nested-modals',
           severity: 'CRITICAL_REJECT',
-          dimension: 'Anti-Slop v3.0 / Interacción',
+          dimension: 'Loupe Anti-Slop / Interacción',
           file: fileName,
           line: lineNumberAt(htmlClean, tokMatch.index),
           element: tagLower.toUpperCase(),
@@ -1539,7 +1922,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
         issues.push({
           rule: 'no-nested-modals',
           severity: 'CRITICAL_REJECT',
-          dimension: 'Anti-Slop v3.0 / Interacción',
+          dimension: 'Loupe Anti-Slop / Interacción',
           file: fileName,
           line: lineNumberAt(htmlClean, tokMatch.index),
           element: tagLower.toUpperCase(),
@@ -1550,7 +1933,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 11 & 12. Anti-Slop v3.0: badge-exception-only y full-row-clickable en listas y tablas (seguro con listas anidadas)
+  // 11 & 12. Anti-Slop: badge-exception-only y full-row-clickable en listas y tablas (seguro con listas anidadas)
   const extractListContainers = (html) => {
     const containers = [];
     const containerStack = [];
@@ -1644,7 +2027,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
   for (const container of listContainers) {
     const containerTag = container.tag;
     const containerAttrs = container.attrs;
-    if (containerAttrs['data-audit-readout'] !== undefined) continue;
+    if (containerAttrs['data-audit-readout'] !== undefined || containerAttrs['data-loupe-readout'] !== undefined) continue;
 
     const rows = container.rows;
     let rowsWithBadge = 0;
@@ -1663,7 +2046,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
           issues.push({
             rule: 'badge-exception-only',
             severity: 'HIGH',
-            dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+            dimension: 'Loupe Anti-Slop / Copy y Densidad',
             file: fileName,
             line: lineNumberAt(htmlClean, row.contentStart + rbMatch.index),
             element: rbMatch[1].toUpperCase(),
@@ -1697,7 +2080,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
           issues.push({
             rule: 'full-row-clickable',
             severity: 'HIGH',
-            dimension: 'Anti-Slop v3.0 / Interacción',
+            dimension: 'Loupe Anti-Slop / Interacción',
             file: fileName,
             line: lineNumberAt(htmlClean, interactives[0].offset),
             element: interactives[0].tag,
@@ -1712,7 +2095,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
       issues.push({
         rule: 'badge-exception-only',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+        dimension: 'Loupe Anti-Slop / Copy y Densidad',
         file: fileName,
         line: lineNumberAt(htmlClean, container.startIndex),
         element: containerTag.toUpperCase(),
@@ -1722,13 +2105,13 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 13. Anti-Slop v3.0: plain-ui-copy en texto visible del documento
+  // 13. Anti-Slop: plain-ui-copy en texto visible del documento
   for (const { regex, label } of PLAIN_UI_COPY_PATTERNS) {
     if (regex.test(visibleText)) {
       issues.push({
         rule: 'plain-ui-copy',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.0 / Copy y Densidad',
+        dimension: 'Loupe Anti-Slop / Copy y Densidad',
         file: fileName,
         element: 'BODY',
         snippet: label,
@@ -1737,7 +2120,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 14. Craft Revamp v3.1: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
+  // 14. Single-DOM Navigation: single-dom-nav (CRITICAL_REJECT — un único <nav> primario en el DOM)
   const navHeaderRegex = /<(\/?)(header|nav)\b([^>]*)>/gi;
   let headerDepth = 0;
   const primaryNavs = [];
@@ -1770,7 +2153,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
       issues.push({
         rule: 'single-dom-nav',
         severity: 'CRITICAL_REJECT',
-        dimension: 'Anti-Slop v3.1 / Arquitectura DOM',
+        dimension: 'Loupe Anti-Slop / Arquitectura DOM',
         file: fileName,
         line: lineNumberAt(htmlClean, dupNav.index),
         element: 'NAV',
@@ -1780,7 +2163,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     });
   }
 
-  // 15. Craft Revamp v3.1: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style="...")
+  // 15. Tokens & Inline CSS: no-inline-literal-color (HIGH — cero #hex / rgb() / rgba() en style="...")
   const inlineAnyStyleRegex = /<([a-z][a-z0-9-]*)\b([^>]*\bstyle\s*=\s*(?:"[^"]*"|'[^']*')[^>]*)>/gi;
   let iasMatch;
   while ((iasMatch = inlineAnyStyleRegex.exec(htmlClean)) !== null) {
@@ -1790,7 +2173,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
       issues.push({
         rule: 'no-inline-literal-color',
         severity: 'HIGH',
-        dimension: 'Anti-Slop v3.1 / Tokens & Inline CSS',
+        dimension: 'Loupe Anti-Slop / Tokens & Inline CSS',
         file: fileName,
         line: lineNumberAt(htmlClean, iasMatch.index),
         element: iasMatch[1].toUpperCase(),
@@ -1800,8 +2183,8 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // 16. Craft Revamp v3.1: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
-  const htmlForIds = maskedComments.replace(
+  // 16. Accesibilidad Semántica: valid-label-for (HIGH — <label for="id"> debe apuntar a un control etiquetable)
+  const htmlForIds = withoutAttrIgnores.replace(
     /<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,
     (m) => maskPreservingNewlines(m)
   );
@@ -1839,41 +2222,66 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
     }
   }
 
-  // Extract linked stylesheet paths for cross-page visual drift analysis
-  const linkedStylesheets = [];
-  const linkSheetRegex = /<link\b([^>]*)>/gi;
-  let lsMatch;
-  while ((lsMatch = linkSheetRegex.exec(maskedComments)) !== null) {
-    const attrs = parseAttributes(lsMatch[1]);
-    if ((attrs.rel || '').toLowerCase().split(/\s+/).includes('stylesheet') && attrs.href) {
-      linkedStylesheets.push(attrs.href.split('?')[0].trim());
-    }
-  }
-
-  return summarizeAudit(issues, { file: fileName, linkedStylesheets });
+  return summarizeAudit(issues, { file: fileName, linkedStylesheets, linkedScripts });
 }
 
 /**
- * 4. Cross-Page Visual Drift Detector (v3.1.0)
- * Verifies all audited HTML pages link the same authoritative token stylesheet
+ * 4. Cross-Page Visual Drift Detector (Loupe v1.0.0)
+ * Verifies all audited HTML pages link the same authoritative token stylesheet (loupe-tokens.css),
+ * shared chrome stylesheet/script (loupe-chrome.css / loupe-chrome.js when used in the site),
  * and checks non-token CSS files for hardcoded literal hex colors duplicating token values.
  */
-export function auditCrossPageVisualDrift({ pages = [], cssFiles = [], tokenSheetName = 'anti-ai-reset-and-tokens.css' }) {
+export function auditCrossPageVisualDrift({
+  pages = [],
+  cssFiles = [],
+  tokenSheetName = 'loupe-tokens.css',
+  chromeSheetName = 'loupe-chrome.css',
+  chromeScriptName = 'loupe-chrome.js',
+  requireChrome = false
+} = {}) {
   const issues = [];
 
-  // A. Check every page links the authoritative token stylesheet
+  // A. Check every page links the authoritative token stylesheet (and shared chrome if active)
   if (pages.length > 1) {
+    const anyUsesChromeCss =
+      requireChrome || pages.some((p) => (p.linkedStylesheets || []).some((href) => href.endsWith(chromeSheetName)));
+    const anyUsesChromeJs =
+      requireChrome || pages.some((p) => (p.linkedScripts || []).some((src) => src.endsWith(chromeScriptName)));
+
     for (const page of pages) {
       const sheets = page.linkedStylesheets || [];
-      const hasTokenSheet = sheets.some((href) => href.endsWith(tokenSheetName));
-      if (!hasTokenSheet) {
+      const scripts = page.linkedScripts || [];
+
+      if (!sheets.some((href) => href.endsWith(tokenSheetName))) {
         issues.push({
           severity: 'HIGH',
-          dimension: 'Anti-AI Design / Deriva Visual',
+          dimension: 'Loupe Optical Craft / Deriva Visual',
           file: page.file,
           element: 'LINK[rel="stylesheet"]',
           snippet: sheets.join(', ') || '(sin hojas de estilo)',
           reason: `Deriva visual entre páginas: ${page.file} no enlaza la hoja de tokens canónica (${tokenSheetName}).`
+        });
+      }
+
+      if (anyUsesChromeCss && !sheets.some((href) => href.endsWith(chromeSheetName))) {
+        issues.push({
+          severity: 'HIGH',
+          dimension: 'Loupe Optical Craft / Deriva Visual',
+          file: page.file,
+          element: 'LINK[rel="stylesheet"]',
+          snippet: sheets.join(', ') || '(sin hojas de estilo)',
+          reason: `Deriva de chrome entre páginas: ${page.file} no enlaza la hoja compartida (${chromeSheetName}).`
+        });
+      }
+
+      if (anyUsesChromeJs && !scripts.some((src) => src.endsWith(chromeScriptName))) {
+        issues.push({
+          severity: 'HIGH',
+          dimension: 'Loupe Optical Craft / Deriva Visual',
+          file: page.file,
+          element: 'SCRIPT[src]',
+          snippet: scripts.join(', ') || '(sin scripts)',
+          reason: `Deriva de chrome entre páginas: ${page.file} no enlaza el módulo compartido (${chromeScriptName}).`
         });
       }
     }
@@ -1890,8 +2298,6 @@ export function auditCrossPageVisualDrift({ pages = [], cssFiles = [], tokenShee
     while ((vm = varRegex.exec(cleaned)) !== null) {
       const norm = normalizeHex(vm[2]);
       if (!norm) continue;
-      // Ignore pure white/black for utility border/text defaults unless explicitly duplicated in many places?
-      // Actually keep non-trivial palette tokens and also track exact token names
       if (!tokenHexToVars.has(norm)) tokenHexToVars.set(norm, new Set());
       tokenHexToVars.get(norm).add(vm[1]);
     }
@@ -1902,12 +2308,13 @@ export function auditCrossPageVisualDrift({ pages = [], cssFiles = [], tokenShee
     for (const cssFile of cssFiles) {
       if (cssFile.file.endsWith(tokenSheetName)) continue;
 
-      const withoutIgnored = stripIgnoredBlocks(
+      const withoutBlockIgnores = stripIgnoredBlocks(
         cssFile.content,
-        '/* webatelier-audit-ignore-start */',
-        '/* webatelier-audit-ignore-end */'
+        '/* loupe-ignore-start */',
+        '/* loupe-ignore-end */'
       );
-      const masked = withoutIgnored.replace(/\/\*[\s\S]*?\*\//g, (m) => maskPreservingNewlines(m));
+      const withoutSingleIgnores = stripCssSingleLineIgnores(withoutBlockIgnores);
+      const masked = withoutSingleIgnores.replace(/\/\*[\s\S]*?\*\//g, (m) => maskPreservingNewlines(m));
 
       // Scan rule blocks outside :root / [data-theme]
       const ruleRegex = /([^{}@]+)\{([^{}]+)\}/g;
@@ -1926,7 +2333,7 @@ export function auditCrossPageVisualDrift({ pages = [], cssFiles = [], tokenShee
             const line = lineNumberAt(masked, rm.index + rm[1].length + 1 + hm.index);
             issues.push({
               severity: 'MEDIUM',
-              dimension: 'Anti-AI Design / Deriva Visual',
+              dimension: 'Loupe Optical Craft / Deriva Visual',
               file: cssFile.file,
               line,
               element: selector.slice(0, 50),
