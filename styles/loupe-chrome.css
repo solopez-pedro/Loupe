@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Loupe v1.0.0 — Shared Chrome, Layout Primitives & Modo Lupa Overlay
+   Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
+   Shared Chrome, Layout Primitives, Micro-Chips, Dynamic Pill & Modo Lupa
    Single Source of Truth for Tokens: styles/loupe-tokens.css
    Shared by index.html, showcase.html, and news.html
    ========================================================================== */
@@ -50,7 +51,7 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* Fixed Ambient Canvas: two subtle optical veils (cool top-left, warm bottom-right) */
+/* Fixed Ambient Canvas: cold zenith mist (top-left glacial veil, bottom-right frost) */
 body::before {
   content: "";
   position: fixed;
@@ -58,8 +59,8 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(52% 46% at 18% 12%, var(--bg-ambient-cool), transparent 72%),
-    radial-gradient(48% 44% at 84% 68%, var(--bg-ambient-warm), transparent 74%),
+    radial-gradient(56% 48% at 18% 10%, var(--bg-ambient-cool), transparent 72%),
+    radial-gradient(50% 46% at 84% 72%, var(--bg-ambient-frost), transparent 74%),
     var(--bg-main);
 }
 
@@ -905,6 +906,89 @@ a,
   }
 }
 
+/* Industrial Ice-Glass Machined Micro-Chip (Concave Recessed Monospace Pill) */
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Shared Dynamic Pill / Action Toast (CLS = 0; GPU compositor transform/opacity/clip-path only) */
+.loupe-dynamic-pill {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  min-height: 44px;
+  padding: 8px 18px;
+  z-index: 9400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0) scale(0.94);
+  clip-path: inset(0 8% 0 8% round 9999px);
+  transition:
+    transform var(--duration-lens) var(--spring-snappy),
+    opacity 200ms var(--ease-loupe-out),
+    clip-path var(--duration-lens) var(--spring-snappy),
+    visibility 200ms linear;
+  will-change: transform, opacity, clip-path;
+}
+
+.loupe-dynamic-pill.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 9999px);
+}
+
+.loupe-dynamic-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.loupe-dynamic-pill-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.86;
+}
+
 /* ==========================================================================
    5. Shared Semantic Footer
    ========================================================================== */
@@ -1278,6 +1362,11 @@ a,
     background-image: none;
     background-color: var(--bg-surface-solid);
   }
+
+  .loupe-dynamic-pill {
+    background: var(--control-active-bg);
+    color: var(--control-active-text);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1292,8 +1381,10 @@ a,
   .loupe-toggle-btn,
   .loupe-icon-btn,
   .loupe-overlay-pill-close,
+  .loupe-dynamic-pill,
   .site-nav {
     transform: none !important;
+    clip-path: none !important;
     transition: none !important;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Loupe v1.0.0 — Shared Single-DOM Site Chrome
+ * Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion") — Shared Single-DOM Site Chrome
  * Centralizes responsive single-<nav> drawer (< 880px), focus trap + inert,
  * dynamic --header-height measurement, persistent theme & font-size state
  * via localStorage (loupe-theme / loupe-font), synchronized aria-pressed,
@@ -37,7 +37,7 @@ export function resolveEffectiveTheme(mode) {
 }
 
 export function initLoupeChrome(options = {}) {
-  const { onThemeChange } = options;
+  const { onThemeChange, onFontChange } = options;
 
   const header = document.getElementById('site-header') || document.querySelector('.site-header');
   const nav = document.getElementById('primary-nav') || document.querySelector('.site-nav');
@@ -148,7 +148,7 @@ export function initLoupeChrome(options = {}) {
   // --------------------------------------------------------------------------
   // 3. Persistent Font Size (Desktop & Mobile) + Synchronized aria-pressed
   // --------------------------------------------------------------------------
-  function applyFontSize(size, { persist = true } = {}) {
+  function applyFontSize(size, { persist = true, notify = true } = {}) {
     const normalized = size === 'small' || size === 'large' ? size : 'standard';
     currentFont = normalized;
 
@@ -168,6 +168,9 @@ export function initLoupeChrome(options = {}) {
 
     if (persist) writeStorage(STORAGE_FONT_KEY, normalized);
     requestAnimationFrame(syncHeaderHeight);
+    if (notify && typeof onFontChange === 'function') {
+      onFontChange(normalized);
+    }
   }
 
   fontButtons.forEach((btn) => {
@@ -325,7 +328,7 @@ export function initLoupeChrome(options = {}) {
 
   // Apply persisted state immediately without flicker
   applyTheme(currentTheme, { persist: false, notify: false });
-  applyFontSize(currentFont, { persist: false });
+  applyFontSize(currentFont, { persist: false, notify: false });
   syncNavInertState();
 
   return {

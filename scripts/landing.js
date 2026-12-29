@@ -1,15 +1,18 @@
 /**
- * Loupe v1.0.0 — Motor Interactivo de la Página Principal
+ * Loupe v1.1.0 — Motor Interactivo de la Página Principal
+ * ("Industrial Ice-Glass & Liquid Lens Motion")
  * Delega la cabecera compartida (único <nav>, tema y tamaño de lectura) a
- * scripts/loupe-chrome.js; gestiona el ciclo de vida 3D WebGL, las pestañas
- * WAI-ARIA del Playground, el Auditor DOM en vivo y el copiado al portapapeles.
+ * scripts/loupe-chrome.js; integra el Banco de Materiales 3D (landing-3d.js),
+ * el riel deslizante Liquid Lens y la Dynamic Pill (liquid-lens.js), el
+ * Auditor DOM en vivo (loupe-auditor.js) y el copiado al portapapeles.
  */
 import { initLoupeChrome } from './loupe-chrome.js';
 import { runLoupeDomAudit } from './loupe-auditor.js';
 import { initLoupeStage, initBento3DTilt } from './landing-3d.js';
+import { createSlidingLens, createDynamicPill } from './liquid-lens.js';
 
 const SIMULATED_SLOP_SVG_URI =
-  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%20100'%3E%3Crect%20width='160'%20height='100'%20fill='%23dbe2ee'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%20100'%3E%3Crect%20width='160'%20height='100'%20fill='%23dce7f2'/%3E%3C/svg%3E";
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
@@ -18,21 +21,32 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoupeChrome();
 
   // ==========================================================================
-  // 2. Escenario 3D Studio Floor + Limpieza Garantizada en pagehide + Tilt
+  // 2. Dynamic Pill Anclada (CLS = 0, compositor-only via liquid-lens.js)
+  // ==========================================================================
+  const dynamicPillEl = document.getElementById('landing-dynamic-pill');
+  const dynamicPill = dynamicPillEl
+    ? createDynamicPill({
+        element: dynamicPillEl,
+        preset: 'snappy',
+        defaultDuration: 2800
+      })
+    : null;
+
+  // ==========================================================================
+  // 3. Banco de Materiales 3D (UI Material Bench) + Tilt 3D + Limpieza pagehide
   // ==========================================================================
   const cleanup3D = initLoupeStage('hero-3d-stage');
-  if (typeof cleanup3D === 'function') {
-    window.addEventListener('pagehide', cleanup3D, { once: true });
-  }
   initBento3DTilt();
 
   // ==========================================================================
-  // 3. Playground: Pestañas WAI-ARIA (ArrowLeft/ArrowRight/Home/End)
+  // 4. Playground: Pestañas WAI-ARIA + Sliding Liquid Lens (60 fps Compositor)
   // ==========================================================================
+  const playgroundTablist = document.getElementById('playground-tablist');
+  const playgroundLensEl = document.getElementById('playground-lens');
   const playgroundTabs = Array.from(document.querySelectorAll('.playground-tab-btn'));
   const playgroundPanels = Array.from(document.querySelectorAll('.playground-panel'));
 
-  function activatePlaygroundTab(targetTab, { focus = false } = {}) {
+  function syncPlaygroundPanels(targetTab) {
     if (!targetTab) return;
     const targetId = targetTab.getAttribute('aria-controls') || targetTab.getAttribute('data-tab');
 
@@ -48,40 +62,76 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.classList.toggle('active', active);
       panel.hidden = !active;
     });
-
-    if (focus) {
-      targetTab.focus();
-    }
   }
 
-  playgroundTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      activatePlaygroundTab(tab);
-    });
+  let playgroundLensCtrl = null;
 
-    tab.addEventListener('keydown', (event) => {
-      if (playgroundTabs.length === 0) return;
-      let nextIndex = null;
-
-      if (event.key === 'ArrowRight') {
-        nextIndex = (index + 1) % playgroundTabs.length;
-      } else if (event.key === 'ArrowLeft') {
-        nextIndex = (index - 1 + playgroundTabs.length) % playgroundTabs.length;
-      } else if (event.key === 'Home') {
-        nextIndex = 0;
-      } else if (event.key === 'End') {
-        nextIndex = playgroundTabs.length - 1;
-      }
-
-      if (nextIndex !== null) {
-        event.preventDefault();
-        activatePlaygroundTab(playgroundTabs[nextIndex], { focus: true });
+  if (playgroundTablist && playgroundLensEl && playgroundTabs.length > 0) {
+    playgroundLensCtrl = createSlidingLens({
+      container: playgroundTablist,
+      itemSelector: '.playground-tab-btn',
+      lensElement: playgroundLensEl,
+      activeAttr: 'aria-selected',
+      preset: 'snappy',
+      enableDrag: true,
+      onChange: (payload) => {
+        const idx = typeof payload === 'number' ? payload : payload?.index;
+        if (typeof idx === 'number' && playgroundTabs[idx]) {
+          syncPlaygroundPanels(playgroundTabs[idx]);
+        }
       }
     });
-  });
+    playgroundTablist.classList.add('has-sliding-lens');
+
+    // Recalibrar el lente si cambia el tamaño tipográfico desde la cabecera
+    document.querySelectorAll('[data-set-font]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        requestAnimationFrame(() => playgroundLensCtrl?.syncLayout?.());
+      });
+    });
+  } else {
+    // Fallback declarativo si el contenedor del lente no está presente
+    playgroundTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        syncPlaygroundPanels(tab);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (playgroundTabs.length === 0) return;
+        let nextIndex = null;
+
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % playgroundTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + playgroundTabs.length) % playgroundTabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = playgroundTabs.length - 1;
+        }
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          syncPlaygroundPanels(playgroundTabs[nextIndex]);
+          playgroundTabs[nextIndex].focus();
+        }
+      });
+    });
+  }
+
+  // Liberación determinista de recursos WebGL y controladores Liquid Lens
+  window.addEventListener(
+    'pagehide',
+    () => {
+      if (typeof cleanup3D === 'function') cleanup3D();
+      playgroundLensCtrl?.destroy?.();
+      dynamicPill?.destroy?.();
+    },
+    { once: true }
+  );
 
   // ==========================================================================
-  // 4. Playground Panel 1: Demo Interactiva «UI Slop vs. Estándar Loupe v1.0»
+  // 5. Playground Panel 1: Demo Interactiva «UI Slop vs. Estándar Loupe v1.1»
   // ==========================================================================
   const btnUnslopBad = document.getElementById('toggle-unslop-bad');
   const btnUnslopGood = document.getElementById('toggle-unslop-good');
@@ -114,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnUnslopBad.setAttribute('aria-pressed', 'false');
       if (unslopNotes) {
         unslopNotes.innerHTML =
-          '<span class="note-status-good">Estándar Loupe v1.0:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).';
+          '<span class="note-status-good">Estándar Loupe v1.1:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).';
       }
     });
   }
@@ -138,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 5. Playground Panel 2: Comparador Visual Anti-IA (con data-loupe-ignore)
+  // 6. Playground Panel 2: Comparador Visual Anti-IA (con data-loupe-ignore)
   // ==========================================================================
   const btnToggleBad = document.getElementById('toggle-state-bad');
   const btnToggleGood = document.getElementById('toggle-state-good');
@@ -168,13 +218,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btnToggleBad.setAttribute('aria-pressed', 'false');
       if (previewNotes) {
         previewNotes.innerHTML =
-          '<span class="note-status-good">Estándar Loupe v1.0:</span> fuente de luz única arriba-izquierda, Liquid Glass físico de 4 capas, ancla interactiva obsidiana y tipografía sólida de alto contraste.';
+          '<span class="note-status-good">Estándar Loupe v1.1:</span> fuente de luz única arriba-izquierda, superficie Industrial Ice-Glass, ancla interactiva obsidiana y tipografía sólida de alto contraste.';
       }
     });
   }
 
   // ==========================================================================
-  // 6. Auditor DOM Interactivo en Vivo (cero 404 con data:image/svg+xml)
+  // 7. Auditor DOM Interactivo en Vivo (cero 404 con data:image/svg+xml)
   // ==========================================================================
   const consoleOutput = document.getElementById('auditor-output');
   const btnRunBad = document.getElementById('btn-audit-bad');
@@ -212,24 +262,41 @@ document.addEventListener('DOMContentLoaded', () => {
         sandbox.remove();
 
         renderAuditOutput(result, 'Caso: Plantilla con UI Slop y Huellas de IA');
+        dynamicPill?.show(
+          `Simulación Anti-Slop · ${result.totalIssues} incidencias detectadas`,
+          { tone: 'danger' }
+        );
       }, 120);
     });
 
     btnRunGood.addEventListener('click', () => {
       consoleOutput.innerHTML =
-        '<p class="console-placeholder">Analizando DOM vivo de Loupe v1.0.0...</p>';
+        '<p class="console-placeholder">Analizando DOM vivo de Loupe v1.1.0...</p>';
       setTimeout(() => {
         const oldSandbox = document.getElementById('ai-simulation-sandbox');
         if (oldSandbox) oldSandbox.remove();
 
         const result = runLoupeDomAudit(document);
-        renderAuditOutput(result, 'Caso: Página Principal Loupe v1.0.0 (En Vivo)');
+        renderAuditOutput(result, 'Caso: Página Principal Loupe v1.1.0 (En Vivo)');
+
+        const isClean = result.totalIssues === 0 && result.passed;
+        dynamicPill?.show(
+          isClean
+            ? 'Auditoría en vivo · APROBADO (0 incidencias)'
+            : `Auditoría en vivo · ${result.totalIssues} incidencias`,
+          { tone: isClean ? 'success' : 'danger' }
+        );
       }, 120);
     });
   }
 
   function renderAuditOutput(result, caseName) {
     const isClean = result.totalIssues === 0 && result.passed;
+    const blurSummary =
+      typeof result.visibleBlurCount === 'number'
+        ? ` · blur-budget ${result.visibleBlurCount}/10`
+        : '';
+
     let html = `<div class="console-summary">
       ${escapeHtml(caseName)} · Estado: ${
         isClean
@@ -243,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="log-entry">
           <span class="badge-success">APROBADO</span>
           <div>
-            <strong>100% Conforme con Loupe v1.0.0:</strong> un único <code>&lt;nav&gt;</code>, radios concéntricos verificados, cero degradados en titulares, tipografía sólida, CLS = 0, sin modales anidados, sin bordes laterales cromáticos y contraste WCAG 2.2 AA.
+            <strong>100% Conforme con Loupe v1.1.0:</strong> un único <code>&lt;nav&gt;</code>, radios concéntricos verificados (<code>audit-concentric</code>), presupuesto GPU activo (<code>blur-budget &le; 10</code>${escapeHtml(blurSummary)}), cero transiciones de layout morph, cero degradados en titulares, <code>CLS = 0</code> y contraste WCAG 2.2 AA.
           </div>
         </div>
       `;
@@ -275,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 7. Copiar Prompts y Comandos (clase .is-copied con contraste WCAG AA/AAA)
+  // 8. Copiar Prompts y Comandos (.is-copied + Dynamic Pill)
   // ==========================================================================
   document.querySelectorAll('.terminal-copy-btn').forEach((btn) => {
     let resetTimer = null;
@@ -288,11 +355,18 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.dataset.originalLabel = btn.textContent.trim();
       }
 
+      const kind = btn.getAttribute('data-copy-kind');
+      const pillMsg =
+        kind === 'prompt'
+          ? 'Prompt copiado al portapapeles'
+          : 'Comando copiado al portapapeles';
+
       navigator.clipboard
         .writeText(textToCopy)
         .then(() => {
           btn.textContent = '¡Copiado!';
           btn.classList.add('is-copied');
+          dynamicPill?.show(pillMsg, { tone: 'success' });
 
           if (resetTimer) clearTimeout(resetTimer);
           resetTimer = setTimeout(() => {
@@ -303,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(() => {
           btn.textContent = btn.dataset.originalLabel || 'Copiar';
+          dynamicPill?.show('No se pudo acceder al portapapeles', { tone: 'warning' });
         });
     });
   });

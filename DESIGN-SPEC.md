@@ -1,8 +1,8 @@
-# DESIGN-SPEC.md — Loupe v1.0.0 ("Precision Optical Instrument")
+# DESIGN-SPEC.md — Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
 
-- **Estado activo:** `v1.0.0` ("Precision Optical Instrument") en rama dedicada (`feat/loupe-v1-rebrand`) — ver **PARTE G** abajo
-- **Alcance:** Evolución de especificación arquitectónica (`v2.7.0 → v3.1.0 → Loupe v1.0.0`) con rebrand completo a **Loupe**, Modo Lupa interactivo (`scripts/loupe-overlay.js`), auditoría de paridad de tokens (`npm run audit:tokens`), verificación de radios concéntricos (`audit-concentric`) y soporte incremental (`--changed`)
-- **Invariantes no negociables:** Un único `<nav>` en el DOM (`< 880px`), ≤ 10 superficies `backdrop-filter: blur()` por vista, paridad 100% entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`, contraste WCAG 2.2 AA (`>= 4.5:1`) en todos los estados (incluidos hover/copiado, pills de excepción y mid-scrim), `CLS = 0`, cero Dead UI, cero `style="..."` inline y radios concéntricos estrictos.
+- **Estado activo:** `v1.1.0` ("Industrial Ice-Glass & Liquid Lens Motion") en rama dedicada (`feat/v1.1-ice-glass-liquid-lens`) — ver **PARTE H** abajo
+- **Alcance:** Evolución de especificación arquitectónica (`v2.7.0 → v3.1.0 → Loupe v1.0.0 → Loupe v1.1.0`) incorporando el 7.º arquetipo **Industrial Ice-Glass**, el sistema de movimiento compositor-only **Liquid Lens Motion** (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), el banco 3D **UI Material Bench** y las reglas deterministas `blur-budget` y `no-layout-morph-transition`
+- **Invariantes no negociables:** Un único `<nav>` en el DOM (`< 880px`), `blur-budget` (`<= 10` superficies activas `backdrop-filter: blur()` por vista), `no-layout-morph-transition` (cero animaciones de `width`/`height` en menús/popovers/píldoras/lentes), paridad 100% entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`, contraste WCAG 2.2 AA (`>= 4.5:1`) en todos los estados (incluidos `--lens-surface`, `--pill-bg`/`--pill-text`, `--bg-surface-ice`, hover/copiado, pills de excepción y mid-scrim), `CLS = 0`, cero Dead UI, cero `style="..."` inline y radios concéntricos estrictos.
 
 ---
 
@@ -288,3 +288,27 @@ Se reduce `index.html` de 13 a **7 secciones enfocadas** sin repetir contenido d
   3. **Auditoría de Radios Concéntricos (`audit-concentric`) y Diff Incremental (`--changed`):** validación determinista de concentricidad en CSS/DOM y bandera `--changed` en `scripts/audit-files.js` para auditar únicamente archivos modificados en git.
   4. **Reglas Ópticas Ampliadas (`references/optical-craft-and-lighting.md`):** **Optical Padding Compensation** (`12px` lado ícono / `16px` lado texto en píldoras/botones con ícono) y **Calibrated Physical Easing** (tabla de curvas físicas de desaceleración sin overshoot caricaturesco alineada con `21ar/open-ui`).
   5. **Migración Limpia (`--clean-legacy`):** soporte en `scripts/install.js` para retirar instalaciones previas de forma segura y preservar `LICENSE` intacta con atribución explícita al origen en `README.md`.
+
+---
+
+## PARTE H — Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
+
+- **Estado:** En desarrollo en rama dedicada `feat/v1.1-ice-glass-liquid-lens` (ver **ADR-008** en `docs/memory/decisions.md`).
+- **Identidad y Paquetes:** `loupe-design@1.1.0`, plugin Antigravity `loupe@1.1.0`, `SKILL.md` optimizado (`< 16,000` bytes), `references/liquid-lens-motion.md` y módulo reutilizable cero-dependencias `scripts/liquid-lens.js`.
+- **7.º Arquetipo Oficial — Industrial Ice-Glass (Cero Tintes Cálidos ni Durazno):**
+  - **Modo Claro (*Óptica Glacial*):** lienzo `#ECF1F6`, bruma cenital fría `#DCE7F2` (`--bg-ambient-cool` + `--bg-ambient-frost`), aluminio mate mecanizado `#F7F9FC`, vidrio `rgba(248, 251, 255, 0.72)`, superficie glacial protagonista `--bg-surface-ice`, tinta obsidiana fría `#101522` / `#465164` / `#556277`, acento óptico único `#1D5CE6`, semánticos `#116932` (éxito), `#B91C1C` (peligro), `#9A4408` (advertencia, `5.77:1` AA sobre `#ECF1F6`), micro-chips cóncavos `.tech-chip` en monoespaciada.
+  - **Modo Oscuro (*Cámara Oscura*):** lienzo `#090C12`, superficie sólida `#111622`, vidrio ahumado `rgba(20, 26, 38, 0.72)`, bisel especular frío `rgba(198, 222, 255, 0.16)`, tinta `#F2F6FA` / `#A4B1C4` / `#8B99AF`, acento `#5EA0FF`.
+  - **Paridad 3-Vías 100%:** `styles/loupe-tokens.css` ↔ `configs/theme.json` ↔ `themes/loupe-optical-{light,dark}.json` validada por `npm run audit:tokens`.
+- **Tokens Calibrados de Movimiento y Lente:**
+  - `--spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1)`, `--spring-fluid: cubic-bezier(0.16, 1, 0.3, 1)`, `--duration-lens: 320ms`, `--lens-blur`, `--lens-surface`, `--lens-specular`, `--lens-dispersion-border`, `--pill-bg`, `--pill-text`.
+  - En `@media (prefers-reduced-motion: reduce)`: `--spring-snappy: linear`, `--spring-fluid: linear`, `--duration-lens: 0ms`, `--duration-normal: 0ms`. En `@media (prefers-reduced-transparency: reduce)`: superficies sólidas opacas sin `backdrop-filter`.
+- **Tres Arquetipos Reutilizables de *Liquid Lens Motion* (`references/liquid-lens-motion.md`, `scripts/liquid-lens.js`):**
+  1. **Sliding Liquid Lens (Capsule Dock / Segmented Controls):** basado en `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) — ancla deslizante persistente, arrastre + teclado (`ArrowLeft`/`ArrowRight`/`Home`/`End`), *squash & stretch* acotado (`<= 1.08 / >= 0.94`), refracción SVG progresiva con fallback `--lens-blur`, borde especular + micro-dispersión solo en el lente activo y reversión interrumpible.
+  2. **Morphing Glass Menu (Button → Popover/Menu):** basado en `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*) — transición continua FLIP + `clip-path` + `transform` (cero animaciones de `width`/`height`), filas clickeables completas `>= 44×44px`, cierre con `Escape`/clic exterior y restauración exacta del foco al disparador.
+  3. **Dynamic Pill / Action Toast (`.loupe-dynamic-pill`):** cápsula de estado anclada con `transform` + `clip-path` + `opacity`, `aria-live="polite"` y `CLS = 0`.
+- **Patrón 3D *UI Material Bench* (`references/motion-3d.md`, `scripts/landing-3d.js`):**
+  - Lente óptica biconvexa + aro de precisión sobre `THREE.ShadowMaterial`, 4 presets relevantes para UI (*Cristal Óptico*, *Vidrio Glacial*, *Gel Fluido*, *Aluminio Frío*), controles compactos `IOR`, `Difusión` y `Luz`, fotograma único estático bajo `prefers-reduced-motion: reduce` y `dispose()` determinista en `pagehide`.
+- **Nuevas Puertas Deterministas en Auditores (`scripts/loupe-auditor.js`, `scripts/audit-wcag.js`, `scripts/test-auditor.js`):**
+  - `blur-budget` (`HIGH`): máximo `<= 10` superficies activas `backdrop-filter: blur()` por vista en CSS y DOM visible simultáneo.
+  - `no-layout-morph-transition` (`HIGH`): prohíbe animar `width`/`height`/`min-*`/`max-*` en menús morphing, popovers, píldoras, lentes, drawers o toasts.
+  - Nuevos pares WCAG 2.2 AA en claro y oscuro: `Liquid Lens Active Ink`, `Morphing Glass Menu Primary Ink`, `Dynamic Pill / Action Toast` y `--bg-surface-ice` (en reemplazo de `--bg-surface-warm`).

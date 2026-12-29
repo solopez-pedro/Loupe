@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Loupe v1.0.0 — Landing Page Stylesheet ("Precision Optical Instrument")
+   Loupe v1.1.0 — Landing Page Stylesheet ("Industrial Ice-Glass & Liquid Lens")
    Single Source of Truth for Tokens: styles/loupe-tokens.css
-   Shared Chrome, Header, Footer & Buttons: styles/loupe-chrome.css
+   Shared Chrome, Header, Footer, Tech-Chip & Dynamic Pill: styles/loupe-chrome.css
+   Active blur surfaces in this sheet: 4 (combined with chrome <= 6, budget <= 10)
    ========================================================================== */
 
 /* ==========================================================================
-   1. Sección Hero Editorial y Escenario 3D Studio Floor
+   1. Sección Hero Editorial y Banco de Materiales 3D (UI Material Bench)
    ========================================================================== */
 .hero-editorial {
   padding-top: var(--space-8);
@@ -30,7 +31,7 @@
 
 @media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: var(--space-10);
   }
 }
@@ -39,6 +40,23 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
+}
+
+.hero-tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* Único punto de acento óptico en la fila de micro-etiquetas mecanizadas */
+.tech-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 .hero-lead {
@@ -89,7 +107,7 @@
   }
 }
 
-/* Escenario 3D Studio Floor + Skeleton Exacto + Fallback Estático + 2 HUD Callouts */
+/* Banco de Materiales 3D + Skeleton Exacto (CLS = 0) + Fallback SVG + 2 HUD Callouts */
 .hero-3d-wrapper {
   width: 100%;
   min-width: 0;
@@ -110,11 +128,31 @@
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim), var(--shadow-convex);
   overflow: hidden;
+  transition: background-color var(--duration-normal) ease, border-color var(--duration-normal) ease;
+}
+
+.studio-floor-shell[data-light="backlight"] {
+  background:
+    radial-gradient(58% 46% at 50% 34%, var(--accent-surface), transparent 72%),
+    var(--studio-floor-vignette),
+    var(--studio-floor-bg);
+}
+
+.studio-floor-shell[data-light="darkroom"] {
+  background:
+    radial-gradient(66% 52% at 24% 18%, var(--bg-ambient-frost), transparent 68%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--text-primary) 22%, var(--bg-main)) 0%,
+      color-mix(in srgb, var(--text-primary) 12%, var(--bg-surface-solid)) 68%,
+      color-mix(in srgb, var(--text-primary) 24%, var(--bg-main)) 100%
+    );
+  border-color: var(--border-hairline-strong);
 }
 
 .hero-3d-stage {
   width: 100%;
-  height: 320px;
+  height: 310px;
   position: relative;
   border-radius: var(--radius-outer);
   background: transparent;
@@ -141,12 +179,12 @@
 
 @keyframes loupeStagePulse {
   0%, 100% {
-    opacity: 0.72;
-    transform: scale(0.985);
+    opacity: 0.78;
+    transform: scale(0.988);
   }
   50% {
     opacity: 1;
-    transform: scale(1.015);
+    transform: scale(1.012);
   }
 }
 
@@ -162,53 +200,143 @@
   padding: var(--space-5);
 }
 
-.stage-skeleton-prism {
+.stage-skeleton-lens {
   animation: loupeStagePulse 2.4s ease-in-out infinite;
 }
 
-.stage-prism-shadow {
-  fill: color-mix(in srgb, var(--text-primary) 12%, transparent);
+.stage-fallback-lens {
+  transition: transform 220ms var(--ease-loupe-out);
 }
 
-.stage-prism-shell {
-  fill: var(--bg-surface-elevated);
+/* Geometría SVG: Lente Óptica Biconvexa + Aro Mecanizado (Skeleton & Fallback) */
+.bench-svg-shadow {
+  fill: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  transition: opacity 220ms ease, transform 220ms ease;
+  transform-origin: 130px 216px;
+}
+
+.bench-svg-housing {
+  fill: color-mix(in srgb, var(--text-tertiary) 18%, var(--bg-surface-solid));
+  stroke: var(--border-hairline-strong);
+  stroke-width: 2;
+}
+
+.bench-svg-bezel {
+  fill: var(--bg-surface-recessed);
   stroke: var(--border-hairline-strong);
   stroke-width: 1.5;
 }
 
-.stage-prism-top {
-  fill: var(--bg-surface-solid);
-}
-
-.stage-prism-right {
-  fill: var(--bg-surface-recessed);
-}
-
-.stage-prism-core {
-  fill: color-mix(in srgb, var(--accent) 26%, transparent);
-  stroke: var(--accent);
+.bench-svg-lens {
+  fill: color-mix(in srgb, var(--bg-surface-solid) 74%, var(--accent-surface));
+  stroke: var(--border-hairline-strong);
   stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease, opacity 220ms ease;
 }
 
-.hero-3d-stage[data-material="titanium"] .stage-prism-shell {
-  fill: color-mix(in srgb, var(--text-tertiary) 32%, var(--bg-surface-solid));
+.bench-svg-specular {
+  fill: color-mix(in srgb, var(--bg-surface-solid) 86%, transparent);
+  opacity: 0.92;
+  transition: opacity 220ms ease, transform 220ms ease;
+  transform-origin: 130px 122px;
 }
 
-.hero-3d-stage[data-material="titanium"] .stage-prism-core {
-  fill: color-mix(in srgb, var(--text-primary) 42%, transparent);
-  stroke: var(--text-primary);
+.bench-svg-caustic {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 62%, transparent);
+  stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease, transform 220ms ease;
+  transform-origin: 130px 122px;
 }
 
-.hero-3d-stage[data-material="ceramic"] .stage-prism-shell {
-  fill: var(--bg-surface-solid);
+.bench-svg-rim {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 45%, var(--border-hairline-strong));
+  stroke-width: 1.5;
+  stroke-dasharray: 42 18 14 26;
+  opacity: 0.72;
+}
+
+.bench-svg-tick {
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Estados de Material en Fallback SVG */
+.hero-3d-stage[data-material="optical"] .bench-svg-lens {
+  fill: color-mix(in srgb, var(--bg-surface-solid) 66%, var(--accent-surface));
+}
+
+.hero-3d-stage[data-material="glacial"] .bench-svg-lens {
+  fill: color-mix(in srgb, var(--bg-surface-solid) 86%, var(--viz-bar-cool));
+}
+
+.hero-3d-stage[data-material="glacial"] .bench-svg-specular {
+  opacity: 0.56;
+}
+
+.hero-3d-stage[data-material="glacial"] .bench-svg-caustic {
+  fill: color-mix(in srgb, var(--viz-bar-cool) 45%, transparent);
+  stroke: var(--border-hairline-strong);
+}
+
+.hero-3d-stage[data-material="gel"] .bench-svg-lens {
+  fill: color-mix(in srgb, var(--accent) 18%, var(--bg-surface-solid));
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--border-hairline-strong));
+}
+
+.hero-3d-stage[data-material="gel"] .bench-svg-caustic {
+  fill: color-mix(in srgb, var(--accent) 28%, transparent);
+  stroke: var(--accent);
+}
+
+.hero-3d-stage[data-material="aluminum"] .bench-svg-housing {
+  fill: color-mix(in srgb, var(--text-primary) 24%, var(--bg-surface-solid));
+}
+
+.hero-3d-stage[data-material="aluminum"] .bench-svg-lens {
+  fill: color-mix(in srgb, var(--text-tertiary) 34%, var(--bg-surface-solid));
+  stroke: var(--text-tertiary);
+}
+
+.hero-3d-stage[data-material="aluminum"] .bench-svg-caustic {
+  fill: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  stroke: var(--text-secondary);
+}
+
+/* Estados de Iluminación en Fallback SVG */
+.hero-3d-stage[data-light="backlight"] .bench-svg-specular {
+  transform: translate(18px, 16px) scale(0.84);
+  opacity: 0.58;
+}
+
+.hero-3d-stage[data-light="backlight"] .bench-svg-rim {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+.hero-3d-stage[data-light="backlight"] .bench-svg-shadow {
+  transform: scaleX(1.14);
+  opacity: 0.85;
+}
+
+.hero-3d-stage[data-light="darkroom"] .bench-svg-shadow {
+  fill: color-mix(in srgb, var(--text-primary) 34%, transparent);
+}
+
+.hero-3d-stage[data-light="darkroom"] .bench-svg-specular {
+  opacity: 1;
 }
 
 .stage-fallback-label {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
+/* Blur Surface #1 (landing.css): HUD Callouts */
 .studio-hud-callout {
   position: absolute;
   z-index: 2;
@@ -236,7 +364,7 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -262,15 +390,15 @@
 
 @media (min-width: 768px) {
   .hero-3d-stage {
-    height: 420px;
+    height: 368px;
   }
 
   .studio-hud-callout--ring {
     top: var(--space-5);
     right: var(--space-5);
-    width: 64px;
-    height: 64px;
-    font-size: 0.92rem;
+    width: 62px;
+    height: 62px;
+    font-size: 0.9rem;
   }
 
   .studio-hud-callout--pill {
@@ -279,14 +407,13 @@
   }
 }
 
+/* Barra de 4 Presets de Material de Interfaz */
 .configurator-toolbar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1);
-  justify-content: center;
   margin-top: var(--space-4);
-  width: fit-content;
-  max-width: 100%;
+  width: 100%;
   padding: 4px;
   border-radius: var(--radius-outer);
   background: var(--bg-surface-recessed);
@@ -294,8 +421,9 @@
   box-shadow: var(--shadow-concave);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 560px) {
   .configurator-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-radius: var(--radius-pill);
   }
 }
@@ -304,16 +432,17 @@
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-secondary);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  text-align: center;
+  line-height: 1.2;
   transition:
     background-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
@@ -333,16 +462,185 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
 }
 
+/* Panel Compacto de Telemetría Óptica (IOR, Difusión, Luz) */
+.bench-telemetry-panel {
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-outer);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bench-sliders-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 520px) {
+  .bench-sliders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.bench-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bench-control-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.bench-control-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.bench-control-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-range-slider {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.bench-range-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.bench-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: var(--radius-pill);
+  background: var(--control-active-bg);
+  border: 2px solid var(--bg-surface-solid);
+  box-shadow: var(--shadow-convex);
+}
+
+.bench-range-slider::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.bench-range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--control-active-bg);
+  border: 2px solid var(--bg-surface-solid);
+  box-shadow: var(--shadow-convex);
+}
+
+.bench-light-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 520px) {
+  .bench-light-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+}
+
+.bench-light-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  flex: 1;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.bench-light-btn {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.bench-light-btn:active {
+  transform: scale(0.96);
+}
+
+.bench-light-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
+}
+
 .stage-caption {
   font-size: 0.78rem;
   color: var(--text-tertiary);
   margin-top: var(--space-3);
   text-align: center;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   2. Arquitectura: Bento Grid Asimétrico 8/4 + 4/8 (Solo 1 Tarjeta Blur Cálida)
+   2. Arquitectura: Bento Grid Asimétrico 8/4 + 4/8 (Solo 1 Tarjeta Blur Glacial)
    ========================================================================== */
 .bento-grid {
   display: grid;
@@ -382,9 +680,9 @@
   will-change: transform;
 }
 
-/* Máximo 1 tarjeta protagonista cálida con Liquid Glass físico */
-.bento-card--warm {
-  background: var(--bg-surface-warm);
+/* Blur Surface #2 (landing.css): Máximo 1 tarjeta protagonista glacial */
+.bento-card--ice {
+  background: var(--bg-surface-ice);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-color: var(--border-hairline-strong);
@@ -460,8 +758,11 @@
   color: var(--text-tertiary);
 }
 
-.bento-card--warm .bento-meta {
-  color: var(--text-secondary);
+.bento-chips-row {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .bento-footer-row {
@@ -474,7 +775,7 @@
 }
 
 /* ==========================================================================
-   3. Playground Interactivo (2 Tabs WAI-ARIA + Contraste AA + Concéntricos)
+   3. Playground Interactivo (2 Tabs WAI-ARIA + Sliding Liquid Lens)
    ========================================================================== */
 .playground-container {
   width: 100%;
@@ -483,7 +784,8 @@
 }
 
 .playground-nav-tabs {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   flex-wrap: nowrap;
   gap: var(--space-1);
   justify-content: center;
@@ -495,12 +797,50 @@
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-concave);
+  touch-action: pan-y;
+  isolation: isolate;
+}
+
+/* Blur Surface #3 (landing.css): Lente Deslizante Liquid Lens (cero width/height transition) */
+.playground-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lens-surface);
+  backdrop-filter: var(--lens-blur);
+  -webkit-backdrop-filter: var(--lens-blur);
+  box-shadow: var(--lens-specular), var(--shadow-convex);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.playground-nav-tabs.has-sliding-lens .playground-lens {
+  opacity: 1;
+}
+
+.playground-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--lens-dispersion-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .playground-tab-btn {
+  position: relative;
+  z-index: 1;
   background: transparent;
   border: 1px solid transparent;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   font-size: 0.85rem;
@@ -514,7 +854,6 @@
   transition:
     background-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
-    box-shadow var(--duration-normal) ease,
     transform 140ms var(--ease-loupe-press);
 }
 
@@ -528,10 +867,19 @@
   transform: scale(0.97);
 }
 
-.playground-tab-btn.active {
+/* Fallback cuando el módulo JS aún no ha montado el lente deslizante */
+.playground-nav-tabs:not(.has-sliding-lens) .playground-tab-btn.active {
   background: var(--control-active-bg);
   color: var(--control-active-text);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-convex);
+}
+
+/* Cuando el lente Liquid Lens está montado, deja ver la refracción con tinta AAA */
+.playground-nav-tabs.has-sliding-lens .playground-tab-btn.active,
+.playground-nav-tabs.has-sliding-lens .playground-tab-btn[aria-selected="true"] {
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: none;
 }
 
 .playground-panel {
@@ -899,17 +1247,12 @@
 }
 /* loupe-ignore-end */
 
-/* Estado: Estándar Loupe v1.0 (Optical Craft + Liquid Glass + Obsidiana) */
+/* Blur Surface #4 (landing.css): Estándar Loupe v1.1 (Industrial Ice-Glass) */
 .preview-card-display.state-loupe-good {
-  background-color: var(--bg-surface);
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--bg-surface-elevated) 48%, transparent) 0%,
-    transparent 58%
-  );
+  background: var(--bg-surface-ice);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border-color: var(--border-hairline);
+  border-color: var(--border-hairline-strong);
   box-shadow: var(--specular-rim), var(--shadow-convex);
   color: var(--text-primary);
 }
@@ -1301,8 +1644,8 @@
   gap: var(--space-2);
 }
 
-.kpi-card--warm {
-  background: var(--bg-surface-warm);
+.kpi-card--ice {
+  background: var(--bg-surface-ice);
   border-color: var(--border-hairline-strong);
 }
 
@@ -1629,12 +1972,26 @@
   }
 }
 
+/* Tono semántico del indicador en la Dynamic Pill (hereda estilos base de loupe-chrome.css) */
+.loupe-dynamic-pill[data-tone="success"] .loupe-dynamic-pill-dot {
+  background: var(--success-solid);
+}
+
+.loupe-dynamic-pill[data-tone="danger"] .loupe-dynamic-pill-dot {
+  background: var(--danger-solid);
+}
+
+.loupe-dynamic-pill[data-tone="warning"] .loupe-dynamic-pill-dot {
+  background: var(--warning-solid);
+}
+
 /* ==========================================================================
    8. Estados Hover Protegidos (solo punteros finos, cero sticky hover móvil)
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
   .playground-tab-btn:not(.active):hover,
-  .btn-material-chip:not(.active):hover {
+  .btn-material-chip:not(.active):hover,
+  .bench-light-btn:not(.active):hover {
     color: var(--text-primary);
     background: color-mix(in srgb, var(--bg-surface-elevated) 55%, transparent);
   }
@@ -1672,6 +2029,7 @@
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
   .studio-hud-callout,
+  .playground-lens,
   .preview-card-display.state-loupe-good {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -1679,25 +2037,36 @@
     background-color: var(--bg-surface-solid);
   }
 
-  .bento-card--warm {
+  .bento-card--ice {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--bg-surface-warm);
+    background: var(--bg-surface-ice);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage-skeleton-prism {
+  .stage-skeleton-lens {
     animation: none !important;
   }
 
   .bento-card,
   .btn-material-chip,
+  .bench-light-btn,
+  .playground-tab-btn,
+  .playground-lens,
+  .toggle-switch-btn,
+  .terminal-copy-btn,
+  .disclosure-chevron {
+    transition: none !important;
+  }
+
+  .bento-card,
+  .btn-material-chip,
+  .bench-light-btn,
   .playground-tab-btn,
   .toggle-switch-btn,
   .terminal-copy-btn,
   .disclosure-chevron {
     transform: none !important;
-    transition: none !important;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Loupe v1.0.0 - Motor de Auditoría Anti-Slop, Optical Craft y Radios Concéntricos
+ * Loupe v1.1.0 - Motor de Auditoría Anti-Slop, Industrial Ice-Glass, Liquid Lens Motion y Radios Concéntricos
  * Motor compartido (Navegador + Node CLI + Antigravity Hooks) sin dependencias externas.
  *
  * Detecta huellas digitales de IA, UI Slop y defectos de ingeniería:
@@ -18,6 +18,8 @@
  * 12. Arquitectura & Precisión Óptica: single-dom-nav (CRITICAL_REJECT), no-inline-literal-color (HIGH),
  *     valid-label-for (HIGH), audit-concentric (HIGH — R_inner <= max(4, R_outer - pad) + 2px),
  *     y paridad 100% de marcadores de exclusión (<!-- loupe-ignore -->, /* loupe-ignore-start * /, data-loupe-ignore="true").
+ * 13. Industrial Ice-Glass & Liquid Lens Motion (v1.1.0): blur-budget (HIGH, <= 10 superficies
+ *     backdrop-filter: blur activas) y no-layout-morph-transition (HIGH, sin width/height en morph/menu/pill/lens).
  */
 
 const NAMED_CHROMATIC_COLORS = {
@@ -82,6 +84,11 @@ const PLAIN_UI_COPY_PATTERNS = [
   { regex: /\blleva tu negocio al siguiente nivel\b/i, label: 'lleva tu negocio al siguiente nivel' },
   { regex: /\bseamless\s+(?:experience|workflow|integration)\b/i, label: 'seamless experience/workflow' }
 ];
+
+// Industrial Ice-Glass & Liquid Lens Motion (v1.1.0)
+const BLUR_BUDGET_LIMIT = 10;
+const MORPH_COMPONENT_SELECTOR_REGEX = /\.(?:[^,{]*?(?:morph|menu|popover|pill|lens|drawer|toast|dropdown)[^,{]*)/i;
+const LAYOUT_MORPH_PROP_REGEX = /(?<![a-z0-9-])(min-width|min-height|max-width|max-height|width|height)(?![a-z0-9-])/gi;
 
 const VOID_HTML_TAGS = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'
@@ -346,7 +353,7 @@ export function isColoredLeftBorder(borderLeftValue, explicitWidth = '', explici
 }
 
 /**
- * Pure concentric radii evaluator (Loupe v1.0.0 — audit-concentric)
+ * Pure concentric radii evaluator (Loupe v1.1.0 — audit-concentric)
  * Enforces R_inner <= Math.max(4, R_outer - padding) + tolerance (default 2px)
  * for rounded pairs (R >= 8px) with uniform padding > 0, excluding pills (>= 999px)
  * and circular shapes (radius >= min(width, height) / 2).
@@ -495,7 +502,7 @@ function extractElementBox(el) {
 }
 
 /**
- * Live DOM Concentric Radii Auditor (Loupe v1.0.0 — audit-concentric)
+ * Live DOM Concentric Radii Auditor (Loupe v1.1.0 — audit-concentric)
  */
 export function auditConcentricRadii(root = document) {
   const issues = [];
@@ -851,8 +858,36 @@ function summarizeAudit(issues, extra = {}) {
   };
 }
 
+function isHiddenOrInertNode(el, computed = {}) {
+  if (!el) return true;
+  if (computed.display === 'none' || computed.visibility === 'hidden') return true;
+  if (el.style && (el.style.display === 'none' || el.style.visibility === 'hidden')) return true;
+  if (el.hidden === true || el.inert === true) return true;
+  if (typeof el.getAttribute === 'function') {
+    if (el.getAttribute('hidden') !== null || el.getAttribute('inert') !== null) return true;
+    if (el.getAttribute('aria-hidden') === 'true') return true;
+  }
+  if (typeof el.closest === 'function') {
+    if (el.closest('[hidden], [inert], [aria-hidden="true"]')) return true;
+  }
+  let parent = el.parentElement || el.parentNode;
+  while (parent) {
+    if (parent.hidden === true || parent.inert === true) return true;
+    if (typeof parent.getAttribute === 'function') {
+      if (parent.getAttribute('hidden') !== null || parent.getAttribute('inert') !== null) return true;
+      if (parent.getAttribute('aria-hidden') === 'true') return true;
+    }
+    parent = parent.parentElement || parent.parentNode;
+  }
+  const box = extractElementBox(el);
+  if (box.width !== null && box.height !== null && (box.width <= 0 || box.height <= 0)) {
+    return true;
+  }
+  return false;
+}
+
 /**
- * 1. Browser / Mock DOM Auditor (Loupe v1.0.0)
+ * 1. Browser / Mock DOM Auditor (Loupe v1.1.0)
  */
 export function runLoupeDomAudit(root = document) {
   const issues = [];
@@ -1287,10 +1322,40 @@ export function runLoupeDomAudit(root = document) {
     }
   });
 
-  // 19. Loupe v1.0.0 Optical Craft: audit-concentric (HIGH — radios concéntricos reales en DOM)
+  // 19. Loupe v1.1.0 Optical Craft: audit-concentric (HIGH — radios concéntricos reales en DOM)
   issues.push(...auditConcentricRadii(root));
 
-  return summarizeAudit(issues);
+  // 20. Loupe v1.1.0 Industrial Ice-Glass: blur-budget (HIGH — máximo 10 superficies visibles con backdrop-filter: blur)
+  let visibleBlurCount = 0;
+  if (typeof root.querySelectorAll === 'function') {
+    const allDomNodes = Array.from(root.querySelectorAll('*'));
+    allDomNodes.forEach((el) => {
+      if (!el || isIgnoredNode(el)) return;
+      const computed = getComputedStyleSafe(el);
+      if (isHiddenOrInertNode(el, computed)) return;
+      const bf =
+        computed.backdropFilter ||
+        computed.webkitBackdropFilter ||
+        (el.style && (el.style.backdropFilter || el.style.webkitBackdropFilter)) ||
+        (el.dataset && el.dataset.backdropFilter) ||
+        '';
+      if (typeof bf === 'string' && bf !== 'none' && /\bblur\s*\(/i.test(bf)) {
+        visibleBlurCount++;
+      }
+    });
+  }
+  if (visibleBlurCount > BLUR_BUDGET_LIMIT) {
+    issues.push({
+      rule: 'blur-budget',
+      severity: 'HIGH',
+      dimension: 'Loupe Optical Craft / Rendimiento GPU',
+      element: 'DOCUMENT',
+      snippet: `${visibleBlurCount} superficies visibles con backdrop-filter: blur(...) (máximo ${BLUR_BUDGET_LIMIT})`,
+      reason: `Presupuesto de desenfoque excedido (blur-budget): se detectaron ${visibleBlurCount} superficies visibles simultáneas con backdrop-filter: blur(...) en el DOM (máximo ${BLUR_BUDGET_LIMIT}). Limita el blur en vivo a capas clave para preservar 60fps.`
+    });
+  }
+
+  return summarizeAudit(issues, { visibleBlurCount });
 }
 
 // Exported aliases for ergonomic migration
@@ -1298,10 +1363,11 @@ export const runAntiAIDomAudit = runLoupeDomAudit;
 export const runAntiAiAndQualityAudit = runLoupeDomAudit;
 
 /**
- * 2. Static CSS Source Auditor (Loupe v1.0.0)
+ * 2. Static CSS Source Auditor (Loupe v1.1.0)
  * Audits real CSS files for impossible neon glow, heading background-clip: text,
  * 100vh without 100dvh, unguarded :hover outside @media (hover: hover), missing
- * prefers-reduced-motion, and no-colored-left-border.
+ * prefers-reduced-motion, no-colored-left-border, blur-budget (> 10 active blur rules),
+ * and no-layout-morph-transition (width/height morph transitions).
  * Respects explicit /* loupe-ignore-start * / ... /* loupe-ignore-end * / blocks and /* loupe-ignore * /.
  */
 export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
@@ -1320,9 +1386,12 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
   const hasReducedMotionGuard = /@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(masked);
   let hasAnimationsOrTransitions = false;
   let firstAnimationLine = 1;
+  let activeBlurRuleCount = 0;
+  let firstBlurLine = null;
+  let overflowBlurLine = null;
 
   // Recursive block parser tracking enclosing @media context
-  function walkBlocks(source, startOffset, endOffset, inHoverMedia) {
+  function walkBlocks(source, startOffset, endOffset, inHoverMedia, inReducedTransparency) {
     let i = startOffset;
     while (i < endOffset) {
       // Skip whitespace and stray semicolons
@@ -1364,10 +1433,11 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
       }
 
       if (/^@(media|supports|layer|container|scope|starting-style)\b/i.test(prelude)) {
-        const nextHoverMedia =
-          inHoverMedia ||
-          (prelude.toLowerCase().startsWith('@media') && /hover\s*:\s*hover/i.test(prelude));
-        walkBlocks(source, bodyStart, bodyEnd, nextHoverMedia);
+        const isMedia = prelude.toLowerCase().startsWith('@media');
+        const nextHoverMedia = inHoverMedia || (isMedia && /hover\s*:\s*hover/i.test(prelude));
+        const nextReducedTransparency =
+          inReducedTransparency || (isMedia && /prefers-reduced-transparency\s*:\s*reduce/i.test(prelude));
+        walkBlocks(source, bodyStart, bodyEnd, nextHoverMedia, nextReducedTransparency);
         i = j;
         continue;
       }
@@ -1466,11 +1536,84 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
         }
       }
 
+      // G. Loupe v1.1.0 Industrial Ice-Glass: blur-budget (count active backdrop-filter: blur blocks, deduping -webkit-)
+      if (!inReducedTransparency) {
+        let hasActiveBlur = false;
+        const decls = body.split(';');
+        for (const rawDecl of decls) {
+          const colonIdx = rawDecl.indexOf(':');
+          if (colonIdx === -1) continue;
+          const prop = rawDecl.slice(0, colonIdx).trim().toLowerCase();
+          if (prop !== 'backdrop-filter' && prop !== '-webkit-backdrop-filter') continue;
+          const val = rawDecl.slice(colonIdx + 1).replace(/\s*!important\s*$/i, '').trim();
+          if (/^none$/i.test(val)) {
+            hasActiveBlur = false;
+          } else if (/\bblur\s*\(/i.test(val) || /var\(\s*--[a-z0-9-]*blur[a-z0-9-]*/i.test(val)) {
+            hasActiveBlur = true;
+          }
+        }
+        if (hasActiveBlur) {
+          activeBlurRuleCount++;
+          if (firstBlurLine === null) firstBlurLine = preludeLine;
+          if (activeBlurRuleCount === BLUR_BUDGET_LIMIT + 1) overflowBlurLine = preludeLine;
+        }
+      }
+
+      // H. Loupe v1.1.0 Liquid Lens Motion: no-layout-morph-transition
+      if (MORPH_COMPONENT_SELECTOR_REGEX.test(prelude)) {
+        const transitionDeclRegex = /(?:^|[;\s])(?:-webkit-)?(transition(?:-property)?)\s*:\s*([^;{}]+)/gi;
+        let trMatch;
+        const offendingProps = new Set();
+        let firstOffendingOffset = null;
+        let firstSnippet = '';
+
+        while ((trMatch = transitionDeclRegex.exec(body)) !== null) {
+          const val = trMatch[2].replace(/\s*!important\s*$/i, '').trim();
+          if (/^none\b/i.test(val)) continue;
+          LAYOUT_MORPH_PROP_REGEX.lastIndex = 0;
+          let propMatch;
+          while ((propMatch = LAYOUT_MORPH_PROP_REGEX.exec(val)) !== null) {
+            offendingProps.add(propMatch[1].toLowerCase());
+            if (firstOffendingOffset === null) {
+              firstOffendingOffset = trMatch.index;
+              firstSnippet = `${trMatch[1]}: ${val}`.slice(0, 90);
+            }
+          }
+        }
+
+        if (offendingProps.size > 0) {
+          const propsList = Array.from(offendingProps).join(', ');
+          issues.push({
+            rule: 'no-layout-morph-transition',
+            severity: 'HIGH',
+            dimension: 'Loupe Liquid Lens Motion / Compositor GPU',
+            file: fileName,
+            line: lineNumberAt(source, bodyStart + (firstOffendingOffset || 0)),
+            element: prelude.slice(0, 60),
+            snippet: firstSnippet,
+            reason: `Prohibición Liquid Lens Motion (no-layout-morph-transition): animación de layout (${propsList}) en componente morph/menu/pill/lens. Usa propiedades de compositor GPU (transform y clip-path) para evitar reflows y preservar 60fps.`
+          });
+        }
+      }
+
       i = j;
     }
   }
 
-  walkBlocks(masked, 0, masked.length, false);
+  walkBlocks(masked, 0, masked.length, false, false);
+
+  if (activeBlurRuleCount > BLUR_BUDGET_LIMIT) {
+    issues.push({
+      rule: 'blur-budget',
+      severity: 'HIGH',
+      dimension: 'Loupe Optical Craft / Rendimiento GPU',
+      file: fileName,
+      line: overflowBlurLine || firstBlurLine || 1,
+      element: fileName,
+      snippet: `${activeBlurRuleCount} reglas backdrop-filter: blur(...) activas (máximo ${BLUR_BUDGET_LIMIT})`,
+      reason: `Presupuesto de desenfoque excedido (blur-budget): se detectaron ${activeBlurRuleCount} bloques CSS con backdrop-filter: blur(...) activo (máximo ${BLUR_BUDGET_LIMIT} por hoja de estilos). Limita el vidrio esmerilado a superficies clave o usa fondos translúcidos sin blur.`
+    });
+  }
 
   if (checkReducedMotion && hasAnimationsOrTransitions && !hasReducedMotionGuard) {
     issues.push({
@@ -1487,7 +1630,8 @@ export function auditCssSource(cssText, fileName = 'styles.css', options = {}) {
   return summarizeAudit(issues, {
     file: fileName,
     hasReducedMotionGuard,
-    hasAnimationsOrTransitions
+    hasAnimationsOrTransitions,
+    activeBlurRuleCount
   });
 }
 
@@ -1508,7 +1652,7 @@ function stripTags(htmlFragment) {
 }
 
 /**
- * 3. Static HTML Source Auditor (Loupe v1.0.0)
+ * 3. Static HTML Source Auditor (Loupe v1.1.0)
  * Audits real HTML files without browser dependencies.
  * Honors <!-- loupe-ignore-start -->...<!-- loupe-ignore-end -->, <!-- loupe-ignore -->,
  * and data-loupe-ignore="true" with 100% parity to live DOM.
@@ -2226,7 +2370,7 @@ export function auditHtmlSource(htmlText, fileName = 'index.html', options = {})
 }
 
 /**
- * 4. Cross-Page Visual Drift Detector (Loupe v1.0.0)
+ * 4. Cross-Page Visual Drift Detector (Loupe v1.1.0)
  * Verifies all audited HTML pages link the same authoritative token stylesheet (loupe-tokens.css),
  * shared chrome stylesheet/script (loupe-chrome.css / loupe-chrome.js when used in the site),
  * and checks non-token CSS files for hardcoded literal hex colors duplicating token values.

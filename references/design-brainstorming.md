@@ -21,13 +21,14 @@ Para no abrumar al usuario, la Skill formula **una única pregunta enfocada por 
 * ¿Quién es el visitante principal y qué acción debe completar con máxima fluidez?
 
 ### Dimensión B: Calibración de la Identidad Visual (Brand & Visual Vibe Probing)
-La Skill ayuda a definir el arquetipo estético del proyecto entre seis familias de diseño de alta gama:
+La Skill ayuda a definir el arquetipo estético del proyecto entre siete familias de diseño de alta gama:
 1. **Minimalismo Apple (Cupertino Clean):** Superficies alabastro/obsidiana, materiales *Liquid Glass* (`backdrop-filter: blur()`), tipografía sólida con tracking calibrado y acento azul eléctrico o neutro.
 2. **Editorial Suizo (Swiss Typography):** Alto contraste tipográfico en blanco y negro, grillas geométricas estrictas, asimetría audaz y acento sólido de alto impacto (rojo internacional o cobalto).
 3. **Nordic Organic:** Paleta de tonos orgánicos hueso, pizarra y pino profundo, tipografías refinadas y atmósfera de serenidad funcional.
 4. **Lujo Cálido Contemporáneo (Warm Luxury):** Tonos crema, espresso y terracota sutil, combinando tipografía sans-serif moderna con detalles editoriales de altísima credibilidad.
 5. **Luminous Atmospheric Glass:** Lienzo alabastro con luz ambiental fría/cálida ultra-tenue, vidrio físico de 4 capas con borde especular superior-izquierdo, anclas interactivas en negro obsidiana sólido y datos en cápsulas suaves (ver `references/optical-craft-and-lighting.md`).
 6. **Spatial Studio Glass:** Evolución espacial para dashboards, telemetría, IoT, movilidad y configuradores 3D. Combina disolución atmosférica con *Atmospheric Contrast Scrim*, piso de estudio 3D con sombra de contacto real (`ShadowMaterial`) y callouts flotantes de vidrio, micro-telemetría nativa CSS/SVG (`tabular-nums` valor + unidad), docks cápsula flotantes (activo sólido / inactivo trazo `1.5px`) y mini-mapas de paleta neutra con radios concéntricos (ver `references/spatial-studio-glass.md` y `references/motion-3d.md`).
+7. **Industrial Ice-Glass (Óptica Glacial & Liquid Lens Motion):** Arquetipo de precisión industrial en paleta glacial fría (`#ECF1F6` lienzo diurno con bruma cenital `#DCE7F2` / `#090C12` Cámara Oscura nocturna), superficies mecanizadas de aluminio mate claro (`#F7F9FC` / `#111622`), micro-etiquetas cóncavas monoespaciadas (`.tech-chip`), un único núcleo óptico azul (`#1D5CE6` / `#5EA0FF`), **cero tintes cálidos, durazno o neón**, y movimiento táctil *Liquid Lens* de compositor puro (`references/liquid-lens-motion.md`).
 
 ### Dimensión C: Nivel de Interactividad y 3D (Subordinación de Efectos)
 * ¿El producto exige un **configurador interactivo 360° en tiempo real** (e-commerce / producto físico)?

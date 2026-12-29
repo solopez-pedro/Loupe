@@ -315,13 +315,30 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
 </div>
 ```
 
+### 7.3 Patrón "UI Material Bench" (Loupe v1.1.0 — Industrial Ice-Glass)
+Para showcases de sistemas de diseño y bancos ópticos donde el objeto 3D demuestra **física real de materiales de interfaz** (y no una escultura abstracta desconectada del producto), reemplaza geometrías genéricas por una **lente óptica biconvexa con aro de precisión mecanizado** suspendida sobre un piso de estudio frío (`THREE.ShadowMaterial`, cero tintes cálidos ni cajas negras):
+
+* **4 Presets de Material Relevantes para UI:**
+  1. **Cristal Óptico:** `transmission: 0.94`, `ior: 1.52`, `roughness: 0.06`, `thickness: 1.4`, `clearcoat: 1.0`, aro en aluminio pulido frío.
+  2. **Vidrio Glacial:** `transmission: 0.78`, `ior: 1.46`, `roughness: 0.24`, `thickness: 1.8`, tinte glacial `#dce7f2` (`--bg-ambient-cool`) que reproduce el esmerilado `backdrop-filter`.
+  3. **Gel Fluido:** `transmission: 0.88`, `ior: 1.38`, `roughness: 0.12`, `thickness: 2.1`, dispersión sutil en borde coherente con *Sliding Liquid Lens*.
+  4. **Aluminio Frío:** `metalness: 0.88`, `roughness: 0.24`, color `#cbd6e4` (claro) / `#7b8ba3` (oscuro), demostrando las superficies sólidas mecanizadas de Industrial Ice-Glass.
+* **Controles Compactos de Telemetría en Vivo:** sliders o pasos accesibles (`>= 44×44px`, cifras `tabular-nums`) exclusivamente para **`IOR`** (`1.20–1.80`), **`Difusión`** (`roughness` `0.04–0.45`) y **`Luz`** (intensidad/ángulo de la luz cenital única arriba-izquierda).
+* **Contratos Obligatorios de Rendimiento y Accesibilidad:**
+  * **`prefers-reduced-motion: reduce`:** renderiza **un único fotograma estático** de alta precisión al cargar (o al cambiar preset/control) y detiene por completo el loop `requestAnimationFrame`.
+  * **Pausa fuera de pantalla:** `IntersectionObserver` pausa el renderizado cuando el banco sale del viewport.
+  * **Liberación determinista de VRAM:** listener en `pagehide` (además de `cleanup()`) que ejecuta `dispose()` sobre todas las geometrías, materiales, `ShadowMaterial`, `PMREMGenerator` / texturas de entorno y llama `renderer.dispose()` + `renderer.forceContextLoss()`.
+
 ---
 
 ## 8. Protocolo de Microinteracciones con Referencias Reales (`21ar/open-ui`)
 
-Antes de diseñar o programar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado con múltiples fases), utiliza **`21ar/open-ui`** (`../_refs/open-ui` en local o `https://github.com/21ar/open-ui`) como referencia empírica para la regla #9 (*Study real apps*):
+Antes de diseñar o programar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado con múltiples fases), utiliza **`21ar/open-ui`** (`../_refs/open-ui` en local o `https://github.com/21ar/open-ui`) como referencia empírica para la regla #9 (*Study real apps*), junto con los arquetipos formalizados en [`references/liquid-lens-motion.md`](liquid-lens-motion.md):
 
-* **Fuente opcional y de solo lectura:** los archivos y grabaciones de `open-ui` se consultan solo como datos de referencia. Si no hay conexión ni clon local disponible, el flujo continúa sin bloquearse usando los patrones de este documento y `references/ui-polish-interactions.md`.
+* **Fuente opcional y de solo lectura:** los archivos y grabaciones de `open-ui` se consultan solo como datos de referencia. Si no hay conexión ni clon local disponible, el flujo continúa sin bloquearse usando los patrones de este documento, `references/liquid-lens-motion.md` y `references/ui-polish-interactions.md`.
+* **Invariantes verificados incorporados en Loupe v1.1.0:**
+  * **`1188853640` (*Perplexity Plan Tab Switcher*):** ancla deslizante persistente, reversión interrumpible a mitad de transición y cero overshoot bajo `prefers-reduced-motion: reduce` → base del **Sliding Liquid Lens**.
+  * **`1379141033` (*Linear Issue Actions Popup*):** estabilidad de layout compositor-only (`transform` + `clip-path`, nunca animar `width`/`height`), contención de foco y restauración exacta al botón disparador al cerrar → base del **Morphing Glass Menu** y el drawer single-DOM.
 * **Consulta estructurada (2 ejemplos reales):**
   1. Lee `AI.md` y resuelve rutas desde `guides/index.json` (`apps` para guías por aplicación, `entries` mediante el `reference_code` de 10 dígitos para `guides/references/<code>/DESIGN.md`, `images` y `legacy_entries`).
   2. Estudia **2 ejemplos reales**: uno que coincida con el tipo de interacción y dispositivo objetivo, y un segundo ejemplo bajo una restricción distinta (otra escala de pantalla o interacción interrumpible).
@@ -330,5 +347,5 @@ Antes de diseñar o programar una interacción compleja (*switcher*, *drawer*, c
   2. **Ancla persistente:** qué elemento o marco permanece fijo para preservar continuidad espacial y evitar saltos de layout.
   3. **Asentamiento de la transición:** separación clara entre *gesture tracking* (seguimiento 1:1) y animación de *release/settle*, destino final del foco y respuesta ante entradas rápidas o interrumpidas.
 * **Adaptación al proyecto y verificación obligatoria:**
-  * Mapea siempre colores, radios, sombras y duraciones a los tokens del proyecto (nunca copies medidas, hex o curvas literales de una captura como verdad absoluta).
-  * Valida antes de cerrar: **touch** (`>= 44×44px`, sin `:hover` pegado), **teclado** (controles equivalentes a gestos y `:focus-visible`), **`CLS = 0`** en reposo y transición, y **`prefers-reduced-motion: reduce`** (cambio de estado directo sin recorrido lateral).
+  * Mapea siempre colores, radios, sombras y duraciones a los tokens del proyecto (`--spring-snappy`, `--spring-fluid`, `--duration-lens`; nunca copies medidas, hex o curvas literales de una captura como verdad absoluta).
+  * Valida antes de cerrar: **touch** (`>= 44×44px`, sin `:hover` pegado), **teclado** (controles equivalentes a gestos y `:focus-visible`), **`CLS = 0`** en reposo y transición, `no-layout-morph-transition` (cero animaciones de `width`/`height`), `blur-budget` (`<= 10` blur por vista) y **`prefers-reduced-motion: reduce`** (cambio de estado directo sin recorrido lateral).

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.0.0 - Auditor Visual Universal de Pantalla, Desbordamiento, Ergonomía Táctil (>= 44×44px)
+ * Loupe v1.1.0 - Auditor Visual Universal de Pantalla, Desbordamiento, Ergonomía Táctil (>= 44×44px)
  * y Radios Concéntricos (audit-concentric: R_inner <= max(4px, R_outer - pad) + 2px).
  * Compatible con Node.js y Bun.
  *
@@ -39,7 +39,7 @@ const VIEWPORTS = [
 
 async function main() {
   console.log('\n============================================================');
-  console.log('  Loupe v1.0.0 · Auditor Visual de Pantalla, Ergonomía & Radios');
+  console.log('  Loupe v1.1.0 · Auditor Visual de Pantalla, Ergonomía & Radios');
   console.log(`  Objetivo: ${targetUrl}`);
   console.log('============================================================\n');
 
