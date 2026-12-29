@@ -1,5 +1,5 @@
 /**
- * WebAtelier v3.1.0 - Shared WCAG 2.2 AA/AAA Alpha-Compositing Contrast Engine
+ * Loupe v1.0.0 - Shared WCAG 2.2 AA/AAA Alpha-Compositing Contrast Engine
  * Pure ESM (zero Node dependencies): shared by scripts/audit-wcag.js (CLI/CI)
  * and scripts/showcase.js (interactive browser lab).
  */

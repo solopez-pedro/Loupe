@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WebAtelier v3.1.0 ("Craft Revamp — Verified Zero-Slop & Single-DOM Chrome")
+   Loupe v1.0.0 ("Optical Precision & Zero-Slop Design System")
    Single Authoritative Token System & Anti-Slop Guardrails
    Shared by index.html, showcase.html, and news.html (DESIGN-SPEC.md)
    ========================================================================== */
@@ -40,13 +40,16 @@
   --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad)));
   --radius-pill: 9999px;
 
-  /* Dynamic Header Height (synced at runtime by scripts/site-chrome.js) */
+  /* Dynamic Header Height (synced at runtime by scripts/loupe-chrome.js) */
   --header-height: 64px;
 
-  /* Motion & Apple Spring Physics */
-  --ease-apple-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-apple-press: cubic-bezier(0.2, 0, 0, 1);
+  /* Motion & Optical Spring Physics */
+  --ease-loupe-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-loupe-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-loupe-press: cubic-bezier(0.2, 0, 0, 1);
+  --ease-apple-out: var(--ease-loupe-out);
+  --ease-apple-spring: var(--ease-loupe-spring);
+  --ease-apple-press: var(--ease-loupe-press);
   --duration-normal: 240ms;
 }
 

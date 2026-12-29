@@ -1,5 +1,5 @@
 {
-  "name": "WebAtelier Optical Craft (Dark)",
+  "name": "Loupe Optical Craft (Dark)",
   "base": "dark",
   "light": false,
   "paintScreen": true,
@@ -18,14 +18,14 @@
     "removeFg": "#f87171",
     "removeBg": "#2d1519",
     "removeWordBg": "#4c1f27",
-    "lineNum": "#8792a5",
+    "lineNum": "#8e99ad",
     "toolFg": "#60a5fa",
     "taskHeader": "#f4f6fa",
     "error": "#f87171",
     "warning": "#fbbf24",
     "link": "#60a5fa",
     "secondary": "#a7b0c0",
-    "muted": "#8792a5",
+    "muted": "#8e99ad",
     "hoverBg": "#181b22",
     "searchBg": "#1d3557",
     "searchFocusBg": "#274c77"
@@ -34,7 +34,7 @@
     "keyword": "#93c5fd",
     "string": "#4ade80",
     "number": "#fbbf24",
-    "comment": "#8792a5",
+    "comment": "#8e99ad",
     "function": "#f4f6fa",
     "type": "#60a5fa",
     "operator": "#a7b0c0"

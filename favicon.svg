@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Loupe">
+  <style>
+    .loupe-bg { fill: #f4f6fa; stroke: #141518; stroke-opacity: 0.14; }
+    .loupe-ring { stroke: #141518; }
+    .loupe-tick { stroke: #141518; }
+    .loupe-glint { stroke: #2563eb; stroke-opacity: 0.72; }
+    .loupe-focus { fill: #2563eb; }
+    @media (prefers-color-scheme: dark) {
+      .loupe-bg { fill: #141518; stroke: #f4f6fa; stroke-opacity: 0.16; }
+      .loupe-ring { stroke: #f4f6fa; }
+      .loupe-tick { stroke: #f4f6fa; }
+      .loupe-glint { stroke: #60a5fa; stroke-opacity: 0.85; }
+      .loupe-focus { fill: #60a5fa; }
+    }
+  </style>
+  <rect class="loupe-bg" x="0.75" y="0.75" width="30.5" height="30.5" rx="8" stroke-width="1.5" />
+  <circle class="loupe-ring" cx="16" cy="16" r="9.75" fill="none" stroke-width="2" />
+  <line class="loupe-tick" x1="16" y1="3.5" x2="16" y2="6.5" stroke-width="1" stroke-linecap="round" />
+  <line class="loupe-tick" x1="16" y1="25.5" x2="16" y2="28.5" stroke-width="1" stroke-linecap="round" />
+  <line class="loupe-tick" x1="3.5" y1="16" x2="6.5" y2="16" stroke-width="1" stroke-linecap="round" />
+  <line class="loupe-tick" x1="25.5" y1="16" x2="28.5" y2="16" stroke-width="1" stroke-linecap="round" />
+  <path class="loupe-glint" d="M10.8 13.1 A6.2 6.2 0 0 1 13.1 10.8" fill="none" stroke-width="1.5" stroke-linecap="round" />
+  <circle class="loupe-focus" cx="16" cy="16" r="2.1" />
+</svg>

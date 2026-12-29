@@ -1,12 +1,13 @@
 /**
- * WebAtelier v3.1.0 — Shared Single-DOM Site Chrome
+ * Loupe v1.0.0 — Shared Single-DOM Site Chrome
  * Centralizes responsive single-<nav> drawer (< 880px), focus trap + inert,
  * dynamic --header-height measurement, persistent theme & font-size state
- * via localStorage, synchronized aria-pressed, and dynamic sun/moon icon.
+ * via localStorage (loupe-theme / loupe-font), synchronized aria-pressed,
+ * dynamic sun/moon icon, and CustomEvent loupe:themechange.
  */
 
-const STORAGE_THEME_KEY = 'webatelier:theme';
-const STORAGE_FONT_KEY = 'webatelier:font';
+const STORAGE_THEME_KEY = 'loupe-theme';
+const STORAGE_FONT_KEY = 'loupe-font';
 const DESKTOP_BREAKPOINT = 880;
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -35,7 +36,7 @@ export function resolveEffectiveTheme(mode) {
     : 'light';
 }
 
-export function initSiteChrome(options = {}) {
+export function initLoupeChrome(options = {}) {
   const { onThemeChange } = options;
 
   const header = document.getElementById('site-header') || document.querySelector('.site-header');
@@ -52,7 +53,7 @@ export function initSiteChrome(options = {}) {
   let drawerOpen = false;
 
   // --------------------------------------------------------------------------
-  // 1. Dynamic --header-height (no hardcoded 65px drift on A+ or safe-area)
+  // 1. Dynamic --header-height (no hardcoded drift on A+ or safe-area)
   // --------------------------------------------------------------------------
   function syncHeaderHeight() {
     if (!header) return;
@@ -106,7 +107,7 @@ export function initSiteChrome(options = {}) {
     if (persist) writeStorage(STORAGE_THEME_KEY, normalized);
     if (notify) {
       window.dispatchEvent(
-        new CustomEvent('webatelier:themechange', {
+        new CustomEvent('loupe:themechange', {
           detail: { mode: normalized, effective }
         })
       );
@@ -134,7 +135,7 @@ export function initSiteChrome(options = {}) {
       const effective = resolveEffectiveTheme('auto');
       updateMobileThemeIcon(effective);
       window.dispatchEvent(
-        new CustomEvent('webatelier:themechange', {
+        new CustomEvent('loupe:themechange', {
           detail: { mode: 'auto', effective }
         })
       );
@@ -177,7 +178,6 @@ export function initSiteChrome(options = {}) {
 
   // --------------------------------------------------------------------------
   // 4. Single-<nav> Responsive Drawer (< 880px): inert, Focus Trap, Escape
-  //    Invariants from 21ar/open-ui 1379141033 (Linear Issue Actions Popup)
   // --------------------------------------------------------------------------
   const backgroundLandmarks = Array.from(document.querySelectorAll('main, footer.site-footer'));
 
@@ -337,3 +337,5 @@ export function initSiteChrome(options = {}) {
     getFontSize: () => currentFont
   };
 }
+
+export const initSiteChrome = initLoupeChrome;

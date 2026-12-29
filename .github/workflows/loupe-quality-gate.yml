@@ -1,4 +1,4 @@
-name: Anti-AI & Skill Integrity Gate
+name: Loupe Quality & Skill Integrity Gate
 
 on:
   push:
@@ -30,12 +30,12 @@ jobs:
             ".agents/agents.json"
             "hooks.json"
             "rules/AGENTS.md"
-            "agents/webatelier-auditor.md"
-            "skills/web-atelier/SKILL.md"
-            "skills/web-atelier-audit/SKILL.md"
-            "skills/web-atelier-memory/SKILL.md"
-            "themes/webatelier-optical-light.json"
-            "themes/webatelier-optical-dark.json"
+            "agents/loupe-auditor.md"
+            "skills/loupe/SKILL.md"
+            "skills/loupe-audit/SKILL.md"
+            "skills/loupe-mem/SKILL.md"
+            "themes/loupe-optical-light.json"
+            "themes/loupe-optical-dark.json"
             "docs/memory/decisions.md"
             "docs/memory/components.md"
             "docs/memory/glossary.md"
@@ -60,17 +60,25 @@ jobs:
             "references/agent-memory.md"
             "references/plain-language-reporting.md"
             "configs/theme.json"
-            "styles/anti-ai-reset-and-tokens.css"
-            "scripts/anti-ai-dom-auditor.js"
+            "favicon.svg"
+            "styles/loupe-tokens.css"
+            "styles/loupe-chrome.css"
+            "scripts/loupe-auditor.js"
+            "scripts/loupe-chrome.js"
+            "scripts/loupe-overlay.js"
             "scripts/lib/wcag-contrast.js"
             "scripts/audit-files.js"
             "scripts/audit-wcag.js"
+            "scripts/audit-tokens.js"
+            "scripts/audit-screen.js"
             "scripts/validate-antigravity.js"
             "scripts/install.js"
             "scripts/hooks/session-start.js"
             "scripts/hooks/post-tool-use.js"
             "scripts/hooks/stop-gate.js"
+            "index.html"
             "showcase.html"
+            "news.html"
           )
           for file in "${required_files[@]}"; do
             if [ ! -f "$file" ]; then
@@ -82,18 +90,17 @@ jobs:
       - name: Validate Syntax, WordPress theme.json & Unit Tests
         run: |
           npm run audit:syntax
-          node --check scripts/landing.js
-          node --check scripts/landing-3d.js
-          node --check scripts/news.js
-          node --check scripts/showcase.js
           npm run validate:theme-json
           npm test
 
-      - name: Run Real HTML/CSS Anti-AI & Cross-Page Drift Audit
+      - name: Run Real HTML/CSS Anti-Slop & Cross-Page Drift Audit
         run: npm run audit:files
 
       - name: Verify WCAG 2.2 AA Alpha-Composited Contrast (Tokens & Themes)
         run: npm run audit:wcag
+
+      - name: Verify 3-Way Token Synchronization (CSS, WordPress theme.json & Themes)
+        run: npm run audit:tokens
 
       - name: Validate Antigravity Native Plugin, Skills, Subagent & Hooks
         run: npm run validate:antigravity

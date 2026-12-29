@@ -1,8 +1,8 @@
-# DESIGN-SPEC.md — WebAtelier (v2.7.0 → v3.1.0 Craft Revamp)
+# DESIGN-SPEC.md — Loupe v1.0.0 ("Precision Optical Instrument")
 
-- **Estado activo:** `v3.1.0-craft-revamp` en rama dedicada (`feat/v3.1-craft-revamp`) — ver **PARTE F** abajo
-- **Alcance:** Revamp integral resolviendo los 21 hallazgos de la auditoría v3.0.0 en 3 fases (A: contrato compartido → B: 4 bloques en paralelo → C: integración y verificación en vivo)
-- **Invariantes no negociables:** Un único `<nav>` en el DOM (`< 880px`), ≤ 10 superficies `backdrop-filter: blur()` por vista, contraste WCAG 2.2 AA (`>= 4.5:1`) en todos los estados (incluidos hover/copiado, pills de excepción y mid-scrim), `CLS = 0`, cero Dead UI, cero `style="..."` inline y radios concéntricos estrictos.
+- **Estado activo:** `v1.0.0` ("Precision Optical Instrument") en rama dedicada (`feat/loupe-v1-rebrand`) — ver **PARTE G** abajo
+- **Alcance:** Evolución de especificación arquitectónica (`v2.7.0 → v3.1.0 → Loupe v1.0.0`) con rebrand completo a **Loupe**, Modo Lupa interactivo (`scripts/loupe-overlay.js`), auditoría de paridad de tokens (`npm run audit:tokens`), verificación de radios concéntricos (`audit-concentric`) y soporte incremental (`--changed`)
+- **Invariantes no negociables:** Un único `<nav>` en el DOM (`< 880px`), ≤ 10 superficies `backdrop-filter: blur()` por vista, paridad 100% entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`, contraste WCAG 2.2 AA (`>= 4.5:1`) en todos los estados (incluidos hover/copiado, pills de excepción y mid-scrim), `CLS = 0`, cero Dead UI, cero `style="..."` inline y radios concéntricos estrictos.
 
 ---
 
@@ -40,22 +40,22 @@ Crear este documento y referenciarlo desde `SKILL.md` (Pilar 1, Fase 3 y Fase 5)
 - **`references/design-brainstorming.md`:** Agregar un **5.º arquetipo estético oficial**: **Luminous Atmospheric Glass** (lienzo alabastro con luz ambiental fría/cálida ultra-tenue, vidrio físico con borde especular, anclas interactivas en negro obsidiana sólido y datos en cápsulas suaves).
 - **`references/anti-ai-design.md`:** Refinar la regla de *Glow* y *Frosted Glass* para diferenciar explícitamente el **glow neón artificial / vidrio indiscriminado (prohibido)** del **relieve físico con luz direccional y Liquid Glass estructurado (aprobado)**.
 - **`references/design-system.md` y `references/apple-design.md`:** Incorporar los tokens de iluminación convexa/cóncava, las parejas cromáticas de *Obsidian Pill Active* y la regla de centrado óptico.
-- **`SKILL.md`:** Actualizar versión a `2.7.0`, sumar los triggers y el resumen de *Optical Craft & Physical Lighting*.
-- **`scripts/anti-ai-dom-auditor.js` y `scripts/test-auditor.js`:** Agregar chequeo que detecte halos neón/glow imposibles (`box-shadow` saturado sin desplazamiento direccional) sin generar falsos positivos sobre sombras ambientales multi-stop neutras.
+- **`SKILL.md`:** Sumar los triggers y el resumen de *Optical Craft & Physical Lighting*.
+- **`scripts/loupe-auditor.js` y `scripts/test-auditor.js`:** Agregar chequeo que detecte halos neón/glow imposibles (`box-shadow` saturado sin desplazamiento direccional) sin generar falsos positivos sobre sombras ambientales multi-stop neutras.
 
 ---
 
 ## PARTE B — Rediseño de la Web Showcase (`index.html`, `news.html`, `styles/`)
 
 ### B.1 Dirección Visual: "Luminous Atmospheric Glass + Obsidian Anchor"
-Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y táctil inspirada en las referencias, manteniendo 100% la seriedad de estudio arquitectónico:
+Evolucionar el estilo Cupertino hacia una estética luminosa, aérea y táctil, manteniendo 100% la seriedad de estudio arquitectónico:
 
 - **Lienzo ambiental (60%):** Base alabastro fría (`#F4F6FA`) con dos velos de luz atmosférica fija y muy sutiles en el fondo (`pointer-events: none`, baja saturación: bruma periwinkle `#D8E2F8` + resplandor durazno cálido `#FDE3D2` detrás de las tarjetas traslúcidas). *Nunca* degradados morado-azul saturados.
 - **Superficies de Vidrio Físico (30%):** Tarjetas Bento, cabecera flotante tipo cápsula, switcher de tema y dock/controles con vidrio esmerilado luminoso, borde especular superior blanco, sombra multi-stop suave y **máximo 1 tarjeta protagonista por grilla Bento** con tinte durazno cálido suave (`--surface-warm-glass`) para romper la monotonía y guiar la vista.
 - **Ancla Interactiva Obsidiana (10%):** Botones primarios, pestañas activas de controles segmentados (`Auto / Claro / Oscuro`, toggles del Playground, filtros) y estados activos en **negro obsidiana sólido (`#141518`) con texto blanco `#FFFFFF`** en modo claro (invertido a `#F5F7FA` con texto `#141518` en modo oscuro).
 - **Acento de Datos y Semántica:** Azul cobalto limpio (`#2563EB`) exclusivamente para enlaces inline, métricas de tendencia y foco de accesibilidad; durazno suave (`#F5B895`) y periwinkle (`#B9C7EE`) para gráficos/barras en cápsula (*pill bars*) en la sección de métricas VS y Playground.
 
-### B.2 Tokens CSS exactos (`styles/anti-ai-reset-and-tokens.css` y `styles/landing.css`)
+### B.2 Tokens CSS exactos (`styles/loupe-tokens.css` y `styles/landing.css`)
 
 ```css
 :root {
@@ -73,8 +73,8 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
 
   /* Tinta Sólida Alto Contraste (WCAG AA/AAA) */
   --text-primary: #141518;     /* > 14:1 sobre lienzo */
-  --text-secondary: #4e5768;   /* > 6.5:1 */
-  --text-tertiary: #626c7f;    /* > 4.6:1 */
+  --text-secondary: #475061;   /* > 7.5:1 */
+  --text-tertiary: #505a6c;    /* > 6.5:1 */
 
   /* 10% Ancla Interactiva Obsidiana + Acento Semántico */
   --control-active-bg: #141518;
@@ -88,10 +88,10 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
   --viz-bar-cool: #b9c7ee;
   --viz-bar-warm-start: #f7c3a1;
   --viz-bar-warm-end: #fcebe0;
-  --success-solid: #15803d;
-  --success-surface: rgba(21, 128, 61, 0.12);
-  --danger-solid: #dc2626;
-  --danger-surface: rgba(220, 38, 38, 0.10);
+  --success-solid: #116932;
+  --success-surface: rgba(17, 105, 50, 0.12);
+  --danger-solid: #b91c1c;
+  --danger-surface: rgba(185, 28, 28, 0.10);
 
   /* Física de Luz Única (Arriba-Izquierda) */
   --glass-blur: blur(22px) saturate(165%);
@@ -121,7 +121,7 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
 
   --text-primary: #f4f6fa;
   --text-secondary: #a7b0c0;
-  --text-tertiary: #8792a5;
+  --text-tertiary: #8e99ad;
 
   --control-active-bg: #f4f6fa;
   --control-active-text: #141518;
@@ -143,12 +143,12 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
 
 - **Rama dedicada:** `feat/v2.8-antigravity-native`
 - **Compatibilidad:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents) + 100% paridad con Claude Code, Cursor, Codex y Pi.
-- **Componentes incorporados:**
-  1. **Plugin Nativo Multiproveedor y Autodescubrimiento:** `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/agents.json`, `rules/AGENTS.md` y paquete modular `skills/` (`web-atelier`, `web-atelier-audit`, `web-atelier-memory`), manteniendo `SKILL.md` optimizado (`< 24 KB`, `description <= 1024 chars` con negative triggers) en la raíz.
+- **Componentes incorporados (hoy migrados al espacio de nombres Loupe):**
+  1. **Plugin Nativo Multiproveedor y Autodescubrimiento:** `.antigravity-plugin/plugin.json`, `.agents/skills.json`, `.agents/agents.json`, `rules/AGENTS.md` y paquete modular `skills/` (`loupe`, `loupe-audit`, `loupe-mem`), manteniendo `SKILL.md` optimizado (`< 24 KB`, `description <= 1024 chars` con negative triggers) en la raíz.
   2. **Hooks de Ciclo de Vida (`hooks.json`):** `SessionStart` (`scripts/hooks/session-start.js`), `PostToolUse` en ediciones `.html`/`.css` (`scripts/hooks/post-tool-use.js`) y `Stop` con protección anti-bucle `continuationActive` (`scripts/hooks/stop-gate.js`).
-  3. **Subagente Auditor Independiente:** `agents/webatelier-auditor.md` (`subagent: true`, perfil solo lectura).
-  4. **Temas Adaptativos Oficiales (`/theme`):** `themes/webatelier-optical-light.json` (`#F4F6FA` / `#141518` / `#2563EB`) y `themes/webatelier-optical-dark.json` (`#0B0D12` / `#F4F6FA` / `#60A5FA`), ambos verificados WCAG 2.2 AA.
-  5. **Auditores CLI Cero-Dependencias:** `scripts/audit-files.js` (`npm run audit:files`), `scripts/audit-wcag.js` + `scripts/lib/wcag-contrast.js` (`npm run audit-wcag`), `scripts/validate-antigravity.js` (`npm run validate:antigravity`) e instalador multi-agente `scripts/install.js`.
+  3. **Subagente Auditor Independiente:** `agents/loupe-auditor.md` (`subagent: true`, perfil solo lectura).
+  4. **Temas Adaptativos Oficiales (`/theme`):** `themes/loupe-optical-light.json` (`#F4F6FA` / `#141518` / `#2563EB`) y `themes/loupe-optical-dark.json` (`#0B0D12` / `#F4F6FA` / `#60A5FA`), ambos verificados WCAG 2.2 AA.
+  5. **Auditores CLI Cero-Dependencias:** `scripts/audit-files.js` (`npm run audit:files`), `scripts/audit-wcag.js` + `scripts/lib/wcag-contrast.js` (`npm run audit:wcag`), `scripts/validate-antigravity.js` (`npm run validate:antigravity`) e instalador multi-agente `scripts/install.js`.
   6. **CSS Modern Baseline (2025/2026) y Dogfooding de Memoria:** Popover API + `<dialog>` + `@starting-style`, Anchor Positioning, Scroll-Driven Animations y `oklch()` con fallback sRGB en `references/optical-craft-and-lighting.md` (§6); memoria real poblada en `AGENTS.md`, `HANDOFF.md` y `docs/memory/`.
 
 ---
@@ -157,7 +157,7 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
 
 - **Estado:** Aprobado e implementado en rama dedicada `feat/v2.9-spatial-studio-glass`
 - **Alcance:** Doble — Bloque 1 (Reglas de la Skill, referencias, manifiestos y pruebas) + Bloque 2 (Evolución 3D Studio Floor en `index.html`, Laboratorio de Micro-Telemetría en `showcase.html` y actualización documental en `news.html`, `README.md` y `llms.txt`).
-- **Invariantes no negociables:** Cero copia literal de textos/marcos de referencias visuales; una sola hoja de tokens (`styles/anti-ai-reset-and-tokens.css`, cero deriva); WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); targets `>= 44×44px`; navegación única en DOM; `SKILL.md` y `skills/*/SKILL.md` bajo 24,000 bytes con `description <= 1,024` caracteres; `dispose()`, `IntersectionObserver` y `prefers-reduced-motion` en 3D.
+- **Invariantes no negociables:** Cero copia literal de textos/marcos de referencias visuales; una sola hoja de tokens (`styles/loupe-tokens.css`, cero deriva); WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); targets `>= 44×44px`; navegación única en DOM; `SKILL.md` y `skills/*/SKILL.md` bajo 24,000 bytes con `description <= 1,024` caracteres; `dispose()`, `IntersectionObserver` y `prefers-reduced-motion` en 3D.
 
 ### D.1 Bloque 1 — Reglas de la Skill (`references/`, `SKILL.md`, `skills/`, manifiestos)
 
@@ -179,11 +179,11 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
 
 3. **Actualización de `references/design-brainstorming.md`, `SKILL.md` y superficie Antigravity:**
    - Agregar el **6.º arquetipo estético oficial**: **Spatial Studio Glass** (orientado a dashboards, telemetría, IoT, movilidad y configuradores 3D de producto).
-   - Actualizar versión a `2.9.0` en `SKILL.md`, `skills/web-atelier/SKILL.md`, `skills/web-atelier-audit/SKILL.md`, `skills/web-atelier-memory/SKILL.md`, `package.json`, `.antigravity-plugin/plugin.json`, `AGENTS.md` y `rules/AGENTS.md`, manteniendo todos los `SKILL.md` muy por debajo del límite de 24,000 bytes y sin inflar `description`.
+   - Mantener todos los `SKILL.md` (`SKILL.md`, `skills/loupe/SKILL.md`, `skills/loupe-audit/SKILL.md`, `skills/loupe-mem/SKILL.md`) muy por debajo del límite de 24,000 bytes y sin inflar `description`.
 
 ### D.2 Bloque 2 — Web Showcase (`styles/`, `scripts/`, `index.html`, `showcase.html`, `news.html`, docs)
 
-1. **Tokens semánticos nuevos en `styles/anti-ai-reset-and-tokens.css` (única fuente de verdad, modo claro y oscuro):**
+1. **Tokens semánticos nuevos en `styles/loupe-tokens.css` (única fuente de verdad, modo claro y oscuro):**
    - `--studio-floor-bg` / `--studio-floor-vignette`: piso de luz suave del estudio 3D (claro alabastro en día, grafito suave en noche) sin encerrar el objeto en una caja oscura.
    - `--horizon-sky-start`, `--horizon-sky-mid`, `--horizon-scrim`, `--horizon-text-on-scrim`: atmósfera con velo de contraste verificado `>= 4.5:1` WCAG AA en `npm run audit:wcag`.
    - `--spectrum-track`, `--glass-thumb-bg`, `--glass-thumb-border`, `--progress-thin-track`, `--progress-thin-fill`: tokens de micro-telemetría táctil.
@@ -203,63 +203,59 @@ Evolucionar el estilo Cupertino actual hacia una estética luminosa, aérea y t�
        - Preview espacial/mapa armonizado en paleta neutra con radios concéntricos estrictos.
      - **Demostración interactiva de Floating Capsule Dock & Icon Semantics:** alterna entre Arquetipo A (*Capsule + Detached Circular FAB*) y Arquetipo B (*Elevated Center FAB Bar*), cambiando estados activo (relleno sólido) vs. inactivo (trazo `1.5px`) con targets `>= 44×44px`.
 
-4. **Sincronización editorial y SEO/GEO:**
-   - Actualizar `index.html`, `showcase.html` y `news.html` a `v2.9.0` (badges, query strings `?v=2.9.0`, JSON-LD `SoftwareApplication` / `ItemList` con entrada `#v2-9-0` en posición 1).
-   - Actualizar `README.md` y `llms.txt` documentando `v2.9.0 ("Spatial Studio Glass & Micro-Telemetry")`.
-
 ---
 
 ## PARTE E — Evolución v3.0.0 ("Unslop Edition — Product Craft & Subtractive Discipline")
 
 - **Estado:** Aprobado e implementado en rama dedicada `feat/v3.0-unslop-ui`
-- **Alcance:** Triple — Bloque 1 (Catálogo Anti-Slop v3.0 en 5 categorías, `SKILL.md`, referencias, subagente auditor y manifiestos) + Bloque 2 (6 nuevas reglas deterministas en `scripts/anti-ai-dom-auditor.js`, pruebas unitarias slop/limpio, hooks y CI) + Bloque 3 (dogfooding real con Pase Sustractivo en `index.html`, `showcase.html`, `news.html`, demo interactiva "UI Slop vs. Unslopped v3.0" y documentación pública `3.0.0`).
-- **Invariantes no negociables:** `SKILL.md` y `skills/*/SKILL.md` `< 24,000` bytes con `description <= 1,024` caracteres y *negative triggers*; cero falsos positivos en `blockquote`, rieles neutros de `1px` (`styles/news.css`) y especímenes marcados con `webatelier-audit-ignore`; `CLS = 0` en todas las imágenes y canvas; WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); una única hoja de tokens (`styles/anti-ai-reset-and-tokens.css`).
+- **Alcance:** Triple — Bloque 1 (Catálogo Anti-Slop en 5 categorías, `SKILL.md`, referencias, subagente auditor y manifiestos) + Bloque 2 (6 nuevas reglas deterministas en `scripts/loupe-auditor.js`, pruebas unitarias slop/limpio, hooks y CI) + Bloque 3 (dogfooding real con Pase Sustractivo en `index.html`, `showcase.html`, `news.html`, demo interactiva "UI Slop vs. Unslopped" y documentación pública).
+- **Invariantes no negociables:** `SKILL.md` y `skills/*/SKILL.md` `< 24,000` bytes con `description <= 1,024` caracteres y *negative triggers*; cero falsos positivos en `blockquote`, rieles neutros de `1px` (`styles/news.css`) y especímenes marcados con `loupe-ignore`; `CLS = 0` en todas las imágenes y canvas; WCAG 2.2 AA en claro y oscuro (`npm run audit:wcag`); cero `CRITICAL_REJECT` ni *Dead UI* (`npm run audit:files`); una única hoja de tokens (`styles/loupe-tokens.css`).
 
-### E.1 Catálogo Anti-Slop v3.0 (5 Categorías — `references/anti-ai-design.md`)
-Consolidación sin duplicidades de las 28 huellas previas + las 10 reglas de `v3.0.0`:
+### E.1 Catálogo Anti-Slop (5 Categorías — `references/anti-ai-design.md`)
+Consolidación sin duplicidades de las 28 huellas previas + las 10 reglas de disciplina sustractiva:
 1. **Visual:** degradados morado-azul, `background-clip: text` en `H1–H6`, halos neón imposibles, **#1 No colored left borders** (`border-left >= 3px` cromáticos en tarjetas/filas; exime `blockquote` editorial y rieles neutros `1px`), cursivas/serif solitarias, emojis en titulares, tipografía plana, vidrio plano solo-`opacity` y ruptura de concentricidad/targets `< 44px`.
 2. **Copy y Densidad:** **#2 Delete extra text** (párrafos obvios en modales/secciones, ayudas redundantes bajo inputs autoexplicativos y disclaimers obvios bajo CTAs), **#4 Write plain copy** (cero buzzwords IA ni copy "simpático"/publicitario en controles y menús), **#5 Critique it, then delete more** (Pase Sustractivo obligatorio en 2 rondas antes de Fase 9), **#6 Badges are for exceptions** (pills estrictamente para excepciones/alertas, nunca en todos los registros normales) y exceso de guiones largos (`—`).
 3. **Interacción y Flujos:** **#3 Never nest modals** (prohibido modal sobre modal; resolver inline), **#8 Make the full row clickable** (fila completa interactiva con chevron discreto y `:hover`/`:focus-visible`, prohibido reemplazarla por enlace diminuto `"Ver"`/`"View"`), **#9 Study real apps** (respetar convenciones probadas y memoria muscular en checkout, tablas, bandejas y ajustes), cero efectos que persiguen al cursor y cero *Dead UI*.
 4. **Estabilidad y Carga:** **#7 No layout shift (`CLS = 0`)** (todo `<img>`, `<video>`, `<iframe>`, mapa o bloque asíncrono reserva `width`+`height` o `aspect-ratio` desde el primer render) y **#10 Use one skeleton** (prohibido flashear estados vacíos antes de resolver datos o encadenar skeletons genéricos; usar un único skeleton con la geometría exacta del componente final respetando `prefers-reduced-motion`).
 5. **Arquitectura y Código:** cero filas mecánicas clónicas de 3 cajas, cero badges `"AI-Powered"` sobre `H1`, cero tarjetas anidadas, cero sopa de divs, cero cabeceras móviles cortadas (`< 880px`), cero deriva visual entre páginas y cero residuos de constructores/plantillas.
 
-### E.2 Reglas Deterministas Automatizadas (`scripts/anti-ai-dom-auditor.js` + `scripts/test-auditor.js`)
+### E.2 Reglas Deterministas Automatizadas (`scripts/loupe-auditor.js` + `scripts/test-auditor.js`)
 * `no-colored-left-border` (`HIGH`) · `no-layout-shift-media` (`HIGH`) · `no-nested-modals` (`CRITICAL_REJECT`) · `badge-exception-only` (`HIGH`) · `full-row-clickable` (`HIGH`) · `plain-ui-copy` (`HIGH` / `MEDIUM`).
-* Ejecutadas automáticamente por `npm run audit:files`, `npm test`, el hook `PostToolUse` (`scripts/hooks/post-tool-use.js`) y GitHub Actions (`.github/workflows/anti-ai-quality-gate.yml`).
+* Ejecutadas automáticamente por `npm run audit:files`, `npm test`, el hook `PostToolUse` (`scripts/hooks/post-tool-use.js`) y GitHub Actions.
 
 ### E.3 Dogfooding en Showcase (`index.html`, `showcase.html`, `news.html`)
-* **CLS = 0:** reservar `width` y `height` explícitos en las 5 etiquetas `<img>` (`AgentShield`) y mantener geometría estable en `#hero-3d-stage`.
-* **Pase Sustractivo en `index.html`:** eliminar los 4 chips decorativos estáticos del Hero, podar kickers redundantes sobre `H2`, corregir conteos (`6 Roles`, `18 módulos`), sustituir copy publicitario (`eleva`, `superpoderes`, `de lujo`) y reemplazar porcentajes no medidos de `#benchmark` por resultados reales comprobables de las puertas de calidad.
-* **Demo Interactiva "UI Slop vs. Unslopped v3.0" en `#playground`:** alterna en vivo entre una lista con slop (bordes laterales de colores, badges en cada fila, saludo de relleno y enlace `"Ver"` chico) y su versión curada `v3.0.0` (filas clickeables completas con chevron y badge únicamente en la excepción).
+* **CLS = 0:** reservar `width` y `height` explícitos en las etiquetas `<img>` y mantener geometría estable en `#hero-3d-stage`.
+* **Pase Sustractivo en `index.html`:** eliminar chips decorativos estáticos del Hero, podar kickers redundantes sobre `H2`, corregir conteos (`6 Roles`, `18 módulos`), sustituir copy publicitario (`eleva`, `superpoderes`, `de lujo`) y reemplazar porcentajes no medidos por resultados reales comprobables de las puertas de calidad.
+* **Demo Interactiva "UI Slop vs. Unslopped" en `#playground`:** alterna en vivo entre una lista con slop (bordes laterales de colores, badges en cada fila, saludo de relleno y enlace `"Ver"` chico) y su versión curada (filas clickeables completas con chevron y badge únicamente en la excepción).
 
 ---
 
 ## PARTE F — Evolución v3.1.0 ("Craft Revamp — 21 Hallazgos Resueltos de Raíz")
 
 - **Estado:** Implementado y verificado en rama dedicada `feat/v3.1-craft-revamp`
-- **Propósito:** Corregir desde la causa raíz los 21 hallazgos de la auditoría integral v3.0.0 (críticos, altos y medios), haciendo que el propio repositorio y showcase cumplan 100% sus propias reglas sin blindspots en los auditores.
+- **Propósito:** Corregir desde la causa raíz los 21 hallazgos de la auditoría integral previa (críticos, altos y medios), haciendo que el propio repositorio y showcase cumplan 100% sus propias reglas sin blindspots en los auditores.
 
-### F.1 Cabecera Canónica de Un Único `<nav>` (`< 880px` + `scripts/site-chrome.js`)
+### F.1 Cabecera Canónica de Un Único `<nav>` (`< 880px` + `scripts/loupe-chrome.js`)
 Basada en el invariante `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*):
 - **Un único `<nav id="primary-nav" class="site-nav">` en el DOM** (prohibido duplicar `<nav class="mobile-nav">`).
 - **6 enlaces en el orden vertical exacto del DOM** de `index.html`:
   1. `Arquitectura` (`#arquitectura` / `index.html#arquitectura`)
-  2. `Playground` (`#playground` / `index.html#playground`)
+  2. `Pruebas` (`#playground` / `index.html#playground`)
   3. `Auditor` (`#auditor-en-vivo` / `index.html#auditor-en-vivo`)
   4. `Calidad` (`#calidad` / `index.html#calidad`)
   5. `Laboratorio` (`showcase.html`)
   6. `Novedades` (`news.html`)
 - **Breakpoint oficial `< 880px`:** en `>= 880px` el `<nav>` se renderiza en línea con controles de tema (`Auto`/`Claro`/`Oscuro`), tamaño de lectura (`A-`/`A`/`A+`) y botón `GitHub`; en `< 880px` el mismo `<nav>` actúa como panel desplegable denso (`--bg-drawer-surface`, sin transparencia excesiva), posicionado dinámicamente mediante `--header-height` (sin `top: 65px` hardcodeado).
 - **Accesibilidad:** `nav.inert = true` + `aria-hidden="true"` cuando está cerrado en móvil (cero trampa de `Tab`), focus trap al abrir, cierre con `Escape`/clic externo/clic en enlace y restauración de foco a `#menu-toggle`.
-- **Persistencia real:** `scripts/site-chrome.js` guarda `webatelier:theme` y `webatelier:font` en `localStorage`, sincroniza `aria-pressed` en todos los botones y alterna dinámicamente sol/luna en `#mobile-theme-btn`.
+- **Persistencia real:** `scripts/loupe-chrome.js` guarda `loupe-theme` y `loupe-font` en `localStorage`, sincroniza `aria-pressed` en todos los botones y alterna dinámicamente sol/luna en `#mobile-theme-btn`.
 
 ### F.2 Estructura Podada de `index.html` (7 Secciones Nítidas — Pase Sustractivo Real)
 Se reduce `index.html` de 13 a **7 secciones enfocadas** sin repetir contenido de `showcase.html`:
 1. **Hero + Escenario Studio Floor 3D (`#hero`):** titular limpio en español, lead breve, 2 CTAs y configurador 3D con skeleton exacto en carga, `.fallback-static` estilizado, `cleanup()` en `pagehide` y pausa real de `requestAnimationFrame` fuera de pantalla o con `prefers-reduced-motion`.
-2. **Arquitectura y Capacidades (`#arquitectura`):** Bento asimétrico único (4 tarjetas con jerarquía 8/4 + 4/8) que consolida especialidades, diseño universal, 3D con descarte de VRAM, GEO/LLMO y blindaje Anti-Slop v3.0 — eliminando los 4 muros repetitivos y la tarjeta huérfana.
-3. **Playground Interactivo (`#playground`):** exactamente **2 tabs reales en una sola fila** (`Unslopped v3.0` y `Anti-AI`), siguiendo `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) con `aria-controls`, `aria-labelledby`, flechas `ArrowLeft`/`ArrowRight`/`Home`/`End`, `aria-pressed` y enlace directo al Laboratorio (`showcase.html`) para radios concéntricos y vistas.
-4. **Auditor DOM en Vivo (`#auditor-en-vivo`):** simulación con SVG data URI (cero 404 `/banner.jpg`) y auditoría real de `document` que reporta `APROBADO (0 Incidencias)` de forma 100% consistente respetando `[data-audit-ignore="true"]`.
-5. **Comparativa Técnica y Calidad Verificable (`#calidad`):** tabla comparativa (`UI Slop` vs. `WebAtelier`, con `data-audit-ignore="true"` en ejemplos citados), 3 KPIs verificados en CI y divulgación progresiva (`<details>`) para las 18 dimensiones QA + 1 único sello `AgentShield A+`.
+2. **Arquitectura y Capacidades (`#arquitectura`):** Bento asimétrico único (4 tarjetas con jerarquía 8/4 + 4/8) que consolida especialidades, diseño universal, 3D con descarte de VRAM, GEO/LLMO y blindaje Anti-Slop — eliminando los 4 muros repetitivos y la tarjeta huérfana.
+3. **Pruebas Interactivas (`#playground`):** exactamente **2 tabs reales en una sola fila** (`Unslopped` y `Anti-AI`), siguiendo `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) con `aria-controls`, `aria-labelledby`, flechas `ArrowLeft`/`ArrowRight`/`Home`/`End`, `aria-pressed` y enlace directo al Laboratorio (`showcase.html`) para radios concéntricos y vistas.
+4. **Auditor DOM en Vivo (`#auditor-en-vivo`):** simulación con SVG data URI (cero 404 `/banner.jpg`) y auditoría real de `document` que reporta `APROBADO (0 Incidencias)` de forma 100% consistente respetando `[data-loupe-ignore="true"]`.
+5. **Comparativa Técnica y Calidad Verificable (`#calidad`):** tabla comparativa (`UI Slop` vs. `Loupe`, con `data-loupe-ignore="true"` en ejemplos citados), 3 KPIs verificados en CI y divulgación progresiva (`<details>`) para las 18 dimensiones QA + 1 único sello `AgentShield A+`.
 6. **Recetario de Prompts (`#prompts`):** 4 prompts listos para copiar en español limpio (sin Spanglish).
 7. **Instalación Rápida (`#instalacion`):** 4 bloques esenciales con encabezados `<p class="install-label">` (cero `<label for="div">` inválidos) y `.terminal-copy-btn.is-copied` con contraste WCAG AA/AAA (`--success-solid` + `--success-contrast-text`).
 
@@ -270,4 +266,25 @@ Se reduce `index.html` de 13 a **7 secciones enfocadas** sin repetir contenido d
   - Contenedor `28px` con `padding: 20px–24px` → hijo `8px` (`4px`–`8px`).
   - Contenedor `28px` con `padding: 32px` → sin tarjetas anidadas `28px` dentro de `28px`; los paneles internos usan superficie empotrada con radio `12px` o sin doble envoltorio.
   - Contenedor `18px` con `padding: 16px` → hijo `4px`–`6px`.
-- **Tokens WCAG 2.2 AA verificados (`styles/anti-ai-reset-and-tokens.css`):** `--text-tertiary` (`#505a6c` claro / `#8e99ad` oscuro), `--danger-solid` (`#b91c1c` claro / `#f87171` oscuro), `--success-solid` (`#116932` claro / `#4ade80` oscuro), `--success-contrast-text` (`#ffffff` / `#0b0d12`), `--horizon-scrim-mid` (`rgba(14,30,52,0.50)` claro / `rgba(8,12,20,0.52)` oscuro) y `:focus-visible { transform: scale(1.02) }` exclusivo en `@media (min-width: 1920px)`.
+- **Tokens WCAG 2.2 AA verificados (`styles/loupe-tokens.css`):** `--text-tertiary` (`#505a6c` claro / `#8e99ad` oscuro), `--danger-solid` (`#b91c1c` claro / `#f87171` oscuro), `--success-solid` (`#116932` claro / `#4ade80` oscuro), `--success-contrast-text` (`#ffffff` / `#0b0d12`), `--horizon-scrim-mid` (`rgba(14,30,52,0.50)` claro / `rgba(8,12,20,0.52)` oscuro) y `:focus-visible { transform: scale(1.02) }` exclusivo en `@media (min-width: 1920px)`.
+
+---
+
+## PARTE G — Loupe v1.0.0 ("Precision Optical Instrument")
+
+- **Estado:** En desarrollo en rama dedicada `feat/loupe-v1-rebrand` (ver **ADR-007** en `docs/memory/decisions.md`).
+- **Identidad Canónica:**
+  - **Marca:** **Loupe** `v1.0.0` (*"Precision Optical Instrument"*).
+  - **Repositorio y URLs:** `solopez-pedro/Loupe`, `https://github.com/solopez-pedro/Loupe`, `https://solopez-pedro.github.io/Loupe/`.
+  - **Paquete npm y Plugin:** `loupe-design@1.0.0`, plugin Antigravity `loupe` (`displayName: "Loupe"`), comandos `/loupe`, `/loupe-audit`, `/loupe-mem` y subagente de solo lectura `agents/loupe-auditor.md`.
+  - **Hooks:** `loupe-memory-check` (`SessionStart`), `loupe-edit-guard` (`PostToolUse`) y `loupe-stop-gate` (`Stop`) en `hooks.json`.
+- **Arquitectura de Archivos y Superficie Unificada:**
+  - `styles/loupe-tokens.css` (única fuente de tokens) + `styles/loupe-chrome.css` (cabecera y drawer compartido).
+  - `scripts/loupe-chrome.js` (persistencia `loupe-theme` y `loupe-font` en `localStorage`), `scripts/loupe-auditor.js` (motor compartido con `audit-concentric`), `scripts/loupe-overlay.js` (**Modo Lupa** interactivo en vivo) y `scripts/audit-tokens.js` (`npm run audit:tokens`).
+  - `favicon.svg` (emblema óptico vectorial de precisión) y directivas de exclusión unificadas (`<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */`, `data-loupe-ignore="true"`).
+- **Nuevas Capacidades del Instrumento Óptico (`v1.0.0`):**
+  1. **Modo Lupa (`scripts/loupe-overlay.js`):** overlay de inspección óptica en tiempo real sin dependencias externas (montado en `showcase.html`, activable por botón `[data-loupe-toggle]` o tecla `L`) que visualiza radios concéntricos (`R_ext - pad = R_in`, tolerancia `±2px`), verifica hitboxes táctiles (`< 44×44px`) y traza líneas verticales *hairline* de alineación Gestalt.
+  2. **Paridad de Tokens Multi-Superficie (`npm run audit:tokens`):** verificación determinista que garantiza 100% sincronización cromática entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`.
+  3. **Auditoría de Radios Concéntricos (`audit-concentric`) y Diff Incremental (`--changed`):** validación determinista de concentricidad en CSS/DOM y bandera `--changed` en `scripts/audit-files.js` para auditar únicamente archivos modificados en git.
+  4. **Reglas Ópticas Ampliadas (`references/optical-craft-and-lighting.md`):** **Optical Padding Compensation** (`12px` lado ícono / `16px` lado texto en píldoras/botones con ícono) y **Calibrated Physical Easing** (tabla de curvas físicas de desaceleración sin overshoot caricaturesco alineada con `21ar/open-ui`).
+  5. **Migración Limpia (`--clean-legacy`):** soporte en `scripts/install.js` para retirar instalaciones previas de forma segura y preservar `LICENSE` intacta con atribución explícita al origen en `README.md`.

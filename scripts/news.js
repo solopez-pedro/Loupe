@@ -1,10 +1,10 @@
 /**
- * WebAtelier v3.1.0 — Novedades
+ * Loupe v1.0.0 — Novedades
  * Inicializa la cabecera única compartida, persistencia de tema/lectura y
- * drawer accesible (< 880px) vía scripts/site-chrome.js.
+ * panel de navegación accesible (< 880px) vía scripts/loupe-chrome.js.
  */
-import { initSiteChrome } from './site-chrome.js';
+import { initLoupeChrome } from './loupe-chrome.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initSiteChrome();
+  initLoupeChrome();
 });

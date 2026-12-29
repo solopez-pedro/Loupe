@@ -1,25 +1,30 @@
 /**
- * Test Suite de Validación para el Auditor Anti-Slop de WebAtelier (v3.1.0)
+ * Test Suite de Validación para el Auditor Loupe v1.0.0 (24 bloques)
  * Valida:
  *  - Huellas de IA en DOM (degradados en titulares, emojis, badges AI-Powered, halos neón, Dead UI href="#")
  *  - Input UX (input[type="number"] en montos/cantidades y value usado como placeholder destructivo)
  *  - Auditor estático CSS (100vh sin 100dvh, :hover sin @media (hover: hover), animaciones sin prefers-reduced-motion, glow neón)
- *  - Auditor estático HTML y detector de deriva visual entre páginas
+ *  - Auditor estático HTML y detector de deriva visual entre páginas (loupe-tokens.css + loupe-chrome.css/js)
  *  - Motor matemático WCAG 2.2 AA con composición alpha
- *  - 6 reglas Anti-Slop v3.0 + reglas Craft Revamp v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for,
- *    listas anidadas, exclusión DOM [data-audit-ignore="true"] en bodyText/Reglas 1-9, consistencia passed/totalIssues
- *    y post-tool-use.js con hoja de tokens compartida)
+ *  - 6 reglas Anti-Slop + single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas,
+ *    exclusión DOM [data-loupe-ignore="true"], consistencia passed/totalIssues y hook PostToolUse
+ *  - Loupe v1.0.0: audit-concentric, audit-tokens (3-way hex sync), paridad 100% loupe-ignore (HTML/CSS/DOM/PostToolUse)
+ *    y modo incremental CLI audit-files.js --changed
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
+  auditConcentricRadii,
   auditCrossPageVisualDrift,
   auditCssSource,
   auditHtmlSource,
-  runAntiAiAndQualityAudit
-} from './anti-ai-dom-auditor.js';
+  checkConcentricPair,
+  runAntiAIDomAudit,
+  runLoupeDomAudit
+} from './loupe-auditor.js';
+import { auditTokenSync } from './audit-tokens.js';
 import { evaluateContrastPair } from './lib/wcag-contrast.js';
 
 global.window = {
@@ -28,7 +33,16 @@ global.window = {
     webkitBackgroundClip: (el.dataset && el.dataset.clip) || 'initial',
     backgroundClip: (el.dataset && el.dataset.clip) || 'initial',
     webkitTextFillColor: el.dataset && el.dataset.transparent ? 'transparent' : 'currentColor',
-    boxShadow: (el.style && el.style.boxShadow) || (el.dataset && el.dataset.boxShadow) || 'none'
+    boxShadow: (el.style && el.style.boxShadow) || (el.dataset && el.dataset.boxShadow) || 'none',
+    borderTopLeftRadius: (el.style && (el.style.borderTopLeftRadius || el.style.borderRadius)) || '',
+    borderRadius: (el.style && el.style.borderRadius) || '',
+    padding: (el.style && el.style.padding) || '',
+    paddingTop: (el.style && el.style.paddingTop) || '',
+    paddingRight: (el.style && el.style.paddingRight) || '',
+    paddingBottom: (el.style && el.style.paddingBottom) || '',
+    paddingLeft: (el.style && el.style.paddingLeft) || '',
+    display: (el.style && el.style.display) || 'block',
+    visibility: (el.style && el.style.visibility) || 'visible'
   })
 };
 
@@ -90,7 +104,7 @@ const badDom = {
   body: { innerText: 'Welcome, Login to your account type here... Buscar' }
 };
 
-// Caso 2: Código limpio con principios Apple Design, Optical Craft & Luminous Glass
+// Caso 2: Código limpio con principios Loupe Optical Craft & Luminous Glass
 const goodDom = {
   querySelectorAll: (selector) => {
     if (selector.includes('h1')) {
@@ -100,7 +114,7 @@ const goodDom = {
       ];
     }
     if (selector.includes('.badge')) {
-      return [{ tagName: 'SPAN', textContent: 'Versión 2.8.0' }];
+      return [{ tagName: 'SPAN', textContent: 'Versión 1.0.0' }];
     }
     if (selector === 'a') {
       return [
@@ -187,7 +201,7 @@ const deadLinkDom = {
   body: { innerText: 'Texto limpio sin residuos.' }
 };
 
-// Caso 5 (v2.8.0): Input UX — type="number" en monto y value destructivo
+// Caso 5: Input UX — type="number" en monto y value destructivo
 const badInputDom = {
   querySelectorAll: (selector) => {
     if (selector.includes('input')) {
@@ -202,7 +216,7 @@ const badInputDom = {
   body: { innerText: 'Formulario de captura.' }
 };
 
-// Caso 6 (v2.8.0): Auditor estático CSS (100vh sin 100dvh, :hover sin @media, animaciones sin reduced-motion)
+// Caso 6: Auditor estático CSS (100vh sin 100dvh, :hover sin @media, animaciones sin reduced-motion)
 const badCssAudit = auditCssSource(
   `
   .hero { min-height: 100vh; transition: transform 240ms ease; }
@@ -226,7 +240,7 @@ const goodCssAudit = auditCssSource(
   'good.css'
 );
 
-// Caso 7 (v2.8.0): Auditor estático HTML + Deriva Visual entre páginas
+// Caso 7: Auditor estático HTML + Deriva Visual entre páginas (loupe-tokens.css)
 const badHtmlAudit = auditHtmlSource(
   `<!doctype html><html><head><link rel="stylesheet" href="styles/custom.css"></head><body>
     <h1>Título con emoji 🚀</h1>
@@ -239,16 +253,24 @@ const badHtmlAudit = auditHtmlSource(
 
 const driftAudit = auditCrossPageVisualDrift({
   pages: [
-    { file: 'index.html', linkedStylesheets: ['styles/anti-ai-reset-and-tokens.css', 'styles/landing.css'] },
-    { file: 'orphan.html', linkedStylesheets: ['styles/other.css'] }
+    {
+      file: 'index.html',
+      linkedStylesheets: ['styles/loupe-tokens.css', 'styles/loupe-chrome.css', 'styles/landing.css'],
+      linkedScripts: ['scripts/loupe-chrome.js']
+    },
+    {
+      file: 'orphan.html',
+      linkedStylesheets: ['styles/other.css'],
+      linkedScripts: []
+    }
   ],
   cssFiles: [
-    { file: 'styles/anti-ai-reset-and-tokens.css', content: ':root { --accent: #2563eb; }' },
+    { file: 'styles/loupe-tokens.css', content: ':root { --accent: #2563eb; }' },
     { file: 'styles/other.css', content: '.cta { color: #2563eb; }' }
   ]
 });
 
-// Caso 8 (v2.8.0): Contraste WCAG 2.2 AA con composición alpha
+// Caso 8: Contraste WCAG 2.2 AA con composición alpha
 const wcagPass = evaluateContrastPair({
   label: 'Primary Ink on Elevated Light Glass',
   fg: '#141518',
@@ -263,11 +285,11 @@ const wcagFail = evaluateContrastPair({
   threshold: 4.5
 });
 
-const badResult = runAntiAiAndQualityAudit(badDom);
-const goodResult = runAntiAiAndQualityAudit(goodDom);
-const neonResult = runAntiAiAndQualityAudit(neonOnlyDom);
-const deadLinkResult = runAntiAiAndQualityAudit(deadLinkDom);
-const badInputResult = runAntiAiAndQualityAudit(badInputDom);
+const badResult = runLoupeDomAudit(badDom);
+const goodResult = runAntiAIDomAudit(goodDom);
+const neonResult = runLoupeDomAudit(neonOnlyDom);
+const deadLinkResult = runLoupeDomAudit(deadLinkDom);
+const badInputResult = runLoupeDomAudit(badInputDom);
 
 console.log('Test 1 (Caso IA DOM) - Incidencias detectadas:', badResult.totalIssues);
 badResult.issues.forEach((i) => console.log(`  [${i.severity}] ${i.dimension}: ${i.reason}`));
@@ -323,8 +345,9 @@ if (badHtmlAudit.criticalCount !== 1 || badHtmlAudit.highCount !== 3) {
   process.exit(1);
 }
 
-if (driftAudit.totalIssues !== 2) {
-  console.error('FAIL: El detector de deriva visual debió detectar página sin hoja de tokens + color hex duplicado fuera de :root.');
+// orphan.html misses loupe-tokens.css, loupe-chrome.css, loupe-chrome.js + other.css duplicates #2563eb => 4 issues
+if (driftAudit.totalIssues !== 4) {
+  console.error('FAIL: El detector de deriva visual debió detectar falta de loupe-tokens.css, loupe-chrome.css, loupe-chrome.js y color hex duplicado fuera de :root.');
   console.error(driftAudit);
   process.exit(1);
 }
@@ -336,7 +359,7 @@ if (!wcagPass.passed || wcagPass.level !== 'AAA' || wcagFail.passed !== false) {
 }
 
 // ============================================================================
-// Casos 9–14 (v3.0.0 Unslop Edition): 6 nuevas reglas deterministas (slop + limpio)
+// Casos 9–14: 6 reglas deterministas Anti-Slop (slop + limpio)
 // ============================================================================
 
 // Caso 9: no-colored-left-border (slop >= 3px cromático vs blockquote + 1px neutro limpio)
@@ -507,11 +530,11 @@ if (
 }
 
 // ============================================================================
-// Casos 15–20 (v3.1.0 Craft Revamp): nuevas reglas deterministas, listas anidadas,
-// exclusión DOM [data-audit-ignore="true"], consistencia passed/totalIssues y hook PostToolUse
+// Casos 15–20: single-dom-nav, no-inline-literal-color, valid-label-for,
+// listas anidadas, exclusión DOM [data-loupe-ignore="true"] y hook PostToolUse
 // ============================================================================
 
-// Caso 15: single-dom-nav (CRITICAL_REJECT — slop desktop+mobile nav y doble nav en header vs nav único + jump-bar/breadcrumb)
+// Caso 15: single-dom-nav
 const slopDuplicateNavHtml = auditHtmlSource(
   `<!doctype html><html><body>
     <header>
@@ -556,7 +579,7 @@ const slopNavDom = {
   },
   body: { innerText: 'Navegación duplicada.' }
 };
-const slopNavDomResult = runAntiAiAndQualityAudit(slopNavDom);
+const slopNavDomResult = runLoupeDomAudit(slopNavDom);
 if (
   slopDuplicateNavHtml.criticalCount !== 1 ||
   slopDuplicateNavHtml.issues[0]?.rule !== 'single-dom-nav' ||
@@ -571,7 +594,7 @@ if (
   process.exit(1);
 }
 
-// Caso 16: no-inline-literal-color (HIGH — #hex / rgb() / rgba() en style="..." vs var(--*) + url(#id) + ignore block)
+// Caso 16: no-inline-literal-color
 const slopInlineColorHtml = auditHtmlSource(
   `<!doctype html><html><body>
     <div style="color: #141518; padding: 8px;">Texto hex</div>
@@ -584,9 +607,9 @@ const cleanInlineColorHtml = auditHtmlSource(
   `<!doctype html><html><body>
     <div style="color: var(--text-primary); background: var(--bg-surface);">Tokens semánticos</div>
     <svg style="fill: url(#abc123);"></svg>
-    <!-- webatelier-audit-ignore-start -->
+    <!-- loupe-ignore-start -->
     <div style="color: #ff00ff; background: rgb(255, 0, 0);">Espécimen educativo ignorado</div>
-    <!-- webatelier-audit-ignore-end -->
+    <!-- loupe-ignore-end -->
   </body></html>`,
   'clean-inline-color.html'
 );
@@ -599,7 +622,7 @@ if (
   process.exit(1);
 }
 
-// Caso 17: valid-label-for (HIGH — <label for="id"> apuntando a div/span/section/p/pre vs input/textarea/select)
+// Caso 17: valid-label-for
 const slopLabelForHtml = auditHtmlSource(
   `<!doctype html><html><body>
     <label for="cmd-div">Instalar</label><div id="cmd-div">npm i</div>
@@ -628,19 +651,19 @@ if (
   process.exit(1);
 }
 
-// Caso 18: Listas anidadas (<ul> dentro de <ol> como news.html sin falsos positivos ni corrupción de límites)
+// Caso 18: Listas anidadas (<ul> dentro de <ol>)
 const cleanNestedListHtml = auditHtmlSource(
   `<!doctype html><html><body>
     <ol class="release-timeline">
       <li>
-        <h3>v3.1.0 Craft Revamp</h3>
+        <h3>Loupe v1.0.0</h3>
         <ul>
           <li>Cabecera única en el DOM (&lt; 880px).</li>
-          <li>Auditor WCAG ampliado.</li>
+          <li>Auditor WCAG y sincronía de tokens.</li>
         </ul>
       </li>
       <li>
-        <h3>v3.0.0 Unslop Edition</h3>
+        <h3>Arquitectura Optical Craft</h3>
         <ul>
           <li>Reglas deterministas Anti-Slop.</li>
           <li>Pase Sustractivo aplicado.</li>
@@ -674,22 +697,22 @@ if (
   process.exit(1);
 }
 
-// Caso 19: Exclusión DOM [data-audit-ignore="true"] en bodyText + Reglas 1–9 y consistencia passed === (totalIssues === 0)
+// Caso 19: Exclusión DOM [data-loupe-ignore="true"] en bodyText + Reglas 1–18 y consistencia passed === (totalIssues === 0)
 const ignoredAncestor = {
-  dataset: { auditIgnore: 'true' },
-  getAttribute: (k) => (k === 'data-audit-ignore' ? 'true' : null)
+  dataset: { loupeIgnore: 'true' },
+  getAttribute: (k) => (k === 'data-loupe-ignore' ? 'true' : null)
 };
 const withIgnoredParent = (node) => ({
   ...node,
   parentElement: ignoredAncestor,
-  closest: (sel) => (sel === '[data-audit-ignore="true"]' ? ignoredAncestor : null)
+  closest: (sel) => (sel === '[data-loupe-ignore="true"]' ? ignoredAncestor : null)
 });
 
 const ignoredSubtreeDom = {
   querySelectorAll: (selector) => {
     if (selector.includes('h1')) {
       return [
-        { tagName: 'H1', textContent: 'WebAtelier v3.1.0', dataset: {} },
+        { tagName: 'H1', textContent: 'Loupe v1.0.0', dataset: {} },
         withIgnoredParent({ tagName: 'H4', textContent: 'Slop 🚀', dataset: { gradient: true, clip: 'text', transparent: true } })
       ];
     }
@@ -732,8 +755,8 @@ const ignoredSubtreeDom = {
     }
   }
 };
-const ignoredDomResult = runAntiAiAndQualityAudit(ignoredSubtreeDom);
-const highOnlyDomResult = runAntiAiAndQualityAudit(deadLinkDom);
+const ignoredDomResult = runLoupeDomAudit(ignoredSubtreeDom);
+const highOnlyDomResult = runLoupeDomAudit(deadLinkDom);
 if (
   ignoredDomResult.passed !== true ||
   ignoredDomResult.totalIssues !== 0 ||
@@ -742,17 +765,17 @@ if (
   highOnlyDomResult.passed !== false ||
   highOnlyDomResult.totalIssues !== highOnlyDomResult.issues.length
 ) {
-  console.error('FAIL (Caso 19): [data-audit-ignore="true"] debe excluir bodyText y Reglas 1–9, y passed debe ser false siempre que totalIssues > 0.');
+  console.error('FAIL (Caso 19): [data-loupe-ignore="true"] debe excluir bodyText y Reglas 1–18, y passed debe ser false siempre que totalIssues > 0.');
   console.error({ ignoredDomResult, highOnlyDomResult });
   process.exit(1);
 }
 
-// Caso 20: Hook post-tool-use.js respeta prefers-reduced-motion en hoja compartida anti-ai-reset-and-tokens.css
-const tmpHookDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webatelier-post-hook-v31-'));
+// Caso 20: Hook post-tool-use.js respeta prefers-reduced-motion en hoja compartida loupe-tokens.css
+const tmpHookDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loupe-post-hook-v1-'));
 try {
   const stylesDir = path.join(tmpHookDir, 'styles');
   fs.mkdirSync(stylesDir, { recursive: true });
-  const tokenFile = path.join(stylesDir, 'anti-ai-reset-and-tokens.css');
+  const tokenFile = path.join(stylesDir, 'loupe-tokens.css');
   const pageCss = path.join(stylesDir, 'showcase.css');
   fs.writeFileSync(
     tokenFile,
@@ -777,7 +800,6 @@ try {
     }).trim()
   );
 
-  // Also test standalone project WITHOUT shared token stylesheet
   const soloDir = path.join(tmpHookDir, 'solo');
   fs.mkdirSync(soloDir, { recursive: true });
   const soloCss = path.join(soloDir, 'solo.css');
@@ -800,7 +822,7 @@ try {
     typeof hookWithoutSharedTokens.overwriteResult !== 'string' ||
     !hookWithoutSharedTokens.overwriteResult.includes('prefers-reduced-motion')
   ) {
-    console.error('FAIL (Caso 20): post-tool-use.js debe omitir falso positivo de reduced-motion cuando existe anti-ai-reset-and-tokens.css con guardia, y reportarlo si no existe.');
+    console.error('FAIL (Caso 20): post-tool-use.js debe omitir falso positivo de reduced-motion cuando existe loupe-tokens.css con guardia, y reportarlo si no existe.');
     console.error({ hookWithSharedTokens, hookWithoutSharedTokens });
     process.exit(1);
   }
@@ -808,4 +830,384 @@ try {
   fs.rmSync(tmpHookDir, { recursive: true, force: true });
 }
 
-console.log('\n✓ Test Suite de WebAtelier v3.1.0 superada (20/20 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, 6 reglas Anti-Slop v3.0, Craft Revamp v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, data-audit-ignore DOM, passed consistency) y PostToolUse hook.');
+// ============================================================================
+// Casos 21–24 (Loupe v1.0.0): audit-concentric, audit-tokens, paridad loupe-ignore
+// y modo incremental audit-files.js --changed
+// ============================================================================
+
+// Caso 21: audit-concentric (dirty vs clean + pill/circle/ignore exemptions)
+const dirtyPair = checkConcentricPair({ outerRadius: 24, padding: 12, innerRadius: 20, outerWidth: 320, outerHeight: 200, innerWidth: 296, innerHeight: 176 });
+const cleanExactPair = checkConcentricPair({ outerRadius: 24, padding: 12, innerRadius: 12, outerWidth: 320, outerHeight: 200, innerWidth: 296, innerHeight: 176 });
+const cleanTolerancePair = checkConcentricPair({ outerRadius: 24, padding: 12, innerRadius: 14, outerWidth: 320, outerHeight: 200, innerWidth: 296, innerHeight: 176 });
+const pillExemptPair = checkConcentricPair({ outerRadius: 24, padding: 12, innerRadius: 999, outerWidth: 320, outerHeight: 200, innerWidth: 120, innerHeight: 44 });
+const circleExemptPair = checkConcentricPair({ outerRadius: 24, padding: 12, innerRadius: 24, outerWidth: 320, outerHeight: 200, innerWidth: 48, innerHeight: 48 });
+
+const badConcentricParent = {
+  tagName: 'DIV',
+  style: { borderTopLeftRadius: '24px', paddingTop: '12px', paddingRight: '12px', paddingBottom: '12px', paddingLeft: '12px' },
+  getBoundingClientRect: () => ({ width: 320, height: 180 })
+};
+const badConcentricChild = {
+  tagName: 'ARTICLE',
+  parentElement: badConcentricParent,
+  style: { borderTopLeftRadius: '22px' },
+  getBoundingClientRect: () => ({ width: 296, height: 156 })
+};
+const goodConcentricChild = {
+  tagName: 'ARTICLE',
+  parentElement: badConcentricParent,
+  style: { borderTopLeftRadius: '12px' },
+  getBoundingClientRect: () => ({ width: 296, height: 156 })
+};
+const ignoredConcentricChild = withIgnoredParent({
+  tagName: 'ARTICLE',
+  parentElement: badConcentricParent,
+  style: { borderTopLeftRadius: '22px' },
+  getBoundingClientRect: () => ({ width: 296, height: 156 })
+});
+
+const badConcentricDom = {
+  querySelectorAll: (sel) => (sel === '*' ? [badConcentricParent, badConcentricChild, ignoredConcentricChild] : []),
+  body: { innerText: 'Tarjetas concéntricas.' }
+};
+const goodConcentricDom = {
+  querySelectorAll: (sel) => (sel === '*' ? [badConcentricParent, goodConcentricChild] : []),
+  body: { innerText: 'Tarjetas concéntricas.' }
+};
+
+const badConcentricRes = runLoupeDomAudit(badConcentricDom);
+const goodConcentricRes = runLoupeDomAudit(goodConcentricDom);
+const directConcentricIssues = auditConcentricRadii(badConcentricDom);
+
+if (
+  dirtyPair.passed !== false ||
+  dirtyPair.expectedRadius !== 12 ||
+  cleanExactPair.passed !== true ||
+  cleanTolerancePair.passed !== true ||
+  pillExemptPair.skipped !== true ||
+  circleExemptPair.skipped !== true ||
+  badConcentricRes.highCount !== 1 ||
+  badConcentricRes.issues[0]?.rule !== 'audit-concentric' ||
+  directConcentricIssues.length !== 1 ||
+  goodConcentricRes.totalIssues !== 0
+) {
+  console.error('FAIL (Caso 21): audit-concentric debe rechazar radios no concéntricos fuera de tolerancia ±2px y aprobar radios válidos, pills, círculos y nodos ignorados.');
+  console.error({ dirtyPair, cleanExactPair, cleanTolerancePair, pillExemptPair, circleExemptPair, badConcentricRes, goodConcentricRes });
+  process.exit(1);
+}
+
+// Caso 22: audit-tokens (clean synced 3-way palette vs dirty drifted palette + real repo check)
+const tmpTokensDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loupe-tokens-test-'));
+try {
+  const tokensCss = path.join(tmpTokensDir, 'loupe-tokens.css');
+  const themeJson = path.join(tmpTokensDir, 'theme.json');
+  const lightTheme = path.join(tmpTokensDir, 'loupe-optical-light.json');
+  const darkTheme = path.join(tmpTokensDir, 'loupe-optical-dark.json');
+
+  fs.writeFileSync(
+    tokensCss,
+    `
+    :root, [data-theme="light"] {
+      --bg-main: #f4f6fa;
+      --bg-surface-solid: #ffffff;
+      --text-primary: #141518;
+      --text-secondary: #475061;
+      --text-tertiary: #505a6c;
+      --accent: #2563eb;
+      --success-solid: #116932;
+      --danger-solid: #b91c1c;
+      --warning-solid: #b45309;
+    }
+    [data-theme="dark"] {
+      --bg-main: #0b0d12;
+      --text-primary: #f4f6fa;
+      --text-secondary: #a7b0c0;
+      --text-tertiary: #8e99ad;
+      --accent: #60a5fa;
+      --success-solid: #4ade80;
+      --danger-solid: #f87171;
+      --warning-solid: #fbbf24;
+    }
+    `,
+    'utf8'
+  );
+
+  const syncedWp = {
+    version: 3,
+    settings: {
+      color: {
+        palette: [
+          { slug: 'surface-primary', color: '#F4F6FA' },
+          { slug: 'surface-secondary', color: '#FFFFFF' },
+          { slug: 'ink-primary', color: '#141518' },
+          { slug: 'ink-secondary', color: '#475061' },
+          { slug: 'ink-tertiary', color: '#505A6C' },
+          { slug: 'brand-accent', color: '#2563EB' },
+          { slug: 'status-success', color: '#116932' },
+          { slug: 'status-danger', color: '#B91C1C' },
+          { slug: 'status-warning', color: '#B45309' },
+          { slug: 'surface-dark', color: '#0B0D12' },
+          { slug: 'brand-accent-dark', color: '#60A5FA' }
+        ]
+      }
+    }
+  };
+  fs.writeFileSync(themeJson, JSON.stringify(syncedWp, null, 2), 'utf8');
+
+  fs.writeFileSync(
+    lightTheme,
+    JSON.stringify({
+      name: 'Loupe Optical Craft (Light)',
+      light: true,
+      colors: {
+        bg: '#f4f6fa',
+        fg: '#141518',
+        secondary: '#475061',
+        muted: '#505a6c',
+        accent: '#2563eb',
+        addFg: '#116932',
+        removeFg: '#b91c1c',
+        warning: '#b45309'
+      }
+    }),
+    'utf8'
+  );
+
+  fs.writeFileSync(
+    darkTheme,
+    JSON.stringify({
+      name: 'Loupe Optical Craft (Dark)',
+      light: false,
+      colors: {
+        bg: '#0b0d12',
+        fg: '#f4f6fa',
+        secondary: '#a7b0c0',
+        muted: '#8e99ad',
+        accent: '#60a5fa',
+        addFg: '#4ade80',
+        removeFg: '#f87171',
+        warning: '#fbbf24'
+      }
+    }),
+    'utf8'
+  );
+
+  const cleanTokenSync = auditTokenSync({
+    tokensCssPath: tokensCss,
+    themeJsonPath: themeJson,
+    lightThemePath: lightTheme,
+    darkThemePath: darkTheme
+  });
+
+  // Introduce 2 deliberate drifts (light accent in theme.json & dark warning in darkTheme)
+  const driftedWp = JSON.parse(JSON.stringify(syncedWp));
+  driftedWp.settings.color.palette.find((p) => p.slug === 'brand-accent').color = '#1D4ED8';
+  const driftedThemeJson = path.join(tmpTokensDir, 'theme-dirty.json');
+  fs.writeFileSync(driftedThemeJson, JSON.stringify(driftedWp, null, 2), 'utf8');
+
+  const driftedDark = JSON.parse(fs.readFileSync(darkTheme, 'utf8'));
+  driftedDark.colors.warning = '#f59e0b';
+  const driftedDarkPath = path.join(tmpTokensDir, 'dark-dirty.json');
+  fs.writeFileSync(driftedDarkPath, JSON.stringify(driftedDark), 'utf8');
+
+  const dirtyTokenSync = auditTokenSync({
+    tokensCssPath: tokensCss,
+    themeJsonPath: driftedThemeJson,
+    lightThemePath: lightTheme,
+    darkThemePath: driftedDarkPath
+  });
+
+  if (
+    cleanTokenSync.passed !== true ||
+    cleanTokenSync.mismatchCount !== 0 ||
+    cleanTokenSync.totalChecks !== 17 ||
+    dirtyTokenSync.passed !== false ||
+    dirtyTokenSync.mismatchCount !== 2
+  ) {
+    console.error('FAIL (Caso 22): audit-tokens debe aprobar paletas sincronizadas (17/17) y detectar exactamente las discrepancias en paletas con deriva.');
+    console.error({ cleanTokenSync, dirtyTokenSync });
+    process.exit(1);
+  }
+
+  // Real repo verification when all 4 canonical Loupe sources are present
+  if (
+    fs.existsSync('styles/loupe-tokens.css') &&
+    fs.existsSync('configs/theme.json') &&
+    fs.existsSync('themes/loupe-optical-light.json') &&
+    fs.existsSync('themes/loupe-optical-dark.json')
+  ) {
+    const repoTokenSync = auditTokenSync();
+    if (!repoTokenSync.passed) {
+      console.error('FAIL (Caso 22 · repo real): discrepancia en los tokens canónicos del repositorio.');
+      console.error(repoTokenSync.mismatches);
+      process.exit(1);
+    }
+  }
+} finally {
+  fs.rmSync(tmpTokensDir, { recursive: true, force: true });
+}
+
+// Caso 23: Paridad 100% de marcadores loupe-ignore (HTML, CSS, Live DOM y PostToolUse)
+const parityHtml = auditHtmlSource(
+  `<!doctype html><html><body>
+    <h1>Panel limpio</h1>
+    <!-- loupe-ignore -->
+    <div style="color: #ff00ff;"><a href="#">Dead ignored</a></div>
+    <div data-loupe-ignore="true">
+      <div class="inner-nested">
+        <h4 style="background-clip: text;">Emoji 🚀</h4>
+        <img src="x.png" alt="Sin dimensiones" />
+        <p>Welcome back!</p>
+      </div>
+    </div>
+    <!-- loupe-ignore-start -->
+    <a href="javascript:void(0);">Bloque ignorado</a>
+    <!-- loupe-ignore-end -->
+  </body></html>`,
+  'parity-clean.html'
+);
+
+const parityCss = auditCssSource(
+  `
+  /* loupe-ignore */
+  .one-line-specimen { box-shadow: 0 0 30px rgba(99, 102, 241, 0.7); }
+  /* loupe-ignore-start */
+  .block-specimen:hover { box-shadow: 0 0 30px #00ffff; border-left: 4px solid #3b82f6; }
+  /* loupe-ignore-end */
+  .clean-box { box-shadow: 0 4px 12px rgba(20, 21, 24, 0.08); }
+  `,
+  'parity-clean.css',
+  { checkReducedMotion: false }
+);
+
+const commentIgnoredNode = {
+  tagName: 'H1',
+  textContent: 'Titular con 🚀 ignorado por comentario',
+  dataset: {},
+  previousSibling: { nodeType: 8, nodeValue: ' loupe-ignore ' }
+};
+const parityDom = runLoupeDomAudit({
+  querySelectorAll: (sel) => (sel.includes('h1') ? [commentIgnoredNode] : []),
+  body: { innerText: 'Texto limpio.' }
+});
+
+const tmpParityDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loupe-parity-hook-'));
+try {
+  const ignoredHtmlFile = path.join(tmpParityDir, 'ignored.html');
+  fs.writeFileSync(
+    ignoredHtmlFile,
+    `<!doctype html><html><body>
+      <!-- loupe-ignore -->
+      <a href="#">Ignored link</a>
+      <section data-loupe-ignore="true"><div style="color: #ff00ff;">Specimen</div></section>
+    </body></html>`,
+    'utf8'
+  );
+  const hookIgnoredHtml = JSON.parse(
+    execFileSync(process.execPath, ['scripts/hooks/post-tool-use.js'], {
+      input: JSON.stringify({
+        hookEventName: 'PostToolUse',
+        cwd: tmpParityDir,
+        toolCall: { id: 't-parity-html', name: 'write_to_file', args: { TargetFile: ignoredHtmlFile } }
+      }),
+      encoding: 'utf8',
+      timeout: 5000
+    }).trim()
+  );
+
+  const ignoredCssFile = path.join(tmpParityDir, 'ignored.css');
+  fs.writeFileSync(
+    ignoredCssFile,
+    '/* loupe-ignore */\n.demo { box-shadow: 0 0 32px rgba(99, 102, 241, 0.7); }\n',
+    'utf8'
+  );
+  const hookIgnoredCss = JSON.parse(
+    execFileSync(process.execPath, ['scripts/hooks/post-tool-use.js'], {
+      input: JSON.stringify({
+        hookEventName: 'PostToolUse',
+        cwd: tmpParityDir,
+        toolCall: { id: 't-parity-css', name: 'write_to_file', args: { TargetFile: ignoredCssFile } }
+      }),
+      encoding: 'utf8',
+      timeout: 5000
+    }).trim()
+  );
+
+  if (
+    parityHtml.totalIssues !== 0 ||
+    parityCss.totalIssues !== 0 ||
+    parityDom.totalIssues !== 0 ||
+    Object.keys(hookIgnoredHtml).length !== 0 ||
+    Object.keys(hookIgnoredCss).length !== 0
+  ) {
+    console.error('FAIL (Caso 23): los marcadores <!-- loupe-ignore -->, /* loupe-ignore-start */ y data-loupe-ignore="true" deben tener paridad 100% entre HTML, CSS, DOM y PostToolUse.');
+    console.error({ parityHtml, parityCss, parityDom, hookIgnoredHtml, hookIgnoredCss });
+    process.exit(1);
+  }
+} finally {
+  fs.rmSync(tmpParityDir, { recursive: true, force: true });
+}
+
+// Caso 24: Smoke test CLI de audit-files.js --changed en repositorio git temporal
+const auditFilesScript = path.resolve('scripts/audit-files.js');
+const tmpGitDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loupe-changed-cli-'));
+try {
+  execFileSync('git', ['init', '-b', 'main'], { cwd: tmpGitDir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.email', 'test@loupe.local'], { cwd: tmpGitDir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.name', 'Loupe Test'], { cwd: tmpGitDir, stdio: 'ignore' });
+
+  fs.writeFileSync(path.join(tmpGitDir, 'index.html'), '<!doctype html><html><body><h1>Inicio</h1></body></html>\n', 'utf8');
+  execFileSync('git', ['add', '.'], { cwd: tmpGitDir, stdio: 'ignore' });
+  execFileSync('git', ['commit', '-m', 'init'], { cwd: tmpGitDir, stdio: 'ignore' });
+
+  // 24a. Clean repo -> 0 changed HTML/CSS files
+  const cleanRun = spawnSync(process.execPath, [auditFilesScript, '--changed', '--json'], {
+    cwd: tmpGitDir,
+    encoding: 'utf8'
+  });
+  const cleanJson = JSON.parse(cleanRun.stdout.trim());
+
+  // 24b. Dirty untracked HTML file -> exit 1 & flags violation
+  fs.writeFileSync(
+    path.join(tmpGitDir, 'dirty.html'),
+    '<!doctype html><html><body><h1>Slop 🚀</h1><a href="#">Dead</a></body></html>\n',
+    'utf8'
+  );
+  const dirtyRun = spawnSync(process.execPath, [auditFilesScript, '--changed', '--json'], {
+    cwd: tmpGitDir,
+    encoding: 'utf8'
+  });
+  const dirtyJson = JSON.parse(dirtyRun.stdout.trim());
+
+  // 24c. Fix dirty HTML -> exit 0 & 1 HTML file scanned
+  fs.writeFileSync(
+    path.join(tmpGitDir, 'dirty.html'),
+    '<!doctype html><html><body><h1>Limpio</h1><a href="/dest">Destino</a></body></html>\n',
+    'utf8'
+  );
+  const fixedRun = spawnSync(process.execPath, [auditFilesScript, '--changed', '--json'], {
+    cwd: tmpGitDir,
+    encoding: 'utf8'
+  });
+  const fixedJson = JSON.parse(fixedRun.stdout.trim());
+
+  if (
+    cleanRun.status !== 0 ||
+    cleanJson.filesScanned.html !== 0 ||
+    cleanJson.filesScanned.css !== 0 ||
+    dirtyRun.status !== 1 ||
+    dirtyJson.passed !== false ||
+    dirtyJson.filesScanned.html !== 1 ||
+    fixedRun.status !== 0 ||
+    fixedJson.passed !== true ||
+    fixedJson.filesScanned.html !== 1
+  ) {
+    console.error('FAIL (Caso 24): audit-files.js --changed falló el smoke test incremental en git.');
+    console.error({ cleanStatus: cleanRun.status, cleanJson, dirtyStatus: dirtyRun.status, dirtyJson, fixedStatus: fixedRun.status, fixedJson });
+    process.exit(1);
+  }
+} finally {
+  fs.rmSync(tmpGitDir, { recursive: true, force: true });
+}
+
+console.log('\n✓ Test Suite de Loupe v1.0.0 superada (24/24 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, Anti-Slop, single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, audit-concentric, audit-tokens (3-way sync), paridad loupe-ignore (HTML/CSS/DOM/PostToolUse) y audit-files --changed.');

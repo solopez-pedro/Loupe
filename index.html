@@ -3,28 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>WebAtelier v3.1.0 · Dirección de Arte Digital, 3D y Disciplina Anti-Slop</title>
-  <meta name="description" content="WebAtelier v3.1.0: Skill profesional para agentes de código que combina Apple HIG, Optical Craft, Three.js WebGL con descarte de VRAM, WordPress FSE y auditores deterministas Anti-Slop." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Cpath d='M8 10l4 12 4-8 4 8 4-12' fill='none' stroke='%23f4f6fa' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="canonical" href="https://solopez-pedro.github.io/WebAtelier/" />
+  <title>Loupe v1.0.0 · Instrumento Óptico de Precisión, 3D y Disciplina Anti-Slop</title>
+  <meta name="description" content="Loupe v1.0.0 (Precision Optical Instrument): kit abierto para agentes de código que combina Apple HIG, Optical Craft, Spatial Studio Glass, Three.js WebGL con descarte de VRAM, WordPress FSE y auditores deterministas Anti-Slop." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="WebAtelier v3.1.0 · Dirección de Arte Digital, 3D y Disciplina Anti-Slop" />
-  <meta property="og:description" content="Skill abierta para agentes de código: Apple HIG, Optical Craft, Three.js WebGL, WordPress FSE y auditores deterministas Anti-Slop." />
+  <meta property="og:title" content="Loupe v1.0.0 · Instrumento Óptico de Precisión, 3D y Disciplina Anti-Slop" />
+  <meta property="og:description" content="Kit abierto para agentes de código: Apple HIG, Optical Craft, radios concéntricos, Three.js WebGL, WordPress FSE y auditores deterministas Anti-Slop." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://solopez-pedro.github.io/WebAtelier/" />
+  <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/" />
+  <meta property="og:image" content="https://solopez-pedro.github.io/Loupe/screenshots/01-hero-desktop.png" />
 
-  <!-- Estilos Centrales de WebAtelier v3.1.0 -->
-  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=3.1.0" />
-  <link rel="stylesheet" href="styles/landing.css?v=3.1.0" />
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Loupe v1.0.0 · Instrumento Óptico de Precisión, 3D y Disciplina Anti-Slop" />
+  <meta name="twitter:description" content="Kit abierto para agentes de código: Apple HIG, Optical Craft, radios concéntricos, Three.js WebGL y auditores deterministas Anti-Slop." />
+  <meta name="twitter:image" content="https://solopez-pedro.github.io/Loupe/screenshots/01-hero-desktop.png" />
+
+  <!-- Estilos Centrales de Loupe v1.0.0 -->
+  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles/landing.css?v=1.0.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "WebAtelier",
-    "softwareVersion": "3.1.0",
+    "name": "Loupe",
+    "softwareVersion": "1.0.0",
+    "url": "https://solopez-pedro.github.io/Loupe/",
+    "codeRepository": "https://github.com/solopez-pedro/Loupe",
     "operatingSystem": "Universal (Google Antigravity, Node.js, Pi, Claude Code, Cursor, Codex, Smart TV)",
     "applicationCategory": "DeveloperApplication",
     "offers": {
@@ -37,7 +47,7 @@
       "name": "solopez-pedro",
       "url": "https://github.com/solopez-pedro"
     },
-    "description": "WebAtelier v3.1.0 (Craft Revamp): Antigravity-native and multi-agent digital atelier skill combining Apple Design, Optical Craft, Spatial Studio Glass, single-DOM navigation, Anti-Slop v3.1 deterministic auditors, WCAG 2.2 AA verification, CLS = 0, Three.js WebGL Studio Floor 3D, WordPress Block Themes, and persistent memory."
+    "description": "Loupe v1.0.0 (Precision Optical Instrument): plugin nativo para Antigravity y paquete multi-agente (loupe-design) que combina Apple HIG, Optical Craft, Spatial Studio Glass, navegación en un único DOM, auditoría determinista Anti-Slop y de radios concéntricos, verificación WCAG 2.2 AA, sincronización de tokens en 3 vías, CLS = 0, Three.js WebGL, WordPress FSE y memoria persistente."
   }
   </script>
 </head>
@@ -49,15 +59,24 @@
   <!-- 2. Cabecera Canónica de Un Único <nav> (Breakpoint 880px) -->
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a href="#main-content" class="brand-identity" aria-label="WebAtelier Inicio">
-        <span>WebAtelier</span>
-        <span class="brand-badge">v3.1.0</span>
+      <a href="#main-content" class="brand-identity" aria-label="Loupe Inicio">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="2.1" />
+          <line x1="16" y1="2.5" x2="16" y2="5.75" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="16" y1="26.25" x2="16" y2="29.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="2.5" y1="16" x2="5.75" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="26.25" y1="16" x2="29.5" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <path d="M10.4 12.9 A6.6 6.6 0 0 1 12.9 10.4" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+        </svg>
+        <span>Loupe</span>
+        <span class="brand-badge">v1.0.0</span>
       </a>
 
       <nav class="site-nav" id="primary-nav" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="#arquitectura" class="nav-link">Arquitectura</a></li>
-          <li><a href="#playground" class="nav-link">Playground</a></li>
+          <li><a href="#playground" class="nav-link">Pruebas</a></li>
           <li><a href="#auditor-en-vivo" class="nav-link">Auditor</a></li>
           <li><a href="#calidad" class="nav-link">Calidad</a></li>
           <li><a href="showcase.html" class="nav-link">Laboratorio</a></li>
@@ -68,22 +87,22 @@
           <div class="nav-controls-group">
             <span class="drawer-section-title">Esquema de Color</span>
             <div class="reading-controls" role="group" aria-label="Esquema de color">
-              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Automático">Auto</button>
-              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo Claro">Claro</button>
-              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo Oscuro">Oscuro</button>
+              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Modo automático">Auto</button>
+              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo claro">Claro</button>
+              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo oscuro">Oscuro</button>
             </div>
           </div>
 
           <div class="nav-controls-group">
             <span class="drawer-section-title">Tamaño de Lectura</span>
             <div class="reading-controls" role="group" aria-label="Tamaño de lectura">
-              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Texto pequeño">A-</button>
+              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Texto compacto">A-</button>
               <button type="button" class="btn-toggle active" data-set-font="standard" aria-pressed="true" title="Texto estándar">A</button>
-              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Texto grande">A+</button>
+              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Texto amplio">A+</button>
             </div>
           </div>
 
-          <a href="https://github.com/solopez-pedro/WebAtelier" class="btn-primary nav-github-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/solopez-pedro/Loupe" class="btn-primary nav-github-cta" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         </div>
@@ -116,17 +135,17 @@
     </div>
   </header>
 
-  <!-- 3. Contenido Principal (7 Secciones Enfocadas — Pase Sustractivo v3.1) -->
+  <!-- 3. Contenido Principal (7 Secciones Enfocadas — Loupe v1.0.0) -->
   <main id="main-content">
 
     <!-- Sección 1: Hero + Escenario 3D Studio Floor -->
     <section id="hero" class="section-wrapper hero-editorial" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-content">
-          <h1 id="hero-title">WebAtelier: Dirección de Arte Digital, 3D y Disciplina Anti-Slop</h1>
+          <h1 id="hero-title">Loupe: Instrumento Óptico de Precisión, 3D y Disciplina Anti-Slop</h1>
 
           <p class="hero-lead">
-            Skill abierta para agentes de código que combina <strong>Apple HIG</strong>, <strong>Optical Craft y Spatial Studio Glass</strong>, <strong>Three.js WebGL con descarte de VRAM</strong>, <strong>WordPress FSE</strong> y auditores deterministas que eliminan el <em>UI slop</em> antes de publicar.
+            Kit abierto para agentes de código que combina <strong>Apple HIG</strong>, <strong>Optical Craft y Spatial Studio Glass</strong>, <strong>Three.js WebGL con descarte de VRAM</strong>, <strong>WordPress FSE</strong> y auditores deterministas que eliminan el ruido visual antes de publicar.
           </p>
 
           <div class="hero-cta-group">
@@ -141,14 +160,14 @@
             </a>
 
             <a href="#playground" class="btn-secondary">
-              Explorar Playground
+              Explorar pruebas
             </a>
           </div>
         </div>
 
         <div class="hero-3d-wrapper">
           <div class="studio-floor-shell">
-            <div class="hero-3d-stage" id="hero-3d-stage" role="img" aria-label="Configurador 3D interactivo sobre piso de estudio con sombra de contacto">
+            <div class="hero-3d-stage" id="hero-3d-stage" role="img" aria-label="Configurador 3D interactivo de Loupe sobre piso de estudio con sombra de contacto">
               <div class="stage-skeleton" aria-hidden="true">
                 <svg class="stage-skeleton-prism" viewBox="0 0 240 240" width="180" height="180" fill="none" aria-hidden="true">
                   <ellipse cx="120" cy="202" rx="68" ry="14" class="stage-prism-shadow"></ellipse>
@@ -183,7 +202,7 @@
           </div>
 
           <div class="stage-caption">
-            Studio Floor 360° · Material: <strong id="stage-material-name">Cristal Óptico (Liquid Glass)</strong>
+            Piso de Estudio 360° · Material: <strong id="stage-material-name">Cristal Óptico (Liquid Glass)</strong>
           </div>
         </div>
       </div>
@@ -192,9 +211,9 @@
     <!-- Sección 2: Arquitectura (Bento Asimétrico Único 8/4 + 4/8) -->
     <section id="arquitectura" class="section-wrapper section-centered" aria-labelledby="arch-heading">
       <div class="section-header-centered">
-        <h2 id="arch-heading">Arquitectura del Atelier</h2>
+        <h2 id="arch-heading">Arquitectura de Loupe</h2>
         <p class="section-lead-centered">
-          Cuatro pilares coordinados que rigen cada decisión de diseño, accesibilidad, rendimiento 3D y código auditable.
+          Cuatro pilares coordinados que rigen cada decisión de diseño, accesibilidad, rendimiento 3D y código verificable.
         </p>
       </div>
 
@@ -210,7 +229,7 @@
             </div>
             <h3 class="bento-title">Apple HIG, Optical Craft y WordPress FSE</h3>
             <p class="bento-desc">
-              Física real de luz única arriba-izquierda, <strong>Liquid Glass de 4 capas</strong> reservado a superficies flotantes, radios concéntricos estrictos y ancla interactiva obsidiana. Implementado sobre HTML5 semántico y Block Themes con <code>theme.json</code> v3, <em>Interactivity API</em> y saneamiento nativo.
+              Física real de luz única arriba-izquierda, <strong>Liquid Glass de 4 capas</strong> reservado a superficies flotantes, radios concéntricos verificados y ancla interactiva obsidiana. Implementado sobre HTML5 semántico y Block Themes con <code>theme.json</code> v3, <em>Interactivity API</em> y sincronización de tokens en tres vías.
             </p>
           </div>
           <div class="bento-meta">
@@ -226,9 +245,9 @@
                 <polyline points="17 2 12 7 7 2"></polyline>
               </svg>
             </div>
-            <h3 class="bento-title">Diseño Universal: Móvil, PC y TV</h3>
+            <h3 class="bento-title">Diseño Universal: Móvil, Escritorio y TV</h3>
             <p class="bento-desc">
-              Objetivos táctiles <code>&gt;= 44×44px</code>, altura dinámica <code>100dvh</code>, <code>safe-area-inset-*</code>, un único <code>&lt;nav&gt;</code> en el DOM bajo <code>880px</code> y navegación D-Pad 10-foot UI en pantallas <code>&gt;= 1920px</code>.
+              Objetivos táctiles <code>&gt;= 44×44px</code>, altura dinámica <code>100dvh</code>, <code>safe-area-inset-*</code>, un único <code>&lt;nav&gt;</code> en el DOM bajo <code>880px</code> y navegación por foco a diez pies en pantallas <code>&gt;= 1920px</code>.
             </p>
           </div>
           <div class="bento-meta">
@@ -245,13 +264,13 @@
                 <polyline points="2 12 12 17 22 12"></polyline>
               </svg>
             </div>
-            <h3 class="bento-title">Three.js Controlado y GEO/LLMO</h3>
+            <h3 class="bento-title">Three.js WebGL Controlado y GEO/LLMO</h3>
             <p class="bento-desc">
-              Escenas <em>Studio Floor 3D</em> en WebGL con descarte estricto de VRAM (<code>dispose()</code>) y pausa real de <code>requestAnimationFrame</code> fuera de pantalla o con movimiento reducido. Contenido citable con JSON-LD, <code>sitemap.xml</code> y <code>llms.txt</code>.
+              Escenas de piso de estudio en Three.js WebGL con descarte estricto de VRAM (<code>dispose()</code>) y pausa real de <code>requestAnimationFrame</code> fuera de pantalla o con movimiento reducido. Contenido citable con JSON-LD, <code>sitemap.xml</code> y <code>llms.txt</code>.
             </p>
           </div>
           <div class="bento-footer-row">
-            <span class="bento-meta">VRAM Cleanup · JSON-LD · GEO</span>
+            <span class="bento-meta">Descarte VRAM · JSON-LD · GEO</span>
             <a href="llms.txt" class="inline-text-link" target="_blank" rel="noopener noreferrer">Ver llms.txt &rarr;</a>
           </div>
         </article>
@@ -263,29 +282,29 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h3 class="bento-title">Blindaje Anti-Slop v3.1 y Pase Sustractivo</h3>
+            <h3 class="bento-title">Blindaje Anti-Slop, Radios Concéntricos y Pase Sustractivo</h3>
             <p class="bento-desc">
-              Catálogo determinista en 5 categorías que bloquea bordes laterales cromáticos, modales anidados, saltos de layout (<code>CLS = 0</code>), badges en filas normales, enlaces chicos <code>"Ver"</code>, colores literales inline y copy publicitario, respaldado por dos rondas obligatorias de poda antes de entregar.
+              Catálogo determinista que bloquea bordes laterales cromáticos, modales anidados, radios internos inconsistentes (<code>audit-concentric</code>), saltos de diseño (<code>CLS = 0</code>), insignias en filas normales, enlaces reducidos <code>"Ver"</code>, colores literales inline y textos publicitarios vacíos, respaldado por dos rondas obligatorias de depuración.
             </p>
           </div>
           <div class="bento-meta">
-            Pase Sustractivo · Badges en Excepciones · CLS = 0 · Cero Modales Anidados
+            Pase Sustractivo · audit-concentric · CLS = 0 · Cero Modales Anidados
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Sección 3: Playground Interactivo (Exactamente 2 Tabs WAI-ARIA) -->
+    <!-- Sección 3: Pruebas Interactivas (Exactamente 2 Pestañas WAI-ARIA) -->
     <section id="playground" class="section-wrapper section-centered" aria-labelledby="play-heading">
       <div class="section-header-centered">
-        <h2 id="play-heading">Playground Interactivo</h2>
+        <h2 id="play-heading">Pruebas Interactivas</h2>
         <p class="section-lead-centered">
-          Alterna en vivo entre patrones con UI slop y el estándar curado de WebAtelier v3.1.0.
+          Alterna en vivo entre patrones con ruido visual y el estándar curado de Loupe v1.0.0.
         </p>
       </div>
 
       <div class="playground-container">
-        <div class="playground-nav-tabs" role="tablist" aria-label="Demostraciones interactivas del Playground">
+        <div class="playground-nav-tabs" role="tablist" aria-label="Demostraciones de pruebas interactivas">
           <button
             type="button"
             class="playground-tab-btn active"
@@ -296,7 +315,7 @@
             aria-controls="tab-unslop"
             tabindex="0"
           >
-            Unslopped v3.0
+            Estándar Loupe v1.0
           </button>
           <button
             type="button"
@@ -308,11 +327,11 @@
             aria-controls="tab-anti-ai"
             tabindex="-1"
           >
-            Comparador Anti-AI
+            Comparador Anti-IA
           </button>
         </div>
 
-        <!-- Panel 1: UI Slop vs. Unslopped v3.0 -->
+        <!-- Panel 1: UI Slop vs. Estándar Loupe v1.0 -->
         <div class="playground-panel active" id="tab-unslop" role="tabpanel" aria-labelledby="tab-btn-unslop">
           <div class="comparison-interactive-view">
             <div class="comparison-toggle-bar" role="group" aria-label="Alternar vista de lista">
@@ -320,13 +339,13 @@
                 Ver con UI Slop
               </button>
               <button type="button" class="toggle-switch-btn active is-good" id="toggle-unslop-good" aria-pressed="true">
-                Ver Unslopped v3.0
+                Ver Estándar Loupe
               </button>
             </div>
 
             <div class="unslop-demo-surface">
-              <!-- webatelier-audit-ignore-start -->
-              <div id="unslop-view-bad" data-audit-ignore="true" hidden>
+              <!-- loupe-ignore-start -->
+              <div id="unslop-view-bad" data-loupe-ignore="true" hidden>
                 <p class="slop-demo-greeting">
                   Welcome back, equipo! Aquí tienes un resumen de lo que está pasando con tus envíos.
                 </p>
@@ -363,7 +382,7 @@
                   </li>
                 </ul>
               </div>
-              <!-- webatelier-audit-ignore-end -->
+              <!-- loupe-ignore-end -->
 
               <div id="unslop-view-good">
                 <div class="unslop-demo-header">
@@ -431,12 +450,12 @@
             </div>
 
             <p id="unslop-notes-text" class="playground-note">
-              <span class="note-status-good">Unslopped v3.0:</span> copy llano, divisores hairline neutros, filas clickeables completas con chevron y badge reservado únicamente para la excepción ("Retrasado").
+              <span class="note-status-good">Estándar Loupe v1.0:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).
             </p>
           </div>
         </div>
 
-        <!-- Panel 2: Comparador Visual Anti-AI -->
+        <!-- Panel 2: Comparador Visual Anti-IA -->
         <div class="playground-panel" id="tab-anti-ai" role="tabpanel" aria-labelledby="tab-btn-anti-ai" hidden>
           <div class="comparison-interactive-view">
             <div class="comparison-toggle-bar" role="group" aria-label="Alternar vista de tarjeta">
@@ -444,32 +463,32 @@
                 Simular con Clichés de IA
               </button>
               <button type="button" class="toggle-switch-btn active is-good" id="toggle-state-good" aria-pressed="true">
-                Ver Curado por WebAtelier
+                Ver Curado por Loupe
               </button>
             </div>
 
-            <div class="preview-card-display state-atelier-good" id="live-preview-card">
+            <div class="preview-card-display state-loupe-good" id="live-preview-card">
               <div class="preview-eyebrow">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
-                Dirección de Arte Digital
+                Precisión Óptica Digital
               </div>
               <h3 class="preview-heading">Precisión Visual sin Concesiones</h3>
               <p class="preview-text">
-                La tipografía sólida de alto contraste, el espaciado modular y la composición estructurada transmiten autoridad sin decoraciones artificiales.
+                La tipografía sólida de alto contraste, el espaciado modular y la composición estructurada transmiten claridad sin decoraciones artificiales.
               </p>
               <span class="preview-button" aria-hidden="true">Explorar Colección &rarr;</span>
             </div>
 
             <p id="preview-notes-text" class="playground-note">
-              <span class="note-status-good">Estándar WebAtelier v3.1:</span> fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana y tipografía sólida de alto contraste.
+              <span class="note-status-good">Estándar Loupe v1.0:</span> fuente de luz única arriba-izquierda, Liquid Glass físico de 4 capas, ancla interactiva obsidiana y tipografía sólida de alto contraste.
             </p>
           </div>
         </div>
 
         <p class="playground-lab-cta">
-          ¿Buscas los laboratorios de radios concéntricos, iluminación física, contraste WCAG y micro-telemetría?
+          ¿Buscas el inspector Modo Lupa y los laboratorios de radios concéntricos, iluminación física, contraste WCAG 2.2 AA y micro-telemetría?
           <a href="showcase.html" class="inline-text-link">Abrir Laboratorio Optical Craft &rarr;</a>
         </p>
       </div>
@@ -480,14 +499,14 @@
       <div class="section-header-centered">
         <h2 id="auditor-heading">Auditor DOM en Vivo</h2>
         <p class="section-lead-centered">
-          Ejecuta el motor determinista de WebAtelier sobre una plantilla con slop o directamente sobre el DOM vivo de este documento.
+          Ejecuta el motor determinista de Loupe sobre una plantilla con errores comunes o directamente sobre el DOM vivo de este documento.
         </p>
       </div>
 
       <div class="auditor-console" role="region" aria-label="Consola interactiva del auditor">
         <div class="console-header">
           <span class="console-title">
-            Terminal de Auditoría · scripts/anti-ai-dom-auditor.js
+            Terminal de Auditoría · scripts/loupe-auditor.js
           </span>
 
           <div class="console-controls">
@@ -495,7 +514,7 @@
               Simular Código con Slop
             </button>
             <button type="button" class="btn-primary" id="btn-audit-good">
-              Auditar WebAtelier (En Vivo)
+              Auditar Loupe (En Vivo)
             </button>
           </div>
         </div>
@@ -513,7 +532,7 @@
       <div class="section-header-centered">
         <h2 id="quality-heading">Comparativa Técnica y Calidad Verificable</h2>
         <p class="section-lead-centered">
-          Poder leer la skill antes de que toque un proyecto es la base de la confianza. Cada regla vive en Markdown plano y se verifica con scripts deterministas sin dependencias.
+          Poder leer cada regla antes de que toque un proyecto es la base de la confianza. Toda la especificación vive en Markdown plano y se verifica con scripts deterministas sin dependencias.
         </p>
       </div>
 
@@ -523,41 +542,41 @@
             <tr>
               <th scope="col" class="col-dim">Dimensión</th>
               <th scope="col" class="col-slop-head">Diseño con UI Slop</th>
-              <th scope="col" class="col-atelier-head">Estándar WebAtelier v3.1</th>
+              <th scope="col" class="col-loupe-head">Estándar Loupe v1.0</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Titulares (H1–H6)</th>
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Degradados morado-azul con <code>background-clip: text</code> y emojis.</td>
-              <td class="col-atelier" data-label="WebAtelier v3.1">Tinta sólida de alto contraste con <code>clamp()</code> y SVGs de trazo uniforme.</td>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Degradados morado-azul con <code>background-clip: text</code> y emojis.</td>
+              <td class="col-loupe" data-label="Loupe v1.0">Tinta sólida de alto contraste con <code>clamp()</code> y SVGs de trazo uniforme.</td>
             </tr>
             <tr>
-              <th scope="row">Listas, Badges y Filas</th>
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Bordes izquierdos de colores (4px), pills en cada fila y enlace chico <code>"Ver"</code>.</td>
-              <td class="col-atelier" data-label="WebAtelier v3.1">Divisores hairline neutros, fila clickeable completa con chevron y badge solo en excepciones.</td>
+              <th scope="row">Listas, Insignias y Filas</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Bordes izquierdos de colores (4px), etiquetas en cada fila y enlace reducido <code>"Ver"</code>.</td>
+              <td class="col-loupe" data-label="Loupe v1.0">Divisores neutros de 1px, fila interactiva completa e insignia reservada a excepciones.</td>
             </tr>
             <tr>
-              <th scope="row">Modales y Flujos</th>
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Diálogo de confirmación apilado encima de otro modal abierto.</td>
-              <td class="col-atelier" data-label="WebAtelier v3.1">Cero modales anidados; sub-flujos inline respetando convenciones reales.</td>
+              <th scope="row">Modales y Radios</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Diálogo de confirmación apilado sobre otro modal y radios internos sin relación concéntrica.</td>
+              <td class="col-loupe" data-label="Loupe v1.0">Cero modales anidados y radios concéntricos verificados por <code>audit-concentric</code>.</td>
             </tr>
             <tr>
-              <th scope="row">Copy y Densidad</th>
-              <!-- webatelier-audit-ignore-start -->
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Saludos de relleno (<em>"Welcome back"</em>), slogans (<em>"solución integral"</em>) y subtítulos obvios.</td>
-              <!-- webatelier-audit-ignore-end -->
-              <td class="col-atelier" data-label="WebAtelier v3.1">Copy llano y literal tras Pase Sustractivo obligatorio en dos rondas.</td>
+              <th scope="row">Redacción y Densidad</th>
+              <!-- loupe-ignore-start -->
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Saludos de relleno (<em>"Welcome back"</em>), lemas vacíos (<em>"solución integral"</em>) y subtítulos obvios.</td>
+              <!-- loupe-ignore-end -->
+              <td class="col-loupe" data-label="Loupe v1.0">Redacción sobria y directa tras un pase sustractivo obligatorio en dos rondas.</td>
             </tr>
             <tr>
               <th scope="row">Estabilidad y Carga</th>
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Imágenes sin dimensiones que saltan al cargar y flash de estado vacío antes de datos.</td>
-              <td class="col-atelier" data-label="WebAtelier v3.1"><code>CLS = 0</code> (<code>width</code>+<code>height</code> o <code>aspect-ratio</code>) y un único skeleton de geometría exacta.</td>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Imágenes sin dimensiones que desplazan el contenido y destellos de estado vacío.</td>
+              <td class="col-loupe" data-label="Loupe v1.0"><code>CLS = 0</code> (<code>width</code>+<code>height</code> o <code>aspect-ratio</code>) y un único esqueleto geométrico exacto.</td>
             </tr>
             <tr>
               <th scope="row">Cabecera y Coherencia</th>
-              <td class="col-ai" data-label="UI Slop" data-audit-ignore="true">Menú duplicado en DOM, colores inline repetidos y enlaces muertos <code>href="#"</code>.</td>
-              <td class="col-atelier" data-label="WebAtelier v3.1">Un único <code>&lt;nav&gt;</code>, cero estilos inline y una sola hoja de tokens auditada en CI.</td>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Menú duplicado en DOM, colores literales inline y enlaces muertos <code>href="#"</code>.</td>
+              <td class="col-loupe" data-label="Loupe v1.0">Un único <code>&lt;nav&gt;</code>, cero estilos inline y tokens sincronizados en tres vías en CI.</td>
             </tr>
           </tbody>
         </table>
@@ -570,7 +589,7 @@
         </div>
         <div class="kpi-card kpi-card--warm">
           <span class="kpi-value success">0</span>
-          <span class="kpi-desc">Incidencias Anti-Slop, Dead UI, CLS o deriva de tokens en <code>index.html</code>, <code>showcase.html</code>, <code>news.html</code> y <code>styles/*.css</code>.</span>
+          <span class="kpi-desc">Incidencias Anti-Slop, radios concéntricos, CLS o deriva de tokens en <code>index.html</code>, <code>showcase.html</code>, <code>news.html</code> y <code>styles/*.css</code>.</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-value accent">18</span>
@@ -587,22 +606,22 @@
         </summary>
         <div class="dimensions-grid">
           <div class="dim-item"><span class="dim-number">01</span><span class="dim-label">Calidad Estética y Espacio Negativo</span></div>
-          <div class="dim-item"><span class="dim-number">02</span><span class="dim-label">Identidad Visual y Originalidad</span></div>
-          <div class="dim-item"><span class="dim-number">03</span><span class="dim-label">Cumplimiento Anti-Slop v3.1</span></div>
+          <div class="dim-item"><span class="dim-number">02</span><span class="dim-label">Identidad Visual y Precisión Óptica</span></div>
+          <div class="dim-item"><span class="dim-number">03</span><span class="dim-label">Cumplimiento Anti-Slop y Concéntricos</span></div>
           <div class="dim-item"><span class="dim-number">04</span><span class="dim-label">Tipografía y Jerarquía Sólida</span></div>
           <div class="dim-item"><span class="dim-number">05</span><span class="dim-label">Usabilidad (UX) y Ergonomía</span></div>
-          <div class="dim-item"><span class="dim-number">06</span><span class="dim-label">Diseño Responsive en 3 Dimensiones</span></div>
-          <div class="dim-item"><span class="dim-number">07</span><span class="dim-label">Animaciones Naturales (Springs)</span></div>
-          <div class="dim-item"><span class="dim-number">08</span><span class="dim-label">Integración 3D con Descarte VRAM</span></div>
+          <div class="dim-item"><span class="dim-number">06</span><span class="dim-label">Diseño Adaptable en 3 Dimensiones</span></div>
+          <div class="dim-item"><span class="dim-number">07</span><span class="dim-label">Curvas de Movimiento Calibradas</span></div>
+          <div class="dim-item"><span class="dim-number">08</span><span class="dim-label">Integración 3D WebGL con Descarte VRAM</span></div>
           <div class="dim-item"><span class="dim-number">09</span><span class="dim-label">Core Web Vitals (LCP, INP, CLS = 0)</span></div>
           <div class="dim-item"><span class="dim-number">10</span><span class="dim-label">Accesibilidad Universal WCAG 2.2 AA</span></div>
           <div class="dim-item"><span class="dim-number">11</span><span class="dim-label">SEO Semántico (H1–H6 Secuencial)</span></div>
           <div class="dim-item"><span class="dim-number">12</span><span class="dim-label">AEO (Respuestas Verificadas)</span></div>
-          <div class="dim-item"><span class="dim-number">13</span><span class="dim-label">GEO (Entidades Wikidata sameAs)</span></div>
+          <div class="dim-item"><span class="dim-number">13</span><span class="dim-label">GEO (Entidades y llms.txt)</span></div>
           <div class="dim-item"><span class="dim-number">14</span><span class="dim-label">CRO (Conversión sin Fricción)</span></div>
           <div class="dim-item"><span class="dim-number">15</span><span class="dim-label">Seguridad de Endpoints en WordPress</span></div>
           <div class="dim-item"><span class="dim-number">16</span><span class="dim-label">Mantenibilidad y Limpieza de Código</span></div>
-          <div class="dim-item"><span class="dim-number">17</span><span class="dim-label">Compatibilidad theme.json v3 FSE</span></div>
+          <div class="dim-item"><span class="dim-number">17</span><span class="dim-label">Sincronización theme.json v3 FSE</span></div>
           <div class="dim-item"><span class="dim-number">18</span><span class="dim-label">Coherencia con Fuentes y Requisitos</span></div>
         </div>
       </details>
@@ -622,48 +641,48 @@
       <div class="section-header-centered">
         <h2 id="prompts-heading">Recetario de Prompts para Agentes</h2>
         <p class="section-lead-centered">
-          Copia cualquiera de estas instrucciones en Google Antigravity, Pi, Cursor, Claude Code o Codex.
+          Copia cualquiera de estas instrucciones en Google Antigravity, Pi, Cursor, Claude Code o Codex usando <code>/loupe</code>, <code>/loupe-audit</code> y <code>/loupe-mem</code>.
         </p>
       </div>
 
       <div class="prompts-grid">
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">1. Página Editorial con Especificación</h3>
-            <button type="button" class="terminal-copy-btn" data-copy="Actúa bajo la Skill WebAtelier v3.1. Inicia con la Fase 1 de conceptualización y estudio de aplicaciones reales para diseñar una página principal para [mi proyecto]. Define el arquetipo visual, la regla 60-30-10 y preséntame la especificación de diseño antes de escribir código.">Copiar Prompt</button>
+            <h3 class="prompt-title">1. Diseño Editorial con /loupe</h3>
+            <button type="button" class="terminal-copy-btn" data-copy="Usa /loupe para diseñar una página principal editorial para [mi proyecto]. Inicia con la especificación de diseño, aplica la regla 60-30-10, luz única arriba-izquierda y radios concéntricos estrictos antes de escribir código.">Copiar Prompt</button>
           </div>
           <div class="prompt-snippet-box">
-            "Actúa bajo la Skill WebAtelier v3.1. Inicia con la Fase 1 de conceptualización y estudio de aplicaciones reales para diseñar una página principal para [mi proyecto]. Define el arquetipo visual, la regla 60-30-10 y preséntame la especificación de diseño antes de escribir código."
+            «Usa /loupe para diseñar una página principal editorial para [mi proyecto]. Inicia con la especificación de diseño, aplica la regla 60-30-10, luz única arriba-izquierda y radios concéntricos estrictos antes de escribir código.»
           </div>
         </article>
 
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">2. Auditoría Anti-Slop v3.1</h3>
-            <button type="button" class="terminal-copy-btn" data-copy="Usa WebAtelier v3.1 para auditar esta página [HTML o URL]. Aplica el catálogo Anti-Slop (un único nav en DOM, cero estilos inline, bordes laterales cromáticos, badges en filas normales, modales anidados, filas no clickeables y CLS = 0), ejecuta el Pase Sustractivo en dos rondas y verifica 4 viewports con scripts/audit-screen.js.">Copiar Prompt</button>
+            <h3 class="prompt-title">2. Auditoría Determinista con /loupe-audit</h3>
+            <button type="button" class="terminal-copy-btn" data-copy="Ejecuta /loupe-audit sobre [archivo HTML o URL]. Verifica un único nav en DOM, radios concéntricos (audit-concentric), cero estilos inline, paridad de tokens, contraste WCAG 2.2 AA y CLS = 0 tras dos rondas de pase sustractivo.">Copiar Prompt</button>
           </div>
           <div class="prompt-snippet-box">
-            "Usa WebAtelier v3.1 para auditar esta página [HTML o URL]. Aplica el catálogo Anti-Slop (un único nav en DOM, cero estilos inline, bordes laterales cromáticos, badges en filas normales, modales anidados, filas no clickeables y CLS = 0), ejecuta el Pase Sustractivo en dos rondas y verifica 4 viewports con scripts/audit-screen.js."
+            «Ejecuta /loupe-audit sobre [archivo HTML o URL]. Verifica un único nav en DOM, radios concéntricos (audit-concentric), cero estilos inline, paridad de tokens, contraste WCAG 2.2 AA y CLS = 0 tras dos rondas de pase sustractivo.»
           </div>
         </article>
 
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">3. Bloques WordPress FSE y 3D</h3>
-            <button type="button" class="terminal-copy-btn" data-copy="Bajo las directrices de WebAtelier v3.1, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens de theme.json v3, radios concéntricos estrictos y filtrado reactivo con Interactivity API sin recargar la página.">Copiar Prompt</button>
+            <h3 class="prompt-title">3. Bloques WordPress FSE y 3D WebGL</h3>
+            <button type="button" class="terminal-copy-btn" data-copy="Con /loupe, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens sincronizados con theme.json v3, radios concéntricos y filtrado reactivo con Interactivity API sin recargar la página.">Copiar Prompt</button>
           </div>
           <div class="prompt-snippet-box">
-            "Bajo las directrices de WebAtelier v3.1, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens de theme.json v3, radios concéntricos estrictos y filtrado reactivo con Interactivity API sin recargar la página."
+            «Con /loupe, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens sincronizados con theme.json v3, radios concéntricos y filtrado reactivo con Interactivity API sin recargar la página.»
           </div>
         </article>
 
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">4. Optimización GEO y LLMO</h3>
-            <button type="button" class="terminal-copy-btn" data-copy="Aplica las directrices GEO y LLMO de WebAtelier v3.1 a mi sitio: genera el archivo llms.txt en Markdown, actualiza sitemap.xml y robots.txt para rastreadores de IA, redacta encabezados citables y agrega marcado JSON-LD válido.">Copiar Prompt</button>
+            <h3 class="prompt-title">4. Memoria Persistente con /loupe-mem y GEO</h3>
+            <button type="button" class="terminal-copy-btn" data-copy="Usa /loupe-mem para documentar las decisiones visuales en docs/memory/ y cerrar el registro en HANDOFF.md. Además, aplica GEO generando llms.txt, actualizando sitemap.xml y robots.txt e incorporando JSON-LD válido.">Copiar Prompt</button>
           </div>
           <div class="prompt-snippet-box">
-            "Aplica las directrices GEO y LLMO de WebAtelier v3.1 a mi sitio: genera el archivo llms.txt en Markdown, actualiza sitemap.xml y robots.txt para rastreadores de IA, redacta encabezados citables y agrega marcado JSON-LD válido."
+            «Usa /loupe-mem para documentar las decisiones visuales en docs/memory/ y cerrar el registro en HANDOFF.md. Además, aplica GEO generando llms.txt, actualizando sitemap.xml y robots.txt e incorporando JSON-LD válido.»
           </div>
         </article>
       </div>
@@ -674,40 +693,40 @@
       <div class="section-header-centered">
         <h2 id="install-heading">Instalación Rápida</h2>
         <p class="section-lead-centered">
-          Plugin nativo de Google Antigravity (App, CLI <code>agy</code>, IDE y Remote Agents) y compatible con Claude Code, Pi, Codex y Cursor.
+          Plugin nativo de Google Antigravity (paquete npm <code>loupe-design</code>) para App, CLI <code>agy</code>, IDE y Remote Agents, compatible con Claude Code, Pi, Codex y Cursor.
         </p>
       </div>
 
       <div class="install-container">
         <div class="install-step">
-          <p class="install-label">1. Google Antigravity (plugin nativo con skills, hooks, auditor y temas)</p>
+          <p class="install-label">1. Google Antigravity (plugin nativo con /loupe, /loupe-audit, /loupe-mem, hooks y temas)</p>
           <div class="terminal-block" id="cmd-agy-plugin">
-            <code>git clone https://github.com/solopez-pedro/WebAtelier.git &amp;&amp; agy plugin install ./WebAtelier</code>
-            <button type="button" class="terminal-copy-btn" data-copy="git clone https://github.com/solopez-pedro/WebAtelier.git && agy plugin install ./WebAtelier">Copiar</button>
+            <code>git clone https://github.com/solopez-pedro/Loupe.git &amp;&amp; agy plugin install ./Loupe</code>
+            <button type="button" class="terminal-copy-btn" data-copy="git clone https://github.com/solopez-pedro/Loupe.git && agy plugin install ./Loupe">Copiar</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">2. Instalador multi-agente sin dependencias (Antigravity, Claude, Cursor, Codex y Pi)</p>
+          <p class="install-label">2. Instalador multi-agente sin dependencias (Antigravity, Claude Code, Cursor, Codex y Pi)</p>
           <div class="terminal-block" id="cmd-multi-installer">
-            <code>node WebAtelier/scripts/install.js --target all --scope global</code>
-            <button type="button" class="terminal-copy-btn" data-copy="node WebAtelier/scripts/install.js --target all --scope global">Copiar</button>
+            <code>node Loupe/scripts/install.js --target all --scope global</code>
+            <button type="button" class="terminal-copy-btn" data-copy="node Loupe/scripts/install.js --target all --scope global">Copiar</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">3. Instalación directa en ecosistemas abiertos (~/.agents/skills)</p>
+          <p class="install-label">3. Instalación directa en ecosistemas abiertos (~/.agents/skills/loupe)</p>
           <div class="terminal-block" id="cmd-install">
-            <code>git clone https://github.com/solopez-pedro/WebAtelier.git ~/.agents/skills/web-atelier</code>
-            <button type="button" class="terminal-copy-btn" data-copy="git clone https://github.com/solopez-pedro/WebAtelier.git ~/.agents/skills/web-atelier">Copiar</button>
+            <code>git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe</code>
+            <button type="button" class="terminal-copy-btn" data-copy="git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe">Copiar</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">4. Puertas de calidad CLI (pruebas, Anti-Slop, contraste WCAG 2.2 AA y Antigravity)</p>
+          <p class="install-label">4. Puertas de calidad CLI de loupe-design (pruebas, archivos, tokens, WCAG 2.2 AA y Antigravity)</p>
           <div class="terminal-block" id="cmd-audit-cli">
-            <code>npm test &amp;&amp; npm run audit:files &amp;&amp; npm run audit:wcag &amp;&amp; npm run validate:antigravity</code>
-            <button type="button" class="terminal-copy-btn" data-copy="npm test && npm run audit:files && npm run audit:wcag && npm run validate:antigravity">Copiar</button>
+            <code>npm test &amp;&amp; npm run audit:files &amp;&amp; npm run audit:tokens &amp;&amp; npm run audit:wcag &amp;&amp; npm run validate:antigravity</code>
+            <button type="button" class="terminal-copy-btn" data-copy="npm test && npm run audit:files && npm run audit:tokens && npm run audit:wcag && npm run validate:antigravity">Copiar</button>
           </div>
         </div>
       </div>
@@ -719,15 +738,15 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>WebAtelier v3.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong>.
+        <strong>Loupe v1.0.0</strong> · Mantenido por <strong>@solopez-pedro</strong>.
         <p class="footer-meta">
-          Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Disciplina Anti-Slop v3.1.
+          Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Disciplina Anti-Slop.
         </p>
       </div>
 
       <ul class="footer-links">
-        <li><a href="https://github.com/solopez-pedro/WebAtelier" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
-        <li><a href="https://github.com/solopez-pedro/WebAtelier/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
         <li><a href="showcase.html">Laboratorio</a></li>
         <li><a href="news.html">Novedades</a></li>
         <li><a href="#main-content">Volver Arriba &uarr;</a></li>
@@ -736,7 +755,7 @@
   </footer>
 
   <!-- 5. Motor Interactivo y 3D de la Landing Page -->
-  <script type="module" src="scripts/landing.js?v=3.1.0"></script>
+  <script type="module" src="scripts/landing.js?v=1.0.0"></script>
 
 </body>
 </html>

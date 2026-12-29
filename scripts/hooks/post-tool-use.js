@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - Antigravity PostToolUse Hook
- * Runs fast static Anti-Slop v3.1 checks whenever an HTML or CSS file is written/edited.
+ * Loupe v1.0.0 - Antigravity PostToolUse Hook
+ * Runs fast static Anti-Slop & Optical Craft checks whenever an HTML or CSS file is written/edited.
+ * Honors <!-- loupe-ignore -->, /* loupe-ignore-start * /, and data-loupe-ignore="true".
  * Leaves clean tool results untouched ({}); reports CRITICAL_REJECT or HIGH findings inline.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { auditCssSource, auditHtmlSource } from '../anti-ai-dom-auditor.js';
+import { auditCssSource, auditHtmlSource } from '../loupe-auditor.js';
 
-const SHARED_TOKEN_SHEET = 'anti-ai-reset-and-tokens.css';
+const SHARED_TOKEN_SHEET = 'loupe-tokens.css';
 
 async function readStdin() {
   const chunks = [];
@@ -110,12 +111,12 @@ async function main() {
     }
 
     const summaryLines = [
-      `File saved (${relPath}), BUT WebAtelier Anti-Slop v3.1 PostToolUse Hook detected ${blocking.length} blocking issue(s):`,
+      `File saved (${relPath}), BUT Loupe v1.0.0 PostToolUse Hook detected ${blocking.length} blocking issue(s):`,
       ...blocking.slice(0, 8).map(
         (issue) =>
           `- [${issue.severity}] ${issue.dimension}${issue.line ? ` (line ${issue.line})` : ''}: ${issue.reason}`
       ),
-      'Resolve these Anti-Slop v3.1 / Optical Craft findings at the root cause before completing the turn.'
+      'Resolve these Loupe Anti-Slop / Optical Craft findings at the root cause before completing the turn.'
     ];
 
     process.stdout.write(JSON.stringify({ overwriteResult: summaryLines.join('\n') }));

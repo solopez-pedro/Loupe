@@ -1,4 +1,4 @@
-# robots.txt para WebAtelier
+# robots.txt para Loupe
 # Permite el rastreo de motores de búsqueda tradicionales y modelos generativos (GEO / LLMO)
 
 User-agent: *
@@ -24,5 +24,5 @@ User-agent: bingbot
 Allow: /
 
 # Índices y Archivos para Modelos de Lenguaje
-Sitemap: https://solopez-pedro.github.io/WebAtelier/sitemap.xml
-# llms.txt: https://solopez-pedro.github.io/WebAtelier/llms.txt
+Sitemap: https://solopez-pedro.github.io/Loupe/sitemap.xml
+# llms.txt: https://solopez-pedro.github.io/Loupe/llms.txt

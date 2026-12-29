@@ -1,4 +1,4 @@
-# Spatial Studio Glass & Micro-Telemetry (WebAtelier v2.9.0)
+# Spatial Studio Glass & Micro-Telemetry (Loupe)
 
 Este módulo extiende `references/optical-craft-and-lighting.md` con cuatro patrones de composición espacial y micro-visualización táctil cero-dependencias orientados a dashboards, telemetría, IoT, movilidad y configuradores 3D de producto.
 
@@ -270,7 +270,7 @@ La distinción entre destino actual y destinos inactivos se expresa por **peso d
 
 Cuando una tarjeta de telemetría integra un mini-mapa, plano técnico o vista previa multimedia, nunca debe inyectar colores saturados de mapa callejero genérico que rompan el equilibrio 60-30-10.
 
-1. **Paleta cartográfica neutra tokenizada:** usa tokens dedicados en `styles/anti-ai-reset-and-tokens.css` (`--map-land`, `--map-water`, `--map-road`, `--map-pin`) con saturación contenida en claro y oscuro.
+1. **Paleta cartográfica neutra tokenizada:** usa tokens dedicados en `styles/loupe-tokens.css` (`--map-land`, `--map-water`, `--map-road`, `--map-pin`) con saturación contenida en claro y oscuro.
 2. **Radios concéntricos estrictos:** si la tarjeta contenedora usa `--radius-outer` y un padding `pad`, el marco del mini-mapa aplica:
    $$R_{\text{mapa}} = \max(4\text{px}, \, R_{\text{externo}} - \text{pad})$$
 3. **Bisel de integración:** rodea el preview con `1px solid var(--border-hairline)` y `overflow: hidden` para que el recorte se integre físicamente en la placa de vidrio.

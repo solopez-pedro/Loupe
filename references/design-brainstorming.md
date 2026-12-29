@@ -1,10 +1,10 @@
-# Brainstorming de Alta Dirección de Arte e Ingeniería Web (WebAtelier Creative Conception)
+# Brainstorming de Alta Dirección de Arte e Ingeniería Web (Loupe Creative Conception)
 
 ## 1. Filosofía: Superación del Brainstorming Convencional
 
 El brainstorming tradicional de desarrollo de software se limita a preguntar qué funciones debe tener un programa. En el diseño y desarrollo web de alta gama, eso es insuficiente: un sitio web es simultáneamente **arquitectura de software, dirección de arte visual, experiencia ergonómica de entrada y comunicación de marca**.
 
-El **Brainstorming de WebAtelier** transforma ideas difusas en especificaciones de diseño y arquitectura rigurosas antes de escribir una sola línea de código, garantizando que el proyecto nazca con identidad visual propia y libre de clichés automatizados.
+El **Brainstorming de Loupe** transforma ideas difusas en especificaciones de diseño y arquitectura rigurosas antes de escribir una sola línea de código, garantizando que el proyecto nazca con identidad visual propia y libre de clichés automatizados.
 
 <HARD-GATE>
 Queda estrictamente prohibido iniciar la implementación de código, crear archivos de maquetación o instalar librerías hasta que el usuario haya aprobado explícitamente el diseño conceptual o la especificación técnica en el camino seleccionado.
@@ -43,7 +43,7 @@ La Skill ayuda a definir el arquetipo estético del proyecto entre seis familias
 
 ## 3. El Desafío Anti-Cliché (*Anti-AI Cliché Challenge*)
 
-Uno de los mayores valores del Brainstorming de WebAtelier es **proteger al proyecto de ideas viciadas por plantillas genéricas de IA**.
+Uno de los mayores valores del Brainstorming de Loupe es **proteger al proyecto de ideas viciadas por plantillas genéricas de IA**.
 
 Si el cliente o usuario pide una estructura repetitiva común (ej. *"quiero un hero centrado con un gran titular multicolor y 3 tarjetitas iguales"*), la Skill debe desafiar esa premisa con elegancia y criterio profesional:
 
@@ -64,7 +64,7 @@ Antes de inventar una interacción compleja (*switcher*, *drawer*, carrusel, ges
 
 ---
 
-## 4. Los Tres Caminos de Ejecución del Atelier
+## 4. Los Tres Caminos de Ejecución de Loupe
 
 Antes de profundizar, clasifica la solicitud en uno de los tres caminos y decláralo expresamente:
 

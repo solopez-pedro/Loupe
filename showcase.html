@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Laboratorio · Optical Craft &amp; Spatial Studio Glass · WebAtelier v3.1.0</title>
-  <meta name="description" content="Laboratorio interactivo de WebAtelier v3.1.0: prueba en vivo Liquid Glass físico de 4 capas, fuente de luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA y Spatial Studio Glass & Micro-Telemetry." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Cpath d='M8 10l4 12 4-8 4 8 4-12' fill='none' stroke='%23f4f6fa' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="canonical" href="https://solopez-pedro.github.io/WebAtelier/showcase.html" />
+  <title>Laboratorio · Precisión Óptica y Vidrio Espacial · Loupe v1.0.0</title>
+  <meta name="description" content="Laboratorio interactivo de Loupe v1.0.0: prueba en vivo vidrio físico de 4 capas, fuente de luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa y Modo Lupa." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="Laboratorio · Optical Craft & Spatial Studio Glass · WebAtelier v3.1.0" />
-  <meta property="og:description" content="Demostración interactiva de Optical Craft y Spatial Studio Glass: vidrio de 4 capas, luz única, radios concéntricos, contraste WCAG 2.2 AA, micro-telemetría CSS/SVG y docks cápsula flotantes." />
+  <meta property="og:title" content="Laboratorio · Precisión Óptica y Vidrio Espacial · Loupe v1.0.0" />
+  <meta property="og:description" content="Demostración interactiva de Loupe v1.0.0: vidrio físico de 4 capas, luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría CSS/SVG y Modo Lupa." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://solopez-pedro.github.io/WebAtelier/showcase.html" />
+  <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
-  <!-- Estilos Centrales de WebAtelier (única fuente de verdad de tokens) -->
-  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=3.1.0" />
-  <link rel="stylesheet" href="styles/landing.css?v=3.1.0" />
-  <link rel="stylesheet" href="styles/showcase.css?v=3.1.0" />
+  <!-- Estilos Centrales de Loupe v1.0.0 (única fuente de verdad de tokens y chrome) -->
+  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles/showcase.css?v=1.0.0" />
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "WebAtelier v3.1.0 · Laboratorio Optical Craft & Spatial Studio Glass",
-    "url": "https://solopez-pedro.github.io/WebAtelier/showcase.html",
-    "description": "Laboratorio interactivo para comprobar en tiempo real Liquid Glass físico de 4 capas, iluminación direccional arriba-izquierda, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA y Spatial Studio Glass & Micro-Telemetry.",
+    "name": "Loupe v1.0.0 · Laboratorio de Precisión Óptica y Vidrio Espacial",
+    "url": "https://solopez-pedro.github.io/Loupe/showcase.html",
+    "description": "Laboratorio interactivo de Loupe v1.0.0 para comprobar en tiempo real vidrio físico de 4 capas, iluminación direccional arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa e inspector Modo Lupa.",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "WebAtelier",
-      "url": "https://solopez-pedro.github.io/WebAtelier/"
+      "name": "Loupe",
+      "url": "https://solopez-pedro.github.io/Loupe/"
     }
   }
   </script>
@@ -40,19 +40,28 @@
   <!-- 1. Enlace Accesible de Salto (Skip Link) -->
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-  <!-- 2. Cabecera con Material Translúcido (Liquid Glass · Un único <nav> en el DOM) -->
+  <!-- 2. Cabecera Canónica de Un Único <nav> (Breakpoint 880px) -->
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a href="index.html" class="brand-identity" aria-label="WebAtelier Inicio">
-        <span>WebAtelier</span>
-        <span class="brand-badge">v3.1.0</span>
+      <a href="index.html" class="brand-identity" aria-label="Loupe Inicio">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="2.1" />
+          <line x1="16" y1="2.5" x2="16" y2="5.75" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="16" y1="26.25" x2="16" y2="29.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="2.5" y1="16" x2="5.75" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <line x1="26.25" y1="16" x2="29.5" y2="16" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <path d="M10.4 12.9 A6.6 6.6 0 0 1 12.9 10.4" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+        </svg>
+        <span>Loupe</span>
+        <span class="brand-badge">v1.0.0</span>
       </a>
 
-      <!-- Navegación Semántica Única (en línea >= 880px, drawer desplegable < 880px) -->
+      <!-- Navegación Semántica Única (en línea >= 880px, panel desplegable < 880px) -->
       <nav class="site-nav" id="primary-nav" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="index.html#arquitectura" class="nav-link">Arquitectura</a></li>
-          <li><a href="index.html#playground" class="nav-link">Playground</a></li>
+          <li><a href="index.html#playground" class="nav-link">Pruebas</a></li>
           <li><a href="index.html#auditor-en-vivo" class="nav-link">Auditor</a></li>
           <li><a href="index.html#calidad" class="nav-link">Calidad</a></li>
           <li><a href="showcase.html" class="nav-link" aria-current="page">Laboratorio</a></li>
@@ -63,9 +72,9 @@
           <div class="nav-controls-group">
             <span class="drawer-section-title">Esquema de Color</span>
             <div class="reading-controls" role="group" aria-label="Esquema de color">
-              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Automático">Auto</button>
-              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo Claro">Claro</button>
-              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo Oscuro">Oscuro</button>
+              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Modo automático">Auto</button>
+              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo claro">Claro</button>
+              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo oscuro">Oscuro</button>
             </div>
           </div>
 
@@ -78,7 +87,7 @@
             </div>
           </div>
 
-          <a href="https://github.com/solopez-pedro/WebAtelier" class="btn-primary nav-github-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/solopez-pedro/Loupe" class="btn-primary nav-github-cta" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         </div>
@@ -115,39 +124,57 @@
   <!-- 3. Contenido Principal -->
   <main id="main-content">
 
-    <!-- Hero del Laboratorio Interactivo -->
+    <!-- Cabecera del Laboratorio Interactivo -->
     <section class="section-wrapper section-centered showcase-hero" aria-labelledby="showcase-title">
       <header class="section-header-centered">
         <p class="hero-kicker">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            <circle cx="11" cy="11" r="2"></circle>
           </svg>
-          WebAtelier v3.1.0 · Laboratorio Vivo
+          Loupe v1.0.0 · Instrumento Óptico de Precisión
         </p>
-        <h1 id="showcase-title">Optical Craft &amp; Spatial Studio Glass</h1>
+        <h1 id="showcase-title">Laboratorio de Precisión Óptica y Vidrio Espacial</h1>
         <p class="section-lead-centered">
-          Prueba directamente las reglas físicas de WebAtelier: vidrio de cuatro capas, fuente de luz única arriba-izquierda, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA y Spatial Studio Glass &amp; Micro-Telemetry.
+          Comprueba directamente las reglas físicas de Loupe: vidrio de cuatro capas, fuente de luz única arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA y micro-telemetría nativa. Activa el Modo Lupa con la tecla L para inspeccionar esta misma página.
         </p>
       </header>
 
-      <nav class="showcase-jump-bar" aria-label="Experimentos del laboratorio">
-        <a href="#lab-glass" class="showcase-jump-link">1. Liquid Glass</a>
-        <a href="#lab-lighting" class="showcase-jump-link">2. Luz Única</a>
-        <a href="#lab-concentric" class="showcase-jump-link">3. Radios Concéntricos</a>
-        <a href="#lab-optical" class="showcase-jump-link">4. Centrado Óptico</a>
-        <a href="#lab-wcag" class="showcase-jump-link">5. Contraste AA</a>
-        <a href="#lab-telemetry" class="showcase-jump-link">6. Spatial Studio Glass</a>
-      </nav>
+      <div class="showcase-toolbar">
+        <nav class="showcase-jump-bar" aria-label="Experimentos del laboratorio">
+          <a href="#lab-glass" class="showcase-jump-link">1. Vidrio Físico</a>
+          <a href="#lab-lighting" class="showcase-jump-link">2. Luz Única</a>
+          <a href="#lab-concentric" class="showcase-jump-link">3. Radios Concéntricos</a>
+          <a href="#lab-optical" class="showcase-jump-link">4. Centrado Óptico</a>
+          <a href="#lab-wcag" class="showcase-jump-link">5. Contraste AA</a>
+          <a href="#lab-telemetry" class="showcase-jump-link">6. Telemetría Espacial</a>
+        </nav>
+
+        <button
+          type="button"
+          class="loupe-toggle-btn showcase-loupe-btn"
+          data-loupe-toggle
+          aria-pressed="false"
+          aria-label="Activar inspector Modo Lupa (atajo L)"
+          title="Alternar Modo Lupa (L)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+          <span>Modo Lupa (L)</span>
+        </button>
+      </div>
     </section>
 
-    <!-- Lab 1: Liquid Glass Físico (4 Capas Obligatorias) -->
+    <!-- Lab 1: Vidrio Físico en Cuatro Capas -->
     <section id="lab-glass" class="section-wrapper section-centered lab-section" aria-labelledby="lab-glass-heading">
       <header class="section-header-centered">
-        <h2 id="lab-glass-heading">1. Liquid Glass Físico en Cuatro Capas</h2>
+        <h2 id="lab-glass-heading">1. Vidrio Físico en Cuatro Capas</h2>
         <p class="section-lead-centered">
-          Activa o desactiva cada capa física para comprobar por qué el vidrio real nunca se logra bajando solo la opacidad.
+          Activa o desactiva cada capa física para comprobar por qué el vidrio real nunca se logra reduciendo solo la opacidad.
         </p>
       </header>
 
@@ -157,26 +184,26 @@
           <div class="lab-segmented" role="group" aria-label="Variante de superficie de vidrio">
             <button type="button" class="lab-seg-btn active" data-glass-variant="neutral" aria-pressed="true">Vidrio Neutro</button>
             <button type="button" class="lab-seg-btn" data-glass-variant="warm" aria-pressed="false">Vidrio Cálido</button>
-            <button type="button" class="lab-seg-btn" data-glass-variant="flat" aria-pressed="false">Solo Opacity</button>
+            <button type="button" class="lab-seg-btn" data-glass-variant="flat" aria-pressed="false">Solo Opacidad</button>
           </div>
 
           <div class="lab-group-label">Capas físicas obligatorias</div>
           <div class="layer-toggles-grid" role="group" aria-label="Control individual de capas de vidrio">
             <button type="button" class="layer-toggle-btn" data-glass-layer="blur" aria-pressed="true">
-              <span>1. Blur + Saturate</span>
-              <span class="layer-toggle-state">ON</span>
+              <span>1. Desenfoque + Saturación</span>
+              <span class="layer-toggle-state">ACTIVA</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="specular" aria-pressed="true">
               <span>2. Borde Especular</span>
-              <span class="layer-toggle-state">ON</span>
+              <span class="layer-toggle-state">ACTIVA</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="refraction" aria-pressed="true">
               <span>3. Refracción Interna</span>
-              <span class="layer-toggle-state">ON</span>
+              <span class="layer-toggle-state">ACTIVA</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="elevation" aria-pressed="true">
-              <span>4. Sombra Multi-Stop</span>
-              <span class="layer-toggle-state">ON</span>
+              <span>4. Sombra Multicapa</span>
+              <span class="layer-toggle-state">ACTIVA</span>
             </button>
           </div>
 
@@ -196,7 +223,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
               <div class="glass-specimen-kpi">99.4%</div>
               <p class="glass-specimen-desc">
-                El borde especular superior-izquierdo separa el cristal del lienzo alabastro mientras el texto mantiene contraste WCAG AAA.
+                El borde especular superior-izquierdo separa el cristal del lienzo alabastro mientras el texto conserva contraste WCAG AAA.
               </p>
             </article>
           </div>
@@ -204,12 +231,12 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 2: Ley de Fuente de Luz Única y Detector de Glow Imposible -->
+    <!-- Lab 2: Ley de Fuente de Luz Única y Detector de Halos Neón -->
     <section id="lab-lighting" class="section-wrapper section-centered lab-section" aria-labelledby="lab-lighting-heading">
       <header class="section-header-centered">
-        <h2 id="lab-lighting-heading">2. Fuente de Luz Única y Prohibición de Glow Imposible</h2>
+        <h2 id="lab-lighting-heading">2. Fuente de Luz Única y Prohibición de Halos Neón</h2>
         <p class="section-lead-centered">
-          Alterna entre relieve convexo, cavidad cóncava y halo neón artificial. El auditor DOM real de WebAtelier evalúa cada sombra al instante.
+          Alterna entre relieve convexo, cavidad cóncava y halo neón artificial. El auditor DOM real de Loupe evalúa cada sombra al instante.
         </p>
       </header>
 
@@ -219,7 +246,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
           <div class="lab-segmented" role="group" aria-label="Selector de modelo de iluminación">
             <button type="button" class="lab-seg-btn active" data-light-mode="convex" aria-pressed="true">Convexo</button>
             <button type="button" class="lab-seg-btn" data-light-mode="concave" aria-pressed="false">Cóncavo</button>
-            <button type="button" class="lab-seg-btn" data-light-mode="glow" aria-pressed="false">Glow Imposible</button>
+            <button type="button" class="lab-seg-btn" data-light-mode="glow" aria-pressed="false">Halo Neón</button>
           </div>
 
           <div class="live-audit-pill-box" aria-live="polite">
@@ -228,7 +255,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               <span class="badge-success" id="lighting-audit-badge">APROBADO · 0 INCIDENCIAS</span>
             </div>
             <p id="lighting-audit-detail">
-              scripts/anti-ai-dom-auditor.js valida esta sombra física direccional sin falsos positivos.
+              scripts/loupe-auditor.js valida esta sombra física direccional sin falsos positivos.
             </p>
           </div>
         </div>
@@ -246,7 +273,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
             <div class="lighting-tile mode-convex" id="lighting-tile">
               <div class="lighting-tile-title" id="lighting-tile-title">Superficie Convexa Elevada</div>
               <p class="lighting-tile-note" id="lighting-tile-note">
-                Realce especular arriba-izquierda (inset 0 1px 0) + sombra proyectada multi-stop abajo-derecha.
+                Realce especular arriba-izquierda (inset 0 1px 0) y sombra proyectada multicapa abajo-derecha.
               </p>
             </div>
           </div>
@@ -259,14 +286,14 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       <header class="section-header-centered">
         <h2 id="lab-concentric-heading">3. Radios Concéntricos Estrictos</h2>
         <p class="section-lead-centered">
-          Ajusta el radio exterior y el padding para comprobar cómo la fórmula mantiene curvas paralelas sin pellizcos visuales.
+          Ajusta el radio exterior y el margen interno para comprobar cómo la fórmula mantiene curvas paralelas sin pellizcos visuales.
         </p>
       </header>
 
       <div class="lab-shell lab-shell--split">
         <div class="lab-controls-col">
           <div class="lab-segmented" role="group" aria-label="Comparativa de concentricidad">
-            <button type="button" class="lab-seg-btn active" data-concentric-mode="exact" aria-pressed="true">Concéntrico (WebAtelier)</button>
+            <button type="button" class="lab-seg-btn active" data-concentric-mode="exact" aria-pressed="true">Concéntrico (Loupe)</button>
             <button type="button" class="lab-seg-btn" data-concentric-mode="equal" aria-pressed="false">Radios Iguales (Defecto)</button>
           </div>
 
@@ -275,15 +302,15 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               <label for="slider-outer-radius">Radio exterior (R<sub>externo</sub>)</label>
               <span class="slider-value" id="val-outer-radius">28px</span>
             </div>
-            <input type="range" id="slider-outer-radius" class="atelier-range" min="12" max="40" step="2" value="28" />
+            <input type="range" id="slider-outer-radius" class="loupe-range" min="12" max="40" step="2" value="28" />
           </div>
 
           <div class="slider-field">
             <div class="slider-header">
-              <label for="slider-card-padding">Padding interior</label>
+              <label for="slider-card-padding">Relleno interior (padding)</label>
               <span class="slider-value" id="val-card-padding">10px</span>
             </div>
-            <input type="range" id="slider-card-padding" class="atelier-range" min="4" max="24" step="2" value="10" />
+            <input type="range" id="slider-card-padding" class="loupe-range" min="4" max="24" step="2" value="10" />
           </div>
 
           <div>
@@ -319,7 +346,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       <div class="lab-shell">
         <div class="optical-controls-bar">
           <div class="lab-segmented" role="group" aria-label="Modo de centrado de íconos">
-            <button type="button" class="lab-seg-btn active" data-optical-mode="optical" aria-pressed="true">Centro Óptico (WebAtelier)</button>
+            <button type="button" class="lab-seg-btn active" data-optical-mode="optical" aria-pressed="true">Centro Óptico (Loupe)</button>
             <button type="button" class="lab-seg-btn" data-optical-mode="geometric" aria-pressed="false">Centro Matemático (0px)</button>
           </div>
 
@@ -330,12 +357,12 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
         <div class="optical-icons-row" id="optical-icons-row" role="group" aria-label="Selector de glifos asimétricos para inspección óptica">
           <div class="optical-icon-card is-selected">
-            <button type="button" class="optical-circle-btn" data-optical-glyph="play" aria-pressed="true" aria-label="Inspeccionar compensación óptica del ícono Play">
+            <button type="button" class="optical-circle-btn" data-optical-glyph="play" aria-pressed="true" aria-label="Inspeccionar compensación óptica del ícono Reproducir">
               <svg class="optical-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
             </button>
-            <span class="optical-icon-label">Play</span>
+            <span class="optical-icon-label">Reproducir</span>
             <span class="optical-icon-offset">translateX(+1.5px)</span>
           </div>
 
@@ -371,17 +398,17 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
           </div>
         </div>
 
-        <div class="code-readout optical-active-readout" id="optical-active-readout" aria-live="polite">Play · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.</div>
+        <div class="code-readout optical-active-readout" id="optical-active-readout" aria-live="polite">Reproducir · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.</div>
 
-        <!-- Carriles Gestalt con proximidad estricta (gap interno 8px < gap externo 24px) -->
+        <!-- Carriles Gestalt con proximidad estricta (separación interna 8px < separación externa 24px) -->
         <div class="gestalt-board" aria-label="Ejemplo de carriles verticales y ley de proximidad Gestalt">
           <div class="gestalt-group">
-            <span class="lab-group-label">Grupo A · Superficies y Óptica (gap interno: 8px)</span>
+            <span class="lab-group-label">Grupo A · Superficies y Óptica (separación interna: 8px)</span>
             <div class="gestalt-row">
               <span class="gestalt-icon-lane" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg>
               </span>
-              <span class="gestalt-label-lane">Liquid Glass físico (4 capas)</span>
+              <span class="gestalt-label-lane">Vidrio físico en 4 capas</span>
               <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--100"></span></span>
               <span class="gestalt-metric-lane">4 / 4</span>
             </div>
@@ -492,8 +519,8 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-link">
             <div class="wcag-swatch wcag-swatch--link">
-              <span>Enlace Inline</span>
-              <span>Glass</span>
+              <span>Enlace en Línea</span>
+              <span>Vidrio</span>
             </div>
             <div class="wcag-pair-meta">
               <span class="wcag-ratio">--</span>
@@ -504,7 +531,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
         <div class="hero-cta-group showcase-cta-group">
           <a href="index.html" class="btn-island">
-            <span class="btn-text">Volver a la Landing Principal</span>
+            <span class="btn-text">Volver a la Página Principal</span>
             <span class="btn-icon-bubble" aria-hidden="true">
               <svg class="optical-icon-arrow-ne" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -512,17 +539,17 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </svg>
             </span>
           </a>
-          <a href="news.html" class="btn-secondary">Ver Registro de Cambios v3.1.0</a>
+          <a href="news.html" class="btn-secondary">Ver Registro de Cambios v1.0.0</a>
         </div>
       </div>
     </section>
 
-    <!-- Lab 6: Spatial Studio Glass & Micro-Telemetry -->
+    <!-- Lab 6: Vidrio Espacial y Micro-Telemetría Nativa -->
     <section id="lab-telemetry" class="section-wrapper section-centered lab-section" aria-labelledby="lab-telemetry-heading">
       <header class="section-header-centered">
-        <h2 id="lab-telemetry-heading">6. Spatial Studio Glass &amp; Micro-Telemetry</h2>
+        <h2 id="lab-telemetry-heading">6. Vidrio Espacial y Micro-Telemetría Nativa</h2>
         <p class="section-lead-centered">
-          Experimenta en vivo la disolución atmosférica con velo de contraste AA, micro-visualizaciones nativas CSS/SVG sin librerías, mini-mapa neutro concéntrico y docks cápsula flotantes con semántica de íconos sólido/trazo.
+          Experimenta en vivo la disolución atmosférica con velo de contraste AA, micro-visualizaciones nativas CSS y SVG sin librerías, mini-mapa neutro concéntrico y barras cápsula flotantes con semántica de íconos sólido y trazo.
         </p>
       </header>
 
@@ -530,13 +557,13 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
         <div class="lab-controls-col">
           <div class="lab-group-label">Contraste sobre horizonte atmosférico</div>
           <button type="button" class="layer-toggle-btn active" id="scrim-toggle-btn" aria-pressed="true">
-            <span>Atmospheric Contrast Scrim (AA)</span>
-            <span class="layer-toggle-state">ON</span>
+            <span>Velo de Contraste Atmosférico (AA)</span>
+            <span class="layer-toggle-state">ACTIVA</span>
           </button>
 
           <div class="telemetry-slider-group">
             <label class="telemetry-slider-label" for="telemetry-arc-slider">
-              <span>Trayectoria de ciclo &amp; barra fina</span>
+              <span>Trayectoria de ciclo y barra fina</span>
               <output id="telemetry-arc-output" for="telemetry-arc-slider">68%</output>
             </label>
             <input type="range" id="telemetry-arc-slider" class="telemetry-range" min="5" max="95" value="68" />
@@ -544,19 +571,19 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <div class="telemetry-slider-group">
             <label class="telemetry-slider-label" for="telemetry-spectrum-slider">
-              <span>Índice espectral (Glass Thumb)</span>
+              <span>Índice espectral (indicador de vidrio)</span>
               <output id="telemetry-spectrum-output" for="telemetry-spectrum-slider">42 idx</output>
             </label>
             <input type="range" id="telemetry-spectrum-slider" class="telemetry-range" min="4" max="96" value="42" />
           </div>
 
-          <div class="lab-group-label">Arquetipo de Dock Flotante</div>
-          <div class="lab-segmented" role="group" aria-label="Selector de arquetipo de dock flotante">
-            <button type="button" class="lab-seg-btn active" data-dock-archetype="detached" aria-pressed="true">A. Cápsula + FAB</button>
-            <button type="button" class="lab-seg-btn" data-dock-archetype="centered" aria-pressed="false">B. FAB Central</button>
+          <div class="lab-group-label">Arquetipo de Barra Flotante</div>
+          <div class="lab-segmented" role="group" aria-label="Selector de arquetipo de barra flotante">
+            <button type="button" class="lab-seg-btn active" data-dock-archetype="detached" aria-pressed="true">A. Cápsula + Botón Flotante</button>
+            <button type="button" class="lab-seg-btn" data-dock-archetype="centered" aria-pressed="false">B. Botón Central</button>
           </div>
 
-          <div class="code-readout telemetry-dock-feedback" id="telemetry-dock-feedback" aria-live="polite">Arquetipo A: Cápsula + FAB circular separado (mismo radio y material)</div>
+          <div class="code-readout telemetry-dock-feedback" id="telemetry-dock-feedback" aria-live="polite">Arquetipo A: cápsula flotante con botón circular separado del mismo radio y material.</div>
         </div>
 
         <div class="lab-stage-col">
@@ -564,14 +591,14 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
             <div class="horizon-atmosphere" aria-hidden="true"></div>
             <div class="horizon-scrim" aria-hidden="true"></div>
 
-            <!-- Cabecera con Atmospheric Horizon Dissolve + Arco SVG -->
+            <!-- Cabecera con Disolución Atmosférica + Arco SVG -->
             <div class="horizon-header-block">
               <div class="horizon-header-top">
                 <div class="horizon-metric-bicolor">
                   <span class="horizon-metric-value" id="telemetry-cycle-value">25.1</span>
                   <span class="horizon-metric-unit">°C</span>
                 </div>
-                <span class="horizon-status-pill" id="scrim-status-badge">Scrim AA ≥ 4.5:1</span>
+                <span class="horizon-status-pill" id="scrim-status-badge">Velo AA ≥ 4.5:1</span>
               </div>
 
               <svg id="trajectory-arc-svg" class="trajectory-arc-svg" viewBox="0 0 280 96" role="img" aria-label="Arco de trayectoria de ciclo al 68%">
@@ -637,9 +664,9 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
             </div>
 
-            <!-- Dock Flotante Interactivo (Semántica Activo Sólido / Inactivo Trazo 1.5px) -->
+            <!-- Barra Flotante Interactiva (Semántica Activo Sólido / Inactivo Trazo 1.5px) -->
             <div class="telemetry-dock-stage">
-              <div class="dock-row-detached" id="telemetry-dock-demo" role="group" aria-label="Demostración de dock flotante y semántica de íconos">
+              <div class="dock-row-detached" id="telemetry-dock-demo" role="group" aria-label="Demostración de barra flotante y semántica de íconos">
                 <div class="dock-capsule">
                   <button type="button" class="dock-item-btn" data-dock-slot="0" aria-pressed="true" aria-label="Resumen">
                     <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -700,20 +727,20 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>WebAtelier v3.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/WebAtelier" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/WebAtelier</a>).
+        <strong>Loupe v1.0.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).
         <div class="footer-meta">
-          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Disciplina Anti-Slop v3.1.
+          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Precisión Óptica v1.0.
         </div>
         <div class="footer-badge-wrap">
-          <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Grade A+ Verified Safe">
-            <img class="footer-badge-img" src="https://merx.help/badge/A+.svg" alt="AgentShield Security: A+" width="112" height="20" />
+          <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Grado A+ verificado">
+            <img class="footer-badge-img" src="https://merx.help/badge/A+.svg" alt="Seguridad AgentShield: A+" width="112" height="20" />
           </a>
         </div>
       </div>
 
       <ul class="footer-links">
-        <li><a href="https://github.com/solopez-pedro/WebAtelier" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
-        <li><a href="https://github.com/solopez-pedro/WebAtelier/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
         <li><a href="index.html">Inicio</a></li>
         <li><a href="news.html">Novedades</a></li>
       </ul>
@@ -721,7 +748,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   </footer>
 
   <!-- 5. Motor Interactivo del Laboratorio -->
-  <script type="module" src="scripts/showcase.js?v=3.1.0"></script>
+  <script type="module" src="scripts/showcase.js?v=1.0.0"></script>
 
 </body>
 </html>

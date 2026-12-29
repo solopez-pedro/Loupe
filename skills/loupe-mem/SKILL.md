@@ -1,25 +1,25 @@
 ---
-name: web-atelier-memory
+name: loupe-mem
 description: >-
-  Initializes and maintains WebAtelier persistent repository memory (AGENTS.md,
+  Initializes and maintains Loupe persistent repository memory (AGENTS.md,
   append-only HANDOFF.md with 6 mandatory fields, DESIGN-SPEC.md, docs/memory/
   ADRs, component registry, glossary, open questions, known issues) and writes
   plain-language final handoff reports for non-technical stakeholders. Use when
   setting up project memory, closing a work unit, writing an ADR, or summarizing
   completed work clearly. Don't use for visual design, coding new UI, or running
-  Anti-AI/WCAG audits (use web-atelier or web-atelier-audit).
-version: 3.1.0
+  Anti-Slop/WCAG audits (use loupe or loupe-audit).
+version: 1.0.0
 author: solopez-pedro
 license: MIT
 ---
 
-# SKILL: WebAtelier Memory & Plain-Language Handoff (`/web-atelier-memory`)
+# SKILL: Loupe Memory & Plain-Language Handoff (`/loupe-mem`)
 
 *El agente olvida; el proyecto recuerda.* Esta skill gestiona la memoria versionada del repositorio y el cierre en lenguaje simple según `../../references/agent-memory.md` y `../../references/plain-language-reporting.md`.
 
 ## 1. Inicialización de Memoria (Proyecto Nuevo o Incompleto)
 
-Si faltan archivos de memoria, inicialízalos sin sobrescribir trabajo previo (puedes usar `node <ruta-webatelier>/scripts/install.js --init-memory --dest <repo>` o crearlos manualmente):
+Si faltan archivos de memoria, inicialízalos sin sobrescribir trabajo previo (puedes usar `node <ruta-loupe>/scripts/install.js --init-memory --dest <repo>` o crearlos manualmente):
 
 * `AGENTS.md` — stack, comandos de build/test/auditoría, convenciones y rutas protegidas.
 * `HANDOFF.md` — bitácora *append-only* (ventana de 20 sesiones; archivar anteriores en `docs/memory/archive/handoff-YYYY.md`).

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "web-atelier",
+      "name": "loupe-design",
       "devDependencies": {
         "playwright": "^1.40.0",
       },

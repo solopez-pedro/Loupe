@@ -74,10 +74,10 @@ Para evitar ambigüedad en los nombres de personas, organizaciones o conceptos t
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "WebAtelier",
-  "url": "https://solopez-pedro.github.io/WebAtelier/",
+  "name": "Loupe",
+  "url": "https://solopez-pedro.github.io/Loupe/",
   "sameAs": [
-    "https://github.com/solopez-pedro/WebAtelier"
+    "https://github.com/solopez-pedro/Loupe"
   ],
   "knowsAbout": [
     "Web Architecture",

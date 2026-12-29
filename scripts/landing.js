@@ -1,26 +1,26 @@
 /**
- * WebAtelier v3.1.0 - Landing Page Interactive Engine
- * Delegates site chrome (single-<nav> drawer, theme & font persistence) to
- * scripts/site-chrome.js; manages Studio Floor 3D lifecycle, WAI-ARIA Playground
- * tabs, Anti-Slop interactive comparisons, Live DOM Auditor, and clipboard UX.
+ * Loupe v1.0.0 — Motor Interactivo de la Página Principal
+ * Delega la cabecera compartida (único <nav>, tema y tamaño de lectura) a
+ * scripts/loupe-chrome.js; gestiona el ciclo de vida 3D WebGL, las pestañas
+ * WAI-ARIA del Playground, el Auditor DOM en vivo y el copiado al portapapeles.
  */
-import { initSiteChrome } from './site-chrome.js';
-import { runAntiAiAndQualityAudit } from './anti-ai-dom-auditor.js';
-import { initApple3DExperience, initBento3DTilt } from './landing-3d.js';
+import { initLoupeChrome } from './loupe-chrome.js';
+import { runLoupeDomAudit } from './loupe-auditor.js';
+import { initLoupeStage, initBento3DTilt } from './landing-3d.js';
 
 const SIMULATED_SLOP_SVG_URI =
   "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%20100'%3E%3Crect%20width='160'%20height='100'%20fill='%23dbe2ee'/%3E%3C/svg%3E";
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
-  // 1. Chrome Compartido (Single-<nav>, Tema y Tamaño de Lectura Persistentes)
+  // 1. Cabecera Compartida (Único <nav>, Tema y Tamaño de Lectura Persistentes)
   // ==========================================================================
-  initSiteChrome();
+  initLoupeChrome();
 
   // ==========================================================================
   // 2. Escenario 3D Studio Floor + Limpieza Garantizada en pagehide + Tilt
   // ==========================================================================
-  const cleanup3D = initApple3DExperience('hero-3d-stage');
+  const cleanup3D = initLoupeStage('hero-3d-stage');
   if (typeof cleanup3D === 'function') {
     window.addEventListener('pagehide', cleanup3D, { once: true });
   }
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 4. Playground Panel 1: Demo Interactiva "UI Slop vs. Unslopped v3.0"
+  // 4. Playground Panel 1: Demo Interactiva «UI Slop vs. Estándar Loupe v1.0»
   // ==========================================================================
   const btnUnslopBad = document.getElementById('toggle-unslop-bad');
   const btnUnslopGood = document.getElementById('toggle-unslop-good');
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnUnslopGood.setAttribute('aria-pressed', 'false');
       if (unslopNotes) {
         unslopNotes.innerHTML =
-          '<span class="note-status-bad">UI Slop detectado:</span> saludo de relleno, bordes laterales de colores (4px), badges en todas las filas normales y enlace chico "Ver" en lugar de fila clickeable.';
+          '<span class="note-status-bad">UI Slop detectado:</span> saludo de relleno, bordes laterales de colores (4px), insignias en todas las filas normales y enlace reducido «Ver» en lugar de fila interactiva completa.';
       }
     });
 
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnUnslopBad.setAttribute('aria-pressed', 'false');
       if (unslopNotes) {
         unslopNotes.innerHTML =
-          '<span class="note-status-good">Unslopped v3.0:</span> copy llano, divisores hairline neutros, filas clickeables completas con chevron y badge reservado únicamente para la excepción ("Retrasado").';
+          '<span class="note-status-good">Estándar Loupe v1.0:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).';
       }
     });
   }
@@ -132,13 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       if (unslopDetailReadout) {
         unslopDetailReadout.textContent =
-          'En el patrón con slop solo este pequeño control responde al clic; el resto de la fila queda inerte.';
+          'En el patrón con UI slop solo este pequeño control responde al clic; el resto de la fila queda inerte.';
       }
     });
   });
 
   // ==========================================================================
-  // 5. Playground Panel 2: Comparador Visual Anti-AI (con data-audit-ignore)
+  // 5. Playground Panel 2: Comparador Visual Anti-IA (con data-loupe-ignore)
   // ==========================================================================
   const btnToggleBad = document.getElementById('toggle-state-bad');
   const btnToggleGood = document.getElementById('toggle-state-good');
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnToggleBad && btnToggleGood && previewCard) {
     btnToggleBad.addEventListener('click', () => {
       previewCard.className = 'preview-card-display state-ai-bad';
-      previewCard.setAttribute('data-audit-ignore', 'true');
+      previewCard.setAttribute('data-loupe-ignore', 'true');
       btnToggleBad.classList.add('active', 'is-bad');
       btnToggleBad.setAttribute('aria-pressed', 'true');
       btnToggleGood.classList.remove('active', 'is-good');
@@ -160,15 +160,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     btnToggleGood.addEventListener('click', () => {
-      previewCard.className = 'preview-card-display state-atelier-good';
-      previewCard.removeAttribute('data-audit-ignore');
+      previewCard.className = 'preview-card-display state-loupe-good';
+      previewCard.removeAttribute('data-loupe-ignore');
       btnToggleGood.classList.add('active', 'is-good');
       btnToggleGood.setAttribute('aria-pressed', 'true');
       btnToggleBad.classList.remove('active', 'is-bad');
       btnToggleBad.setAttribute('aria-pressed', 'false');
       if (previewNotes) {
         previewNotes.innerHTML =
-          '<span class="note-status-good">Estándar WebAtelier v3.1:</span> fuente de luz única arriba-izquierda, vidrio físico de 4 capas, ancla interactiva obsidiana y tipografía sólida de alto contraste.';
+          '<span class="note-status-good">Estándar Loupe v1.0:</span> fuente de luz única arriba-izquierda, Liquid Glass físico de 4 capas, ancla interactiva obsidiana y tipografía sólida de alto contraste.';
       }
     });
   }
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         document.body.appendChild(sandbox);
-        const result = runAntiAiAndQualityAudit(sandbox);
+        const result = runLoupeDomAudit(sandbox);
         sandbox.remove();
 
         renderAuditOutput(result, 'Caso: Plantilla con UI Slop y Huellas de IA');
@@ -217,13 +217,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnRunGood.addEventListener('click', () => {
       consoleOutput.innerHTML =
-        '<p class="console-placeholder">Analizando DOM vivo de WebAtelier v3.1.0...</p>';
+        '<p class="console-placeholder">Analizando DOM vivo de Loupe v1.0.0...</p>';
       setTimeout(() => {
         const oldSandbox = document.getElementById('ai-simulation-sandbox');
         if (oldSandbox) oldSandbox.remove();
 
-        const result = runAntiAiAndQualityAudit(document);
-        renderAuditOutput(result, 'Caso: Landing Page WebAtelier v3.1.0 (En Vivo)');
+        const result = runLoupeDomAudit(document);
+        renderAuditOutput(result, 'Caso: Página Principal Loupe v1.0.0 (En Vivo)');
       }, 120);
     });
   }
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="log-entry">
           <span class="badge-success">APROBADO</span>
           <div>
-            <strong>100% Conforme con Anti-Slop v3.1:</strong> un único <code>&lt;nav&gt;</code>, cero degradados en titulares, tipografía sólida, CLS = 0, sin modales anidados, sin bordes laterales cromáticos y contraste WCAG 2.2 AA.
+            <strong>100% Conforme con Loupe v1.0.0:</strong> un único <code>&lt;nav&gt;</code>, radios concéntricos verificados, cero degradados en titulares, tipografía sólida, CLS = 0, sin modales anidados, sin bordes laterales cromáticos y contraste WCAG 2.2 AA.
           </div>
         </div>
       `;
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="${badgeClass}">${escapeHtml(issue.severity)}</span>
             <div>
               <strong>${escapeHtml(issue.dimension)}:</strong> ${escapeHtml(issue.reason)}
-              <div class="console-snippet">Snippet: "${escapeHtml(issue.snippet)}"</div>
+              <div class="console-snippet">Fragmento: "${escapeHtml(issue.snippet)}"</div>
             </div>
           </div>
         `;

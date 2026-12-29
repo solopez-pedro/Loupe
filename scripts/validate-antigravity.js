@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
+ * Loupe v1.0.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
  * Validates all Antigravity customization contracts (schema, token budgets, 24KB body limits,
  * hook stdin/stdout camelCase contracts, read-only subagent tools, and adaptive themes).
  */
@@ -59,6 +59,12 @@ function parseFrontmatter(mdText) {
       data[currentKey] = true;
     } else if (rawVal === 'false') {
       data[currentKey] = false;
+    } else if (rawVal.startsWith('[') && rawVal.endsWith(']')) {
+      data[currentKey] = rawVal
+        .slice(1, -1)
+        .split(',')
+        .map((item) => item.trim().replace(/^["']|["']$/g, ''))
+        .filter(Boolean);
     } else {
       data[currentKey] = rawVal.replace(/^["']|["']$/g, '');
     }
@@ -80,14 +86,14 @@ function validatePluginManifest() {
     return;
   }
 
-  check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(manifest.name || ''), 'plugin.json: name debe ser lowercase kebab-case');
+  check(manifest.name === 'loupe', `plugin.json: name debe ser "loupe" (actual: "${manifest.name}")`);
   check(
     typeof manifest.displayName === 'string' &&
       manifest.displayName.length > 0 &&
       !/^(Antigravity|Gemini|Claude|Cursor)\b/i.test(manifest.displayName),
     'plugin.json: displayName inválido (no debe comenzar con nombres de cliente)'
   );
-  check(/^\d+\.\d+\.\d+/.test(manifest.version || ''), 'plugin.json: version debe ser SemVer válido');
+  check(manifest.version === '1.0.0', `plugin.json: version debe ser "1.0.0" (actual: "${manifest.version}")`);
   check(typeof manifest.description === 'string' && manifest.description.length > 10, 'plugin.json: falta description');
   check(
     !manifest.suggestedPrompts || (Array.isArray(manifest.suggestedPrompts) && manifest.suggestedPrompts.length <= 3),
@@ -120,10 +126,10 @@ function validateWorkspaceDiscovery() {
 
 function validateSkills() {
   const skillFiles = [
-    { path: 'SKILL.md', expectedName: 'web-atelier' },
-    { path: 'skills/web-atelier/SKILL.md', expectedName: 'web-atelier' },
-    { path: 'skills/web-atelier-audit/SKILL.md', expectedName: 'web-atelier-audit' },
-    { path: 'skills/web-atelier-memory/SKILL.md', expectedName: 'web-atelier-memory' }
+    { path: 'SKILL.md', expectedName: 'loupe' },
+    { path: 'skills/loupe/SKILL.md', expectedName: 'loupe' },
+    { path: 'skills/loupe-audit/SKILL.md', expectedName: 'loupe-audit' },
+    { path: 'skills/loupe-mem/SKILL.md', expectedName: 'loupe-mem' }
   ];
 
   for (const item of skillFiles) {
@@ -152,8 +158,8 @@ function validateSkills() {
       `${item.path}: el cuerpo Markdown (${bodyBytes} bytes) supera el límite de 24,000 bytes de Antigravity`
     );
     warn(
-      bodyBytes < 18000,
-      `${item.path}: el cuerpo (${bodyBytes} bytes) se acerca al límite de 24,000 bytes`
+      bodyBytes < 16000,
+      `${item.path}: el cuerpo (${bodyBytes} bytes) supera el presupuesto recomendado de 16,000 bytes`
     );
   }
 }
@@ -169,7 +175,7 @@ function validateRules() {
 }
 
 function validateSubagent() {
-  const agentPath = 'agents/webatelier-auditor.md';
+  const agentPath = 'agents/loupe-auditor.md';
   check(fs.existsSync(agentPath), `Falta subagente: ${agentPath}`);
   if (!fs.existsSync(agentPath)) return;
 
@@ -178,7 +184,7 @@ function validateSubagent() {
   if (!parsed) return;
 
   const { data } = parsed;
-  check(data.name === 'webatelier-auditor', `${agentPath}: name debe ser "webatelier-auditor"`);
+  check(data.name === 'loupe-auditor', `${agentPath}: name debe ser "loupe-auditor"`);
   check(data.subagent === true, `${agentPath}: debe declarar subagent: true`);
   check(typeof data.description === 'string' && data.description.length > 20, `${agentPath}: falta description`);
 
@@ -206,8 +212,8 @@ function validateSubagent() {
 
 function validateThemes() {
   const expectedThemes = [
-    { path: 'themes/webatelier-optical-light.json', light: true },
-    { path: 'themes/webatelier-optical-dark.json', light: false }
+    { path: 'themes/loupe-optical-light.json', light: true },
+    { path: 'themes/loupe-optical-dark.json', light: false }
   ];
 
   for (const item of expectedThemes) {
@@ -273,12 +279,18 @@ function validateHooks() {
     'session-start.js: debe emitir {"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}'
   );
 
-  // PostToolUse test on a temporary bad CSS file vs clean CSS file
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webatelier-hook-test-'));
+  // PostToolUse test on temporary bad CSS, ignored CSS, and clean CSS files
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loupe-hook-test-'));
   try {
     const badCss = path.join(tmpDir, 'bad.css');
+    const ignoredCss = path.join(tmpDir, 'ignored.css');
     const goodCss = path.join(tmpDir, 'good.css');
     fs.writeFileSync(badCss, '.card { box-shadow: 0 0 30px rgba(99, 102, 241, 0.6); }\n', 'utf8');
+    fs.writeFileSync(
+      ignoredCss,
+      '/* loupe-ignore-start */\n.specimen { box-shadow: 0 0 30px rgba(99, 102, 241, 0.6); }\n/* loupe-ignore-end */\n',
+      'utf8'
+    );
     fs.writeFileSync(goodCss, '.card { box-shadow: 0 4px 12px rgba(20, 21, 24, 0.08); }\n', 'utf8');
 
     const badOut = runHookSmokeTest('./scripts/hooks/post-tool-use.js', {
@@ -291,10 +303,20 @@ function validateHooks() {
       'post-tool-use.js: debe reportar CRITICAL_REJECT en overwriteResult para CSS con halo neón imposible'
     );
 
+    const ignoredOut = runHookSmokeTest('./scripts/hooks/post-tool-use.js', {
+      hookEventName: 'PostToolUse',
+      cwd: tmpDir,
+      toolCall: { id: 't2', name: 'write_to_file', args: { TargetFile: ignoredCss } }
+    });
+    check(
+      Object.keys(ignoredOut).length === 0,
+      'post-tool-use.js: debe respetar /* loupe-ignore-start */ ... /* loupe-ignore-end */ sin falsos positivos'
+    );
+
     const goodOut = runHookSmokeTest('./scripts/hooks/post-tool-use.js', {
       hookEventName: 'PostToolUse',
       cwd: tmpDir,
-      toolCall: { id: 't2', name: 'write_to_file', args: { TargetFile: goodCss } }
+      toolCall: { id: 't3', name: 'write_to_file', args: { TargetFile: goodCss } }
     });
     check(
       Object.keys(goodOut).length === 0,
@@ -326,7 +348,7 @@ validateThemes();
 validateHooks();
 
 console.log('\n============================================================');
-console.log('  WebAtelier v3.1.0 · Validador de Compatibilidad Antigravity');
+console.log('  Loupe v1.0.0 · Validador de Compatibilidad Antigravity');
 console.log('============================================================\n');
 
 if (warnings.length > 0) {
@@ -336,12 +358,12 @@ if (warnings.length > 0) {
 }
 
 if (errors.length === 0) {
-  console.log('✓ .antigravity-plugin/plugin.json válido');
+  console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.0.0")');
   console.log('✓ .agents/skills.json y .agents/agents.json válidos');
   console.log('✓ 4 archivos SKILL.md (< 24 KB, description <= 1024 chars, negative triggers)');
   console.log('✓ AGENTS.md y rules/AGENTS.md válidos (< 24 KB)');
-  console.log('✓ Subagente solo lectura agents/webatelier-auditor.md válido');
-  console.log('✓ Temas adaptativos Optical Craft Light & Dark válidos (WCAG 2.2 AA)');
+  console.log('✓ Subagente solo lectura agents/loupe-auditor.md válido (view_file, sin read_file)');
+  console.log('✓ Temas adaptativos Loupe Optical Light & Dark válidos (WCAG 2.2 AA)');
   console.log('✓ Hooks SessionStart, PostToolUse y Stop verificados en vivo (camelCase + anti-bucle)');
   console.log('\n✓ Validación Antigravity Native 100% APROBADA.\n');
   process.exit(0);

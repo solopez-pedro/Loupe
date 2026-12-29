@@ -1,12 +1,12 @@
 /* ==========================================================================
-   WebAtelier v3.1.0 - Laboratorio Interactivo Optical Craft & Spatial Studio Glass
-   Solo lo específico de showcase.html. Cabecera única, drawer, botones, pie y
-   guardarraíles provienen de styles/anti-ai-reset-and-tokens.css y
-   styles/landing.css (cero deriva visual).
+   Loupe v1.0.0 — Laboratorio Interactivo de Precisión Óptica y Vidrio Espacial
+   Solo estilos específicos de showcase.html. Cabecera única, panel móvil,
+   botones base, pie y guardarraíles provienen de styles/loupe-tokens.css y
+   styles/loupe-chrome.css (desacoplado de styles/landing.css).
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Cabecera del Laboratorio y Riel de Salto Responsivo
+   1. Cabecera del Laboratorio, Riel de Salto Responsivo y Botón Modo Lupa
    -------------------------------------------------------------------------- */
 .showcase-hero {
   padding-top: var(--space-8);
@@ -20,13 +20,31 @@
   }
 }
 
+.showcase-toolbar {
+  width: 100%;
+  max-width: 1080px;
+  margin: var(--space-6) auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1080px) {
+  .showcase-toolbar {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
+
 .showcase-jump-bar {
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
   gap: var(--space-1);
-  margin: var(--space-6) auto 0 auto;
   padding: 6px;
   width: 100%;
   max-width: 100%;
@@ -45,10 +63,9 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1080px) {
   .showcase-jump-bar {
     width: fit-content;
-    max-width: 1080px;
     justify-content: center;
     overflow-x: visible;
   }
@@ -72,11 +89,18 @@
     background-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
     box-shadow var(--duration-normal) ease,
-    transform 140ms var(--ease-apple-press);
+    transform 140ms var(--ease-loupe-press);
 }
 
 .showcase-jump-link:active {
   transform: scale(0.97);
+}
+
+.showcase-loupe-btn {
+  flex-shrink: 0;
+  padding-inline-start: 12px;
+  padding-inline-end: 16px;
+  font-size: 0.84rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -88,7 +112,69 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Estructura Común de Laboratorios (Superficie Elevada — Presupuesto Blur <= 10)
+   2. Utilidades Compartidas Desacopladas (Badges de Auditoría y Grupo CTA)
+   -------------------------------------------------------------------------- */
+.badge-reject,
+.badge-success,
+.badge-high {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-reject {
+  background: var(--danger-surface);
+  color: color-mix(in srgb, var(--danger-solid) 82%, var(--text-primary) 18%);
+}
+
+.badge-success {
+  background: var(--success-surface);
+  color: color-mix(in srgb, var(--success-solid) 84%, var(--text-primary) 16%);
+}
+
+.badge-high {
+  background: var(--warning-surface);
+  color: color-mix(in srgb, var(--warning-solid) 84%, var(--text-primary) 16%);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-cta-group .btn-primary,
+.hero-cta-group .btn-island,
+.hero-cta-group .btn-secondary {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-cta-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-island,
+  .hero-cta-group .btn-secondary {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Estructura Común de Laboratorios (Superficie Elevada — Presupuesto Blur <= 10)
    -------------------------------------------------------------------------- */
 .lab-section {
   padding-top: var(--space-6);
@@ -146,12 +232,13 @@
   color: var(--text-tertiary);
 }
 
+/* Concéntrico dentro de .lab-shell en móvil (6px <= max(4, 22 - 20) + 2) y cápsula en >= 640px */
 .lab-segmented {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
   padding: 4px;
-  border-radius: var(--radius-outer);
+  border-radius: 6px;
   background: var(--bg-surface-recessed);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-concave);
@@ -179,7 +266,7 @@
     background-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
     box-shadow var(--duration-normal) ease,
-    transform 140ms var(--ease-apple-press);
+    transform 140ms var(--ease-loupe-press);
 }
 
 .lab-seg-btn:active {
@@ -200,7 +287,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Lab 1 · Inspector de 4 Capas de Liquid Glass Físico
+   4. Lab 1 · Inspector de 4 Capas de Vidrio Físico
    -------------------------------------------------------------------------- */
 .layer-toggles-grid {
   display: grid;
@@ -235,7 +322,7 @@
     background-color var(--duration-normal) ease,
     border-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
-    transform 140ms var(--ease-apple-press);
+    transform 140ms var(--ease-loupe-press);
 }
 
 .layer-toggle-btn:active {
@@ -257,10 +344,12 @@
   flex-shrink: 0;
 }
 
+/* Par concéntrico exacto: R_interno = max(4px, R_externo - --stage-pad) */
 .glass-stage-backdrop {
+  --stage-pad: 12px;
   position: relative;
-  border-radius: var(--radius-inner);
-  padding: var(--space-8) var(--space-5);
+  border-radius: var(--radius-outer);
+  padding: var(--stage-pad);
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-main);
   background-image:
@@ -279,10 +368,16 @@
   min-height: 280px;
 }
 
+@media (min-width: 768px) {
+  .glass-stage-backdrop {
+    --stage-pad: 16px;
+  }
+}
+
 .glass-specimen {
   width: 100%;
   max-width: 380px;
-  border-radius: var(--radius-inner);
+  border-radius: max(4px, calc(var(--radius-outer) - var(--stage-pad)));
   padding: var(--space-6);
   background-color: var(--bg-surface);
   border: 1px solid transparent;
@@ -353,10 +448,11 @@
   line-height: 1.45;
 }
 
+/* Radio concéntrico estricto dentro de .lab-shell (6px <= max(4, 28 - 32) + 2) */
 .code-readout {
   background: var(--bg-surface-recessed);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-inner);
+  border-radius: 6px;
   box-shadow: var(--shadow-concave);
   padding: var(--space-4);
   font-family: var(--font-mono);
@@ -378,26 +474,33 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Lab 2 · Luz Única Arriba-Izquierda (Convexo vs Cóncavo vs Glow Imposible)
+   5. Lab 2 · Luz Única Arriba-Izquierda (Convexo vs Cóncavo vs Halo Neón)
    -------------------------------------------------------------------------- */
 .lighting-specimen-stage {
+  --stage-pad: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  padding: var(--space-8) var(--space-5);
-  border-radius: var(--radius-inner);
+  padding: var(--stage-pad);
+  border-radius: var(--radius-outer);
   background: var(--bg-main);
   border: 1px solid var(--border-hairline);
   min-height: 240px;
+}
+
+@media (min-width: 768px) {
+  .lighting-specimen-stage {
+    --stage-pad: 16px;
+  }
 }
 
 .lighting-direction-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px 14px;
+  padding: 6px 14px 6px 10px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
@@ -412,7 +515,7 @@
   width: 100%;
   max-width: 340px;
   padding: var(--space-6);
-  border-radius: var(--radius-inner);
+  border-radius: max(4px, calc(var(--radius-outer) - var(--stage-pad)));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -432,14 +535,14 @@
   box-shadow: var(--shadow-concave);
 }
 
-/* webatelier-audit-ignore-start */
+/* loupe-ignore-start */
 .lighting-tile.mode-glow-bad {
   background: var(--bg-surface-elevated);
   border: 1px solid color-mix(in srgb, var(--danger-solid) 45%, var(--border-hairline));
-  /* Demostración intencional del antipatrón solo cuando el usuario elige el modo Glow Imposible */
+  /* Demostración intencional del antipatrón solo cuando el usuario elige el modo Halo Neón */
   box-shadow: 0 0 32px rgba(99, 102, 241, 0.55);
 }
-/* webatelier-audit-ignore-end */
+/* loupe-ignore-end */
 
 .lighting-tile-title {
   font-size: 1.05rem;
@@ -457,7 +560,7 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
-  border-radius: var(--radius-inner);
+  border-radius: 6px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim);
@@ -474,7 +577,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Lab 3 · Calculadora Interactiva de Radios Concéntricos
+   6. Lab 3 · Calculadora Interactiva de Radios Concéntricos
    -------------------------------------------------------------------------- */
 .slider-field {
   display: flex;
@@ -503,7 +606,7 @@
   font-size: 0.82rem;
 }
 
-.atelier-range {
+.loupe-range {
   width: 100%;
   min-height: 44px;
   accent-color: var(--accent);
@@ -539,7 +642,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Lab 4 · Centrado Óptico de Íconos Asimétricos & Carriles Gestalt
+   7. Lab 4 · Centrado Óptico de Íconos Asimétricos y Carriles Gestalt
    -------------------------------------------------------------------------- */
 .optical-controls-bar {
   display: flex;
@@ -614,7 +717,7 @@
     background-color var(--duration-normal) ease,
     color var(--duration-normal) ease,
     box-shadow var(--duration-normal) ease,
-    transform 140ms var(--ease-apple-press);
+    transform 140ms var(--ease-loupe-press);
 }
 
 .optical-circle-btn[aria-pressed="true"] {
@@ -636,7 +739,7 @@
 }
 
 .optical-circle-btn svg {
-  transition: transform 200ms var(--ease-apple-spring);
+  transition: transform 200ms var(--ease-loupe-spring);
 }
 
 .optical-icons-row.is-geometric .optical-circle-btn svg {
@@ -682,13 +785,13 @@
 .gestalt-board {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6); /* gap_externo = 24px */
+  gap: var(--space-6); /* separación externa = 24px */
 }
 
 .gestalt-group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2); /* gap_interno = 8px */
+  gap: var(--space-2); /* separación interna = 8px */
   padding: var(--space-4);
   border-radius: var(--radius-inner);
   background: var(--bg-surface-elevated);
@@ -696,7 +799,7 @@
   box-shadow: var(--specular-rim);
 }
 
-/* Radio concéntrico estricto: max(4px, 18px - 16px) -> 6px visualmente limpio */
+/* Radio concéntrico estricto: max(4px, 18px - 16px) -> 6px dentro de tolerancia */
 .gestalt-row {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
@@ -776,7 +879,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Lab 5 · Contraste WCAG 2.2 AA en Vivo & Ancla Obsidiana
+   8. Lab 5 · Contraste WCAG 2.2 AA en Vivo y Ancla Obsidiana
    -------------------------------------------------------------------------- */
 .wcag-grid {
   display: grid;
@@ -868,9 +971,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Lab 6 · Spatial Studio Glass & Micro-Telemetry
+   9. Lab 6 · Vidrio Espacial y Micro-Telemetría Nativa
    -------------------------------------------------------------------------- */
-/* Superficie empotrada dentro de .lab-shell (28px, pad 32px): radio 14px concéntrico */
+/* Superficie empotrada concéntrica: 14px exterior con padding 8px -> 6px interior */
 .telemetry-specimen-surface {
   position: relative;
   overflow: hidden;
@@ -1005,7 +1108,7 @@
   }
 }
 
-/* Radio concéntrico: 14px - 8px pad = 6px */
+/* Radio concéntrico: 14px - 8px relleno = 6px */
 .telemetry-tile {
   padding: var(--space-4);
   border-radius: 6px;
@@ -1071,7 +1174,7 @@
   -webkit-backdrop-filter: blur(8px) saturate(160%);
   border: 1.5px solid var(--glass-thumb-border);
   box-shadow: var(--specular-rim), var(--shadow-convex);
-  transition: left var(--duration-normal) var(--ease-apple-spring);
+  transition: left var(--duration-normal) var(--ease-loupe-spring);
 }
 
 .telemetry-progress-row {
@@ -1095,10 +1198,10 @@
   width: var(--progress-pct);
   border-radius: var(--radius-pill);
   background: var(--progress-thin-fill);
-  transition: width var(--duration-normal) var(--ease-apple-spring);
+  transition: width var(--duration-normal) var(--ease-loupe-spring);
 }
 
-/* Media & Map Harmonization (Paleta neutra + radios concéntricos 14px -> 6px -> 4px) */
+/* Armonización de mini-mapa neutro (radios concéntricos 14px -> 6px -> 4px) */
 .telemetry-map-card {
   position: relative;
   z-index: 1;
@@ -1134,7 +1237,7 @@
   display: block;
 }
 
-/* Floating Capsule Docks & Icon Semantics */
+/* Barras cápsula flotantes y semántica de íconos */
 .telemetry-dock-stage {
   position: relative;
   z-index: 1;
@@ -1196,7 +1299,7 @@
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color var(--duration-normal) ease, background-color var(--duration-normal) ease, transform 140ms var(--ease-apple-press);
+  transition: color var(--duration-normal) ease, background-color var(--duration-normal) ease, transform 140ms var(--ease-loupe-press);
 }
 
 .dock-item-btn .icon-solid {
@@ -1239,7 +1342,7 @@
   box-shadow: var(--specular-rim), var(--shadow-floating);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--duration-normal) ease, color var(--duration-normal) ease, transform 140ms var(--ease-apple-press);
+  transition: background-color var(--duration-normal) ease, color var(--duration-normal) ease, transform 140ms var(--ease-loupe-press);
 }
 
 .dock-bar-centered .dock-fab-btn {
@@ -1289,7 +1392,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. Utilidades semánticas del pie de página (cero estilos inline)
+   10. Utilidades semánticas del pie de página (cero estilos inline)
    -------------------------------------------------------------------------- */
 .footer-repo-link {
   display: inline-flex;
@@ -1299,31 +1402,8 @@
   text-decoration: underline;
 }
 
-.footer-meta {
-  color: var(--text-tertiary);
-  font-size: 0.8rem;
-  margin-top: var(--space-1);
-}
-
-.footer-badge-wrap {
-  margin-top: var(--space-2);
-}
-
-.footer-badge-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  text-decoration: none;
-}
-
-.footer-badge-img {
-  vertical-align: middle;
-  border-radius: 4px;
-}
-
 /* --------------------------------------------------------------------------
-   10. Respeto a prefers-reduced-transparency
+   11. Respeto a prefers-reduced-transparency y prefers-reduced-motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   .showcase-jump-bar,
@@ -1341,5 +1421,25 @@
   .glass-specimen.is-warm,
   .concentric-preview-inner {
     background: var(--bg-surface-warm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-jump-link,
+  .lab-seg-btn,
+  .layer-toggle-btn,
+  .glass-specimen,
+  .lighting-tile,
+  .concentric-preview-outer,
+  .concentric-preview-inner,
+  .optical-icon-card,
+  .optical-circle-btn,
+  .optical-circle-btn svg,
+  .horizon-scrim,
+  .spectrum-glass-thumb,
+  .progress-thin-fill,
+  .dock-item-btn,
+  .dock-fab-btn {
+    transition: none !important;
   }
 }

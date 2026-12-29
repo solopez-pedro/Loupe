@@ -1,32 +1,78 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - CLI Static HTML/CSS, Anti-Slop v3.1 & Cross-Page Visual Drift Auditor
- * Runs real static Anti-Slop v3.1 (single-dom-nav, no-inline-literal-color, valid-label-for,
+ * Loupe v1.0.0 - CLI Static HTML/CSS, Anti-Slop & Cross-Page Visual Drift Auditor
+ * Runs real static Anti-Slop (single-dom-nav, no-inline-literal-color, valid-label-for,
  * Unslop rules), Optical Craft, Input UX, Mobile-Native, and cross-page token drift checks
  * on actual project files (zero external deps).
  *
  * Usage:
- *   node scripts/audit-files.js [file_or_dir ...] [--json] [--no-drift] [--token-sheet=name.css]
+ *   node scripts/audit-files.js [file_or_dir ...] [--changed] [--json] [--no-drift] [--token-sheet=name.css]
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import {
   auditCrossPageVisualDrift,
   auditCssSource,
   auditHtmlSource
-} from './anti-ai-dom-auditor.js';
+} from './loupe-auditor.js';
 
 const IGNORED_DIRS = new Set(['.git', 'node_modules', 'screenshots', 'dist', 'build', '.next']);
+const DEFAULT_TOKEN_SHEET = 'loupe-tokens.css';
 
-function collectFiles(inputs) {
+function runGitLines(args, cwd) {
+  try {
+    const out = execFileSync('git', args, {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    });
+    return out
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Collects modified/untracked HTML and CSS files in the working tree,
+ * or diffed against `main...HEAD` when the working tree is clean.
+ */
+export function getChangedHtmlCssFiles(cwd = process.cwd()) {
+  const workingTree = new Set([
+    ...runGitLines(['diff', '--name-only', 'HEAD'], cwd),
+    ...runGitLines(['diff', '--name-only', '--cached'], cwd),
+    ...runGitLines(['ls-files', '--others', '--exclude-standard'], cwd)
+  ]);
+
+  let candidates = Array.from(workingTree);
+
+  if (candidates.length === 0) {
+    candidates = runGitLines(['diff', '--name-only', 'main...HEAD'], cwd);
+  }
+
+  return Array.from(new Set(candidates))
+    .filter((relPath) => {
+      const ext = path.extname(relPath).toLowerCase();
+      if (ext !== '.html' && ext !== '.htm' && ext !== '.css') return false;
+      const fullPath = path.resolve(cwd, relPath);
+      return fs.existsSync(fullPath) && fs.statSync(fullPath).isFile();
+    })
+    .sort();
+}
+
+function collectFiles(inputs, cwd = process.cwd()) {
   const htmlFiles = [];
   const cssFiles = [];
 
   const visit = (target) => {
-    if (!fs.existsSync(target)) return;
-    const stat = fs.statSync(target);
+    const full = path.isAbsolute(target) ? target : path.resolve(cwd, target);
+    if (!fs.existsSync(full)) return;
+    const stat = fs.statSync(full);
     if (stat.isDirectory()) {
-      for (const entry of fs.readdirSync(target)) {
+      for (const entry of fs.readdirSync(full)) {
         if (IGNORED_DIRS.has(entry)) continue;
         visit(path.join(target, entry));
       }
@@ -44,32 +90,63 @@ function collectFiles(inputs) {
   };
 }
 
+function findSharedTokenSheet(cwd, tokenSheetName) {
+  const candidates = [
+    path.join('styles', tokenSheetName),
+    path.join('css', tokenSheetName),
+    path.join('src', 'styles', tokenSheetName),
+    tokenSheetName
+  ];
+  for (const rel of candidates) {
+    const full = path.resolve(cwd, rel);
+    if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+      return { file: rel, content: fs.readFileSync(full, 'utf8') };
+    }
+  }
+  return null;
+}
+
 export function auditProjectFiles(inputs = [], options = {}) {
-  const { checkDrift = true, tokenSheetName = 'anti-ai-reset-and-tokens.css' } = options;
+  const {
+    checkDrift = true,
+    tokenSheetName = DEFAULT_TOKEN_SHEET,
+    cwd = process.cwd(),
+    changedMode = false
+  } = options;
 
   let resolvedInputs = inputs;
-  if (resolvedInputs.length === 0) {
-    const defaults = ['index.html', 'showcase.html', 'news.html', 'styles'].filter((p) => fs.existsSync(p));
+  if (resolvedInputs.length === 0 && !changedMode) {
+    const defaults = ['index.html', 'showcase.html', 'news.html', 'styles'].filter((p) =>
+      fs.existsSync(path.resolve(cwd, p))
+    );
     resolvedInputs = defaults.length > 0 ? defaults : ['.'];
   }
 
-  const { htmlFiles, cssFiles } = collectFiles(resolvedInputs);
+  const { htmlFiles, cssFiles } = collectFiles(resolvedInputs, cwd);
   const allIssues = [];
   const pageReports = [];
   const cssFileRecords = [];
 
+  const readText = (relOrAbs) => {
+    const full = path.isAbsolute(relOrAbs) ? relOrAbs : path.resolve(cwd, relOrAbs);
+    return fs.readFileSync(full, 'utf8');
+  };
+
   // Pre-scan CSS files to know whether the stylesheet bundle provides prefers-reduced-motion
   const cssContents = cssFiles.map((file) => ({
     file,
-    content: fs.readFileSync(file, 'utf8')
+    content: readText(file)
   }));
 
-  const bundleHasReducedMotion = cssContents.some((item) =>
+  const sharedTokenSheet = changedMode ? findSharedTokenSheet(cwd, tokenSheetName) : null;
+  const reducedMotionPool = sharedTokenSheet ? [...cssContents, sharedTokenSheet] : cssContents;
+
+  const bundleHasReducedMotion = reducedMotionPool.some((item) =>
     /@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(item.content)
   );
 
   for (const file of htmlFiles) {
-    const content = fs.readFileSync(file, 'utf8');
+    const content = readText(file);
     const result = auditHtmlSource(content, file, {
       checkInlineStyleReducedMotion: !bundleHasReducedMotion
     });
@@ -86,10 +163,15 @@ export function auditProjectFiles(inputs = [], options = {}) {
     allIssues.push(...result.issues);
   }
 
-  if (checkDrift && (pageReports.length > 1 || cssFileRecords.length > 1)) {
+  const driftCssRecords =
+    sharedTokenSheet && !cssFileRecords.some((f) => f.file.endsWith(tokenSheetName))
+      ? [...cssFileRecords, sharedTokenSheet]
+      : cssFileRecords;
+
+  if (checkDrift && (pageReports.length > 1 || driftCssRecords.length > 1)) {
     const driftResult = auditCrossPageVisualDrift({
       pages: pageReports,
-      cssFiles: cssFileRecords,
+      cssFiles: driftCssRecords,
       tokenSheetName
     });
     allIssues.push(...driftResult.issues);
@@ -101,6 +183,7 @@ export function auditProjectFiles(inputs = [], options = {}) {
 
   return {
     passed: criticalCount === 0 && highCount === 0,
+    changedMode,
     filesScanned: {
       html: htmlFiles.length,
       css: cssFiles.length
@@ -118,12 +201,42 @@ const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(
 if (isCli) {
   const args = process.argv.slice(2);
   const jsonOutput = args.includes('--json');
+  const changedMode = args.includes('--changed');
   const checkDrift = !args.includes('--no-drift');
   const tokenArg = args.find((a) => a.startsWith('--token-sheet='));
-  const tokenSheetName = tokenArg ? tokenArg.split('=')[1] : 'anti-ai-reset-and-tokens.css';
+  const tokenSheetName = tokenArg ? tokenArg.split('=')[1] : DEFAULT_TOKEN_SHEET;
   const targets = args.filter((a) => !a.startsWith('--'));
 
-  const report = auditProjectFiles(targets, { checkDrift, tokenSheetName });
+  let report;
+  if (changedMode) {
+    const changedFiles = getChangedHtmlCssFiles(process.cwd());
+    if (changedFiles.length === 0) {
+      report = {
+        passed: true,
+        changedMode: true,
+        filesScanned: { html: 0, css: 0 },
+        criticalCount: 0,
+        highCount: 0,
+        mediumCount: 0,
+        totalIssues: 0,
+        issues: [],
+        message: 'Sin archivos HTML/CSS modificados.'
+      };
+      if (jsonOutput) {
+        console.log(JSON.stringify(report, null, 2));
+        process.exit(0);
+      }
+      console.log('\n============================================================');
+      console.log('  Loupe v1.0.0 · Auditor CLI Anti-Slop HTML/CSS (--changed)');
+      console.log('============================================================\n');
+      console.log('✓ 0 archivos HTML/CSS modificados (árbol de trabajo y diff limpios).');
+      console.log('');
+      process.exit(0);
+    }
+    report = auditProjectFiles(changedFiles, { checkDrift, tokenSheetName, changedMode: true });
+  } else {
+    report = auditProjectFiles(targets, { checkDrift, tokenSheetName });
+  }
 
   if (jsonOutput) {
     console.log(JSON.stringify(report, null, 2));
@@ -131,7 +244,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v3.1.0 · Auditor CLI Anti-Slop HTML/CSS');
+  console.log(`  Loupe v1.0.0 · Auditor CLI Anti-Slop HTML/CSS${changedMode ? ' (--changed)' : ''}`);
   console.log(`  Analizados: ${report.filesScanned.html} HTML · ${report.filesScanned.css} CSS`);
   console.log('============================================================\n');
 
@@ -154,7 +267,7 @@ if (isCli) {
   );
   console.log(
     report.passed
-      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop v3.1, Single-Nav, Dead UI, Input UX, CLS o deriva crítica.'
+      ? '  ✓ APROBADO: Cero bloqueos Anti-Slop, Single-Nav, Dead UI, Input UX, CLS o deriva crítica.'
       : '  ✗ RECHAZADO: Corrige los hallazgos CRITICAL_REJECT / HIGH antes de entregar.'
   );
   console.log('------------------------------------------------------------\n');

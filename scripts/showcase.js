@@ -1,22 +1,32 @@
 /**
- * WebAtelier v3.1.0 - Laboratorio Interactivo Optical Craft & Spatial Studio Glass
- * Usa scripts/site-chrome.js para la cabecera única, persistencia de tema/fuente
- * y drawer accesible (< 880px), más los 6 laboratorios interactivos sin Dead UI.
+ * Loupe v1.0.0 — Laboratorio Interactivo de Precisión Óptica y Vidrio Espacial
+ * Inicializa la cabecera única compartida (scripts/loupe-chrome.js), el
+ * inspector óptico Modo Lupa (scripts/loupe-overlay.js) y los 6 laboratorios
+ * interactivos sin controles inertes.
  */
-import { initSiteChrome } from './site-chrome.js';
-import { runAntiAiAndQualityAudit } from './anti-ai-dom-auditor.js';
+import { initLoupeChrome } from './loupe-chrome.js';
+import { initLoupeOverlay } from './loupe-overlay.js';
+import { runLoupeDomAudit } from './loupe-auditor.js';
 import { compositeOver, contrastRatio, parseCssColor } from './lib/wcag-contrast.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
-  // 1. Cabecera Única Compartida, Tema y Lectura (scripts/site-chrome.js)
+  // 1. Cabecera Única Compartida, Tema, Lectura e Inspector Modo Lupa
   // ==========================================================================
-  initSiteChrome({
+  initLoupeChrome({
     onThemeChange: () => requestAnimationFrame(updateWcagReadouts)
   });
 
+  const loupeOverlay = initLoupeOverlay();
+
+  function refreshLoupeIfActive() {
+    if (loupeOverlay && loupeOverlay.isActive()) {
+      requestAnimationFrame(() => loupeOverlay.refresh());
+    }
+  }
+
   // ==========================================================================
-  // 2. Lab 1 · Inspector de 4 Capas de Liquid Glass Físico
+  // 2. Lab 1 · Inspector de 4 Capas de Vidrio Físico
   // ==========================================================================
   const glassSpecimen = document.getElementById('glass-specimen');
   const glassLayerCount = document.getElementById('glass-layer-count');
@@ -54,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(pressed));
       btn.disabled = isFlat;
       const stateEl = btn.querySelector('.layer-toggle-state');
-      if (stateEl) stateEl.textContent = pressed ? 'ON' : 'OFF';
+      if (stateEl) stateEl.textContent = pressed ? 'ACTIVA' : 'INACTIVA';
     });
 
     const activeCount = isFlat
@@ -70,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (glassCssReadout) {
       if (isFlat) {
         glassCssReadout.textContent =
-          '/* Antipatrón Anti-AI: solo transparencia sin física óptica */\n' +
+          '/* Antipatrón: solo transparencia sin física óptica */\n' +
           'background: rgba(255, 255, 255, 0.45);\n' +
           'backdrop-filter: none;\n' +
           'border: none;\n' +
@@ -78,8 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const lines = [
           isWarm ? 'background: var(--bg-surface-warm);' : 'background-color: var(--bg-surface);',
-          glassState.blur ? 'backdrop-filter: var(--glass-blur);' : '/* Capa 1 desactivada: sin blur */',
-          glassState.specular ? 'border: 1px solid var(--border-hairline);' : '/* Capa 2 desactivada: sin hairline especular */',
+          glassState.blur ? 'backdrop-filter: var(--glass-blur);' : '/* Capa 1 desactivada: sin desenfoque */',
+          glassState.specular ? 'border: 1px solid var(--border-hairline);' : '/* Capa 2 desactivada: sin borde especular */',
           glassState.refraction && !isWarm
             ? 'background-image: linear-gradient(145deg, var(--bg-surface-elevated) 0%, transparent 64%);'
             : (isWarm ? '/* Velo cálido protagonista activo */' : '/* Capa 3 desactivada: sin refracción */'),
@@ -113,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGlassLab();
 
   // ==========================================================================
-  // 3. Lab 2 · Fuente de Luz Única y Auditor en Vivo de Glow Imposible
+  // 3. Lab 2 · Fuente de Luz Única y Auditor en Vivo de Halos Neón
   // ==========================================================================
   const lightingTile = document.getElementById('lighting-tile');
   const lightingTitle = document.getElementById('lighting-tile-title');
@@ -126,18 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
     convex: {
       className: 'lighting-tile mode-convex',
       title: 'Superficie Convexa Elevada',
-      note: 'Realce especular arriba-izquierda (inset 0 1px 0) + sombra proyectada multi-stop abajo-derecha.',
+      note: 'Realce especular arriba-izquierda (inset 0 1px 0) y sombra proyectada multicapa abajo-derecha.',
       testShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10)'
     },
     concave: {
       className: 'lighting-tile mode-concave',
-      title: 'Cavidad Cóncava / Track',
-      note: 'Sombra interior arriba-izquierda (inset 1px 2px 4px) + catch-light sutil abajo-derecha.',
+      title: 'Cavidad Cóncava / Riel',
+      note: 'Sombra interior arriba-izquierda (inset 1px 2px 4px) y destello sutil de borde abajo-derecha.',
       testShadow: 'inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85)'
     },
     glow: {
       className: 'lighting-tile mode-glow-bad',
-      title: 'Glow Neón Imposible (Prohibido)',
+      title: 'Halo Neón Imposible (Prohibido)',
       note: 'Halo saturado sin desplazamiento direccional (0 0 32px rgba(99, 102, 241, 0.55)): contradice la física de luz.',
       testShadow: '0 0 32px rgba(99, 102, 241, 0.55)'
     }
@@ -149,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightingTitle) lightingTitle.textContent = cfg.title;
     if (lightingNote) lightingNote.textContent = cfg.note;
 
-    // Ejecuta el auditor real de WebAtelier sobre un nodo aislado con esa sombra
+    // Ejecuta el auditor real de Loupe sobre un nodo aislado con esa sombra
     const sandbox = document.createElement('div');
     sandbox.style.position = 'absolute';
     sandbox.style.left = '-9999px';
@@ -160,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     probe.textContent = cfg.title;
     sandbox.appendChild(probe);
     document.body.appendChild(sandbox);
-    const result = runAntiAiAndQualityAudit(sandbox);
+    const result = runLoupeDomAudit(sandbox);
     sandbox.remove();
 
     if (lightingAuditBadge && lightingAuditDetail) {
@@ -168,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lightingAuditBadge.className = 'badge-success';
         lightingAuditBadge.textContent = 'APROBADO · 0 INCIDENCIAS';
         lightingAuditDetail.textContent =
-          'scripts/anti-ai-dom-auditor.js valida esta sombra física direccional sin falsos positivos.';
+          'scripts/loupe-auditor.js valida esta sombra física direccional sin falsos positivos.';
       } else {
         lightingAuditBadge.className = 'badge-reject';
         lightingAuditBadge.textContent = `CRITICAL_REJECT · ${result.totalIssues} INCIDENCIA`;
@@ -225,6 +235,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `R_interno = max(4px, ${rOuter}px − ${padding}px) = ${rInnerExact}px`
         : `Defecto (radios iguales): R_externo = ${rOuter}px y R_interno = ${rOuter}px (pellizco en esquinas)`;
     }
+
+    refreshLoupeIfActive();
   }
 
   if (outerSlider) outerSlider.addEventListener('input', renderConcentricLab);
@@ -259,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderConcentricLab();
 
   // ==========================================================================
-  // 5. Lab 4 · Centrado Óptico de Íconos Asimétricos (Cero Dead UI)
+  // 5. Lab 4 · Centrado Óptico de Íconos Asimétricos (Cero Controles Inertes)
   // ==========================================================================
   const opticalRow = document.getElementById('optical-icons-row');
   const opticalModeButtons = document.querySelectorAll('[data-optical-mode]');
@@ -270,9 +282,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const OPTICAL_GLYPHS = {
     play: {
       optical:
-        'Play · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.',
+        'Reproducir · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.',
       geometric:
-        'Play · Modo matemático (translate(0px, 0px)): centrado solo por caja delimitadora; la punta derecha deja vacío visual y el ícono parece desplazado a la izquierda.'
+        'Reproducir · Modo matemático (translate(0px, 0px)): centrado solo por caja delimitadora; la punta derecha deja vacío visual y el ícono parece desplazado a la izquierda.'
     },
     'arrow-ne': {
       optical:
@@ -399,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWcagReadouts();
 
   // ==========================================================================
-  // 7. Lab 6 · Spatial Studio Glass & Micro-Telemetry
+  // 7. Lab 6 · Vidrio Espacial y Micro-Telemetría Nativa
   // ==========================================================================
   const telemetrySurface = document.getElementById('telemetry-specimen-surface');
   const scrimToggleBtn = document.getElementById('scrim-toggle-btn');
@@ -483,9 +495,9 @@ document.addEventListener('DOMContentLoaded', () => {
       scrimToggleBtn.classList.toggle('active', next);
       telemetrySurface.classList.toggle('has-scrim', next);
       const stateEl = scrimToggleBtn.querySelector('.layer-toggle-state');
-      if (stateEl) stateEl.textContent = next ? 'ON' : 'OFF';
+      if (stateEl) stateEl.textContent = next ? 'ACTIVA' : 'INACTIVA';
       if (scrimStatusBadge) {
-        scrimStatusBadge.textContent = next ? 'Scrim AA ≥ 4.5:1' : 'Sin Scrim (riesgo AA)';
+        scrimStatusBadge.textContent = next ? 'Velo AA ≥ 4.5:1' : 'Sin velo (riesgo AA)';
       }
     });
   }
@@ -504,9 +516,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (dockFeedback) {
         dockFeedback.textContent = archetype === 'detached'
-          ? 'Arquetipo A: Cápsula + FAB circular separado (mismo radio y material)'
-          : 'Arquetipo B: Barra flotante con FAB circular central elevado';
+          ? 'Arquetipo A: cápsula flotante con botón circular separado del mismo radio y material.'
+          : 'Arquetipo B: barra flotante con botón circular central elevado.';
       }
+      refreshLoupeIfActive();
     });
   });
 
@@ -514,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       dockItemButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       if (dockFeedback) {
-        dockFeedback.textContent = `Destino activo: ${btn.getAttribute('aria-label')} (ícono relleno sólido; inactivos trazo 1.5px)`;
+        dockFeedback.textContent = `Destino activo: ${btn.getAttribute('aria-label')} (ícono relleno sólido; inactivos con trazo de 1.5px).`;
       }
     });
   });
@@ -535,7 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateTrajectoryArc(preset.arc);
       updateSpectrumBar(preset.spectrum);
       if (dockFeedback) {
-        dockFeedback.textContent = `Acción FAB ejecutada: ${preset.label}`;
+        dockFeedback.textContent = `Acción del botón flotante ejecutada: ${preset.label}`;
       }
     });
   }

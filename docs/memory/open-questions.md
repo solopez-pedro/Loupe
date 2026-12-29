@@ -2,5 +2,6 @@
 
 | Pregunta | Responsable | Estado | Fecha |
 | :--- | :--- | :--- | :--- |
-| ¿Publicar el paquete WebAtelier en el Antigravity Marketplace tras mergear `feat/v2.8-antigravity-native` a `main`? | `@solopez-pedro` | cerrada (`feat/v2.8-antigravity-native`, `v2.9.0`, `v3.0.0` y `open-ui` ya mergeados en `main`; publicación en Marketplace pasa a evaluarse sobre `v3.1.0`) | 2026-12-28 |
-| ¿Ejecutar `agy plugin validate --strict .` en una máquina local con el CLI `agy` instalado antes del tag `v3.1.0`? | `@solopez-pedro` | pendiente | 2026-12-28 |
+| ¿Renombrar el repositorio remoto en GitHub a `solopez-pedro/Loupe` tras mergear `feat/loupe-v1-rebrand` a `main` y activar el redireccionamiento de GitHub Pages a `https://solopez-pedro.github.io/Loupe/`? | `@solopez-pedro` | pendiente | 2026-12-29 |
+| ¿Ejecutar `agy plugin validate --strict .` en una máquina local con el CLI `agy` instalado antes de etiquetar `v1.0.0` y evaluar publicación en el Antigravity Marketplace? | `@solopez-pedro` | pendiente | 2026-12-29 |
+| ¿Publicar el paquete `loupe-design@1.0.0` en el registro público de npm junto con el release `v1.0.0`? | `@solopez-pedro` | pendiente | 2026-12-29 |

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * WebAtelier v3.1.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Multi-Layer Alpha Compositing)
- * Audits light and dark semantic token pairs from a CSS token sheet (and optional
- * Antigravity theme JSON files) with zero external dependencies.
+ * Loupe v1.0.0 - CLI WCAG 2.2 AA/AAA Contrast Verifier (with Multi-Layer Alpha Compositing)
+ * Audits light and dark semantic token pairs from styles/loupe-tokens.css (and optional
+ * Antigravity theme JSON files in themes/) with zero external dependencies.
  *
  * Usage:
- *   node scripts/audit-wcag.js [path/to/tokens.css] [--json] [--themes]
+ *   node scripts/audit-wcag.js [path/to/loupe-tokens.css] [--json] [--themes]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,7 @@ function stripCssComments(css) {
 }
 
 /**
- * Extracts CSS custom properties from top-level blocks matching selectorPred.
+ * Extracts CSS custom properties from top-level blocks matching light/dark theme selectors.
  * Skips @media (prefers-reduced-transparency: reduce) blocks when auditing translucent glass tokens.
  */
 export function extractThemeTokens(cssText) {
@@ -146,7 +146,8 @@ export function auditAntigravityThemeFile(themePath) {
     { label: 'Muted text (muted / bg)', fg: c.muted, bg: c.bg, threshold: 4.5 },
     { label: 'Accent / Link (accent / bg)', fg: c.accent, bg: c.bg, threshold: 4.5 },
     { label: 'Success / Add (addFg / bg)', fg: c.addFg, bg: c.bg, threshold: 4.5 },
-    { label: 'Error / Remove (removeFg / bg)', fg: c.removeFg, bg: c.bg, threshold: 4.5 }
+    { label: 'Error / Remove (removeFg / bg)', fg: c.removeFg, bg: c.bg, threshold: 4.5 },
+    { label: 'Warning (warning / bg)', fg: c.warning, bg: c.bg, threshold: 4.5 }
   ]
     .filter((item) => item.fg && item.bg)
     .map((item) => evaluateContrastPair(item));
@@ -166,7 +167,7 @@ if (isCli) {
   const jsonOutput = args.includes('--json');
   const checkThemes = args.includes('--themes') || args.filter((a) => !a.startsWith('--')).length === 0;
   const positional = args.filter((a) => !a.startsWith('--'));
-  const cssTarget = positional[0] || 'styles/anti-ai-reset-and-tokens.css';
+  const cssTarget = positional[0] || 'styles/loupe-tokens.css';
 
   if (!fs.existsSync(cssTarget)) {
     console.error(`Error: Token stylesheet not found at ${cssTarget}`);
@@ -177,7 +178,13 @@ if (isCli) {
   const themeReports = [];
 
   if (checkThemes && fs.existsSync('themes')) {
-    for (const file of fs.readdirSync('themes').filter((f) => f.endsWith('.json')).sort()) {
+    const preferredThemes = ['loupe-optical-light.json', 'loupe-optical-dark.json'];
+    const foundFiles = fs.readdirSync('themes').filter((f) => f.endsWith('.json')).sort();
+    const orderedFiles = [
+      ...preferredThemes.filter((f) => foundFiles.includes(f)),
+      ...foundFiles.filter((f) => !preferredThemes.includes(f))
+    ];
+    for (const file of orderedFiles) {
       themeReports.push(auditAntigravityThemeFile(path.join('themes', file)));
     }
   }
@@ -190,7 +197,7 @@ if (isCli) {
   }
 
   console.log('\n============================================================');
-  console.log('  WebAtelier v3.1.0 · Auditor Matemático WCAG 2.2 AA/AAA');
+  console.log('  Loupe v1.0.0 · Auditor Matemático WCAG 2.2 AA/AAA');
   console.log(`  Tokens: ${cssTarget}`);
   console.log('============================================================');
 
