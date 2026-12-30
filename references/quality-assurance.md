@@ -1,54 +1,54 @@
-# Sistema de Evaluación de Calidad (18 Dimensiones) y Rechazo Automático
+# Quality Evaluation System (18 Dimensions) and Automatic Rejection
 
-## 1. Metodología de Validación Real vs. Virtual
-Inspirado en el protocolo de control de calidad donde se contrasta el registro virtual contra la evidencia física real para detectar discrepancias:
-* **Prohibición de Inventar Métricas:** Queda prohibido inventar puntuaciones de Lighthouse, tiempos de milisegundos o porcentajes de aprobación no medidos.
-* **Separación de Estados:** La Skill debe clasificar sus resultados en dos columnas:
-  1. *Validaciones Estáticas Comprobadas:* Sintaxis, reglas CSS, ausencia de degradados, DOM semántico, enlaces válidos, paridad de tokens (`npm run audit:tokens`), contraste matemático WCAG 2.2 AA (`npm run audit:wcag`), auditoría real de archivos HTML/CSS (`npm run audit:files`, incluyendo `audit-concentric`) y esquemas JSON-LD.
-  2. *Mediciones Pendientes en Servidor Real:* LCP en red real, métricas con CDN activa y auditoría de rastreo en Google Search Console.
+## 1. Real vs. Virtual Validation Methodology
+Inspired by quality control protocols that cross-check virtual records against real physical evidence to catch discrepancies:
+* **No Fabricated Metrics:** Inventing Lighthouse scores, millisecond timings, or unmeasured pass percentages is strictly forbidden.
+* **State Separation:** The Skill must classify its results into two columns:
+  1. *Verified Static Checks:* Syntax, CSS rules, absence of headline gradients, semantic DOM, valid links, token parity (`npm run audit:tokens`), mathematical WCAG 2.2 AA contrast (`npm run audit:wcag`), live HTML/CSS file audit (`npm run audit:files`, including `audit-concentric`), and JSON-LD schemas.
+  2. *Pending Live-Server Measurements:* Real-network LCP, active-CDN metrics, and Google Search Console crawl auditing.
 
-### 1.1 Flujo Dual de Inspección Visual y Auditoría (Fases 8–10)
-Loupe adapta sus herramientas de verificación al entorno del agente sin rebajar criterios:
-* **En Google Antigravity (App, CLI, IDE y Remote Agents):**
-  * **Inspección visual multi-viewport y Modo Lupa:** delega en el **Browser subagent nativo** para abrir la vista previa en vivo, inspeccionar estilos computados (`getComputedStyle`), validar los 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar targets `>= 44×44px`, activar **Modo Lupa** (`scripts/loupe-overlay.js`) y verificar foco `:focus-visible` sin requerir instalación local de Playwright.
-  * **Auditoría independiente:** invoca el subagente de solo lectura `loupe-auditor` (o la skill `/loupe-audit`) antes de entregar, complementado por los hooks `PostToolUse` y `Stop` de `hooks.json`.
-* **En CI (GitHub Actions) y otros agentes (Claude Code, Cursor, Codex, Pi):**
-  * Ejecuta `npm run audit:files` (o `-- --changed`), `npm run audit:tokens`, `npm run audit:wcag`, `npm test` y `node scripts/audit-screen.js <objetivo>` (Playwright headless cuando está instalado, o fallback estático).
+### 1.1 Dual Visual Inspection and Audit Flow (Phases 8–10)
+Loupe adapts its verification tools to the agent's environment without lowering standards:
+* **In Google Antigravity (App, CLI, IDE, and Remote Agents):**
+  * **Multi-viewport visual inspection and Loupe Mode:** Delegate to the **native Browser subagent** to open the live preview, inspect computed styles (`getComputedStyle`), validate all 4 viewports (`375px`, `414px`, `768px`, `1280px`), verify touch targets `>= 44×44px`, activate **Loupe Mode** (`scripts/loupe-overlay.js`), and verify `:focus-visible` focus rings without requiring a local Playwright installation.
+  * **Independent audit:** Invoke the read-only `loupe-auditor` subagent (or the `/loupe-audit` skill) prior to delivery, complemented by the `PostToolUse` and `Stop` hooks in `hooks.json`.
+* **In CI (GitHub Actions) and other agents (Claude Code, Cursor, Codex, Pi):**
+  * Run `npm run audit:files` (or `-- --changed`), `npm run audit:tokens`, `npm run audit:wcag`, `npm test`, and `node scripts/audit-screen.js <target>` (headless Playwright when installed, or static fallback).
 
 ---
 
-## 2. Rúbrica Detallada de las 18 Dimensiones
+## 2. Detailed Rubric for the 18 Dimensions
 
-| Dimensión | Criterio de Aprobación | Nivel de Riesgo si Falla |
+| Dimension | Approval Criteria | Risk Level on Failure |
 | :--- | :--- | :---: |
-| **1. Calidad Estética** | Espacio negativo calibrado, cero bordes laterales gruesos de color (`border-left >= 3px` cromáticos), fuente de luz única coherente (arriba-izquierda, convexo vs. cóncavo), radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$), compensación óptica de padding, alineación por carriles Gestalt y centrado óptico de íconos asimétricos (`references/optical-craft-and-lighting.md`). | MEDIO |
-| **2. Originalidad de Marca** | Identidad visual única; no parece clon de otra empresa o plantilla comercial. | ALTO |
-| **3. Cumplimiento Anti-Slop** | Cero degradados en H1–H6, cero neón/glow imposible, cero modales anidados, cero bordes laterales cromáticos decorativos, cero vidrio plano solo-`opacity`, cero emojis en titulares, badges reservados solo a excepciones, copy llano y funcional (*Write plain copy*) y Pase Sustractivo en 2 rondas ejecutado (*Critique it, then delete more*). | **CRITICAL_REJECT** |
-| **4. Tipografía y Jerarquía** | Escala fluida con `clamp()`, colores sólidos y legibilidad editorial impecable. | ALTO |
-| **5. Usabilidad (UX)** | Flujos alineados a convenciones probadas (*Study real apps*), filas navegables clickeables completas (prohibido enlace chico `"Ver"`), divulgación progresiva sin texto extra, un único skeleton de geometría exacta (sin flash de estado vacío), targets táctiles $\ge 44\times44\text{px}$ y localización consistente. | ALTO |
-| **6. Diseño Responsive** | Cero scroll horizontal no deseado y menú único sin duplicar listas en el DOM. | ALTO |
-| **7. Calidad de Animaciones** | Movimiento fluido a 60fps y respeto irrenunciable a `prefers-reduced-motion` (incluyendo skeletons). | ALTO |
-| **8. Integración 3D** | Liberación de memoria VRAM implementada (`dispose`), pausa fuera de pantalla y fallback estático. | ALTO |
-| **9. Rendimiento y Estabilidad (`CLS = 0`)** | `CLS = 0` verificado (`width`+`height` o `aspect-ratio` explícito en todo `<img>`, `<video>`, `<iframe>`, mapa o bloque asíncrono), cero iframes rotos, fachadas (*facade pattern*) y compresión WebP/AVIF. | ALTO |
-| **10. Accesibilidad** | Cumplimiento WCAG 2.2 AA verificado incluso sobre superficies translúcidas / *Luminous Glass* y *Atmospheric Contrast Scrim* ($\ge 4.5:1$ en texto, $\ge 3:1$ en controles), objetivos táctiles $\ge 44\times44\text{px}$, foco `:focus-visible` nítido (incluida 10-Foot UI), enlace de salto `skip-link` y cero enlaces `javascript:void(0)`. | **CRITICAL_REJECT** |
-| **11. SEO Semántico** | Jerarquía secuencial H1–H6 sin saltos, URLs canónicas y metadatos completos. | ALTO |
-| **12. AEO** | Encabezados en formato de pregunta, resumen ejecutivo verificado y tablas comparativas. | MEDIO |
-| **13. GEO** | Entidades enlazadas con Wikidata (`sameAs`), bibliografía con enlaces oficiales y autoría clara. | MEDIO |
-| **14. Conversiones (CRO)** | Memoria muscular respetada (ej. total directamente sobre CTA de compra), formularios sin texto redundante y ausencia de popups agresivos o modales anidados. | MEDIO |
-| **15. Seguridad** | Rutas `/wp-login.php` ocultas en enlaces públicos y sanitización de salidas. | ALTO |
-| **16. Mantenibilidad** | Código limpio, cero tokens PHP sin procesar (`%d`) y cero líneas de `ads.txt` en el DOM. | ALTO |
-| **17. Compatibilidad WordPress** | Bloques compatibles con FSE, `theme.json` v3 y componentes desacoplados. | ALTO |
-| **18. Coherencia con Requisitos & Estilo de Trabajo** | Cumplimiento estricto de directivas del usuario, análisis desde principios fundamentales, corrección de raíz, Pase Sustractivo aplicado, registro en `HANDOFF.md` y presupuesto de rendimiento en producción. | **CRITICAL_REJECT** |
+| **1. Aesthetic Quality** | Calibrated negative space, zero thick colored side borders (chromatic `border-left >= 3px`), coherent single light source (top-left, convex vs. concave), strict concentric radii ($R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{padding})$), optical padding compensation, Gestalt column lane alignment, and optical centering of asymmetric icons (`references/optical-craft-and-lighting.md`). | MEDIUM |
+| **2. Brand Originality** | Unique visual identity; does not look like a clone of another company or a commercial template. | HIGH |
+| **3. Anti-Slop Compliance** | Zero gradients on H1–H6, zero impossible neon/glow, zero nested modals, zero decorative chromatic side borders, zero flat `opacity`-only glass, zero emojis in headings, badges reserved strictly for exceptions, plain functional copy (*Write plain copy*), and 2-round Subtractive Pass completed (*Critique it, then delete more*). | **CRITICAL_REJECT** |
+| **4. Typography & Hierarchy** | Fluid scale with `clamp()`, solid colors, and crisp editorial legibility. | HIGH |
+| **5. Usability (UX)** | Flows aligned with proven conventions (*Study real apps*), full-row clickable navigation (tiny `"View"` links prohibited), progressive disclosure without filler text, a single exact-geometry skeleton (no empty-state flash), touch targets $\ge 44\times44\text{px}$, and consistent localization. | HIGH |
+| **6. Responsive Design** | Zero unintended horizontal scroll and a single navigation menu without duplicating lists in the DOM. | HIGH |
+| **7. Animation Quality** | Smooth 60fps motion and non-negotiable respect for `prefers-reduced-motion` (including skeletons). | HIGH |
+| **8. 3D Integration** | VRAM disposal implemented (`dispose`), off-screen render pause, and static fallback. | HIGH |
+| **9. Performance & Stability (`CLS = 0`)** | Verified `CLS = 0` (explicit `width`+`height` or `aspect-ratio` on every `<img>`, `<video>`, `<iframe>`, map, or async block), zero broken iframes, *facade pattern*, and WebP/AVIF compression. | HIGH |
+| **10. Accessibility** | WCAG 2.2 AA compliance verified even over translucent / *Luminous Glass* surfaces and *Atmospheric Contrast Scrim* ($\ge 4.5:1$ for text, $\ge 3:1$ for controls), touch targets $\ge 44\times44\text{px}$, crisp `:focus-visible` (including 10-Foot UI), `skip-link`, and zero `javascript:void(0)` links. | **CRITICAL_REJECT** |
+| **11. Semantic SEO** | Sequential H1–H6 heading hierarchy with no skipped levels, canonical URLs, and complete metadata. | HIGH |
+| **12. AEO** | Question-formatted headings, verified executive summary, and comparison tables. | MEDIUM |
+| **13. GEO** | Entities linked to Wikidata (`sameAs`), bibliography with official links, and clear authorship. | MEDIUM |
+| **14. Conversions (CRO)** | Muscle memory respected (e.g., total directly above the purchase CTA), forms free of redundant helper text, and absence of aggressive popups or nested modals. | MEDIUM |
+| **15. Security** | `/wp-login.php` routes hidden from public links and properly sanitized outputs. | HIGH |
+| **16. Maintainability** | Clean code, zero unprocessed PHP tokens (`%d`), and zero `ads.txt` lines leaked into the DOM. | HIGH |
+| **17. WordPress Compatibility** | FSE-compatible blocks, `theme.json` v3, and decoupled components. | HIGH |
+| **18. Requirement Alignment & Work Discipline** | Strict compliance with user directives, first-principles analysis, root-cause fixes, Subtractive Pass applied, `HANDOFF.md` entry logged, and production performance budget respected. | **CRITICAL_REJECT** |
 
 ---
 
-## 3. Criterios Bloqueantes de Rechazo Automático (CRITICAL_REJECT)
+## 3. Blocking Automatic Rejection Criteria (CRITICAL_REJECT)
 
-Cualquier entrega que incurra en uno de los siguientes fallos **no será aprobada ni entregada** hasta su corrección total:
-1. **Presencia de Degradados en Titulares:** Uso de `background-clip: text` o gradientes cromáticos en `H1`, `H2`, `H3`, `H4`, `H5` o `H6`.
-2. **Uso de Emojis como Iconografía:** Reemplazar iconos vectoriales por emojis (`📊`, `🚀`, `✨`) en titulares o tarjetas principales.
-3. **Modales Anidados (*Never Nest Modals*):** Abrir un modal/diálogo encima de otro modal activo en lugar de usar controles o confirmaciones inline.
-4. **Bloqueo de Accesibilidad:** Carencia de navegación por teclado, ausencia de foco visible o uso de enlaces vacíos `javascript:void(0)`.
-5. **Residuos Críticos de Plantilla:** Menús duplicados en el DOM, cadenas de idioma mezcladas o tokens de formateo PHP impresos en pantalla.
-6. **Desbordamiento o Cabecera Cortada en Móviles:** Cualquier diseño cuya barra superior se corte horizontalmente en pantallas móviles (< 880px) por falta de un menú de hamburguesa con panel drawer accesible.
-7. **Parches Sintomáticos o Rediseño Invasivo Injustificado:** Aplicar parches superficiales que ocultan los síntomas en vez de resolver la causa raíz, o alterar pantallas preexistentes completas cuando solo se requería modificar una sección de forma coherente y contenida.
+Any deliverable exhibiting one or more of the following defects **will not be approved or delivered** until completely resolved:
+1. **Gradients in Headings:** Use of `background-clip: text` or chromatic gradients on `H1`, `H2`, `H3`, `H4`, `H5`, or `H6`.
+2. **Emojis Used as Iconography:** Replacing vector icons with emojis (`📊`, `🚀`, `✨`) in headings or primary cards.
+3. **Nested Modals (*Never Nest Modals*):** Opening a modal/dialog on top of an already active modal instead of using inline controls or confirmations.
+4. **Accessibility Blockers:** Missing keyboard navigation, absent visible focus indicator, or empty `javascript:void(0)` links.
+5. **Critical Template Leftovers:** Duplicated navigation menus in the DOM, mixed language strings, or raw PHP formatting tokens rendered on screen.
+6. **Mobile Overflow or Clipped Header:** Any layout whose top bar clips horizontally on mobile screens (< 880px) due to missing an accessible hamburger menu with a drawer panel.
+7. **Symptomatic Patches or Unjustified Invasive Redesign:** Applying superficial band-aids that mask symptoms instead of fixing the root cause, or rewriting entire pre-existing screens when only a contained, coherent update to one section was requested.

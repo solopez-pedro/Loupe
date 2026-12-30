@@ -22,7 +22,7 @@ These non-negotiable invariants apply to all web/UI work when the Loupe plugin i
    - **CLS = 0 & one skeleton:** declare explicit `width`+`height` or `aspect-ratio` on all media/embeds; never flash empty states before async resolution and use one exact-geometry skeleton respecting `prefers-reduced-motion`.
    - **Single-DOM `<nav>`, zero Dead UI & zero visual/inline drift:** keep one canonical `<nav>` in the DOM (`< 880px` drawer with `inert`), forbid `<a href="#">` without real handler/target, `javascript:void(0)`, inline `style="..."` drift, and hardcoded token hex duplicates outside `:root` (`npm run audit:tokens`).
 4. **Universal Ergonomics & WCAG 2.2 AA:**
-   - Verify WCAG 2.2 AA contrast (`>= 4.5:1` text, `>= 3:1` UI) in light (*Óptica Glacial*) and dark (*Cámara Oscura*) modes (alpha-composited on translucent surfaces, `--lens-surface`, `--pill-bg`/`--pill-text`, `--bg-surface-ice`, component pills, copied states, and mid-scrim).
+   - Verify WCAG 2.2 AA contrast (`>= 4.5:1` text, `>= 3:1` UI) in light (*Glacial Optics*) and dark (*Darkroom*) modes (alpha-composited on translucent surfaces, `--lens-surface`, `--pill-bg`/`--pill-text`, `--bg-surface-ice`, component pills, copied states, and mid-scrim).
    - Touch targets `>= 44×44px`, `100dvh` fallback alongside `100vh`, `:hover` guarded inside `@media (hover: hover)`, `:focus-visible` high-contrast outline (10-foot Smart TV ready at `min-width: 1920px`), `prefers-reduced-motion`, and `prefers-reduced-transparency`.
 5. **Input UX & Data Capture:**
    - Never use `type="number"` for currency or formatted quantities; format thousands separators live with non-destructive `placeholder` hints (never prefilled example `value`s).

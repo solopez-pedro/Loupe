@@ -1,6 +1,6 @@
 /* ==========================================================================
    Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
-   Shared Chrome, Layout Primitives, Micro-Chips, Dynamic Pill & Modo Lupa
+   Shared Chrome, Layout Primitives, Micro-Chips, Dynamic Pill & Loupe Mode
    Single Source of Truth for Tokens: styles/loupe-tokens.css
    Shared by index.html, showcase.html, and news.html
    ========================================================================== */
@@ -225,7 +225,8 @@ code {
 
 .theme-icon-btn,
 .menu-toggle-btn,
-.loupe-icon-btn {
+.loupe-icon-btn,
+.lang-icon-btn {
   background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline-strong);
   box-shadow: var(--specular-rim), var(--shadow-convex);
@@ -247,6 +248,14 @@ code {
     transform 140ms var(--ease-loupe-press);
 }
 
+.lang-icon-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
 .theme-icon-btn .icon-moon,
 .theme-icon-btn.is-dark .icon-sun {
   display: none;
@@ -260,7 +269,8 @@ code {
 .theme-icon-btn:active,
 .menu-toggle-btn:active,
 .loupe-icon-btn:active,
-.loupe-toggle-btn:active {
+.loupe-toggle-btn:active,
+.lang-icon-btn:active {
   transform: scale(0.92);
 }
 
@@ -387,6 +397,7 @@ code {
 .nav-link {
   display: flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   font-size: 1.02rem;
   font-weight: 600;
@@ -623,16 +634,70 @@ code {
   }
 }
 
-@media (min-width: 880px) and (pointer: coarse) {
+@media (min-width: 1120px) {
+  .header-container {
+    padding: var(--space-2) var(--space-5);
+    gap: var(--space-3);
+  }
+
+  .brand-identity,
+  .brand {
+    font-size: 0.98rem;
+    gap: var(--space-2);
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    font-size: 0.7rem;
+    padding: 3px 7px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    padding: 0 7px;
+    font-size: 0.8rem;
+  }
+
+  .nav-drawer-controls,
+  .nav-controls {
+    gap: 6px;
+  }
+
+  .reading-controls,
+  .theme-switcher,
+  .font-size-controls {
+    padding: 3px;
+    gap: 1px;
+  }
+
   .reading-controls .btn-toggle,
   .theme-switcher .btn-toggle,
   .font-size-controls .btn-toggle {
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
+    padding: 0 7px;
+    font-size: 0.74rem;
+  }
+
+  .loupe-toggle-btn {
+    padding-block: 0;
+    padding-inline-start: 10px;
+    padding-inline-end: 14px;
+    font-size: 0.78rem;
+  }
+
+  .nav-github-cta {
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-size: 0.8rem;
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1240px) {
   .header-container {
     padding: var(--space-2) var(--space-6);
     gap: var(--space-4);
@@ -641,11 +706,9 @@ code {
   .brand-identity,
   .brand {
     font-size: 1.02rem;
-    gap: var(--space-2);
   }
 
   .brand-badge {
-    display: inline-flex;
     font-size: 0.72rem;
     padding: 3px 8px;
   }
@@ -655,8 +718,7 @@ code {
   }
 
   .nav-link {
-    min-height: 44px;
-    padding: 0 10px;
+    padding: 0 9px;
     font-size: 0.84rem;
   }
 
@@ -665,33 +727,27 @@ code {
     gap: var(--space-2);
   }
 
-  .reading-controls,
-  .theme-switcher,
-  .font-size-controls {
-    padding: 3px;
-    gap: 2px;
-  }
-
   .reading-controls .btn-toggle,
   .theme-switcher .btn-toggle,
   .font-size-controls .btn-toggle {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 9px;
+    padding: 0 8px;
     font-size: 0.78rem;
   }
 
-  .loupe-toggle-btn {
-    padding-block: 0;
-    padding-inline-start: 12px;
-    padding-inline-end: 16px;
-    font-size: 0.8rem;
-  }
-
   .nav-github-cta {
-    min-height: 44px;
     padding: 0 var(--space-4);
     font-size: 0.84rem;
+  }
+}
+
+@media (min-width: 880px) and (pointer: coarse) {
+  .reading-controls .btn-toggle,
+  .theme-switcher .btn-toggle,
+  .font-size-controls .btn-toggle {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 
@@ -1092,7 +1148,7 @@ a,
 }
 
 /* ==========================================================================
-   6. Modo Lupa — Live Optical Inspector Overlay (.loupe-overlay-*)
+   6. Loupe Mode — Live Optical Inspector Overlay (.loupe-overlay-*)
    ========================================================================== */
 .loupe-overlay-root {
   position: fixed;
@@ -1317,6 +1373,7 @@ a,
 
   .theme-icon-btn:hover,
   .menu-toggle-btn:hover,
+  .lang-icon-btn:hover,
   .loupe-icon-btn:not(.is-active):hover,
   .loupe-toggle-btn:not(.is-active):hover {
     border-color: var(--border-hairline-strong);
@@ -1380,6 +1437,7 @@ a,
   .btn-toggle,
   .loupe-toggle-btn,
   .loupe-icon-btn,
+  .lang-icon-btn,
   .loupe-overlay-pill-close,
   .loupe-dynamic-pill,
   .site-nav {

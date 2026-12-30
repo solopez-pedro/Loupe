@@ -1,54 +1,54 @@
-# Catálogo Anti-Slop: Reglas de Disciplina Sustractiva, Huellas de IA y Auditoría
+# Anti-Slop Catalog: Subtractive Discipline Rules, AI Fingerprints, and Auditing
 
-## 1. Regla Central de Loupe (Disciplina Sustractiva)
-La inteligencia artificial puede asistir en el desarrollo, pero **el producto final nunca debe exhibir huellas automatizadas ni "UI slop"**: bordes decorativos arbitrarios, texto que sobre-explica lo obvio, modales apilados, copy publicitario en controles, badges en cada fila, saltos de layout o enlaces minúsculos.
+## 1. Loupe's Core Rule (Subtractive Discipline)
+Artificial intelligence may assist during development, but **the final product must never exhibit automated fingerprints or "UI slop"**: arbitrary decorative borders, prose that over-explains the obvious, stacked modals, promotional copy inside controls, badges on every row, layout shifts, or tiny links.
 
-La artesanía de producto nace tanto de **lo que se construye con rigor óptico** como de **todo el ruido que se elimina en el Pase Sustractivo**.
-
----
-
-## 2. Catálogo Anti-Slop (5 Categorías)
-
-### Categoría 1 · Visual y Materialidad
-1. **No colored left borders (`no-colored-left-border`):** Queda prohibido usar bordes laterales gruesos de colores (`border-left >= 3px` cromáticos o de acento) como decoración en ítems de lista o tarjetas. Usa espaciado modular, jerarquía tipográfica o divisores hairline neutros (`1px solid var(--border-hairline)`). *Excepciones permitidas:* citas editoriales `<blockquote>` y rieles de línea de tiempo neutros de `1px` (ej. `styles/news.css`).
-2. **Degradados morado-azul y `background-clip: text` en titulares (`CRITICAL_REJECT`):** Prohibidos los degradados clónicos morado-azul y los encabezados `H1–H6` con texto en degradado (`background-clip: text` / `-webkit-text-fill-color: transparent`). Todo titular usa tinta sólida de alto contraste (`var(--text-primary)`).
-3. **Iluminación contradictoria y Glow Imposible (`CRITICAL_REJECT`):** Prohibido emitir halos neón saturados hacia afuera (`box-shadow: 0 0 28px rgba(...)`) desde superficies opacas o mezclar direcciones de luz opuestas. Aplica únicamente la **fuente de luz única arriba-izquierda** (convexo vs. cóncavo, ver `references/optical-craft-and-lighting.md`).
-4. **Cristal esmerilado plano solo-`opacity`:** Prohibido simular vidrio bajando únicamente `opacity` o aplicando blur plano a todas las secciones. Usa **Liquid Glass físico de 4 capas** reservado a superficies con jerarquía espacial (`<= 10` superficies por vista).
-5. **Emojis en encabezados (`CRITICAL_REJECT`) y trucos tipográficos engañosos:** Prohibidos los emojis (`🚀`, `✨`, `📊`) como iconografía en `H1–H6` (usa SVGs de trazo uniforme `1.5px–2px`), una sola palabra en cursiva/serif dentro de un `H1` para fingir sofisticación y la tipografía plana sin escala ni contraste de peso.
-6. **Ruptura de concentricidad (`audit-concentric`), asimetría de espaciado y targets `< 44px`:** Todo radio anidado cumple $R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$; los carriles Gestalt mantienen `gap_interno < gap_externo`; los íconos asimétricos (*Play*, flechas, chevrons) llevan centrado óptico (`1px–2px`); ningún control táctil mide menos de `44×44px`.
-
-### Categoría 2 · Copy, Densidad y Disciplina Sustractiva
-7. **Delete extra text:** Elimina párrafos explicativos obvios en modales o secciones, textos de ayuda redundantes debajo de inputs autoexplicativos y disclaimers obvios debajo de botones primarios. Deja que la jerarquía visual, el espaciado y la distribución hablen por sí solos; usa divulgación progresiva solo para situaciones anormales o detalles bajo demanda.
-8. **Write plain copy (`plain-ui-copy`):** Además de erradicar vocabulario relleno de IA (*seamless*, *robust*, *elevate*, *empower*, *cutting-edge*, *game-changer*, *solución integral*, *revoluciona tu flujo*, *diseño de vanguardia*), prohíbe el copy "simpático", poético o publicitario en controles, cabeceras y menús de aplicación (*"Let's go!"*, *"Welcome back, X"*, *"Here is what is happening"*, *"Room to breathe"*, *"Goodbye, clutter!"*, *"Your files, finally free"*). Usa etiquetas literales, sobrias y funcionales.
-9. **Critique it, then delete more — Pase Sustractivo en 2 Rondas:** Antes de la auditoría QA final (Fase 9), aplica obligatoriamente dos pasadas de recorte:
-   * **Ronda 1 (Ruido obvio):** elimina saludos de relleno (*"Welcome back"*), KPIs de vanidad sin medición real, kickers que repiten el `<h2>` inmediato y metadatos repetitivos (*"Booked 3 days ago on the website"*).
-   * **Ronda 2 (Crítica profunda):** vuelve a inspeccionar cada pestaña, tarjeta, badge, subtítulo y bloque y elimina todo lo que no justifique su espacio en pantalla.
-10. **Badges are for exceptions (`badge-exception-only`):** En listas, tablas y tarjetas de registros, prohíbe colocar píldoras de estado en todas las filas (*On time*, *Delivered*, *Active*, *OK*, *Normal*, *Activo*, *Entregado*, *A tiempo*). Los badges se reservan estrictamente para **excepciones o alertas** (*Delayed*, *Error*, *Overdue*, *Retrasado*, *Pendiente de revisión*).
-11. **Exceso de guiones largos (`—`) y textos abstractos sin contexto:** Evita encadenar *em dashes* en cada párrafo y reemplaza afirmaciones vagas por datos verificables y contexto real del producto.
-
-### Categoría 3 · Interacción, Convenciones y Flujos
-12. **Never nest modals (`no-nested-modals`, `CRITICAL_REJECT`):** Prohibido abrir un modal encima de otro modal (incluidos diálogos de confirmación sobre un modal abierto). Resuelve sub-flujos mediante controles inline (ej. token/tag input, expansión en sitio o confirmación inline dentro del mismo diálogo).
-13. **Make the full row clickable (`full-row-clickable`):** En listas o tarjetas que navegan a un detalle, toda la fila debe ser el área clickeable (con chevron `>` discreto y estados `:hover` dentro de `@media (hover: hover)` + `:focus-visible`). Prohibido relegar la navegación a un enlace diminuto tipo `"View"` / `"Ver"` / `"Detalles"` en el extremo derecho.
-14. **Study real apps — Convenciones y Modelos Mentales:** Antes de diseñar flujos estándar (checkout, formularios, tablas, bandejas de entrada, paneles de ajustes), estudia aplicaciones reales probadas y respeta la memoria muscular del usuario (ej. ubicar el total directamente sobre el botón de confirmación de compra, no al inicio de la pantalla; mantener acciones destructivas separadas y claras).
-15. **Funcionalidades Falsas — *Dead UI* (`HIGH` / `CRITICAL_REJECT`):** Prohibidos `<a href="#">` sin destino/manejador real, `javascript:void(0)`, botones muertos, pestañas sin efecto o confirmaciones falsas. Si falta backend, declara `disabled` con motivo visible o elimina el control.
-16. **Efectos que persiguen al cursor y animaciones injustificadas:** Prohibidos *cursor followers*, partículas sobre el puntero y *fade-ins* constantes que penalizan CPU y distraen de la tarea.
-
-### Categoría 4 · Estabilidad Visual y Carga
-17. **No layout shift — `CLS = 0` (`no-layout-shift-media`):** Todo `<img>`, `<video>`, `<iframe>`, mapa embebido o contenedor asíncrono debe reservar explícitamente su geometría desde el primer render (`width` + `height` o `aspect-ratio` + dimensiones estables). Prohibido que la página salte al cargar imágenes o scripts.
-18. **Use one skeleton:** Prohibido flashear estados vacíos (*"No messages yet"*) antes de resolver una carga asíncrona y prohibir encadenar skeletons genéricos cuya silueta no coincide con el contenido final. Usa un **único skeleton con la geometría exacta** del componente definitivo, respetando `prefers-reduced-motion` (sin pulso animado cuando está activo).
-
-### Categoría 5 · Arquitectura, Coherencia y Código
-19. **Filas mecánicas de 3 cajas idénticas, badges `"AI-Powered"` sobre `H1` y dashboards falsos:** Usa Bento Grids asimétricos (`8/4` o `6/6`) cuando la jerarquía no sea uniforme; prohíbe píldoras `"AI-Powered"` / `"New Feature"` sobre el `H1` (`CRITICAL_REJECT`) y paneles simulados sin utilidad real.
-20. **Tarjetas anidadas y redundancia estructural:** Prohibidas cajas dentro de cajas sin función clara.
-21. **Deriva visual entre páginas (*Visual Drift*) y rediseños invasivos:** Una única hoja de tokens semánticos (`styles/loupe-tokens.css`) gobierna todas las vistas; prohibido duplicar colores hex literales fuera de `:root` o rediseñar páginas completas cuando se solicitó un cambio acotado.
-22. **Sopa de divs, espaciados arbitrarios y cabeceras móviles cortadas:** Usa HTML5 semántico (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), escala modular 4px/8px (`--space-*`), menú Drawer accesible bajo `880px` sin menús duplicados en DOM, y cero residuos de constructores (`<meta name="generator" content="Framer / Wix / 10Web / Durable">`) o cadenas sin localizar.
+Product craft comes as much from **what is built with optical rigor** as from **all the noise removed during the Subtractive Pass**.
 
 ---
 
-## 3. Guardarraíles de Código en CSS (`styles/loupe-tokens.css`)
+## 2. Anti-Slop Catalog (5 Categories)
+
+### Category 1 · Visual & Materiality
+1. **No colored left borders (`no-colored-left-border`):** Thick colored or accent side borders (`border-left >= 3px`) used as decoration on list items or cards are forbidden. Use modular spacing, typographic hierarchy, or neutral hairline dividers (`1px solid var(--border-hairline)`). *Allowed exceptions:* editorial `<blockquote>` quotes and neutral `1px` timeline rails (e.g., `styles/news.css`).
+2. **Purple-blue gradients and `background-clip: text` on headings (`CRITICAL_REJECT`):** Generic purple-blue gradients and `H1–H6` headings with gradient text (`background-clip: text` / `-webkit-text-fill-color: transparent`) are forbidden. Every heading uses solid high-contrast ink (`var(--text-primary)`).
+3. **Contradictory lighting and Impossible Glow (`CRITICAL_REJECT`):** Emitting saturated outward neon halos (`box-shadow: 0 0 28px rgba(...)`) from opaque surfaces or mixing opposing light directions is forbidden. Apply only the **single top-left light source** (convex vs. concave; see `references/optical-craft-and-lighting.md`).
+4. **Flat `opacity`-only frosted glass:** Simulating glass solely by lowering `opacity` or applying flat blur to every section is forbidden. Use **4-layer physical Liquid Glass** reserved for surfaces with spatial hierarchy (`<= 10` surfaces per view).
+5. **Emojis in headings (`CRITICAL_REJECT`) and gimmicky typography:** Emojis (`🚀`, `✨`, `📊`) as iconography in `H1–H6` (use uniform `1.5px–2px` stroke SVGs), a single italicized/serif word inside an `H1` to feign sophistication, and flat typography lacking scale or weight contrast are forbidden.
+6. **Broken concentricity (`audit-concentric`), spacing asymmetry, and `< 44px` targets:** Every nested radius must satisfy $R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{padding})$; Gestalt tracks keep `gap_interno < gap_externo`; asymmetric icons (*Play*, arrows, chevrons) receive optical centering (`1px–2px`); no touch control measures less than `44×44px`.
+
+### Category 2 · Copy, Density, and Subtractive Discipline
+7. **Delete extra text:** Remove obvious explanatory paragraphs in modals or sections, redundant helper copy beneath self-explanatory inputs, and obvious disclaimers below primary buttons. Let visual hierarchy, spacing, and layout speak for themselves; use progressive disclosure only for abnormal situations or on-demand details.
+8. **Write plain copy (`plain-ui-copy`):** In addition to eliminating AI filler buzzwords (*seamless*, *robust*, *elevate*, *empower*, *cutting-edge*, *game-changer*, *solución integral*, *revoluciona tu flujo*, *diseño de vanguardia*), forbid "cute", poetic, or promotional copy in controls, headers, and app menus (*"Let's go!"*, *"Welcome back, X"*, *"Here is what is happening"*, *"Room to breathe"*, *"Goodbye, clutter!"*, *"Your files, finally free"*). Use literal, restrained, functional labels.
+9. **Critique it, then delete more — 2-Round Subtractive Pass:** Before the final QA audit (Phase 9), execute two mandatory pruning passes:
+   * **Round 1 (Obvious noise):** remove filler greetings (*"Welcome back"*), vanity KPIs without real measurement, kickers that repeat the immediate `<h2>`, and repetitive metadata (*"Booked 3 days ago on the website"*).
+   * **Round 2 (Deep critique):** re-inspect every tab, card, badge, subtitle, and block, and delete anything that does not justify its screen space.
+10. **Badges are for exceptions (`badge-exception-only`):** In lists, tables, and record cards, placing status pills on every row (*On time*, *Delivered*, *Active*, *OK*, *Normal*, *Activo*, *Entregado*, *A tiempo*) is forbidden. Badges are strictly reserved for **exceptions or alerts** (*Delayed*, *Error*, *Overdue*, *Retrasado*, *Pendiente de revisión*).
+11. **Excessive em dashes (`—`) and abstract copy without context:** Avoid chaining em dashes in every paragraph and replace vague claims with verifiable data and real product context.
+
+### Category 3 · Interaction, Conventions, and Flows
+12. **Never nest modals (`no-nested-modals`, `CRITICAL_REJECT`):** Opening a modal on top of another modal (including confirmation dialogs over an open modal) is forbidden. Resolve sub-flows via inline controls (e.g., token/tag input, in-place expansion, or inline confirmation within the same dialog).
+13. **Make the full row clickable (`full-row-clickable`):** In lists or cards that navigate to a detail view, the entire row must be the clickable hit area (with a discreet `>` chevron and `:hover` states scoped to `@media (hover: hover)` + `:focus-visible`). Relegating navigation to a tiny `"View"` / `"Ver"` / `"Detalles"` link on the far right is forbidden.
+14. **Study real apps — Conventions and Mental Models:** Before designing standard flows (checkout, forms, tables, inboxes, settings panels), study proven real-world applications and respect user muscle memory (e.g., placing the total directly above the purchase confirmation button rather than at the top of the screen; keeping destructive actions separated and unmistakable).
+15. **Fake Functionality — *Dead UI* (`HIGH` / `CRITICAL_REJECT`):** `<a href="#">` without a real destination/handler, `javascript:void(0)`, dead buttons, no-op tabs, or fake confirmations are forbidden. If backend support is absent, mark the control `disabled` with a visible reason or remove it.
+16. **Cursor-chasing effects and unjustified animations:** Cursor followers, pointer particles, and constant fade-ins that waste CPU cycles and distract from the task are forbidden.
+
+### Category 4 · Visual Stability and Loading
+17. **No layout shift — `CLS = 0` (`no-layout-shift-media`):** Every `<img>`, `<video>`, `<iframe>`, embedded map, or async container must explicitly reserve its geometry from initial render (`width` + `height` or `aspect-ratio` + stable dimensions). Pages must never jump as images or scripts load.
+18. **Use one skeleton:** Flashing empty states (*"No messages yet"*) before an async load resolves and chaining generic skeletons whose silhouette does not match the final content are forbidden. Use a **single skeleton matching the exact geometry** of the final component, respecting `prefers-reduced-motion` (no animated pulse when enabled).
+
+### Category 5 · Architecture, Coherence, and Code
+19. **Mechanical 3-box identical rows, `"AI-Powered"` badges above `H1`, and fake dashboards:** Use asymmetric Bento Grids (`8/4` or `6/6`) whenever hierarchy is non-uniform; forbid `"AI-Powered"` / `"New Feature"` pills above `H1` (`CRITICAL_REJECT`) and simulated panels with no real utility.
+20. **Nested cards and structural redundancy:** Boxes inside boxes without a clear purpose are forbidden.
+21. **Cross-page visual drift (*Visual Drift*) and invasive redesigns:** A single semantic token stylesheet (`styles/loupe-tokens.css`) governs every view; duplicating literal hex colors outside `:root` or redesigning entire pages when a scoped change was requested is forbidden.
+22. **Div soup, arbitrary spacing, and clipped mobile headers:** Use semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), the 4px/8px modular scale (`--space-*`), an accessible Drawer menu below `880px` without duplicated DOM menus, and zero site-builder residue (`<meta name="generator" content="Framer / Wix / 10Web / Durable">`) or unlocalized strings.
+
+---
+
+## 3. CSS Code Guardrails (`styles/loupe-tokens.css`)
 
 ```css
-/* 1. Prohibición estricta de degradados en titulares */
+/* 1. Strict ban on gradients in headings */
 h1, h2, h3, h4, h5, h6,
 .wp-block-heading,
 .editorial-heading {
@@ -62,14 +62,14 @@ h1, h2, h3, h4, h5, h6,
   letter-spacing: -0.025em;
 }
 
-/* 2. Prohibición de efectos decorativos que sigan al cursor */
+/* 2. Ban on decorative cursor-following effects */
 .cursor-follower,
 .pointer-glow,
 .cursor-trail {
   display: none !important;
 }
 
-/* 3. Un único skeleton respetuoso con prefers-reduced-motion */
+/* 3. Single skeleton respecting prefers-reduced-motion */
 .loupe-skeleton {
   background: var(--bg-surface-recessed);
   border-radius: var(--radius-inner);
@@ -84,9 +84,9 @@ h1, h2, h3, h4, h5, h6,
 
 ---
 
-## 4. Protocolo de Auditoría Anti-Slop (Fase 9 del Flujo Operativo)
+## 4. Anti-Slop Audit Protocol (Phase 9 of the Operational Workflow)
 
-Antes de entregar cualquier proyecto:
-1. **Ejecutar el Pase Sustractivo en 2 rondas** (*Critique it, then delete more*) sobre el DOM y el copy real.
-2. **Puertas deterministas CLI:** ejecutar `npm run audit:files` (o `-- --changed`), `npm run audit:tokens`, `npm run audit:wcag` y `npm test` verificando cero `CRITICAL_REJECT` y cero incidencias bloqueantes (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, `audit-concentric`, Dead UI, Input UX y deriva entre páginas).
-3. **Revisión semántica independiente:** validar con `loupe-auditor` (o `/loupe-audit`) las reglas no reducibles a regex: Pase Sustractivo (#5), *Study real apps* (#9) y *Use one skeleton* (#10).
+Before delivering any project:
+1. **Run the 2-Round Subtractive Pass** (*Critique it, then delete more*) on the live DOM and real copy.
+2. **Deterministic CLI gates:** run `npm run audit:files` (or `-- --changed`), `npm run audit:tokens`, `npm run audit:wcag`, and `npm test`, verifying zero `CRITICAL_REJECT` findings and zero blocking issues (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`, `audit-concentric`, Dead UI, Input UX, and cross-page drift).
+3. **Independent semantic review:** validate with `loupe-auditor` (or `/loupe-audit`) the rules not reducible to regex: Subtractive Pass (#5), *Study real apps* (#9), and *Use one skeleton* (#10).

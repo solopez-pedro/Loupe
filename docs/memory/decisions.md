@@ -1,76 +1,87 @@
-# Decisiones Arquitectónicas (ADR Ligero)
+# Architectural Decisions (Lightweight ADRs)
 
-### ADR-001 · Arquetipo Optical Craft & Luminous Glass con Única Fuente de Tokens
-- **Fecha:** 2026-12-26
-- **Estado:** aceptada
-- **Contexto:** Las páginas del showcase necesitaban reflejar exactamente la filosofía de iluminación física de fuente única, Liquid Glass de 4 capas y cero deriva visual entre vistas.
-- **Decisión:** Consolidar todos los tokens claro/oscuro, radios concéntricos (`28px / 10px -> 18px`) y guardarraíles Anti-AI en `styles/anti-ai-reset-and-tokens.css` compartido por `index.html`, `showcase.html` y `news.html`.
-- **Consecuencias:** Cero deriva visual entre páginas; cualquier ajuste cromático se propaga automáticamente y puede auditarse de forma determinista.
-- **Alternativas descartadas:** Duplicar variables CSS por página o introducir un preprocesador/framework externo.
+### ADR-001 · Optical Craft & Luminous Glass Archetype with Single Token Source
+- **Date:** 2026-12-26
+- **Status:** accepted
+- **Context:** The showcase pages needed to faithfully reflect the single-light-source physical lighting philosophy, 4-layer Liquid Glass, and zero cross-page visual drift.
+- **Decision:** Consolidate all light/dark tokens, concentric radii (`28px / 10px -> 18px`), and Anti-AI guardrails in a single canonical token sheet shared by `index.html`, `showcase.html`, and `news.html` (now `styles/loupe-tokens.css`).
+- **Consequences:** Zero visual drift across pages; every chromatic adjustment propagates automatically and can be audited deterministically.
+- **Alternatives discarded:** Duplicating CSS variables per page or introducing an external CSS preprocessor/framework.
 
-### ADR-002 · Manifiesto `.antigravity-plugin/plugin.json` y Convivencia Multi-Proveedor
-- **Fecha:** 2026-12-26
-- **Estado:** aceptada
-- **Contexto:** WebAtelier debía soportar el ecosistema completo de Google Antigravity (plugins, hooks, subagentes, temas, Remote Agents) sin romper instalaciones existentes de Claude Code, Cursor, Codex o Pi que esperan `SKILL.md` en la raíz.
-- **Decisión:** Usar `.antigravity-plugin/plugin.json` + `.agents/skills.json` + `.agents/agents.json` junto con `skills/` (incluyendo `web-atelier`, `web-atelier-audit` y `web-atelier-memory`), manteniendo `SKILL.md` optimizado en la raíz del repositorio.
-- **Consecuencias:** Cero colisión con `.claude-plugin/` o `.cursor-plugin/`, autodescubrimiento en Antigravity App/CLI/Remote Agents y 100% retrocompatibilidad en clones directos.
-- **Alternativas descartadas:** Mover `SKILL.md` fuera de la raíz (rompería instalaciones de Claude Code y `~/.agents/skills/web-atelier`) o crear un segundo repositorio solo para Antigravity (generaría deriva).
+### ADR-002 · `.antigravity-plugin/plugin.json` Manifest & Multi-Provider Coexistence
+- **Date:** 2026-12-26
+- **Status:** accepted
+- **Context:** The project needed full Google Antigravity support (plugins, hooks, subagents, themes, Remote Agents) without breaking existing Claude Code, Cursor, Codex, or Pi installs that expect root `SKILL.md`.
+- **Decision:** Use `.antigravity-plugin/plugin.json`, `.agents/skills.json`, and `.agents/agents.json` alongside modular `skills/` (`loupe`, `loupe-audit`, `loupe-mem`), while keeping an optimized `SKILL.md` at the repository root.
+- **Consequences:** Zero collision with `.claude-plugin/` or `.cursor-plugin/`, native autodiscovery in Antigravity App/CLI/Remote Agents, and 100% backward compatibility for direct clones.
+- **Alternatives discarded:** Moving `SKILL.md` out of the root (would break direct clones) or maintaining a separate repository for Antigravity (would cause drift).
 
-### ADR-003 · Motor Estático Compartido Cero-Dependencias para CLI, Navegador y Hooks
-- **Fecha:** 2026-12-26
-- **Estado:** aceptada
-- **Contexto:** El auditor DOM solo corría en navegador/mocks y la matemática WCAG vivía duplicada dentro de `scripts/showcase.js`, impidiendo validar archivos reales en CI y en hooks `PostToolUse`.
-- **Decisión:** Extraer el motor WCAG con composición alpha a `scripts/lib/wcag-contrast.js` (ESM puro) y añadir `auditCssSource`, `auditHtmlSource` y `auditCrossPageVisualDrift` a `scripts/anti-ai-dom-auditor.js`, consumidos por `scripts/audit-files.js`, `scripts/audit-wcag.js`, `scripts/hooks/post-tool-use.js` y `scripts/showcase.js`.
-- **Consecuencias:** Una sola fuente de verdad sin dependencias externas; tanto CI como los hooks de Antigravity ejecutan exactamente las mismas reglas en milisegundos.
-- **Alternativas descartadas:** Añadir dependencias pesadas como JSDOM/PostCSS/Stylelint que complicarían instalaciones ligeras de la Skill.
+### ADR-003 · Zero-Dependency Shared Static Engine for CLI, Browser & Hooks
+- **Date:** 2026-12-26
+- **Status:** accepted
+- **Context:** The DOM auditor originally ran only in browser/mocks and WCAG math was duplicated inside `scripts/showcase.js`, preventing real file validation in CI and `PostToolUse` hooks.
+- **Decision:** Extract alpha-compositing WCAG math to `scripts/lib/wcag-contrast.js` (pure ESM) and add `auditCssSource`, `auditHtmlSource`, and `auditCrossPageVisualDrift` to the shared auditor (`scripts/loupe-auditor.js`), consumed by `scripts/audit-files.js`, `scripts/audit-wcag.js`, `scripts/hooks/post-tool-use.js`, and `scripts/showcase.js`.
+- **Consequences:** One zero-dependency source of truth; CI, browser live audits, and Antigravity hooks run identical rules in milliseconds.
+- **Alternatives discarded:** Adding heavy dependencies like JSDOM/PostCSS/Stylelint that would complicate lightweight skill installs.
 
-### ADR-004 · Módulo Dedicado `references/spatial-studio-glass.md` y Studio Floor 3D
-- **Fecha:** 2026-12-28
-- **Estado:** aceptada
-- **Contexto:** La v2.9.0 incorpora cuatro patrones espaciales avanzados (*Atmospheric Horizon Dissolve + Contrast Scrim*, *Zero-Dependency Micro-Telemetry*, *Floating Capsule Docks* y *Media & Map Harmonization*) más *Studio Floor 3D*. Insertar toda la especificación dentro de `SKILL.md` o inflar en exceso `references/optical-craft-and-lighting.md` degradaría el presupuesto de tokens.
-- **Decisión:** Crear `references/spatial-studio-glass.md` enlazado desde `references/optical-craft-and-lighting.md` (§8) y `SKILL.md`, centralizar los nuevos tokens (`--studio-floor-*`, `--horizon-*`, `--spectrum-track`, `--glass-thumb-*`, `--progress-thin-*`, `--map-*`) en `styles/anti-ai-reset-and-tokens.css` auditados por `scripts/audit-wcag.js`, y evolucionar `#hero-3d-stage` a `THREE.ShadowMaterial` sobre piso de estudio con 2 callouts flotantes de vidrio.
-- **Consecuencias:** Carga modular bajo demanda, `SKILL.md` se mantiene por debajo de 12 KB, cero deriva cromática entre páginas y verificación matemática automática del *Atmospheric Contrast Scrim* en CI.
-- **Alternativas descartadas:** Incluir librerías externas de gráficos (`Chart.js`/`D3`) para micro-telemetría o duplicar colores literales dentro de `styles/showcase.css`.
+### ADR-004 · Dedicated `references/spatial-studio-glass.md` Module & Studio Floor 3D
+- **Date:** 2026-12-28
+- **Status:** accepted
+- **Context:** v2.9.0 added four advanced spatial patterns (*Atmospheric Horizon Dissolve + Contrast Scrim*, *Zero-Dependency Micro-Telemetry*, *Floating Capsule Docks*, and *Media & Map Harmonization*) plus *Studio Floor 3D*. Inlining the full spec inside `SKILL.md` would inflate the token budget.
+- **Decision:** Create `references/spatial-studio-glass.md` linked from `references/optical-craft-and-lighting.md` (§8) and `SKILL.md`, centralize the new tokens in the canonical token sheet audited by `scripts/audit-wcag.js`, and evolve `#hero-3d-stage` to `THREE.ShadowMaterial` over a studio floor with 2 floating glass HUD callouts.
+- **Consequences:** On-demand modular loading, `SKILL.md` remains well under 16 KB, zero cross-page drift, and automated mathematical verification of the *Atmospheric Contrast Scrim* in CI.
+- **Alternatives discarded:** Pulling in external charting libraries (`Chart.js`/`D3`) for micro-telemetry or hardcoding literal colors in `styles/showcase.css`.
 
-### ADR-005 · Catálogo Anti-Slop v3.0 en 5 Categorías, 6 Reglas Deterministas y Dogfooding Real
-- **Fecha:** 2026-12-28
-- **Estado:** aceptada
-- **Contexto:** Tras consolidar las 28 huellas visuales de IA y el lenguaje espacial, era necesario cubrir también el *slop* de diseño de producto (bordes laterales de colores, exceso de texto, modales anidados, badges en filas normales, layout shifts, filas no clickeables, copy publicitario, desconocimiento de convenciones reales y skeletons fragmentados) sin duplicar reglas ni introducir falsos positivos en `blockquote` o timelines neutros de `1px`.
-- **Decisión:** Reorganizar `references/anti-ai-design.md` en 5 categorías (Visual, Copy y Densidad, Interacción y Flujos, Estabilidad y Carga, Arquitectura y Código), integrar *Study real apps* (Fase 1/4) y el Pase Sustractivo en dos rondas (Fase 8) en `SKILL.md` (`12,789` bytes), añadir 6 checks deterministas (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) con 6 nuevos bloques de pruebas unitarias (14/14 total) y aplicar dogfooding real en el showcase con la demo interactiva "UI Slop vs. Unslopped v3.0".
-- **Consecuencias:** Los mismos controles corren en DOM en vivo, CLI (`npm run audit:files`), hook `PostToolUse` y GitHub Actions con cero dependencias externas y cero falsos positivos sobre el propio repositorio.
-- **Alternativas descartadas:** Dejar las 10 nuevas reglas solo como prosa manual sin verificación determinista o añadir linters externos con dependencias npm.
+### ADR-005 · 5-Category Anti-Slop Catalog, 6 Deterministic Rules & Real Showcase Dogfooding
+- **Date:** 2026-12-28
+- **Status:** accepted
+- **Context:** Beyond the 28 visual AI fingerprints, product-craft slop (colored left borders, extra text, nested modals, normal-status badges on every row, layout shifts, non-clickable rows, promotional copy, ignoring real-app conventions, fragmented skeletons) needed deterministic enforcement without false positives on `blockquote` or neutral `1px` timelines.
+- **Decision:** Reorganize `references/anti-ai-design.md` into 5 categories (Visual, Copy & Density, Interaction & Flows, Stability & Loading, Architecture & Code), integrate *Study real apps* and the 2-round Subtractive Pass into `SKILL.md`, add 6 deterministic checks (`no-colored-left-border`, `no-layout-shift-media`, `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, `plain-ui-copy`) with unit tests, and apply real dogfooding to the showcase.
+- **Consequences:** Identical checks run in live DOM, CLI (`npm run audit:files`), `PostToolUse` hook, and GitHub Actions with zero external dependencies and zero false positives on the repo itself.
+- **Alternatives discarded:** Leaving the 10 rules as manual prose only or introducing external npm linters.
 
-### ADR-006 · Craft Revamp v3.1.0: Cabecera Single-DOM (`site-chrome.js`), Presupuesto de Blur `<= 10`, Auditores sin Puntos Ciegos y `view_file` en el Subagente
-- **Fecha:** 2026-12-28
-- **Estado:** aceptada
-- **Contexto:** La auditoría integral de `v3.0.0` detectó 21 hallazgos de causa raíz: `<nav>` duplicado para móvil/escritorio sin `inert`, más de 10 superficies `backdrop-filter: blur()` simultáneas, estilos `style="..."` inline en HTML, pares de contraste WCAG AA sin cubrir en `audit-wcag.js` (`--text-tertiary`, `--danger-solid`, `.is-copied`, `--horizon-scrim-mid`), duplicación de lógica de tema/drawer entre las 3 páginas y la ausencia de `view_file` en las herramientas declaradas por `agents/webatelier-auditor.md`.
-- **Decisión:**
-  1. Centralizar la cabecera en un **único `<nav id="primary-nav">`** en el DOM con el módulo compartido `scripts/site-chrome.js` (`< 880px` drawer con `inert`, focus trap, `--header-height` dinámico y persistencia en `localStorage` de tema y tamaño de fuente).
-  2. Imponer un presupuesto duro de **`<= 10` superficies `backdrop-filter: blur()`** por vista (migrando tarjetas planas, tablas y consolas a `--bg-surface-solid` / `--bg-surface-elevated`), cero `style="..."` inline y radios concéntricos estrictos.
-  3. Cerrar los puntos ciegos de raíz en `scripts/audit-wcag.js` (verificando pares de componentes, pills de excepción, estados `.is-copied` y mid-scrim) y `scripts/anti-ai-dom-auditor.js` (detectando `<nav>` duplicados, estilos inline y deriva), además de añadir `sitemap.xml`.
-  4. Habilitar `view_file` (manteniendo perfil estrictamente solo lectura) en `agents/webatelier-auditor.md` para compatibilidad completa con Google Antigravity.
-- **Consecuencias:** Un único punto de mantenimiento para navegación, tema y accesibilidad en las 3 páginas; eliminación de falsos negativos en CI y hooks; reducción de sobrecarga GPU en móvil y paridad real entre la documentación de WebAtelier y su propio showcase.
-- **Alternativas descartadas:** Mantener `<nav class="mobile-nav">` duplicado oculto con `display: none`, parchar colores individuales con `style="..."` inline o relajar los umbrales del auditor.
+### ADR-006 · Craft Revamp v3.1.0: Single-DOM Chrome, `blur-budget <= 10`, Blindspot Closure & `view_file` Subagent Tool
+- **Date:** 2026-12-28
+- **Status:** accepted
+- **Context:** A comprehensive audit uncovered 21 root-cause defects: duplicated desktop/mobile `<nav>` without `inert`, >10 simultaneous `backdrop-filter: blur()` surfaces, inline `style="..."` drift, uncovered WCAG AA component pairs, duplicated theme/drawer scripts across pages, and invalid `read_file` tool declaration in the auditor subagent.
+- **Decision:**
+  1. Centralize the header into a **single `<nav id="primary-nav">`** in the DOM via `scripts/loupe-chrome.js` (`< 880px` drawer with `inert`, real-DOM focus trap, dynamic `--header-height`, and `localStorage` persistence).
+  2. Enforce a hard cap of **`<= 10` active `backdrop-filter: blur()` surfaces** per view, zero inline `style="..."`, and strict concentric radii.
+  3. Close auditor blindspots in `scripts/audit-wcag.js` and `scripts/loupe-auditor.js` (`single-dom-nav`, `no-inline-literal-color`, `valid-label-for`), and add `sitemap.xml`.
+  4. Enable native `view_file` (keeping a strictly read-only profile) in `agents/loupe-auditor.md`.
+- **Consequences:** Single maintenance point for navigation, theme, and accessibility across all 3 pages; zero CI/hook false negatives; lower mobile GPU overhead.
+- **Alternatives discarded:** Keeping a duplicated `<nav class="mobile-nav">` hidden via `display: none`, patching colors inline, or loosening auditor thresholds.
 
-### ADR-007 · Rebrand a Loupe v1.0.0 ("Precision Optical Instrument") y Parche de Instrumento Óptico
-- **Fecha:** 2026-12-29
-- **Estado:** aceptada
-- **Contexto:** Tras evolucionar de WebAtelier `v2.6.0` (origen `@BenjaminMurga`, preservando `LICENSE` intacta) hasta `v3.1.0`, el proyecto consolidó una identidad propia centrada en la inspección óptica de precisión, la disciplina sustractiva y las puertas deterministas multi-superficie. Mantener nombres de archivo heredados (`styles/anti-ai-reset-and-tokens.css`, `scripts/anti-ai-dom-auditor.js`, `scripts/site-chrome.js`), comandos largos (`/web-atelier*`) y paletas potencialmente desincronizadas entre CSS, `theme.json` y temas Antigravity introducía fricción de marca y riesgo de deriva.
-- **Decisión:**
-  1. Renombrar la identidad pública, paquete npm y plugin Antigravity a **Loupe `v1.0.0`** (`solopez-pedro/Loupe`, `loupe-design@1.0.0`, plugin `loupe`, comandos `/loupe`, `/loupe-audit`, `/loupe-mem`, subagente de solo lectura `agents/loupe-auditor.md` con `tools: [view_file, run_command, send_message]` y hooks `loupe-memory-check`, `loupe-edit-guard`, `loupe-stop-gate`).
-  2. Unificar la nomenclatura de artefactos y contratos: `styles/loupe-tokens.css`, `styles/loupe-chrome.css`, `scripts/loupe-chrome.js`, `scripts/loupe-auditor.js`, `scripts/loupe-overlay.js`, `scripts/audit-tokens.js`, `favicon.svg`, exclusiones `<!-- loupe-ignore -->` / `/* loupe-ignore-start */` / `/* loupe-ignore-end */` / `data-loupe-ignore="true"` y claves `localStorage` `loupe-theme` / `loupe-font`.
-  3. Incorporar el **Parche de Instrumento Óptico**: Modo Lupa interactivo (`scripts/loupe-overlay.js`), auditoría determinista de paridad de tokens (`npm run audit:tokens`) entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`, verificación de radios concéntricos (`audit-concentric`), bandera incremental `--changed` en `audit-files.js`, soporte `--clean-legacy` en `scripts/install.js`, y dos nuevas reglas en `references/optical-craft-and-lighting.md` (*Optical Padding Compensation* y *Calibrated Physical Easing* alineado con `21ar/open-ui`).
-- **Consecuencias:** Cero deriva cromática entre web, WordPress FSE y temas Antigravity; invocaciones más cortas y coherentes (`/loupe`, `/loupe-audit`, `/loupe-mem`); ruta de migración limpia para usuarios previos (`--clean-legacy`); y preservación íntegra de la licencia MIT y la atribución histórica a WebAtelier v2.6.0 (`@BenjaminMurga`).
-- **Alternativas descartadas:** Mantener doble marca permanente (`WebAtelier` + `Loupe`) o duplicar skills/temas bajo ambos prefijos (habría inflado el presupuesto de tokens y roto el autodescubrimiento limpio).
+### ADR-007 · Rebrand to Loupe v1.0.0 ("Precision Optical Instrument") & Optical Patch
+- **Date:** 2026-12-29
+- **Status:** accepted
+- **Context:** After evolving from WebAtelier `v2.6.0` (originally by `@BenjaminMurga`, preserving `LICENSE` intact) through `v3.1.0`, the project established a distinct optical-precision identity. Legacy filenames (`anti-ai-reset-and-tokens.css`, `anti-ai-dom-auditor.js`, `site-chrome.js`) and long slash commands (`/web-atelier*`) introduced brand friction and drift risk.
+- **Decision:**
+  1. Rebrand public identity, npm package, and Antigravity plugin to **Loupe `v1.0.0`** (`solopez-pedro/Loupe`, `loupe-design`, plugin `loupe`, commands `/loupe`, `/loupe-audit`, `/loupe-mem`, read-only subagent `agents/loupe-auditor.md`, and hooks `loupe-memory-check`, `loupe-edit-guard`, `loupe-stop-gate`).
+  2. Unify file and contract naming: `styles/loupe-tokens.css`, `styles/loupe-chrome.css`, `scripts/loupe-chrome.js`, `scripts/loupe-auditor.js`, `scripts/loupe-overlay.js`, `scripts/audit-tokens.js`, `favicon.svg`, `loupe-ignore` directives, and `loupe-theme` / `loupe-font` keys.
+  3. Ship the Optical Precision Patch: live **Loupe Mode** overlay, 3-way token parity gate (`npm run audit:tokens`), `audit-concentric`, incremental `--changed` auditing, `--clean-legacy` migration cleanup, *Optical Padding Compensation*, and *Calibrated Physical Easing*.
+- **Consequences:** Zero chromatic drift across web, WordPress FSE, and Antigravity themes; shorter slash commands; clean migration path; full MIT license and historical attribution preserved.
+- **Alternatives discarded:** Maintaining dual branding permanently or duplicating skills under both prefixes.
 
-### ADR-008 · Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion"): Paleta Glacial, Arquetipos Liquid Lens y Reglas `blur-budget` / `no-layout-morph-transition`
-- **Fecha:** 2026-12-29
-- **Estado:** aceptada
-- **Contexto:** La paleta `v1.0.0` conservaba velos y tarjetas con tinte cálido/durazno (`--bg-ambient-warm`, `--bg-surface-warm`) y no formalizaba un motor reutilizable para microinteracciones ópticas modernas (lentes deslizantes sobre docks, menús morphing FLIP y píldoras dinámicas) ni bloqueaba de forma determinista el exceso de `backdrop-filter: blur()` o las transiciones de layout (`width`/`height`) en menús/popovers.
-- **Decisión:**
-  1. **Paleta Industrial Ice-Glass (7.º arquetipo oficial, cero tintes cálidos/durazno):** migrar `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json` con paridad 100% a **Óptica Glacial** (`#ECF1F6` lienzo, `#DCE7F2` bruma cenital fría, `#F7F9FC` aluminio mate, `#101522` obsidiana fría, `#1D5CE6` acento óptico único, `#9A4408` warning AA) y **Cámara Oscura** (`#090C12` lienzo, `#111622` superficie, `#F2F6FA` tinta, `#5EA0FF` acento), añadiendo tokens calibrados `--spring-snappy`, `--spring-fluid`, `--duration-lens`, `--lens-blur`, `--lens-surface`, `--lens-specular`, `--lens-dispersion-border`, `--pill-bg`/`--pill-text` y `--bg-surface-ice`.
-  2. **Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`):** formalizar y distribuir un módulo ESM cero-dependencias con 3 arquetipos compositor-only fundamentados en `21ar/open-ui` (`1188853640` *Perplexity Plan Tab Switcher* y `1379141033` *Linear Issue Actions Popup*): *Sliding Liquid Lens* (*squash & stretch* acotado `<= 1.08/0.94`), *Morphing Glass Menu* (FLIP + `clip-path`, restauración exacta de foco) y *Dynamic Pill / Action Toast* (`CLS = 0`, `aria-live="polite"`).
-  3. **Dos nuevas reglas deterministas en `scripts/loupe-auditor.js`:** `blur-budget` (`HIGH`, `<= 10` superficies activas `backdrop-filter: blur()` por vista en CSS y DOM visible) y `no-layout-morph-transition` (`HIGH`, prohíbe animar `width`/`height`/`min-*`/`max-*` en selectores de menús, popovers, píldoras, lentes, drawers o toasts), junto con nuevos pares WCAG 2.2 AA en `scripts/audit-wcag.js` para `--lens-surface`, Morphing Menu y Dynamic Pill.
-  4. **Patrón 3D UI Material Bench (`references/motion-3d.md`):** lente óptica biconvexa con aro mecanizado sobre `THREE.ShadowMaterial`, 4 presets UI (*Cristal Óptico*, *Vidrio Glacial*, *Gel Fluido*, *Aluminio Frío*), controles compactos `IOR` / `Difusión` / `Luz`, fotograma único estático bajo `prefers-reduced-motion: reduce` y liberación VRAM en `pagehide`.
-- **Consecuencias:** Identidad óptica fría, coherente y auditable en 3 vías; microinteracciones a 60 fps estrictamente en el hilo compositor reutilizables por cualquier proyecto que invoque `/loupe`; y detección automática en CLI, hooks y CI de excesos de blur y animaciones de reflow.
-- **Alternativas descartadas:** Introducir librerías externas de física/animación (`framer-motion`, `floating-ui`) que romperían el contrato cero-dependencias de Loupe, o animar `width`/`height` con `transition` en menús morphing (causa reflow por frame).
+### ADR-008 · Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion"): Glacial Palette, Liquid Lens Archetypes & `blur-budget` / `no-layout-morph-transition`
+- **Date:** 2026-12-29
+- **Status:** accepted
+- **Context:** The `v1.0.0` palette still included warm/peach tints (`--bg-ambient-warm`, `--bg-surface-warm`) and lacked a reusable zero-dependency motion engine for optical micro-interactions or deterministic enforcement of GPU blur budgets and reflow-free morph transitions.
+- **Decision:**
+  1. **Industrial Ice-Glass Palette (7th official archetype, zero warm/peach tints):** migrate `styles/loupe-tokens.css`, `configs/theme.json`, and `themes/loupe-optical-{light,dark}.json` with 100% 3-way parity to **Glacial Optics** (`#ECF1F6` / `#F7F9FC` / `#101522` / `#1D5CE6`, `#9A4408` AA warning) and **Darkroom** (`#090C12` / `#111622` / `#F2F6FA` / `#5EA0FF`), adding calibrated motion and lens tokens (`--spring-snappy`, `--spring-fluid`, `--duration-lens`, `--lens-*`, `--pill-*`, `--bg-surface-ice`).
+  2. **Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`):** ship a zero-dependency ESM module with 3 compositor-only archetypes aligned with `21ar/open-ui` (`1188853640` and `1379141033`): *Sliding Liquid Lens*, *Morphing Glass Menu*, and *Dynamic Pill / Action Toast*.
+  3. **Two new deterministic auditor rules:** `blur-budget` (`<= 10` active blur surfaces) and `no-layout-morph-transition` (no `width`/`height` animations on morphing components), plus expanded WCAG 2.2 AA pairs in `scripts/audit-wcag.js`.
+  4. **3D UI Material Bench (`references/motion-3d.md`):** biconvex lens + machined ring on `THREE.ShadowMaterial`, 4 UI presets (*Optical Crystal*, *Glacial Glass*, *Fluid Gel*, *Cold Aluminum*), `IOR`/`Diffusion`/`Light` controls, static reduced-motion frame, and `pagehide` VRAM disposal.
+- **Consequences:** Coherent cool optical identity auditable across 3 surfaces; reusable 60 fps compositor-only micro-interactions; deterministic blocking of blur excess and layout-reflow morphs in CLI, hooks, and CI.
+- **Alternatives discarded:** External animation libraries (`framer-motion`, `floating-ui`) or `width`/`height` CSS transitions.
+
+### ADR-009 · English-Primary Website & Full English Documentation with Zero-Dependency `EN / ES` Switcher
+- **Date:** 2026-12-30
+- **Status:** accepted
+- **Context:** Loupe (`loupe-design`) targets a global developer audience across Google Antigravity, Claude Code, Cursor, Codex, and Pi, while retaining Spanish-speaking users. Previously, the showcase HTML and almost all documentation (`README.md`, `SKILL.md`, `references/*.md`, `docs/memory/`) were written in Spanish.
+- **Decision:**
+  1. Author `index.html`, `showcase.html`, and `news.html` natively in **English** (`<html lang="en">`, English meta/OG/JSON-LD, clean English anchor IDs `#architecture`, `#playground`, `#live-auditor`, `#quality`, `#prompts`, `#install`) so search engines, LLMs, screen readers, and no-JS visitors receive English as the primary language.
+  2. Add a zero-dependency client-side i18n engine (`scripts/loupe-i18n.js` + `scripts/i18n-es.js`) wired into `scripts/loupe-chrome.js` with a top-header `EN | ES` segmented toggle (`.lang-switcher` inside the single `<nav>` + compact `44×44px` `#mobile-lang-btn` on `< 880px`), persisting preference in `localStorage` (`loupe-lang`), capturing original English DOM values losslessly via `WeakMap`, and dispatching `loupe:langchange` so all interactive JS modules (`landing.js`, `landing-3d.js`, `showcase.js`, `loupe-overlay.js`) re-render dynamic readouts and recalibrate Sliding Liquid Lens layouts live with `CLS = 0`.
+  3. Translate all repository documentation (`README.md`, `llms.txt`, `AGENTS.md`, `DESIGN-SPEC.md`, `HANDOFF.md`, `SKILL.md`, `skills/*/SKILL.md`, `.antigravity-plugin/plugin.json`, `docs/memory/*.md`, and all 19 `references/*.md` files) into idiomatic technical English while keeping `SKILL.md` under 16 KB and preserving every technical identifier, code block, and quality gate.
+- **Consequences:** Single set of HTML files with zero cross-page visual drift, instant lossless EN/ES switching across all 3 pages, zero external dependencies, and 100% English documentation parity across all agent ecosystems.
+- **Alternatives discarded:** Duplicating separate `/es/*.html` trees (doubles maintenance surface and introduces cross-page drift risk) or adopting an external i18n build framework (violates Loupe's zero-dependency architecture).

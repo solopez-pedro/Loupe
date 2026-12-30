@@ -1,5 +1,5 @@
-# Defectos Conocidos
+# Known Issues
 
-| Defecto | Reproducción | Severidad | Estado |
+| Issue | Reproduction | Severity | Status |
 | :--- | :--- | :--- | :--- |
-| `scripts/audit-screen.js` ejecuta fallback estático cuando Playwright/Chromium no está instalado en el entorno. | Ejecutar `npm run audit:screen` sin `npm install && npx playwright install chromium`. | BAJO (esperado por diseño) | documentado |
+| `scripts/audit-screen.js` runs its static fallback when Playwright/Chromium is not installed in the environment. | Run `npm run audit:screen` without `npm install && npx playwright install chromium`. | LOW (expected by design) | documented |

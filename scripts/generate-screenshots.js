@@ -25,17 +25,17 @@ async function run() {
   console.log('Capturando: 01-hero-desktop.png');
   await page.screenshot({ path: path.join(OUT_DIR, '01-hero-desktop.png') });
 
-  // 02. Comparativa Técnica y Calidad Verificable (#calidad)
-  const calidadSection = page.locator('#calidad');
+  // 02. Technical Comparison & Verifiable Quality (#quality)
+  const calidadSection = page.locator('#quality');
   if ((await calidadSection.count()) > 0) {
-    console.log('Capturando: 02-comparativa-tecnica.png');
+    console.log('Capturing: 02-comparativa-tecnica.png');
     await calidadSection.screenshot({ path: path.join(OUT_DIR, '02-comparativa-tecnica.png') });
   }
 
-  // 03. Bento Grid de Arquitectura (#arquitectura)
-  const arquitecturaSection = page.locator('#arquitectura');
+  // 03. Architecture Bento Grid (#architecture)
+  const arquitecturaSection = page.locator('#architecture');
   if ((await arquitecturaSection.count()) > 0) {
-    console.log('Capturando: 03-bento-grid-arquitectura.png');
+    console.log('Capturing: 03-bento-grid-arquitectura.png');
     await arquitecturaSection.screenshot({ path: path.join(OUT_DIR, '03-bento-grid-arquitectura.png') });
   }
 

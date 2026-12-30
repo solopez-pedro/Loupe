@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Loupe v1.1.0 · Vidrio Glacial Industrial, Lente Líquida y Precisión Óptica</title>
-  <meta name="description" content="Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): kit abierto para agentes de código con Apple HIG, vidrio glacial, física Liquid Lens a 60 fps, banco de materiales 3D en Three.js WebGL, WordPress FSE y auditores deterministas Anti-Slop." />
+  <title>Loupe v1.1.0 · Industrial Ice-Glass, Liquid Lens &amp; Optical Precision</title>
+  <meta name="description" content="Loupe v1.1.0 (Industrial Ice-Glass &amp; Liquid Lens Motion): open kit for coding agents combining Apple HIG, ice-glass surfaces, 60 fps Liquid Lens physics, Three.js WebGL 3D material bench, WordPress FSE, and deterministic Anti-Slop auditors." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="Loupe v1.1.0 · Vidrio Glacial Industrial, Lente Líquida y Precisión Óptica" />
-  <meta property="og:description" content="Kit abierto para agentes de código: Industrial Ice-Glass, física Liquid Lens a 60 fps, radios concéntricos, banco 3D en Three.js WebGL, WordPress FSE y auditores deterministas Anti-Slop." />
+  <meta property="og:title" content="Loupe v1.1.0 · Industrial Ice-Glass, Liquid Lens &amp; Optical Precision" />
+  <meta property="og:description" content="Open kit for coding agents: Industrial Ice-Glass, 60 fps Liquid Lens physics, concentric radii, Three.js WebGL 3D bench, WordPress FSE, and deterministic Anti-Slop auditors." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/" />
   <meta property="og:image" content="https://solopez-pedro.github.io/Loupe/screenshots/01-hero-desktop.png" />
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Loupe v1.1.0 · Vidrio Glacial Industrial, Lente Líquida y Precisión Óptica" />
-  <meta name="twitter:description" content="Kit abierto para agentes de código: Industrial Ice-Glass, física Liquid Lens a 60 fps, radios concéntricos, banco 3D en Three.js WebGL y auditores deterministas Anti-Slop." />
+  <meta name="twitter:title" content="Loupe v1.1.0 · Industrial Ice-Glass, Liquid Lens &amp; Optical Precision" />
+  <meta name="twitter:description" content="Open kit for coding agents: Industrial Ice-Glass, 60 fps Liquid Lens physics, concentric radii, Three.js WebGL 3D bench, and deterministic Anti-Slop auditors." />
   <meta name="twitter:image" content="https://solopez-pedro.github.io/Loupe/screenshots/01-hero-desktop.png" />
 
-  <!-- Estilos Centrales de Loupe v1.1.0 -->
+  <!-- Core Loupe v1.1.0 Stylesheets -->
   <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.1.0" />
   <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.1.0" />
   <link rel="stylesheet" href="styles/landing.css?v=1.1.0" />
 
-  <!-- Datos Estructurados Schema.org -->
+  <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Loupe",
     "softwareVersion": "1.1.0",
+    "inLanguage": ["en", "es"],
     "url": "https://solopez-pedro.github.io/Loupe/",
     "codeRepository": "https://github.com/solopez-pedro/Loupe",
     "operatingSystem": "Universal (Google Antigravity, Node.js, Pi, Claude Code, Cursor, Codex, Smart TV)",
@@ -47,19 +48,19 @@
       "name": "solopez-pedro",
       "url": "https://github.com/solopez-pedro"
     },
-    "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): plugin nativo para Antigravity y paquete multi-agente (loupe-design) que combina Apple HIG, estética Industrial Ice-Glass, física Liquid Lens a 60 fps (compositor-only), banco de materiales 3D en Three.js WebGL con descarte de VRAM, navegación en un único DOM, auditoría determinista Anti-Slop, radios concéntricos, presupuesto blur-budget, no-layout-morph-transition, contraste WCAG 2.2 AA, sincronización de tokens en 3 vías, CLS = 0, WordPress FSE y memoria persistente."
+    "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): Antigravity-native plugin and multi-agent UI engineering kit (loupe-design) combining Apple HIG, Industrial Ice-Glass aesthetics, 60 fps compositor-only Liquid Lens physics, Three.js WebGL 3D material bench with VRAM disposal, single-DOM navigation, deterministic Anti-Slop auditing, concentric radii, blur-budget, no-layout-morph-transition, WCAG 2.2 AA contrast, 3-way token sync, CLS = 0, WordPress FSE, and persistent repository memory."
   }
   </script>
 </head>
 <body>
 
-  <!-- 1. Enlace Accesible de Salto -->
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <!-- 1. Accessible Skip Link -->
+  <a class="skip-link" href="#main-content" data-i18n="chrome.skipLink">Skip to main content</a>
 
-  <!-- 2. Cabecera Canónica de Un Único <nav> (Breakpoint 880px) -->
+  <!-- 2. Canonical Single-<nav> Header (880px Breakpoint) -->
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a href="#main-content" class="brand-identity" aria-label="Loupe Inicio">
+      <a href="#main-content" class="brand-identity" aria-label="Loupe Home" data-i18n-aria-label="chrome.brandAria">
         <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="2.1" />
           <line x1="16" y1="2.5" x2="16" y2="5.75" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
@@ -73,32 +74,40 @@
         <span class="brand-badge">v1.1.0</span>
       </a>
 
-      <nav class="site-nav" id="primary-nav" aria-label="Navegación principal">
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="chrome.navAria">
         <ul class="nav-links">
-          <li><a href="#arquitectura" class="nav-link">Arquitectura</a></li>
-          <li><a href="#playground" class="nav-link">Pruebas</a></li>
-          <li><a href="#auditor-en-vivo" class="nav-link">Auditor</a></li>
-          <li><a href="#calidad" class="nav-link">Calidad</a></li>
-          <li><a href="showcase.html" class="nav-link">Laboratorio</a></li>
-          <li><a href="news.html" class="nav-link">Novedades</a></li>
+          <li><a href="#architecture" class="nav-link" data-i18n="chrome.nav.arch">Architecture</a></li>
+          <li><a href="#playground" class="nav-link" data-i18n="chrome.nav.playground">Demos</a></li>
+          <li><a href="#live-auditor" class="nav-link" data-i18n="chrome.nav.auditor">Auditor</a></li>
+          <li><a href="#quality" class="nav-link" data-i18n="chrome.nav.quality">Quality</a></li>
+          <li><a href="showcase.html" class="nav-link" data-i18n="chrome.nav.lab">Lab</a></li>
+          <li><a href="news.html" class="nav-link" data-i18n="chrome.nav.news">Changelog</a></li>
         </ul>
 
         <div class="nav-drawer-controls">
           <div class="nav-controls-group">
-            <span class="drawer-section-title">Esquema de Color</span>
-            <div class="reading-controls" role="group" aria-label="Esquema de color">
-              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Modo automático">Auto</button>
-              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo claro">Claro</button>
-              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo oscuro">Oscuro</button>
+            <span class="drawer-section-title" data-i18n="chrome.langSection">Language</span>
+            <div class="reading-controls lang-switcher" role="group" aria-label="Interface language" data-i18n-aria-label="chrome.langAria">
+              <button type="button" class="btn-toggle active" data-set-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+              <button type="button" class="btn-toggle" data-set-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
             </div>
           </div>
 
           <div class="nav-controls-group">
-            <span class="drawer-section-title">Tamaño de Lectura</span>
-            <div class="reading-controls" role="group" aria-label="Tamaño de lectura">
-              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Texto compacto">A-</button>
-              <button type="button" class="btn-toggle active" data-set-font="standard" aria-pressed="true" title="Texto estándar">A</button>
-              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Texto amplio">A+</button>
+            <span class="drawer-section-title" data-i18n="chrome.themeSection">Color Scheme</span>
+            <div class="reading-controls" role="group" aria-label="Color scheme" data-i18n-aria-label="chrome.themeAria">
+              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Automatic mode" data-i18n="chrome.theme.auto" data-i18n-title="chrome.theme.autoTitle">Auto</button>
+              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Light mode" data-i18n="chrome.theme.light" data-i18n-title="chrome.theme.lightTitle">Light</button>
+              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Dark mode" data-i18n="chrome.theme.dark" data-i18n-title="chrome.theme.darkTitle">Dark</button>
+            </div>
+          </div>
+
+          <div class="nav-controls-group">
+            <span class="drawer-section-title" data-i18n="chrome.fontSection">Text Size</span>
+            <div class="reading-controls" role="group" aria-label="Text size" data-i18n-aria-label="chrome.fontAria">
+              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Compact text" data-i18n-title="chrome.font.smallTitle">A-</button>
+              <button type="button" class="btn-toggle active" data-set-font="standard" aria-pressed="true" title="Standard text" data-i18n-title="chrome.font.standardTitle">A</button>
+              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Large text" data-i18n-title="chrome.font.largeTitle">A+</button>
             </div>
           </div>
 
@@ -109,7 +118,11 @@
       </nav>
 
       <div class="header-actions-mobile">
-        <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+        <button type="button" class="lang-icon-btn" id="mobile-lang-btn" aria-label="Switch language to Spanish" aria-pressed="false" title="Switch language to Spanish">
+          <span class="lang-icon-label" aria-hidden="true">EN</span>
+        </button>
+
+        <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -126,7 +139,7 @@
           </svg>
         </button>
 
-        <button type="button" class="menu-toggle-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <button type="button" class="menu-toggle-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
           <span class="hamburger-box">
             <span class="hamburger-inner"></span>
           </span>
@@ -135,29 +148,29 @@
     </div>
   </header>
 
-  <!-- 3. Contenido Principal (7 Secciones Enfocadas — Loupe v1.1.0) -->
+  <!-- 3. Main Content (7 Focused Sections — Loupe v1.1.0) -->
   <main id="main-content">
 
-    <!-- Sección 1: Hero + Banco de Materiales 3D (UI Material Bench) -->
+    <!-- Section 1: Hero + 3D UI Material Bench -->
     <section id="hero" class="section-wrapper hero-editorial" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-tech-chips" aria-label="Especificaciones técnicas de Loupe v1.1.0">
+          <div class="hero-tech-chips" aria-label="Loupe v1.1.0 technical specifications" data-i18n-aria-label="hero.chipsAria">
             <span class="tech-chip"><span class="tech-chip-dot" aria-hidden="true"></span>IOR 1.52</span>
             <span class="tech-chip">WCAG 2.2 AA</span>
             <span class="tech-chip">CLS = 0</span>
             <span class="tech-chip">BLUR &le; 10</span>
           </div>
 
-          <h1 id="hero-title">Loupe: Vidrio Glacial, Lente Líquida y Disciplina Anti-Slop</h1>
+          <h1 id="hero-title" data-i18n="hero.title">Loupe: Industrial Ice-Glass, Liquid Lens &amp; Anti-Slop Discipline</h1>
 
-          <p class="hero-lead">
-            Kit abierto para agentes de código que reúne <strong>Industrial Ice-Glass</strong>, física <strong>Liquid Lens a 60 fps</strong> en hilo compositor, <strong>banco de materiales 3D en Three.js WebGL</strong> con descarte de VRAM, <strong>WordPress FSE</strong> y auditores deterministas que bloquean el ruido visual antes de publicar.
+          <p class="hero-lead" data-i18n-html="hero.lead">
+            An open UI engineering kit for coding agents combining <strong>Industrial Ice-Glass</strong>, <strong>60 fps compositor-only Liquid Lens</strong> physics, a <strong>Three.js WebGL 3D material bench</strong> with deterministic VRAM disposal, <strong>WordPress FSE</strong>, and deterministic auditors that block visual noise before shipping.
           </p>
 
           <div class="hero-cta-group">
             <a href="showcase.html" class="btn-island">
-              <span class="btn-text">Abrir Laboratorio Liquid Lens</span>
+              <span class="btn-text" data-i18n="hero.ctaLab">Open Liquid Lens Lab</span>
               <span class="btn-icon-bubble" aria-hidden="true">
                 <svg class="optical-icon-arrow-ne" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -166,8 +179,8 @@
               </span>
             </a>
 
-            <a href="#playground" class="btn-secondary">
-              Explorar pruebas
+            <a href="#playground" class="btn-secondary" data-i18n="hero.ctaDemos">
+              Explore demos
             </a>
           </div>
         </div>
@@ -180,7 +193,8 @@
               data-material="optical"
               data-light="zenith"
               role="img"
-              aria-label="Banco de materiales 3D interactivo de Loupe: lente óptica biconvexa con aro mecanizado sobre piso de estudio frío"
+              aria-label="Loupe interactive 3D material bench: biconvex optical lens with machined ring over a cool studio floor"
+              data-i18n-aria-label="hero.stageAria"
             >
               <div class="stage-skeleton" aria-hidden="true">
                 <svg class="stage-skeleton-lens" viewBox="0 0 260 260" width="208" height="208" fill="none" aria-hidden="true">
@@ -204,26 +218,26 @@
 
             <div class="studio-hud-callout studio-hud-callout--pill" aria-live="polite">
               <span class="studio-hud-dot" aria-hidden="true"></span>
-              <span id="studio-hud-spec">IOR 1.52 · Óptico</span>
+              <span id="studio-hud-spec">IOR 1.52 · Optical</span>
             </div>
           </div>
 
-          <div class="configurator-toolbar" role="group" aria-label="Selector de materiales de interfaz">
-            <button type="button" class="btn-material-chip active" data-3d-material="optical" aria-pressed="true">
-              Cristal Óptico
+          <div class="configurator-toolbar" role="group" aria-label="Interface material selector" data-i18n-aria-label="hero.matGroupAria">
+            <button type="button" class="btn-material-chip active" data-3d-material="optical" aria-pressed="true" data-i18n="hero.mat.optical">
+              Optical Crystal
             </button>
-            <button type="button" class="btn-material-chip" data-3d-material="glacial" aria-pressed="false">
-              Vidrio Glacial
+            <button type="button" class="btn-material-chip" data-3d-material="glacial" aria-pressed="false" data-i18n="hero.mat.glacial">
+              Glacial Glass
             </button>
-            <button type="button" class="btn-material-chip" data-3d-material="gel" aria-pressed="false">
-              Gel Fluido
+            <button type="button" class="btn-material-chip" data-3d-material="gel" aria-pressed="false" data-i18n="hero.mat.gel">
+              Fluid Gel
             </button>
-            <button type="button" class="btn-material-chip" data-3d-material="aluminum" aria-pressed="false">
-              Aluminio Frío
+            <button type="button" class="btn-material-chip" data-3d-material="aluminum" aria-pressed="false" data-i18n="hero.mat.aluminum">
+              Cold Aluminum
             </button>
           </div>
 
-          <div class="bench-telemetry-panel" role="region" aria-label="Controles ópticos del banco de materiales">
+          <div class="bench-telemetry-panel" role="region" aria-label="Optical material bench controls" data-i18n-aria-label="hero.controlsAria">
             <div class="bench-sliders-grid">
               <div class="bench-slider-field">
                 <label class="bench-control-header" for="stage-ior-slider">
@@ -243,7 +257,7 @@
 
               <div class="bench-slider-field">
                 <label class="bench-control-header" for="stage-diffusion-slider">
-                  <span class="bench-control-name">Difusión</span>
+                  <span class="bench-control-name" data-i18n="hero.control.diffusion">Diffusion</span>
                   <output id="stage-diffusion-value" for="stage-diffusion-slider" class="bench-control-value">0.04</output>
                 </label>
                 <input
@@ -259,34 +273,34 @@
             </div>
 
             <div class="bench-light-row">
-              <span class="bench-control-name" id="bench-light-label">Luz</span>
+              <span class="bench-control-name" id="bench-light-label" data-i18n="hero.control.light">Light</span>
               <div class="bench-light-group" role="group" aria-labelledby="bench-light-label">
-                <button type="button" class="bench-light-btn active" data-3d-light="zenith" aria-pressed="true">
-                  Cenital Fría
+                <button type="button" class="bench-light-btn active" data-3d-light="zenith" aria-pressed="true" data-i18n="hero.light.zenith">
+                  Cool Zenith
                 </button>
-                <button type="button" class="bench-light-btn" data-3d-light="backlight" aria-pressed="false">
-                  Contraluz
+                <button type="button" class="bench-light-btn" data-3d-light="backlight" aria-pressed="false" data-i18n="hero.light.backlight">
+                  Backlight
                 </button>
-                <button type="button" class="bench-light-btn" data-3d-light="darkroom" aria-pressed="false">
-                  Cámara Oscura
+                <button type="button" class="bench-light-btn" data-3d-light="darkroom" aria-pressed="false" data-i18n="hero.light.darkroom">
+                  Darkroom
                 </button>
               </div>
             </div>
           </div>
 
           <div class="stage-caption">
-            Banco Óptico 360° · Material: <strong id="stage-material-name">Cristal Óptico</strong>
+            <span data-i18n="hero.captionPrefix">360° Optical Bench · Material: </span><strong id="stage-material-name">Optical Crystal</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección 2: Arquitectura (Bento Asimétrico Único 8/4 + 4/8) -->
-    <section id="arquitectura" class="section-wrapper section-centered" aria-labelledby="arch-heading">
+    <!-- Section 2: Architecture (Single Asymmetric Bento 8/4 + 4/8) -->
+    <section id="architecture" class="section-wrapper section-centered" aria-labelledby="arch-heading">
       <div class="section-header-centered">
-        <h2 id="arch-heading">Arquitectura de Loupe v1.1.0</h2>
-        <p class="section-lead-centered">
-          Cuatro pilares coordinados que gobiernan superficies glaciales, física Liquid Lens, accesibilidad, rendimiento 3D y código verificable.
+        <h2 id="arch-heading" data-i18n="arch.title">Loupe v1.1.0 Architecture</h2>
+        <p class="section-lead-centered" data-i18n="arch.lead">
+          Four coordinated pillars governing glacial surfaces, Liquid Lens motion, universal accessibility, 3D performance, and verifiable code.
         </p>
       </div>
 
@@ -300,15 +314,15 @@
                 <line x1="12" y1="17" x2="12" y2="21"></line>
               </svg>
             </div>
-            <h3 class="bento-title">Industrial Ice-Glass, Liquid Lens y WordPress FSE</h3>
-            <p class="bento-desc">
-              Superficies de aluminio mecanizado mate y <strong>vidrio glacial frío</strong> iluminadas desde una única fuente arriba-izquierda, acompañadas por tres arquetipos <strong>Liquid Lens</strong> en hilo compositor (<code>transform</code>, <code>clip-path</code> y <code>opacity</code>). Sincronizado en tres vías con <code>theme.json</code> v3 e <em>Interactivity API</em>.
+            <h3 class="bento-title" data-i18n="arch.c1.title">Industrial Ice-Glass, Liquid Lens &amp; WordPress FSE</h3>
+            <p class="bento-desc" data-i18n-html="arch.c1.desc">
+              Matte machined aluminum and <strong>cool glacial glass</strong> lit from a single top-left source, paired with three <strong>Liquid Lens</strong> archetypes running strictly on the compositor thread (<code>transform</code>, <code>clip-path</code>, and <code>opacity</code>). Three-way synced with <code>theme.json</code> v3 and the <em>Interactivity API</em>.
             </p>
           </div>
           <div class="bento-chips-row">
-            <span class="tech-chip">LUZ ÚNICA</span>
-            <span class="tech-chip">60 FPS COMPOSITOR</span>
-            <span class="tech-chip">THEME.JSON V3</span>
+            <span class="tech-chip" data-i18n="arch.c1.chip1">SINGLE LIGHT</span>
+            <span class="tech-chip" data-i18n="arch.c1.chip2">60 FPS COMPOSITOR</span>
+            <span class="tech-chip" data-i18n="arch.c1.chip3">THEME.JSON V3</span>
           </div>
         </article>
 
@@ -320,13 +334,13 @@
                 <polyline points="17 2 12 7 7 2"></polyline>
               </svg>
             </div>
-            <h3 class="bento-title">Diseño Universal: Móvil, Escritorio y TV</h3>
-            <p class="bento-desc">
-              Objetivos táctiles <code>&gt;= 44×44px</code>, altura dinámica <code>100dvh</code>, <code>safe-area-inset-*</code>, un único <code>&lt;nav&gt;</code> en el DOM bajo <code>880px</code> y foco visible a diez pies en pantallas <code>&gt;= 1920px</code>.
+            <h3 class="bento-title" data-i18n="arch.c2.title">Universal Design: Mobile, Desktop &amp; TV</h3>
+            <p class="bento-desc" data-i18n-html="arch.c2.desc">
+              Touch targets <code>&gt;= 44×44px</code>, dynamic viewport height <code>100dvh</code>, <code>safe-area-inset-*</code>, a single <code>&lt;nav&gt;</code> in the DOM below <code>880px</code>, and 10-foot focus outlines on <code>&gt;= 1920px</code> screens.
             </p>
           </div>
-          <div class="bento-meta">
-            Móvil · Escritorio · Smart TV
+          <div class="bento-meta" data-i18n="arch.c2.meta">
+            Mobile · Desktop · Smart TV
           </div>
         </article>
 
@@ -339,14 +353,14 @@
                 <polyline points="2 12 12 17 22 12"></polyline>
               </svg>
             </div>
-            <h3 class="bento-title">Banco 3D Three.js WebGL y GEO/LLMO</h3>
-            <p class="bento-desc">
-              Lente óptica biconvexa sobre piso de estudio frío con descarte estricto de VRAM (<code>dispose()</code>) y pausa real de <code>requestAnimationFrame</code> fuera de pantalla o con movimiento reducido. Contenido citable con JSON-LD, <code>sitemap.xml</code> y <code>llms.txt</code>.
+            <h3 class="bento-title" data-i18n="arch.c3.title">Three.js WebGL 3D Bench &amp; GEO/LLMO</h3>
+            <p class="bento-desc" data-i18n-html="arch.c3.desc">
+              Biconvex optical lens over a cool studio floor with strict VRAM disposal (<code>dispose()</code>) and real <code>requestAnimationFrame</code> pausing off-screen or under reduced motion. Citable structure with JSON-LD, <code>sitemap.xml</code>, and <code>llms.txt</code>.
             </p>
           </div>
           <div class="bento-footer-row">
-            <span class="bento-meta">Descarte VRAM · JSON-LD · GEO</span>
-            <a href="llms.txt" class="inline-text-link" target="_blank" rel="noopener noreferrer">Ver llms.txt &rarr;</a>
+            <span class="bento-meta" data-i18n="arch.c3.meta">VRAM Disposal · JSON-LD · GEO</span>
+            <a href="llms.txt" class="inline-text-link" target="_blank" rel="noopener noreferrer" data-i18n="arch.c3.link">View llms.txt &rarr;</a>
           </div>
         </article>
 
@@ -357,31 +371,31 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h3 class="bento-title">Blindaje Anti-Slop, Concéntricos y Presupuesto GPU</h3>
-            <p class="bento-desc">
-              Auditor determinista que bloquea bordes laterales cromáticos, modales anidados, radios no concéntricos (<code>audit-concentric</code>), exceso de capas <code>backdrop-filter: blur()</code> (<code>blur-budget &le; 10</code>), transiciones de <code>width</code>/<code>height</code> en menús o píldoras (<code>no-layout-morph-transition</code>) y saltos de diseño (<code>CLS = 0</code>).
+            <h3 class="bento-title" data-i18n="arch.c4.title">Anti-Slop Guard, Concentric Radii &amp; GPU Budget</h3>
+            <p class="bento-desc" data-i18n-html="arch.c4.desc">
+              Deterministic auditor that blocks chromatic left borders, nested modals, non-concentric radii (<code>audit-concentric</code>), excessive <code>backdrop-filter: blur()</code> layers (<code>blur-budget &le; 10</code>), <code>width</code>/<code>height</code> transitions on menus or pills (<code>no-layout-morph-transition</code>), and layout shifts (<code>CLS = 0</code>).
             </p>
           </div>
           <div class="bento-chips-row">
-            <span class="tech-chip">AUDIT-CONCENTRIC</span>
-            <span class="tech-chip">BLUR-BUDGET &le; 10</span>
-            <span class="tech-chip">CERO REFLOW MORPH</span>
+            <span class="tech-chip" data-i18n="arch.c4.chip1">AUDIT-CONCENTRIC</span>
+            <span class="tech-chip" data-i18n="arch.c4.chip2">BLUR-BUDGET &le; 10</span>
+            <span class="tech-chip" data-i18n="arch.c4.chip3">ZERO REFLOW MORPH</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Sección 3: Pruebas Interactivas (Exactamente 2 Pestañas WAI-ARIA + Sliding Liquid Lens) -->
+    <!-- Section 3: Interactive Demos (2 WAI-ARIA Tabs + Sliding Liquid Lens) -->
     <section id="playground" class="section-wrapper section-centered" aria-labelledby="play-heading">
       <div class="section-header-centered">
-        <h2 id="play-heading">Pruebas Interactivas</h2>
-        <p class="section-lead-centered">
-          Alterna en vivo entre patrones con ruido visual y el estándar curado de Loupe v1.1.0 mediante el riel deslizante Liquid Lens.
+        <h2 id="play-heading" data-i18n="play.title">Interactive Demos</h2>
+        <p class="section-lead-centered" data-i18n="play.lead">
+          Switch live between noisy UI patterns and the curated Loupe v1.1.0 standard using the sliding Liquid Lens track.
         </p>
       </div>
 
       <div class="playground-container">
-        <div class="playground-nav-tabs" id="playground-tablist" role="tablist" aria-label="Demostraciones de pruebas interactivas">
+        <div class="playground-nav-tabs" id="playground-tablist" role="tablist" aria-label="Interactive playground demos" data-i18n-aria-label="play.tablistAria">
           <span class="playground-lens" id="playground-lens" aria-hidden="true"></span>
           <button
             type="button"
@@ -392,8 +406,9 @@
             aria-selected="true"
             aria-controls="tab-unslop"
             tabindex="0"
+            data-i18n="play.tab1"
           >
-            Estándar Loupe v1.1
+            Loupe v1.1 Standard
           </button>
           <button
             type="button"
@@ -404,58 +419,59 @@
             aria-selected="false"
             aria-controls="tab-anti-ai"
             tabindex="-1"
+            data-i18n="play.tab2"
           >
-            Comparador Anti-IA
+            Anti-AI Comparator
           </button>
         </div>
 
-        <!-- Panel 1: UI Slop vs. Estándar Loupe v1.1 -->
+        <!-- Panel 1: UI Slop vs. Loupe v1.1 Standard -->
         <div class="playground-panel active" id="tab-unslop" role="tabpanel" aria-labelledby="tab-btn-unslop">
           <div class="comparison-interactive-view">
-            <div class="comparison-toggle-bar" role="group" aria-label="Alternar vista de lista">
-              <button type="button" class="toggle-switch-btn" id="toggle-unslop-bad" aria-pressed="false">
-                Ver con UI Slop
+            <div class="comparison-toggle-bar" role="group" aria-label="Toggle list view" data-i18n-aria-label="play.toggleListAria">
+              <button type="button" class="toggle-switch-btn" id="toggle-unslop-bad" aria-pressed="false" data-i18n="play.unslop.btnBad">
+                View UI Slop
               </button>
-              <button type="button" class="toggle-switch-btn active is-good" id="toggle-unslop-good" aria-pressed="true">
-                Ver Estándar Loupe
+              <button type="button" class="toggle-switch-btn active is-good" id="toggle-unslop-good" aria-pressed="true" data-i18n="play.unslop.btnGood">
+                View Loupe Standard
               </button>
             </div>
 
             <div class="unslop-demo-surface">
               <!-- loupe-ignore-start -->
               <div id="unslop-view-bad" data-loupe-ignore="true" hidden>
-                <p class="slop-demo-greeting">
-                  Welcome back, equipo! Aquí tienes un resumen de lo que está pasando con tus envíos.
+                <p class="slop-demo-greeting" data-i18n="play.unslop.badGreeting">
+                  Welcome back, team! Here's what's happening with your shipments today.
                 </p>
                 <ul class="slop-demo-list">
                   <li class="slop-demo-row slop-demo-row--ok">
                     <div class="unslop-row-main">
-                      <span class="unslop-row-name">Pedido #4821 · Valparaíso</span>
-                      <span class="unslop-row-meta">Registrado hace 3 días en la plataforma web</span>
+                      <span class="unslop-row-name" data-i18n="play.unslop.badRow1Name">Order #4821 · Valparaíso</span>
+                      <span class="unslop-row-meta" data-i18n="play.unslop.badRow1Meta">Logged 3 days ago on the web platform</span>
                     </div>
                     <div class="slop-demo-actions">
-                      <span class="slop-demo-pill slop-demo-pill--ok">A tiempo</span>
-                      <button type="button" class="slop-demo-mini-action">Ver</button>
+                      <span class="slop-demo-pill slop-demo-pill--ok" data-i18n="play.unslop.badRow1Pill">On time</span>
+                      <button type="button" class="slop-demo-mini-action" data-i18n="play.unslop.badMiniBtn">View</button>
                     </div>
                   </li>
                   <li class="slop-demo-row slop-demo-row--info">
                     <div class="unslop-row-main">
-                      <span class="unslop-row-name">Pedido #4817 · Concepción</span>
-                      <span class="unslop-row-meta">Registrado hace 4 días en la plataforma web</span>
+                      <span class="unslop-row-name" data-i18n="play.unslop.badRow2Name">Order #4817 · Concepción</span>
+                      <span class="unslop-row-meta" data-i18n="play.unslop.badRow2Meta">Logged 4 days ago on the web platform</span>
                     </div>
                     <div class="slop-demo-actions">
-                      <span class="slop-demo-pill slop-demo-pill--info">Entregado</span>
-                      <button type="button" class="slop-demo-mini-action">Ver</button>
+                      <span class="slop-demo-pill slop-demo-pill--info" data-i18n="play.unslop.badRow2Pill">Delivered</span>
+                      <button type="button" class="slop-demo-mini-action" data-i18n="play.unslop.badMiniBtn">View</button>
                     </div>
                   </li>
                   <li class="slop-demo-row slop-demo-row--warn">
                     <div class="unslop-row-main">
-                      <span class="unslop-row-name">Pedido #4809 · Antofagasta</span>
-                      <span class="unslop-row-meta">Registrado hace 5 días en la plataforma web</span>
+                      <span class="unslop-row-name" data-i18n="play.unslop.badRow3Name">Order #4809 · Antofagasta</span>
+                      <span class="unslop-row-meta" data-i18n="play.unslop.badRow3Meta">Logged 5 days ago on the web platform</span>
                     </div>
                     <div class="slop-demo-actions">
-                      <span class="slop-demo-pill slop-demo-pill--warn">Retrasado</span>
-                      <button type="button" class="slop-demo-mini-action">Ver</button>
+                      <span class="slop-demo-pill slop-demo-pill--warn" data-i18n="play.unslop.badRow3Pill">Delayed</span>
+                      <button type="button" class="slop-demo-mini-action" data-i18n="play.unslop.badMiniBtn">View</button>
                     </div>
                   </li>
                 </ul>
@@ -464,8 +480,8 @@
 
               <div id="unslop-view-good">
                 <div class="unslop-demo-header">
-                  <h3 class="unslop-demo-title">Envíos</h3>
-                  <span class="unslop-demo-count">3 registros · 1 excepción</span>
+                  <h3 class="unslop-demo-title" data-i18n="play.unslop.goodTitle">Shipments</h3>
+                  <span class="unslop-demo-count" data-i18n="play.unslop.goodCount">3 records · 1 exception</span>
                 </div>
                 <ul class="unslop-list">
                   <li class="unslop-list-item">
@@ -473,11 +489,12 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="true"
-                      data-row-summary="Pedido #4821 (Valparaíso): en tránsito normal. Entrega estimada hoy a las 14:20."
+                      data-row-summary="Order #4821 (Valparaíso): in normal transit. Estimated delivery today at 14:20."
+                      data-i18n-data-row-summary="play.unslop.goodRow1Summary"
                     >
                       <span class="unslop-row-main">
-                        <span class="unslop-row-name">Pedido #4821 · Valparaíso</span>
-                        <span class="unslop-row-meta">Salida 08:40 · Entrega estimada hoy 14:20</span>
+                        <span class="unslop-row-name" data-i18n="play.unslop.goodRow1Name">Order #4821 · Valparaíso</span>
+                        <span class="unslop-row-meta" data-i18n="play.unslop.goodRow1Meta">Departed 08:40 · Est. delivery today 14:20</span>
                       </span>
                       <span aria-hidden="true"></span>
                       <svg class="unslop-chevron optical-icon-chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -490,11 +507,12 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="false"
-                      data-row-summary="Pedido #4817 (Concepción): entregado hoy a las 10:12 con recepción confirmada."
+                      data-row-summary="Order #4817 (Concepción): delivered today at 10:12 with signed receipt."
+                      data-i18n-data-row-summary="play.unslop.goodRow2Summary"
                     >
                       <span class="unslop-row-main">
-                        <span class="unslop-row-name">Pedido #4817 · Concepción</span>
-                        <span class="unslop-row-meta">Entregado hoy 10:12 · Firma confirmada</span>
+                        <span class="unslop-row-name" data-i18n="play.unslop.goodRow2Name">Order #4817 · Concepción</span>
+                        <span class="unslop-row-meta" data-i18n="play.unslop.goodRow2Meta">Delivered today 10:12 · Signature confirmed</span>
                       </span>
                       <span aria-hidden="true"></span>
                       <svg class="unslop-chevron optical-icon-chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -507,13 +525,14 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="false"
-                      data-row-summary="Pedido #4809 (Antofagasta): retenido en control de ruta. Nueva ventana programada mañana a las 09:00."
+                      data-row-summary="Order #4809 (Antofagasta): held at route checkpoint. New delivery window tomorrow at 09:00."
+                      data-i18n-data-row-summary="play.unslop.goodRow3Summary"
                     >
                       <span class="unslop-row-main">
-                        <span class="unslop-row-name">Pedido #4809 · Antofagasta</span>
-                        <span class="unslop-row-meta">Control de ruta · Nueva ventana mañana 09:00</span>
+                        <span class="unslop-row-name" data-i18n="play.unslop.goodRow3Name">Order #4809 · Antofagasta</span>
+                        <span class="unslop-row-meta" data-i18n="play.unslop.goodRow3Meta">Route checkpoint · New window tomorrow 09:00</span>
                       </span>
-                      <span class="unslop-exception-pill">Retrasado</span>
+                      <span class="unslop-exception-pill" data-i18n="play.unslop.goodRow3Pill">Delayed</span>
                       <svg class="unslop-chevron optical-icon-chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                       </svg>
@@ -523,25 +542,25 @@
               </div>
 
               <div class="unslop-detail-readout" id="unslop-row-detail" aria-live="polite">
-                Pedido #4821 (Valparaíso): en tránsito normal. Entrega estimada hoy a las 14:20.
+                Order #4821 (Valparaíso): in normal transit. Estimated delivery today at 14:20.
               </div>
             </div>
 
             <p id="unslop-notes-text" class="playground-note">
-              <span class="note-status-good">Estándar Loupe v1.1:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).
+              <span class="note-status-good">Loupe v1.1 Standard:</span> plain copy, neutral 1px dividers, full-row clickable targets with directional chevrons, and a badge reserved strictly for the exception ("Delayed").
             </p>
           </div>
         </div>
 
-        <!-- Panel 2: Comparador Visual Anti-IA -->
+        <!-- Panel 2: Anti-AI Visual Comparator -->
         <div class="playground-panel" id="tab-anti-ai" role="tabpanel" aria-labelledby="tab-btn-anti-ai" hidden>
           <div class="comparison-interactive-view">
-            <div class="comparison-toggle-bar" role="group" aria-label="Alternar vista de tarjeta">
-              <button type="button" class="toggle-switch-btn" id="toggle-state-bad" aria-pressed="false">
-                Simular con Clichés de IA
+            <div class="comparison-toggle-bar" role="group" aria-label="Toggle card view" data-i18n-aria-label="play.toggleCardAria">
+              <button type="button" class="toggle-switch-btn" id="toggle-state-bad" aria-pressed="false" data-i18n="play.antiAi.btnBad">
+                Simulate AI Clichés
               </button>
-              <button type="button" class="toggle-switch-btn active is-good" id="toggle-state-good" aria-pressed="true">
-                Ver Curado por Loupe
+              <button type="button" class="toggle-switch-btn active is-good" id="toggle-state-good" aria-pressed="true" data-i18n="play.antiAi.btnGood">
+                View Loupe Curated
               </button>
             </div>
 
@@ -552,65 +571,65 @@
                 </svg>
                 Industrial Ice-Glass
               </div>
-              <h3 class="preview-heading">Precisión Visual sin Concesiones</h3>
-              <p class="preview-text">
-                La tipografía sólida de alto contraste, el vidrio glacial frío y el espaciado modular transmiten claridad sin decoraciones artificiales.
+              <h3 class="preview-heading" data-i18n="play.antiAi.cardHeading">Visual Precision Without Compromise</h3>
+              <p class="preview-text" data-i18n="play.antiAi.cardText">
+                Solid high-contrast typography, cool glacial glass, and modular spacing convey clarity without artificial decoration.
               </p>
-              <span class="preview-button" aria-hidden="true">Explorar Colección &rarr;</span>
+              <span class="preview-button" aria-hidden="true" data-i18n="play.antiAi.cardBtn">Explore Collection &rarr;</span>
             </div>
 
             <p id="preview-notes-text" class="playground-note">
-              <span class="note-status-good">Estándar Loupe v1.1:</span> fuente de luz única arriba-izquierda, superficie Industrial Ice-Glass, ancla interactiva obsidiana y tipografía sólida de alto contraste.
+              <span class="note-status-good">Loupe v1.1 Standard:</span> single top-left light source, Industrial Ice-Glass surface, obsidian interactive anchor, and solid high-contrast typography.
             </p>
           </div>
         </div>
 
         <p class="playground-lab-cta">
-          ¿Buscas el laboratorio interactivo de Liquid Lens, menús morphing, Modo Lupa, radios concéntricos y contraste WCAG 2.2 AA?
-          <a href="showcase.html" class="inline-text-link">Abrir Laboratorio v1.1 &rarr;</a>
+          <span data-i18n="play.labCta">Looking for the interactive Liquid Lens, morphing menus, Loupe Mode, concentric radii, and WCAG 2.2 AA lab?</span>
+          <a href="showcase.html" class="inline-text-link" data-i18n="play.labCtaLink">Open Lab v1.1 &rarr;</a>
         </p>
       </div>
     </section>
 
-    <!-- Sección 4: Auditor DOM en Vivo -->
-    <section id="auditor-en-vivo" class="section-wrapper section-centered" aria-labelledby="auditor-heading">
+    <!-- Section 4: Live DOM Auditor -->
+    <section id="live-auditor" class="section-wrapper section-centered" aria-labelledby="auditor-heading">
       <div class="section-header-centered">
-        <h2 id="auditor-heading">Auditor DOM en Vivo</h2>
-        <p class="section-lead-centered">
-          Ejecuta el motor determinista de Loupe v1.1.0 sobre una plantilla con errores comunes o directamente sobre el DOM vivo de este documento.
+        <h2 id="auditor-heading" data-i18n="auditor.title">Live DOM Auditor</h2>
+        <p class="section-lead-centered" data-i18n="auditor.lead">
+          Run the deterministic Loupe v1.1.0 engine against a template loaded with common mistakes or directly on this document's live DOM.
         </p>
       </div>
 
-      <div class="auditor-console" role="region" aria-label="Consola interactiva del auditor">
+      <div class="auditor-console" role="region" aria-label="Interactive auditor console" data-i18n-aria-label="auditor.regionAria">
         <div class="console-header">
-          <span class="console-title">
-            Terminal de Auditoría · scripts/loupe-auditor.js · v1.1.0
+          <span class="console-title" data-i18n="auditor.consoleTitle">
+            Audit Terminal · scripts/loupe-auditor.js · v1.1.0
           </span>
 
           <div class="console-controls">
-            <button type="button" class="btn-secondary" id="btn-audit-bad">
-              Simular Código con Slop
+            <button type="button" class="btn-secondary" id="btn-audit-bad" data-i18n="auditor.btnBad">
+              Simulate Slop Code
             </button>
-            <button type="button" class="btn-primary" id="btn-audit-good">
-              Auditar Loupe (En Vivo)
+            <button type="button" class="btn-primary" id="btn-audit-good" data-i18n="auditor.btnGood">
+              Audit Loupe (Live)
             </button>
           </div>
         </div>
 
         <div class="console-body" id="auditor-output" aria-live="polite">
-          <p class="console-placeholder">
-            Selecciona una de las dos pruebas superiores para ejecutar el algoritmo de auditoría en tiempo real.
+          <p class="console-placeholder" data-i18n="auditor.placeholder">
+            Select either test above to run the deterministic audit algorithm in real time.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Sección 5: Comparativa Técnica y Calidad Verificable -->
-    <section id="calidad" class="section-wrapper section-centered" aria-labelledby="quality-heading">
+    <!-- Section 5: Technical Comparison & Verifiable Quality -->
+    <section id="quality" class="section-wrapper section-centered" aria-labelledby="quality-heading">
       <div class="section-header-centered">
-        <h2 id="quality-heading">Comparativa Técnica y Calidad Verificable</h2>
-        <p class="section-lead-centered">
-          Poder leer cada regla antes de que toque un proyecto es la base de la confianza. Toda la especificación vive en Markdown plano y se verifica con scripts deterministas sin dependencias.
+        <h2 id="quality-heading" data-i18n="quality.title">Technical Comparison &amp; Verifiable Quality</h2>
+        <p class="section-lead-centered" data-i18n="quality.lead">
+          Reading every rule before it touches a codebase is the foundation of trust. The entire specification lives in plain Markdown and is enforced by zero-dependency deterministic scripts.
         </p>
       </div>
 
@@ -618,43 +637,43 @@
         <table class="comparison-table">
           <thead>
             <tr>
-              <th scope="col" class="col-dim">Dimensión</th>
-              <th scope="col" class="col-slop-head">Diseño con UI Slop</th>
-              <th scope="col" class="col-loupe-head">Estándar Loupe v1.1</th>
+              <th scope="col" class="col-dim" data-i18n="quality.th.dim">Dimension</th>
+              <th scope="col" class="col-slop-head" data-i18n="quality.th.slop">UI Slop Design</th>
+              <th scope="col" class="col-loupe-head" data-i18n="quality.th.loupe">Loupe v1.1 Standard</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Titulares (H1–H6)</th>
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Degradados morado-azul con <code>background-clip: text</code> y emojis.</td>
-              <td class="col-loupe" data-label="Loupe v1.1">Tinta sólida de alto contraste con <code>clamp()</code> y SVGs de trazo uniforme.</td>
+              <th scope="row" data-i18n="quality.r1.dim">Headings (H1–H6)</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r1.slop">Purple-blue gradients with <code>background-clip: text</code> and emojis.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r1.loupe">Solid high-contrast ink with <code>clamp()</code> and uniform-stroke SVGs.</td>
             </tr>
             <tr>
-              <th scope="row">Listas, Insignias y Filas</th>
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Bordes izquierdos de colores (4px), etiquetas en cada fila y enlace reducido <code>"Ver"</code>.</td>
-              <td class="col-loupe" data-label="Loupe v1.1">Divisores neutros de 1px, fila interactiva completa e insignia reservada a excepciones.</td>
+              <th scope="row" data-i18n="quality.r2.dim">Lists, Badges &amp; Rows</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r2.slop">Colored left borders (4px), pills on every row, and tiny <code>"View"</code> links.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r2.loupe">Neutral 1px dividers, full-row click targets, and badges for exceptions only.</td>
             </tr>
             <tr>
-              <th scope="row">Vidrio y Movimiento</th>
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Desenfoque ilimitado en cada tarjeta y transiciones de <code>width</code>/<code>height</code> con reflows.</td>
-              <td class="col-loupe" data-label="Loupe v1.1"><code>blur-budget &le; 10</code> y física Liquid Lens solo con <code>transform</code>, <code>clip-path</code> y <code>opacity</code>.</td>
+              <th scope="row" data-i18n="quality.r3.dim">Glass &amp; Motion</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r3.slop">Unbounded blur on every card and <code>width</code>/<code>height</code> transitions causing reflows.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r3.loupe"><code>blur-budget &le; 10</code> and Liquid Lens physics strictly via <code>transform</code>, <code>clip-path</code>, and <code>opacity</code>.</td>
             </tr>
             <tr>
-              <th scope="row">Modales y Radios</th>
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Diálogo de confirmación apilado sobre otro modal y radios internos sin relación concéntrica.</td>
-              <td class="col-loupe" data-label="Loupe v1.1">Cero modales anidados y radios concéntricos verificados por <code>audit-concentric</code>.</td>
+              <th scope="row" data-i18n="quality.r4.dim">Modals &amp; Radii</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r4.slop">Confirmation dialogs stacked over modals and inner radii unrelated to outer padding.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r4.loupe">Zero nested modals and concentric radii verified by <code>audit-concentric</code>.</td>
             </tr>
             <tr>
-              <th scope="row">Redacción y Densidad</th>
+              <th scope="row" data-i18n="quality.r5.dim">Copy &amp; Density</th>
               <!-- loupe-ignore-start -->
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Saludos de relleno (<em>"Welcome back"</em>), lemas vacíos (<em>"solución integral"</em>) y subtítulos obvios.</td>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r5.slop">Filler greetings (<em>"Welcome back"</em>), empty slogans, and obvious helper text.</td>
               <!-- loupe-ignore-end -->
-              <td class="col-loupe" data-label="Loupe v1.1">Redacción sobria y directa tras un pase sustractivo obligatorio en dos rondas.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r5.loupe">Plain, direct copy refined through a mandatory two-round subtractive pass.</td>
             </tr>
             <tr>
-              <th scope="row">Estabilidad y Coherencia</th>
-              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true">Menú duplicado en DOM, colores literales inline, <code>href="#"</code> y saltos de diseño.</td>
-              <td class="col-loupe" data-label="Loupe v1.1">Un único <code>&lt;nav&gt;</code>, <code>CLS = 0</code>, cero estilos inline y tokens sincronizados en tres vías.</td>
+              <th scope="row" data-i18n="quality.r6.dim">Stability &amp; Coherence</th>
+              <td class="col-ai" data-label="UI Slop" data-loupe-ignore="true" data-i18n-html="quality.r6.slop">Duplicated DOM menus, inline literal colors, <code>href="#"</code>, and layout shifts.</td>
+              <td class="col-loupe" data-label="Loupe v1.1" data-i18n-html="quality.r6.loupe">Single <code>&lt;nav&gt;</code>, <code>CLS = 0</code>, zero inline styles, and three-way synced tokens.</td>
             </tr>
           </tbody>
         </table>
@@ -663,148 +682,176 @@
       <div class="kpi-cards-row">
         <div class="kpi-card">
           <span class="kpi-value accent">17.15:1</span>
-          <span class="kpi-desc">Contraste AAA medido en tinta primaria sobre superficie glacial (<code>15.64:1</code> en cámara oscura) vía <code>npm run audit:wcag</code>.</span>
+          <span class="kpi-desc" data-i18n-html="quality.kpi1">Measured AAA contrast for primary ink on elevated ice glass (<code>15.64:1</code> in darkroom mode) via <code>npm run audit:wcag</code>.</span>
         </div>
         <div class="kpi-card kpi-card--ice">
           <span class="kpi-value success">0</span>
-          <span class="kpi-desc">Incidencias Anti-Slop, <code>audit-concentric</code>, <code>blur-budget</code>, <code>no-layout-morph-transition</code> o deriva en el repositorio.</span>
+          <span class="kpi-desc" data-i18n-html="quality.kpi2">Anti-Slop, <code>audit-concentric</code>, <code>blur-budget</code>, <code>no-layout-morph-transition</code>, or visual drift issues in the repository.</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-value accent">18</span>
-          <span class="kpi-desc">Módulos auditables en Markdown plano y dimensiones de evaluación cubiertas de forma determinista por <code>npm test</code>.</span>
+          <span class="kpi-desc" data-i18n-html="quality.kpi3">Auditable plain-Markdown reference modules and QA evaluation dimensions verified deterministically by <code>npm test</code>.</span>
         </div>
       </div>
 
       <details class="dimensions-disclosure">
         <summary class="dimensions-summary">
-          <span>Ver las 18 dimensiones de evaluación determinista</span>
+          <span data-i18n="quality.dimSummary">View all 18 deterministic quality dimensions</span>
           <svg class="disclosure-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </summary>
         <div class="dimensions-grid">
-          <div class="dim-item"><span class="dim-number">01</span><span class="dim-label">Calidad Estética y Espacio Negativo</span></div>
-          <div class="dim-item"><span class="dim-number">02</span><span class="dim-label">Identidad Industrial Ice-Glass</span></div>
-          <div class="dim-item"><span class="dim-number">03</span><span class="dim-label">Cumplimiento Anti-Slop y Concéntricos</span></div>
-          <div class="dim-item"><span class="dim-number">04</span><span class="dim-label">Tipografía y Jerarquía Sólida</span></div>
-          <div class="dim-item"><span class="dim-number">05</span><span class="dim-label">Usabilidad (UX) y Ergonomía</span></div>
-          <div class="dim-item"><span class="dim-number">06</span><span class="dim-label">Diseño Adaptable en 3 Dimensiones</span></div>
-          <div class="dim-item"><span class="dim-number">07</span><span class="dim-label">Física Liquid Lens (Compositor-Only)</span></div>
-          <div class="dim-item"><span class="dim-number">08</span><span class="dim-label">Integración 3D WebGL con Descarte VRAM</span></div>
-          <div class="dim-item"><span class="dim-number">09</span><span class="dim-label">Core Web Vitals (LCP, INP, CLS = 0)</span></div>
-          <div class="dim-item"><span class="dim-number">10</span><span class="dim-label">Accesibilidad Universal WCAG 2.2 AA</span></div>
-          <div class="dim-item"><span class="dim-number">11</span><span class="dim-label">SEO Semántico (H1–H6 Secuencial)</span></div>
-          <div class="dim-item"><span class="dim-number">12</span><span class="dim-label">AEO (Respuestas Verificadas)</span></div>
-          <div class="dim-item"><span class="dim-number">13</span><span class="dim-label">GEO (Entidades y llms.txt)</span></div>
-          <div class="dim-item"><span class="dim-number">14</span><span class="dim-label">CRO (Conversión sin Fricción)</span></div>
-          <div class="dim-item"><span class="dim-number">15</span><span class="dim-label">Seguridad de Endpoints en WordPress</span></div>
-          <div class="dim-item"><span class="dim-number">16</span><span class="dim-label">Mantenibilidad y Limpieza de Código</span></div>
-          <div class="dim-item"><span class="dim-number">17</span><span class="dim-label">Sincronización theme.json v3 FSE</span></div>
-          <div class="dim-item"><span class="dim-number">18</span><span class="dim-label">Coherencia con Fuentes y Requisitos</span></div>
+          <div class="dim-item"><span class="dim-number">01</span><span class="dim-label" data-i18n="quality.d01">Aesthetic Craft &amp; Negative Space</span></div>
+          <div class="dim-item"><span class="dim-number">02</span><span class="dim-label" data-i18n="quality.d02">Industrial Ice-Glass Identity</span></div>
+          <div class="dim-item"><span class="dim-number">03</span><span class="dim-label" data-i18n="quality.d03">Anti-Slop &amp; Concentric Radii</span></div>
+          <div class="dim-item"><span class="dim-number">04</span><span class="dim-label" data-i18n="quality.d04">Solid Typography &amp; Hierarchy</span></div>
+          <div class="dim-item"><span class="dim-number">05</span><span class="dim-label" data-i18n="quality.d05">Usability (UX) &amp; Ergonomics</span></div>
+          <div class="dim-item"><span class="dim-number">06</span><span class="dim-label" data-i18n="quality.d06">3-Dimension Universal Responsiveness</span></div>
+          <div class="dim-item"><span class="dim-number">07</span><span class="dim-label" data-i18n="quality.d07">Liquid Lens Physics (Compositor-Only)</span></div>
+          <div class="dim-item"><span class="dim-number">08</span><span class="dim-label" data-i18n="quality.d08">3D WebGL Integration &amp; VRAM Disposal</span></div>
+          <div class="dim-item"><span class="dim-number">09</span><span class="dim-label" data-i18n="quality.d09">Core Web Vitals (LCP, INP, CLS = 0)</span></div>
+          <div class="dim-item"><span class="dim-number">10</span><span class="dim-label" data-i18n="quality.d10">Universal Accessibility WCAG 2.2 AA</span></div>
+          <div class="dim-item"><span class="dim-number">11</span><span class="dim-label" data-i18n="quality.d11">Semantic SEO (Sequential H1–H6)</span></div>
+          <div class="dim-item"><span class="dim-number">12</span><span class="dim-label" data-i18n="quality.d12">AEO (Verified Direct Answers)</span></div>
+          <div class="dim-item"><span class="dim-number">13</span><span class="dim-label" data-i18n="quality.d13">GEO (Entities &amp; llms.txt)</span></div>
+          <div class="dim-item"><span class="dim-number">14</span><span class="dim-label" data-i18n="quality.d14">CRO (Frictionless Conversion)</span></div>
+          <div class="dim-item"><span class="dim-number">15</span><span class="dim-label" data-i18n="quality.d15">WordPress Endpoint Security</span></div>
+          <div class="dim-item"><span class="dim-number">16</span><span class="dim-label" data-i18n="quality.d16">Code Maintainability &amp; Hygiene</span></div>
+          <div class="dim-item"><span class="dim-number">17</span><span class="dim-label" data-i18n="quality.d17">theme.json v3 FSE Token Sync</span></div>
+          <div class="dim-item"><span class="dim-number">18</span><span class="dim-label" data-i18n="quality.d18">Source &amp; Requirement Fidelity</span></div>
         </div>
       </details>
 
       <div class="trust-shield-block">
         <a href="https://merx.help/shield" target="_blank" rel="noopener noreferrer" class="trust-shield-link">
-          <img src="https://merx.help/badge/A+.svg" alt="Auditoría de seguridad AgentShield: Calificación A+" width="156" height="28" class="trust-shield-badge" />
+          <img src="https://merx.help/badge/A+.svg" alt="AgentShield Security Audit: Grade A+" width="156" height="28" class="trust-shield-badge" data-i18n-alt="quality.shieldAlt" />
         </a>
-        <p class="trust-shield-caption">
-          Auditoría de seguridad verificada: Cloudflare AI Security Spec y OWASP LLM Top 10 · Calificación A+
+        <p class="trust-shield-caption" data-i18n="quality.shieldCaption">
+          Verified security audit: Cloudflare AI Security Spec &amp; OWASP LLM Top 10 · Grade A+
         </p>
       </div>
     </section>
 
-    <!-- Sección 6: Recetario de Prompts -->
+    <!-- Section 6: Agent Prompt Cookbook -->
     <section id="prompts" class="section-wrapper section-centered" aria-labelledby="prompts-heading">
       <div class="section-header-centered">
-        <h2 id="prompts-heading">Recetario de Prompts para Agentes</h2>
-        <p class="section-lead-centered">
-          Copia cualquiera de estas instrucciones en Google Antigravity, Pi, Cursor, Claude Code o Codex usando <code>/loupe</code>, <code>/loupe-audit</code> y <code>/loupe-mem</code>.
+        <h2 id="prompts-heading" data-i18n="prompts.title">Agent Prompt Cookbook</h2>
+        <p class="section-lead-centered" data-i18n-html="prompts.lead">
+          Copy any of these prompts into Google Antigravity, Pi, Cursor, Claude Code, or Codex using <code>/loupe</code>, <code>/loupe-audit</code>, and <code>/loupe-mem</code>.
         </p>
       </div>
 
       <div class="prompts-grid">
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">1. Diseño Industrial Ice-Glass con /loupe</h3>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="prompt" data-copy="Usa /loupe para diseñar una página principal con estética Industrial Ice-Glass para [mi proyecto]. Inicia con la especificación de diseño, aplica luz única arriba-izquierda, física Liquid Lens compositor-only, presupuesto blur-budget <= 10 y radios concéntricos estrictos antes de escribir código.">Copiar Prompt</button>
+            <h3 class="prompt-title" data-i18n="prompts.p1.title">1. Industrial Ice-Glass Design with /loupe</h3>
+            <button
+              type="button"
+              class="terminal-copy-btn"
+              data-copy-kind="prompt"
+              data-copy="Use /loupe to design an Industrial Ice-Glass landing page for [my project]. Start with DESIGN-SPEC.md, apply a single top-left light source, compositor-only Liquid Lens physics, blur-budget <= 10, and strict concentric radii before writing code."
+              data-i18n="prompts.copyBtn"
+              data-i18n-data-copy="prompts.p1.copy"
+            >Copy Prompt</button>
           </div>
-          <div class="prompt-snippet-box">
-            «Usa /loupe para diseñar una página principal con estética Industrial Ice-Glass para [mi proyecto]. Inicia con la especificación de diseño, aplica luz única arriba-izquierda, física Liquid Lens compositor-only, presupuesto blur-budget &le; 10 y radios concéntricos estrictos antes de escribir código.»
-          </div>
-        </article>
-
-        <article class="prompt-card">
-          <div class="prompt-header">
-            <h3 class="prompt-title">2. Auditoría Determinista con /loupe-audit</h3>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="prompt" data-copy="Ejecuta /loupe-audit sobre [archivo HTML o URL]. Verifica un único nav en DOM, radios concéntricos (audit-concentric), presupuesto blur-budget <= 10, cero transiciones width/height (no-layout-morph-transition), cero estilos inline, paridad de tokens, contraste WCAG 2.2 AA y CLS = 0.">Copiar Prompt</button>
-          </div>
-          <div class="prompt-snippet-box">
-            «Ejecuta /loupe-audit sobre [archivo HTML o URL]. Verifica un único nav en DOM, radios concéntricos (audit-concentric), presupuesto blur-budget &le; 10, cero transiciones width/height (no-layout-morph-transition), cero estilos inline, paridad de tokens, contraste WCAG 2.2 AA y CLS = 0.»
+          <div class="prompt-snippet-box" data-i18n-html="prompts.p1.box">
+            "Use /loupe to design an Industrial Ice-Glass landing page for [my project]. Start with DESIGN-SPEC.md, apply a single top-left light source, compositor-only Liquid Lens physics, blur-budget &le; 10, and strict concentric radii before writing code."
           </div>
         </article>
 
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">3. Bloques WordPress FSE y Banco 3D WebGL</h3>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="prompt" data-copy="Con /loupe, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens Industrial Ice-Glass sincronizados con theme.json v3, radios concéntricos y filtrado reactivo con Interactivity API sin recargar la página.">Copiar Prompt</button>
+            <h3 class="prompt-title" data-i18n="prompts.p2.title">2. Deterministic Audit with /loupe-audit</h3>
+            <button
+              type="button"
+              class="terminal-copy-btn"
+              data-copy-kind="prompt"
+              data-copy="Run /loupe-audit on [HTML file or URL]. Verify a single DOM nav, concentric radii (audit-concentric), blur-budget <= 10, zero width/height morph transitions (no-layout-morph-transition), zero inline styles, token parity, WCAG 2.2 AA contrast, and CLS = 0."
+              data-i18n="prompts.copyBtn"
+              data-i18n-data-copy="prompts.p2.copy"
+            >Copy Prompt</button>
           </div>
-          <div class="prompt-snippet-box">
-            «Con /loupe, crea un patrón de bloques Gutenberg con grilla Bento asimétrica (8/4 columnas), tokens Industrial Ice-Glass sincronizados con theme.json v3, radios concéntricos y filtrado reactivo con Interactivity API sin recargar la página.»
+          <div class="prompt-snippet-box" data-i18n-html="prompts.p2.box">
+            "Run /loupe-audit on [HTML file or URL]. Verify a single DOM nav, concentric radii (audit-concentric), blur-budget &le; 10, zero width/height morph transitions (no-layout-morph-transition), zero inline styles, token parity, WCAG 2.2 AA contrast, and CLS = 0."
           </div>
         </article>
 
         <article class="prompt-card">
           <div class="prompt-header">
-            <h3 class="prompt-title">4. Memoria Persistente con /loupe-mem y GEO</h3>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="prompt" data-copy="Usa /loupe-mem para documentar las decisiones visuales en docs/memory/ y cerrar el registro en HANDOFF.md. Además, aplica GEO generando llms.txt, actualizando sitemap.xml y robots.txt e incorporando JSON-LD válido.">Copiar Prompt</button>
+            <h3 class="prompt-title" data-i18n="prompts.p3.title">3. WordPress FSE Blocks &amp; 3D WebGL Bench</h3>
+            <button
+              type="button"
+              class="terminal-copy-btn"
+              data-copy-kind="prompt"
+              data-copy="With /loupe, build a Gutenberg block pattern featuring an asymmetric Bento grid (8/4 columns), Industrial Ice-Glass tokens synced to theme.json v3, concentric radii, and reactive filtering via the Interactivity API with zero page reloads."
+              data-i18n="prompts.copyBtn"
+              data-i18n-data-copy="prompts.p3.copy"
+            >Copy Prompt</button>
           </div>
-          <div class="prompt-snippet-box">
-            «Usa /loupe-mem para documentar las decisiones visuales en docs/memory/ y cerrar el registro en HANDOFF.md. Además, aplica GEO generando llms.txt, actualizando sitemap.xml y robots.txt e incorporando JSON-LD válido.»
+          <div class="prompt-snippet-box" data-i18n-html="prompts.p3.box">
+            "With /loupe, build a Gutenberg block pattern featuring an asymmetric Bento grid (8/4 columns), Industrial Ice-Glass tokens synced to theme.json v3, concentric radii, and reactive filtering via the Interactivity API with zero page reloads."
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-header">
+            <h3 class="prompt-title" data-i18n="prompts.p4.title">4. Persistent Memory with /loupe-mem &amp; GEO</h3>
+            <button
+              type="button"
+              class="terminal-copy-btn"
+              data-copy-kind="prompt"
+              data-copy="Use /loupe-mem to document visual decisions in docs/memory/ and close the session entry in HANDOFF.md. Apply GEO by generating llms.txt, updating sitemap.xml and robots.txt, and adding valid JSON-LD."
+              data-i18n="prompts.copyBtn"
+              data-i18n-data-copy="prompts.p4.copy"
+            >Copy Prompt</button>
+          </div>
+          <div class="prompt-snippet-box" data-i18n-html="prompts.p4.box">
+            "Use /loupe-mem to document visual decisions in docs/memory/ and close the session entry in HANDOFF.md. Apply GEO by generating llms.txt, updating sitemap.xml and robots.txt, and adding valid JSON-LD."
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Sección 7: Instalación Rápida -->
-    <section id="instalacion" class="section-wrapper section-centered" aria-labelledby="install-heading">
+    <!-- Section 7: Quick Installation -->
+    <section id="install" class="section-wrapper section-centered" aria-labelledby="install-heading">
       <div class="section-header-centered">
-        <h2 id="install-heading">Instalación Rápida</h2>
-        <p class="section-lead-centered">
-          Plugin nativo de Google Antigravity (paquete npm <code>loupe-design</code>) para App, CLI <code>agy</code>, IDE y Remote Agents, compatible con Claude Code, Pi, Codex y Cursor.
+        <h2 id="install-heading" data-i18n="install.title">Quick Installation</h2>
+        <p class="section-lead-centered" data-i18n-html="install.lead">
+          Native Google Antigravity plugin (npm package <code>loupe-design</code>) for App, CLI <code>agy</code>, IDE, and Remote Agents — compatible with Claude Code, Pi, Codex, and Cursor.
         </p>
       </div>
 
       <div class="install-container">
         <div class="install-step">
-          <p class="install-label">1. Google Antigravity (plugin nativo con /loupe, /loupe-audit, /loupe-mem, hooks y temas)</p>
+          <p class="install-label" data-i18n="install.s1">1. Google Antigravity (native plugin with /loupe, /loupe-audit, /loupe-mem, hooks, and themes)</p>
           <div class="terminal-block" id="cmd-agy-plugin">
             <code>git clone https://github.com/solopez-pedro/Loupe.git &amp;&amp; agy plugin install ./Loupe</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git && agy plugin install ./Loupe">Copiar</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git && agy plugin install ./Loupe" data-i18n="install.copyBtn">Copy</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">2. Instalador multi-agente sin dependencias (Antigravity, Claude Code, Cursor, Codex y Pi)</p>
+          <p class="install-label" data-i18n="install.s2">2. Zero-dependency multi-agent installer (Antigravity, Claude Code, Cursor, Codex, and Pi)</p>
           <div class="terminal-block" id="cmd-multi-installer">
             <code>node Loupe/scripts/install.js --target all --scope global</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="node Loupe/scripts/install.js --target all --scope global">Copiar</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="node Loupe/scripts/install.js --target all --scope global" data-i18n="install.copyBtn">Copy</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">3. Instalación directa en ecosistemas abiertos (~/.agents/skills/loupe)</p>
+          <p class="install-label" data-i18n="install.s3">3. Direct installation for open agent ecosystems (~/.agents/skills/loupe)</p>
           <div class="terminal-block" id="cmd-install">
             <code>git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe">Copiar</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe" data-i18n="install.copyBtn">Copy</button>
           </div>
         </div>
 
         <div class="install-step">
-          <p class="install-label">4. Puertas de calidad CLI de loupe-design (pruebas, archivos, tokens, WCAG 2.2 AA y Antigravity)</p>
+          <p class="install-label" data-i18n="install.s4">4. loupe-design CLI quality gates (tests, files, tokens, WCAG 2.2 AA, and Antigravity)</p>
           <div class="terminal-block" id="cmd-audit-cli">
             <code>npm test &amp;&amp; npm run audit:files &amp;&amp; npm run audit:tokens &amp;&amp; npm run audit:wcag &amp;&amp; npm run validate:antigravity</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="npm test && npm run audit:files && npm run audit:tokens && npm run audit:wcag && npm run validate:antigravity">Copiar</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="npm test && npm run audit:files && npm run audit:tokens && npm run audit:wcag && npm run validate:antigravity" data-i18n="install.copyBtn">Copy</button>
           </div>
         </div>
       </div>
@@ -812,33 +859,33 @@
 
   </main>
 
-  <!-- 4. Pie de Página Semántico -->
+  <!-- 4. Semantic Footer -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>Loupe v1.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong>.
-        <p class="footer-meta">
-          Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Disciplina Anti-Slop.
+        <span data-i18n-html="footer.credits.index"><strong>Loupe v1.1.0</strong> · Maintained by <strong>@solopez-pedro</strong>.</span>
+        <p class="footer-meta" data-i18n="footer.meta.index">
+          MIT License · WCAG 2.2 AA Standards · Three.js WebGL · Anti-Slop Discipline.
         </p>
       </div>
 
       <ul class="footer-links">
-        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
-        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
-        <li><a href="showcase.html">Laboratorio</a></li>
-        <li><a href="news.html">Novedades</a></li>
-        <li><a href="#main-content">Volver Arriba &uarr;</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer" data-i18n="footer.link.repo">GitHub Repository</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.link.license">MIT License</a></li>
+        <li><a href="showcase.html" data-i18n="footer.link.lab">Lab</a></li>
+        <li><a href="news.html" data-i18n="footer.link.news">Changelog</a></li>
+        <li><a href="#main-content" data-i18n="footer.link.top">Back to Top &uarr;</a></li>
       </ul>
     </div>
   </footer>
 
-  <!-- Píldora Dinámica Anclada (CLS = 0, sin backdrop-filter extra) -->
+  <!-- Anchored Dynamic Pill (CLS = 0, no extra backdrop-filter) -->
   <div class="loupe-dynamic-pill" id="landing-dynamic-pill" role="status" aria-live="polite" aria-atomic="true">
     <span class="loupe-dynamic-pill-dot" aria-hidden="true"></span>
-    <span class="loupe-dynamic-pill-text" data-pill-text>Loupe v1.1.0 listo</span>
+    <span class="loupe-dynamic-pill-text" data-pill-text data-i18n="pill.ready">Loupe v1.1.0 ready</span>
   </div>
 
-  <!-- 5. Motor Interactivo y 3D de la Landing Page -->
+  <!-- 5. Interactive Landing & 3D Engine -->
   <script type="module" src="scripts/landing.js?v=1.1.0"></script>
 
 </body>

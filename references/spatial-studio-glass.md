@@ -1,17 +1,17 @@
 # Spatial Studio Glass & Micro-Telemetry (Loupe)
 
-Este módulo extiende `references/optical-craft-and-lighting.md` con cuatro patrones de composición espacial y micro-visualización táctil cero-dependencias orientados a dashboards, telemetría, IoT, movilidad y configuradores 3D de producto.
+This module extends `references/optical-craft-and-lighting.md` with four zero-dependency spatial composition and tactile micro-visualization patterns geared toward dashboards, telemetry, IoT, mobility, and 3D product configurators.
 
-> **Regla fundamental:** Toda superficie espacial hereda la **fuente de luz única arriba-izquierda**, las **4 capas de Liquid Glass físico**, los **radios concéntricos estrictos** y el **contraste WCAG 2.2 AA** en modo claro y oscuro.
+> **Fundamental rule:** Every spatial surface inherits the **single top-left light source**, the **4 layers of physical Liquid Glass**, **strict concentric radii**, and **WCAG 2.2 AA contrast** in both light and dark modes.
 
 ---
 
 ## 1. Atmospheric Horizon Dissolve + Atmospheric Contrast Scrim
 
-Las cabeceras atmosféricas, meteorológicas o fotográficas no deben cortarse con una línea dura sobre la tarjeta inferior ni sacrificar legibilidad sobre zonas claras (cielo, nubes o reflejos especulares).
+Atmospheric, weather, or photographic headers must never terminate with a harsh hard line against the card below, nor sacrifice legibility over bright areas (sky, clouds, or specular highlights).
 
-### 1.1 Disolución hacia superficie de vidrio
-La atmósfera se funde en bruma continua hacia la superficie translúcida inferior mediante `mask-image` (o degradados multi-stop suavizados) para eliminar bordes rígidos entre cielo/escena y contenido:
+### 1.1 Dissolving into the Glass Surface
+The atmosphere fades into a continuous mist toward the translucent surface below using `mask-image` (or smoothed multi-stop gradients) to eliminate rigid borders between sky/scene and content:
 
 ```css
 .horizon-stage {
@@ -23,7 +23,7 @@ La atmósfera se funde en bruma continua hacia la superficie translúcida inferi
   box-shadow: var(--specular-rim), var(--shadow-convex);
 }
 
-/* Capa atmosférica que se disuelve en niebla hacia el vidrio inferior */
+/* Atmospheric layer that dissolves into mist toward the glass below */
 .horizon-atmosphere {
   position: absolute;
   inset: 0 0 auto 0;
@@ -37,8 +37,8 @@ La atmósfera se funde en bruma continua hacia la superficie translúcida inferi
 }
 ```
 
-### 1.2 Atmospheric Contrast Scrim (Obligatorio para WCAG 2.2 AA)
-Siempre que exista tipografía, cifras o controles sobre la zona atmosférica, se exige un **velo de contraste direccional** (`--horizon-scrim`) que garantice una relación **>= 4.5:1** en texto normal y **>= 3:1** en texto grande o íconos, incluso sobre áreas luminosas:
+### 1.2 Atmospheric Contrast Scrim (Mandatory for WCAG 2.2 AA)
+Whenever typography, figures, or controls sit over the atmospheric zone, a **directional contrast scrim** (`--horizon-scrim`) is required to guarantee a contrast ratio of **>= 4.5:1** for normal text and **>= 3:1** for large text or icons, even over luminous areas:
 
 ```css
 .horizon-scrim {
@@ -57,21 +57,21 @@ Siempre que exista tipografía, cifras o controles sobre la zona atmosférica, s
 .horizon-header-content {
   position: relative;
   z-index: 1;
-  color: var(--horizon-text); /* >= 4.5:1 sobre --horizon-scrim-top compuesto */
+  color: var(--horizon-text); /* >= 4.5:1 over composited --horizon-scrim-top */
 }
 ```
 
-* **Prohibición:** Nunca coloques texto blanco puro sobre un cielo claro sin `--horizon-scrim`, ni texto oscuro sobre una fotografía nocturna sin respaldo de contraste.
-* **`prefers-reduced-transparency: reduce`:** Reemplaza el velo translúcido por una banda sólida con contraste verificado (`--bg-surface-elevated` + `--text-primary`).
+* **Prohibition:** Never place pure white text over a bright sky without `--horizon-scrim`, nor dark text over a nighttime photograph without contrast backing.
+* **`prefers-reduced-transparency: reduce`:** Replace the translucent scrim with a solid band with verified contrast (`--bg-surface-elevated` + `--text-primary`).
 
 ---
 
-## 2. Zero-Dependency Micro-Telemetry (CSS / SVG Nativo)
+## 2. Zero-Dependency Micro-Telemetry (Native CSS / SVG)
 
-Para tarjetas compactas de estado y métricas en vivo, evita cargar librerías pesadas de gráficos (`Chart.js`, `ECharts`, `D3`) cuando CSS y SVG semántico ofrecen mayor nitidez óptica y cero sobrecarga de red.
+For compact status cards and live metrics, avoid loading heavy charting libraries (`Chart.js`, `ECharts`, `D3`) when CSS and semantic SVG deliver superior optical sharpness with zero network overhead.
 
-### 2.1 Tipografía Mixta Número + Unidad (`tabular-nums`)
-Separa visualmente el **valor protagonista** de su **unidad** en la misma línea base para lectura en `< 1s` sin saltos de ancho durante actualizaciones en vivo:
+### 2.1 Mixed Number + Unit Typography (`tabular-nums`)
+Visually separate the **primary value** from its **unit** on the same baseline for `< 1s` glanceability without width jitter during live updates:
 
 ```html
 <div class="metric-bicolor">
@@ -99,12 +99,12 @@ Separa visualmente el **valor protagonista** de su **unidad** en la misma línea
 .metric-bicolor-unit {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-tertiary); /* >= 4.5:1 en claro y oscuro */
+  color: var(--text-tertiary); /* >= 4.5:1 in light and dark mode */
 }
 ```
 
-### 2.2 Arco de Trayectoria SVG con Marcador de Vidrio
-Trazo discontinuo suave (`stroke-dasharray`) con un nodo translúcido posicionado sobre la curva Bézier:
+### 2.2 SVG Trajectory Arc with Glass Marker
+Soft dashed stroke (`stroke-dasharray`) with a translucent node positioned along the Bézier curve:
 
 ```html
 <svg class="trajectory-arc-svg" viewBox="0 0 280 116" role="img" aria-label="Trayectoria de ciclo al 68%">
@@ -133,8 +133,8 @@ Trazo discontinuo suave (`stroke-dasharray`) con un nodo translúcido posicionad
 }
 ```
 
-### 2.3 Barra de Espectro Continuo con *Glass Thumb* Translúcido
-Ideal para índices ambientales, temperatura cromática o carga térmica. Usa una pista cóncava con gradiente continuo tokenizado (`--spectrum-track`) y un marcador de vidrio físico posicionado por porcentaje (`--thumb-pos`):
+### 2.3 Continuous Spectrum Bar with Translucent *Glass Thumb*
+Ideal for environmental indices, color temperature, or thermal load. Uses a concave track with a tokenized continuous gradient (`--spectrum-track`) and a physical glass marker positioned by percentage (`--thumb-pos`):
 
 ```css
 .spectrum-bar {
@@ -161,10 +161,10 @@ Ideal para índices ambientales, temperatura cromática o carga térmica. Usa un
 }
 ```
 
-> Si la barra es interactiva, vincula un `<input type="range">` accesible (target táctil `>= 44px` de alto) o sincroniza `aria-valuenow`, `aria-valuemin` y `aria-valuemax` en un control `role="slider"`.
+> If the bar is interactive, bind an accessible `<input type="range">` (`>= 44px` tall touch target) or synchronize `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` on a `role="slider"` control.
 
-### 2.4 Barra de Progreso Fina de Alto Contraste
-Pista cóncava esbelta (`4px–6px`) con relleno sólido en ancla *Obsidian Ink* (`--progress-thin-fill` / `--control-active-bg`), evitando degradados neón:
+### 2.4 High-Contrast Thin Progress Bar
+Slender concave track (`4px–6px`) with a solid *Obsidian Ink* anchor fill (`--progress-thin-fill` / `--control-active-bg`), avoiding neon gradients:
 
 ```css
 .progress-thin-track {
@@ -189,17 +189,17 @@ Pista cóncava esbelta (`4px–6px`) con relleno sólido en ancla *Obsidian Ink*
 
 ## 3. Floating Capsule Docks & Icon Semantics
 
-Las barras de navegación flotantes en superficies espaciales siguen dos arquetipos estrictos, siempre con **una única estructura de navegación en el DOM** (sin duplicar menús ocultos) y **targets táctiles `>= 44×44px`**.
+Floating navigation bars on spatial surfaces follow two strict archetypes, always with **a single navigation structure in the DOM** (no duplicated hidden menus) and **touch targets `>= 44×44px`**.
 
-### 3.1 Los Dos Arquetipos Oficiales
+### 3.1 The Two Official Archetypes
 
-| Arquetipo | Geometría | Cuándo elegirlo |
+| Archetype | Geometry | When to Choose It |
 | :--- | :--- | :--- |
-| **A. Capsule + Detached Circular FAB** | Cápsula translúcida de 3–5 ítems (`border-radius: 9999px`) separada `10px–12px` de un botón circular independiente (`+` o acción primaria) de **idéntica altura, radio y material físico**. | Apps de telemetría, monitoreo o utilidades donde la acción primaria es contextual y debe despegarse de la navegación. |
-| **B. Elevated Center FAB Bar** | Barra flotante continua con grupos simétricos (2 ítems a la izquierda, 2 a la derecha) y un FAB circular central elevado ligeramente sobre el eje horizontal. | Dashboards operativos y movilidad con acción principal protagonista equidistante a ambos pulgares. |
+| **A. Capsule + Detached Circular FAB** | Translucent capsule of 3–5 items (`border-radius: 9999px`) separated by `10px–12px` from an independent circular button (`+` or primary action) of **identical height, radius, and physical material**. | Telemetry, monitoring, or utility apps where the primary action is contextual and should detach from navigation. |
+| **B. Elevated Center FAB Bar** | Continuous floating bar with symmetric groups (2 items on the left, 2 on the right) and a central circular FAB elevated slightly above the horizontal axis. | Operational and mobility dashboards with a prominent primary action equidistant from both thumbs. |
 
 ```css
-/* Arquetipo A: Cápsula + FAB Circular Separado */
+/* Archetype A: Capsule + Detached Circular FAB */
 .dock-row-detached {
   display: inline-flex;
   align-items: center;
@@ -236,7 +236,7 @@ Las barras de navegación flotantes en superficies espaciales siguen dos arqueti
   cursor: pointer;
 }
 
-/* Arquetipo B: Barra con FAB Central Elevado */
+/* Archetype B: Elevated Center FAB Bar */
 .dock-bar-centered {
   display: grid;
   grid-template-columns: repeat(2, minmax(44px, 1fr)) 60px repeat(2, minmax(44px, 1fr));
@@ -257,30 +257,30 @@ Las barras de navegación flotantes en superficies espaciales siguen dos arqueti
 }
 ```
 
-### 3.2 Semántica de Íconos (Activo Sólido vs. Inactivo Trazo)
-La distinción entre destino actual y destinos inactivos se expresa por **peso de masa visual**, no por halos de color:
+### 3.2 Icon Semantics (Solid Active vs. Outlined Inactive)
+The distinction between the current destination and inactive destinations is communicated through **visual mass weight**, never colored glow halos:
 
-* **Ícono Activo (`aria-current="page"` / `aria-pressed="true"`):** relleno sólido (`fill="currentColor"`, `stroke="none"`) en `--text-primary`.
-* **Ícono Inactivo:** trazo limpio (`fill="none"`, `stroke="currentColor"`, `stroke-width="1.5"`, `stroke-linecap="round"`, `stroke-linejoin="round"`) en `--text-secondary`.
-* **Ergonomía y Foco:** Todo botón del dock mide al menos `44×44px`, guarda `:hover` dentro de `@media (hover: hover)` y conserva `:focus-visible` de alto contraste (`outline: 4px solid var(--accent)`).
-
----
-
-## 4. Media & Map Harmonization (Paleta Neutra + Concentricidad)
-
-Cuando una tarjeta de telemetría integra un mini-mapa, plano técnico o vista previa multimedia, nunca debe inyectar colores saturados de mapa callejero genérico que rompan el equilibrio 60-30-10.
-
-1. **Paleta cartográfica neutra tokenizada:** usa tokens dedicados en `styles/loupe-tokens.css` (`--map-land`, `--map-water`, `--map-road`, `--map-pin`) con saturación contenida en claro y oscuro.
-2. **Radios concéntricos estrictos:** si la tarjeta contenedora usa `--radius-outer` y un padding `pad`, el marco del mini-mapa aplica:
-   $$R_{\text{mapa}} = \max(4\text{px}, \, R_{\text{externo}} - \text{pad})$$
-3. **Bisel de integración:** rodea el preview con `1px solid var(--border-hairline)` y `overflow: hidden` para que el recorte se integre físicamente en la placa de vidrio.
+* **Active Icon (`aria-current="page"` / `aria-pressed="true"`):** solid fill (`fill="currentColor"`, `stroke="none"`) in `--text-primary`.
+* **Inactive Icon:** clean outline stroke (`fill="none"`, `stroke="currentColor"`, `stroke-width="1.5"`, `stroke-linecap="round"`, `stroke-linejoin="round"`) in `--text-secondary`.
+* **Ergonomics and Focus:** Every dock button measures at least `44×44px`, scopes `:hover` inside `@media (hover: hover)`, and preserves a high-contrast `:focus-visible` ring (`outline: 4px solid var(--accent)`).
 
 ---
 
-## 5. Checklist Rápido de Aceptación Spatial Studio Glass
+## 4. Media & Map Harmonization (Neutral Palette + Concentricity)
 
-- [ ] Toda cabecera con *Atmospheric Horizon Dissolve* incluye *Atmospheric Contrast Scrim* verificado `>= 4.5:1` en modo claro y oscuro.
-- [ ] Las métricas bicolores usan `font-variant-numeric: tabular-nums`, tinta primaria para el número y tinta terciaria (`>= 4.5:1`) para la unidad.
-- [ ] Los micro-widgets (arco SVG, barra de espectro con *glass thumb*, barra fina) funcionan con CSS/SVG nativo sin librerías externas y respetan `prefers-reduced-motion`.
-- [ ] Los docks flotantes siguen el Arquetipo A o B, con ícono activo en relleno sólido e inactivo en trazo `1.5px`, targets `>= 44×44px` y navegación única en el DOM.
-- [ ] Los mini-mapas y previews respetan la paleta neutra tokenizada y la fórmula de radios concéntricos.
+When a telemetry card embeds a mini-map, technical floorplan, or media preview, it must never inject saturated generic street-map colors that break the 60-30-10 balance.
+
+1. **Tokenized neutral cartographic palette:** use dedicated tokens in `styles/loupe-tokens.css` (`--map-land`, `--map-water`, `--map-road`, `--map-pin`) with restrained saturation across light and dark modes.
+2. **Strict concentric radii:** if the containing card uses `--radius-outer` and padding `pad`, the mini-map frame applies:
+   $$R_{\text{map}} = \max(4\text{px}, \, R_{\text{outer}} - \text{pad})$$
+3. **Integration bezel:** frame the preview with `1px solid var(--border-hairline)` and `overflow: hidden` so the crop sits physically recessed inside the glass plate.
+
+---
+
+## 5. Quick Spatial Studio Glass Acceptance Checklist
+
+- [ ] Every header using *Atmospheric Horizon Dissolve* includes an *Atmospheric Contrast Scrim* verified `>= 4.5:1` in light and dark modes.
+- [ ] Bicolor metrics use `font-variant-numeric: tabular-nums`, primary ink for the number, and tertiary ink (`>= 4.5:1`) for the unit.
+- [ ] Micro-widgets (SVG arc, spectrum bar with *glass thumb*, thin progress bar) work with native CSS/SVG without external libraries and respect `prefers-reduced-motion`.
+- [ ] Floating docks follow Archetype A or B, with solid-fill active icons, `1.5px` stroke inactive icons, `>= 44×44px` touch targets, and single-DOM navigation.
+- [ ] Mini-maps and previews respect the tokenized neutral palette and the concentric radii formula.

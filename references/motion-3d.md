@@ -1,33 +1,33 @@
-# Animaciones Avanzadas, Microinteracciones y Experiencias 3D Interactivas
+# Advanced Animations, Micro-Interactions, and Interactive 3D Experiences
 
-## 1. Experiencias 3D en la Web: Del Sitio Pasivo a la Experiencia Inmersiva
+## 1. 3D Experiences on the Web: From Passive Site to Immersive Experience
 
-A diferencia de un vídeo pre-renderizado o una imagen estática, el 3D interactivo se dibuja **en tiempo real dentro del lienzo del navegador** aprovechando la aceleración por hardware de la GPU:
+Unlike a pre-rendered video or a static image, interactive 3D is drawn **in real time inside the browser canvas**, leveraging GPU hardware acceleration:
 
-### Casos de Uso Estratégicos
-1. **Configuradores de Producto y E-Commerce:** Examen de objetos en 360°, despiece tridimensional (*exploded view*), alternancia de texturas y materiales en tiempo real.
-2. **Scroll Storytelling Inmersivo:** Desplazamiento cinemático donde la cámara espacial avanza, rota y transforma la escena conforme el usuario hace scroll.
-3. **Portafolios y Sitios Creativos:** Fondos interactivos con shaders, deformaciones sutiles y microinteracciones físicas tridimensionales.
-
----
-
-## 2. Pila Tecnológica 3D (Ecosistema y Librerías)
-
-* **WebGL y WebGPU:**
-  * **WebGL 2.0:** Estándar maduro de renderizado gráfico por GPU soportado universalmente en navegadores.
-  * **WebGPU:** Estándar de nueva generación con menor sobrecarga de CPU y acceso directo a capacidades modernas de cómputo gráfico (con detección progresiva y fallback automático).
-* **Librerías de Desarrollo (Three.js y Babylon.js):** Abstraen el complejo cálculo matricial de bajo nivel gestionando escenas, cámaras, iluminación, geometrías y materiales PBR (*Physically Based Rendering*).
-* **Frameworks Declarativos (React Three Fiber - R3F):** Integración de Three.js mediante componentes modulares reactivos en ecosistemas React/Next.js/Astro.
-* **Herramientas de Diseño Web-First (Spline y Vectary):** Plataformas visuales para modelar escenas 3D optimizadas e incrustarlas mediante web components ligeros (`<spline-viewer>`).
+### Strategic Use Cases
+1. **Product Configurators and E-Commerce:** 360° object inspection, three-dimensional *exploded view*, and real-time texture and material switching.
+2. **Immersive Scroll Storytelling:** Cinematic scrolling where the spatial camera advances, rotates, and transforms the scene as the user scrolls.
+3. **Portfolios and Creative Sites:** Interactive shader backgrounds, subtle deformations, and physical three-dimensional micro-interactions.
 
 ---
 
-## 3. Protocolo Obligatorio de Rendimiento y Gestión de VRAM
+## 2. 3D Technology Stack (Ecosystem and Libraries)
 
-El uso de gráficos 3D exige disciplina absoluta para no degradar la batería de dispositivos móviles ni congelar el hilo principal:
+* **WebGL and WebGPU:**
+  * **WebGL 2.0:** Mature GPU graphics rendering standard universally supported across browsers.
+  * **WebGPU:** Next-generation standard with lower CPU overhead and direct access to modern graphics compute capabilities (with progressive detection and automatic fallback).
+* **Development Libraries (Three.js and Babylon.js):** Abstract complex low-level matrix math by managing scenes, cameras, lighting, geometries, and PBR (*Physically Based Rendering*) materials.
+* **Declarative Frameworks (React Three Fiber - R3F):** Integrates Three.js through reactive modular components in React/Next.js/Astro ecosystems.
+* **Web-First Design Tools (Spline and Vectary):** Visual platforms for modeling optimized 3D scenes and embedding them via lightweight web components (`<spline-viewer>`).
 
-### 3.1 Prevención de Fugas de Memoria (Dispose Pattern)
-En WordPress y aplicaciones web con navegación dinámica, es obligatorio destruir mallas, texturas y contextos WebGL al desmontar componentes o cambiar de página:
+---
+
+## 3. Mandatory Performance and VRAM Management Protocol
+
+Using 3D graphics demands strict discipline to avoid draining mobile device batteries or freezing the main thread:
+
+### 3.1 Memory Leak Prevention (Dispose Pattern)
+In WordPress and web applications with dynamic navigation, you must destroy meshes, textures, and WebGL contexts when unmounting components or navigating between pages:
 
 ```javascript
 import * as THREE from 'three';
@@ -70,8 +70,8 @@ function disposeMaterial(mat) {
 }
 ```
 
-### 3.2 Pausa Automática del Loop de Renderizado (Off-Screen Pause)
-Pausar `requestAnimationFrame` cuando el lienzo tridimensional no esté visible en la ventana del navegador mediante `IntersectionObserver`:
+### 3.2 Automatic Render Loop Pause (Off-Screen Pause)
+Pause `requestAnimationFrame` when the 3D canvas is not visible in the browser viewport using `IntersectionObserver`:
 
 ```javascript
 export function observeCanvasVisibility(canvasElement, renderCallback) {
@@ -97,9 +97,9 @@ export function observeCanvasVisibility(canvasElement, renderCallback) {
 
 ---
 
-## 4. Scroll Storytelling con GSAP y ScrollTrigger
+## 4. Scroll Storytelling with GSAP and ScrollTrigger
 
-Para sincronizar la narrativa visual con el desplazamiento del usuario sin comprometer la accesibilidad:
+To synchronize visual storytelling with user scrolling without compromising accessibility:
 
 ```javascript
 import { gsap } from 'gsap';
@@ -113,12 +113,12 @@ export function initScrollNarrative(sectionSelector = '.story-section') {
 
   const mm = gsap.matchMedia();
 
-  // 1. Respeto obligatorio a prefers-reduced-motion
+  // 1. Mandatory respect for prefers-reduced-motion
   mm.add('(prefers-reduced-motion: reduce)', () => {
     gsap.set('.story-element', { opacity: 1, y: 0 });
   });
 
-  // 2. Movimiento habilitado en pantallas medianas y grandes
+  // 2. Motion enabled on medium and large screens
   mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -145,9 +145,9 @@ export function initScrollNarrative(sectionSelector = '.story-section') {
 
 ---
 
-## 5. Patrón Canónico de Escenario 3D Apple Crystalline (Liquid Glass + Titanium)
+## 5. Canonical Apple Crystalline 3D Stage Pattern (Liquid Glass + Titanium)
 
-Para incorporar objetos 3D de alta gama que transmitan la calidad de producto de Apple sin degradar el rendimiento:
+To incorporate high-end 3D objects that convey Apple-grade product quality without degrading performance:
 
 ```javascript
 import * as THREE from 'three';
@@ -163,7 +163,7 @@ export function createApple3DStage(containerElement) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   containerElement.appendChild(renderer.domElement);
 
-  // Iluminación de estudio
+  // Studio lighting
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
   keyLight.position.set(4, 5, 4);
   scene.add(keyLight);
@@ -172,7 +172,7 @@ export function createApple3DStage(containerElement) {
   rimLight.position.set(0, 3, -3);
   scene.add(rimLight);
 
-  // Geometría compuesta: Núcleo metálico + Capa exterior Liquid Glass
+  // Composite geometry: Metallic core + Liquid Glass outer layer
   const group = new THREE.Group();
   scene.add(group);
 
@@ -201,9 +201,9 @@ export function createApple3DStage(containerElement) {
 
 ---
 
-## 6. Patrón de Microinteracción 3D Perspective Tilt en Tarjetas Bento
+## 6. 3D Perspective Tilt Micro-Interaction Pattern on Bento Cards
 
-Añade tridimensionalidad física al pasar el cursor sobre las tarjetas en pantallas de escritorio con puntero:
+Adds physical three-dimensionality when hovering over cards on desktop screens with a pointer:
 
 ```javascript
 export function enableBentoCard3DTilt(selector = '.bento-card') {
@@ -229,17 +229,17 @@ export function enableBentoCard3DTilt(selector = '.bento-card') {
 
 ---
 
-## 7. Patrón "Studio Floor 3D + Glass HUD Callouts" (Loupe)
+## 7. "Studio Floor 3D + Glass HUD Callouts" Pattern (Loupe)
 
-Para presentar objetos 3D en dashboards, configuradores de producto, movilidad o dispositivos físicos **sin encerrar la pieza en una caja oscura artificial**, apoya el modelo sobre el propio piso luminoso de la tarjeta mediante un canvas transparente (`alpha: true`), sombra de contacto real (`THREE.ShadowMaterial`) y 1–2 callouts flotantes de *Liquid Glass*.
+To present 3D objects in dashboards, product configurators, mobility interfaces, or hardware showcases **without trapping the piece inside an artificial dark box**, ground the model directly on the card's own luminous floor using a transparent canvas (`alpha: true`), a real contact shadow (`THREE.ShadowMaterial`), and 1–2 floating *Liquid Glass* callouts.
 
-### 7.1 Principios del Escenario Studio Floor
-1. **Canvas transparente integrado al lienzo:** el contenedor CSS dibuja un piso de estudio suave con tokens (`--studio-floor-bg`, `--studio-floor-vignette`) coherentes con el tema claro y oscuro; el `WebGLRenderer` usa `{ alpha: true, antialias: true }`.
-2. **Sombra de contacto real (`THREE.ShadowMaterial`):** coloca un plano receptor horizontal (`rotation.x = -Math.PI / 2`) justo debajo del objeto con `ShadowMaterial({ opacity })` (aprox. `0.18` en modo claro, `0.36` en modo oscuro) iluminado por una luz direccional coherente con la **fuente de luz única arriba-izquierda** (`castShadow = true`, `PCFSoftShadowMap`).
-3. **Callouts flotantes discretos de vidrio (1–2 máximo):** posiciona etiquetas de dato clave (píldora o medidor circular de *Liquid Glass* con `tabular-nums`) alrededor del objeto sin cubrir su silueta ni duplicar texto redundante.
-4. **Higiene obligatoria:** libera geometrías, materiales (incluido el plano del piso y su `ShadowMaterial`) y contexto WebGL en `cleanup()`, pausa el renderizado fuera del viewport con `IntersectionObserver` y congela la autorrotación cuando `prefers-reduced-motion: reduce` está activo.
+### 7.1 Studio Floor Stage Principles
+1. **Transparent canvas integrated into the surface:** The CSS container draws a soft studio floor using tokens (`--studio-floor-bg`, `--studio-floor-vignette`) consistent with both light and dark themes; the `WebGLRenderer` uses `{ alpha: true, antialias: true }`.
+2. **Real contact shadow (`THREE.ShadowMaterial`):** Place a horizontal receiver plane (`rotation.x = -Math.PI / 2`) directly beneath the object with `ShadowMaterial({ opacity })` (approx. `0.18` in light mode, `0.36` in dark mode), lit by a directional light aligned with the **single top-left light source** (`castShadow = true`, `PCFSoftShadowMap`).
+3. **Discreet floating glass callouts (1–2 maximum):** Position key data badges (a *Liquid Glass* pill or circular gauge with `tabular-nums`) around the object without obstructing its silhouette or duplicating redundant text.
+4. **Mandatory hygiene:** Dispose of geometries, materials (including the floor plane and its `ShadowMaterial`), and the WebGL context in `cleanup()`, pause off-screen rendering with `IntersectionObserver`, and freeze auto-rotation when `prefers-reduced-motion: reduce` is active.
 
-### 7.2 Implementación Canónica (Three.js + ShadowMaterial + HUD Callouts)
+### 7.2 Canonical Implementation (Three.js + ShadowMaterial + HUD Callouts)
 
 ```javascript
 import * as THREE from 'three';
@@ -265,7 +265,7 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   containerElement.appendChild(renderer.domElement);
 
-  // Fuente de luz única arriba-izquierda con sombra proyectada
+  // Single top-left light source with cast shadow
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
   keyLight.position.set(-3.2, 5.4, 3.8);
   keyLight.castShadow = true;
@@ -273,7 +273,7 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
   keyLight.shadow.radius = 5;
   scene.add(keyLight);
 
-  // Piso invisible de estudio que solo renderiza la sombra de contacto
+  // Invisible studio floor that only renders the contact shadow
   const floorGeometry = new THREE.PlaneGeometry(12, 12);
   const floorMaterial = new THREE.ShadowMaterial({ opacity: isDark ? 0.36 : 0.18 });
   const studioFloor = new THREE.Mesh(floorGeometry, floorMaterial);
@@ -284,7 +284,7 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
 
   const heroGroup = new THREE.Group();
   scene.add(heroGroup);
-  // Cada malla del objeto protagonista debe declarar mesh.castShadow = true
+  // Every mesh of the hero object must declare mesh.castShadow = true
 
   function setTheme(dark) {
     floorMaterial.opacity = dark ? 0.36 : 0.18;
@@ -304,7 +304,7 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
 
 ```html
 <div class="studio-stage-frame">
-  <div id="studio-3d-canvas" class="studio-3d-canvas" role="img" aria-label="Objeto 3D sobre piso de estudio"></div>
+  <div id="studio-3d-canvas" class="studio-3d-canvas" role="img" aria-label="3D object on studio floor"></div>
   <div class="studio-hud-callout studio-hud-callout--ring" aria-live="polite">
     <span class="studio-hud-value">94%</span>
   </div>
@@ -315,37 +315,37 @@ export function createStudioFloorStage(containerElement, { isDark = false } = {}
 </div>
 ```
 
-### 7.3 Patrón "UI Material Bench" (Loupe v1.1.0 — Industrial Ice-Glass)
-Para showcases de sistemas de diseño y bancos ópticos donde el objeto 3D demuestra **física real de materiales de interfaz** (y no una escultura abstracta desconectada del producto), reemplaza geometrías genéricas por una **lente óptica biconvexa con aro de precisión mecanizado** suspendida sobre un piso de estudio frío (`THREE.ShadowMaterial`, cero tintes cálidos ni cajas negras):
+### 7.3 "UI Material Bench" Pattern (Loupe v1.1.0 — Industrial Ice-Glass)
+For design system showcases and optical benches where the 3D object demonstrates **real interface material physics** (rather than an abstract sculpture disconnected from the product), replace generic geometries with a **biconvex optical lens inside a precision-machined ring** suspended over a cool studio floor (`THREE.ShadowMaterial`, zero warm tints or black boxes):
 
-* **4 Presets de Material Relevantes para UI:**
-  1. **Cristal Óptico:** `transmission: 0.94`, `ior: 1.52`, `roughness: 0.06`, `thickness: 1.4`, `clearcoat: 1.0`, aro en aluminio pulido frío.
-  2. **Vidrio Glacial:** `transmission: 0.78`, `ior: 1.46`, `roughness: 0.24`, `thickness: 1.8`, tinte glacial `#dce7f2` (`--bg-ambient-cool`) que reproduce el esmerilado `backdrop-filter`.
-  3. **Gel Fluido:** `transmission: 0.88`, `ior: 1.38`, `roughness: 0.12`, `thickness: 2.1`, dispersión sutil en borde coherente con *Sliding Liquid Lens*.
-  4. **Aluminio Frío:** `metalness: 0.88`, `roughness: 0.24`, color `#cbd6e4` (claro) / `#7b8ba3` (oscuro), demostrando las superficies sólidas mecanizadas de Industrial Ice-Glass.
-* **Controles Compactos de Telemetría en Vivo:** sliders o pasos accesibles (`>= 44×44px`, cifras `tabular-nums`) exclusivamente para **`IOR`** (`1.20–1.80`), **`Difusión`** (`roughness` `0.04–0.45`) y **`Luz`** (intensidad/ángulo de la luz cenital única arriba-izquierda).
-* **Contratos Obligatorios de Rendimiento y Accesibilidad:**
-  * **`prefers-reduced-motion: reduce`:** renderiza **un único fotograma estático** de alta precisión al cargar (o al cambiar preset/control) y detiene por completo el loop `requestAnimationFrame`.
-  * **Pausa fuera de pantalla:** `IntersectionObserver` pausa el renderizado cuando el banco sale del viewport.
-  * **Liberación determinista de VRAM:** listener en `pagehide` (además de `cleanup()`) que ejecuta `dispose()` sobre todas las geometrías, materiales, `ShadowMaterial`, `PMREMGenerator` / texturas de entorno y llama `renderer.dispose()` + `renderer.forceContextLoss()`.
+* **4 UI-Relevant Material Presets:**
+  1. **Optical Crystal:** `transmission: 0.94`, `ior: 1.52`, `roughness: 0.06`, `thickness: 1.4`, `clearcoat: 1.0`, cool brushed aluminum ring.
+  2. **Glacial Glass:** `transmission: 0.78`, `ior: 1.46`, `roughness: 0.24`, `thickness: 1.8`, glacial tint `#dce7f2` (`--bg-ambient-cool`) reproducing frosted `backdrop-filter` glass.
+  3. **Fluid Gel:** `transmission: 0.88`, `ior: 1.38`, `roughness: 0.12`, `thickness: 2.1`, subtle edge dispersion consistent with *Sliding Liquid Lens*.
+  4. **Cool Aluminum:** `metalness: 0.88`, `roughness: 0.24`, color `#cbd6e4` (light) / `#7b8ba3` (dark), showcasing the machined solid surfaces of Industrial Ice-Glass.
+* **Compact Live Telemetry Controls:** Accessible sliders or steppers (`>= 44×44px`, `tabular-nums` figures) strictly for **`IOR`** (`1.20–1.80`), **`Diffusion`** (`roughness` `0.04–0.45`), and **`Light`** (intensity/angle of the single top-left overhead light).
+* **Mandatory Performance and Accessibility Contracts:**
+  * **`prefers-reduced-motion: reduce`:** Renders **a single high-precision static frame** on load (or when changing preset/control) and completely halts the `requestAnimationFrame` loop.
+  * **Off-screen pause:** `IntersectionObserver` pauses rendering whenever the bench scrolls out of the viewport.
+  * **Deterministic VRAM release:** A `pagehide` listener (in addition to `cleanup()`) runs `dispose()` on all geometries, materials, `ShadowMaterial`, `PMREMGenerator` / environment textures, and calls `renderer.dispose()` + `renderer.forceContextLoss()`.
 
 ---
 
-## 8. Protocolo de Microinteracciones con Referencias Reales (`21ar/open-ui`)
+## 8. Micro-Interaction Protocol with Real-World References (`21ar/open-ui`)
 
-Antes de diseñar o programar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado con múltiples fases), utiliza **`21ar/open-ui`** (`../_refs/open-ui` en local o `https://github.com/21ar/open-ui`) como referencia empírica para la regla #9 (*Study real apps*), junto con los arquetipos formalizados en [`references/liquid-lens-motion.md`](liquid-lens-motion.md):
+Before designing or coding a complex interaction (*switcher*, *drawer*, carousel, *drag*/*swipe* gesture, or multi-phase state transition), use **`21ar/open-ui`** (`../_refs/open-ui` locally or `https://github.com/21ar/open-ui`) as an empirical reference for rule #9 (*Study real apps*), alongside the archetypes formalized in [`references/liquid-lens-motion.md`](liquid-lens-motion.md):
 
-* **Fuente opcional y de solo lectura:** los archivos y grabaciones de `open-ui` se consultan solo como datos de referencia. Si no hay conexión ni clon local disponible, el flujo continúa sin bloquearse usando los patrones de este documento, `references/liquid-lens-motion.md` y `references/ui-polish-interactions.md`.
-* **Invariantes verificados incorporados en Loupe v1.1.0:**
-  * **`1188853640` (*Perplexity Plan Tab Switcher*):** ancla deslizante persistente, reversión interrumpible a mitad de transición y cero overshoot bajo `prefers-reduced-motion: reduce` → base del **Sliding Liquid Lens**.
-  * **`1379141033` (*Linear Issue Actions Popup*):** estabilidad de layout compositor-only (`transform` + `clip-path`, nunca animar `width`/`height`), contención de foco y restauración exacta al botón disparador al cerrar → base del **Morphing Glass Menu** y el drawer single-DOM.
-* **Consulta estructurada (2 ejemplos reales):**
-  1. Lee `AI.md` y resuelve rutas desde `guides/index.json` (`apps` para guías por aplicación, `entries` mediante el `reference_code` de 10 dígitos para `guides/references/<code>/DESIGN.md`, `images` y `legacy_entries`).
-  2. Estudia **2 ejemplos reales**: uno que coincida con el tipo de interacción y dispositivo objetivo, y un segundo ejemplo bajo una restricción distinta (otra escala de pantalla o interacción interrumpible).
-* **Extrae 3 invariantes antes de escribir CSS/JS:**
-  1. **Trigger y ciclo de estado:** entrada inicial, vista previa en progreso separada del estado confirmado (*committed*), condición de *commit* y salida por cancelación.
-  2. **Ancla persistente:** qué elemento o marco permanece fijo para preservar continuidad espacial y evitar saltos de layout.
-  3. **Asentamiento de la transición:** separación clara entre *gesture tracking* (seguimiento 1:1) y animación de *release/settle*, destino final del foco y respuesta ante entradas rápidas o interrumpidas.
-* **Adaptación al proyecto y verificación obligatoria:**
-  * Mapea siempre colores, radios, sombras y duraciones a los tokens del proyecto (`--spring-snappy`, `--spring-fluid`, `--duration-lens`; nunca copies medidas, hex o curvas literales de una captura como verdad absoluta).
-  * Valida antes de cerrar: **touch** (`>= 44×44px`, sin `:hover` pegado), **teclado** (controles equivalentes a gestos y `:focus-visible`), **`CLS = 0`** en reposo y transición, `no-layout-morph-transition` (cero animaciones de `width`/`height`), `blur-budget` (`<= 10` blur por vista) y **`prefers-reduced-motion: reduce`** (cambio de estado directo sin recorrido lateral).
+* **Optional, read-only source:** `open-ui` files and recordings are consulted solely as reference data. If no network connection or local clone is available, the workflow proceeds without blocking by using the patterns in this document, `references/liquid-lens-motion.md`, and `references/ui-polish-interactions.md`.
+* **Verified invariants incorporated into Loupe v1.1.0:**
+  * **`1188853640` (*Perplexity Plan Tab Switcher*):** Persistent sliding anchor, mid-transition interruptible reversal, and zero overshoot under `prefers-reduced-motion: reduce` → foundation of **Sliding Liquid Lens**.
+  * **`1379141033` (*Linear Issue Actions Popup*):** Compositor-only layout stability (`transform` + `clip-path`, never animate `width`/`height`), focus containment, and exact focus restoration to the trigger button on close → foundation of **Morphing Glass Menu** and the single-DOM drawer.
+* **Structured lookup (2 real examples):**
+  1. Read `AI.md` and resolve paths from `guides/index.json` (`apps` for per-app guides, `entries` via the 10-digit `reference_code` for `guides/references/<code>/DESIGN.md`, `images`, and `legacy_entries`).
+  2. Study **2 real examples**: one matching the target interaction type and device, and a second under a different constraint (another screen scale or an interruptible interaction).
+* **Extract 3 invariants before writing CSS/JS:**
+  1. **Trigger and state lifecycle:** Initial entry, in-progress preview separated from the *committed* state, commit condition, and cancellation exit.
+  2. **Persistent anchor:** Which element or frame stays fixed to preserve spatial continuity and prevent layout jumps.
+  3. **Transition settlement:** Clear separation between *gesture tracking* (1:1 tracking) and *release/settle* animation, final focus destination, and response to rapid or interrupted inputs.
+* **Project adaptation and mandatory verification:**
+  * Always map colors, radii, shadows, and durations to project tokens (`--spring-snappy`, `--spring-fluid`, `--duration-lens`; never copy literal dimensions, hex codes, or curves from a recording as ground truth).
+  * Validate before sign-off: **touch** (`>= 44×44px`, no sticky `:hover`), **keyboard** (gesture-equivalent controls and `:focus-visible`), **`CLS = 0`** at rest and during transition, `no-layout-morph-transition` (zero `width`/`height` animations), `blur-budget` (`<= 10` blur surfaces per view), and **`prefers-reduced-motion: reduce`** (direct state switch without lateral travel).

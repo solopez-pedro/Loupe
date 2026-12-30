@@ -16,7 +16,7 @@
 export const SPRING_PRESETS = Object.freeze({
   snappy: Object.freeze({
     id: 'snappy',
-    label: 'Preciso (Snappy)',
+    label: 'Snappy',
     stiffness: 420,
     damping: 32,
     mass: 1,
@@ -26,7 +26,7 @@ export const SPRING_PRESETS = Object.freeze({
   }),
   fluid: Object.freeze({
     id: 'fluid',
-    label: 'Fluido (Liquid)',
+    label: 'Fluid (Liquid)',
     stiffness: 260,
     damping: 24,
     mass: 1,
@@ -36,7 +36,7 @@ export const SPRING_PRESETS = Object.freeze({
   }),
   reduced: Object.freeze({
     id: 'reduced',
-    label: 'Sin Movimiento (Reduced)',
+    label: 'No Motion (Reduced)',
     stiffness: 0,
     damping: 0,
     mass: 1,

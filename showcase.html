@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Laboratorio · Industrial Ice-Glass y Liquid Lens · Loupe v1.1.0</title>
-  <meta name="description" content="Laboratorio interactivo de Loupe v1.1.0: prueba en vivo Liquid Lens y Morphing UI a 60 fps, Industrial Ice-Glass en 4 capas, fuente de luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa y Modo Lupa." />
+  <title>Lab · Industrial Ice-Glass &amp; Liquid Lens · Loupe v1.1.0</title>
+  <meta name="description" content="Loupe v1.1.0 interactive lab: test 60 fps Liquid Lens &amp; Morphing UI, 4-layer Industrial Ice-Glass, single top-left lighting, concentric radii, optical centering, live WCAG 2.2 AA contrast, native micro-telemetry, and Loupe Mode." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="Laboratorio · Industrial Ice-Glass y Liquid Lens · Loupe v1.1.0" />
-  <meta property="og:description" content="Demostración interactiva de Loupe v1.1.0: Liquid Lens a 60 fps, Industrial Ice-Glass en 4 capas, luz única, radios concéntricos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría CSS/SVG y Modo Lupa." />
+  <meta property="og:title" content="Lab · Industrial Ice-Glass &amp; Liquid Lens · Loupe v1.1.0" />
+  <meta property="og:description" content="Loupe v1.1.0 interactive demo: 60 fps Liquid Lens, 4-layer Industrial Ice-Glass, single light source, concentric radii, optical centering, WCAG 2.2 AA contrast, native CSS/SVG micro-telemetry, and Loupe Mode." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
-  <!-- Estilos Centrales de Loupe v1.1.0 (única fuente de verdad de tokens y chrome) -->
+  <!-- Core Loupe v1.1.0 Stylesheets (single source of truth for tokens & chrome) -->
   <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.1.0" />
   <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.1.0" />
   <link rel="stylesheet" href="styles/showcase.css?v=1.1.0" />
 
-  <!-- Datos Estructurados Schema.org -->
+  <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Loupe v1.1.0 · Laboratorio de Industrial Ice-Glass y Liquid Lens Motion",
+    "name": "Loupe v1.1.0 · Industrial Ice-Glass & Liquid Lens Motion Lab",
+    "inLanguage": ["en", "es"],
     "url": "https://solopez-pedro.github.io/Loupe/showcase.html",
-    "description": "Laboratorio interactivo de Loupe v1.1.0 para comprobar en tiempo real física Liquid Lens a 60 fps, Morphing Glass Menu, Dynamic Pill, vidrio Industrial Ice-Glass en 4 capas, iluminación direccional arriba-izquierda, radios concéntricos estrictos, centrado óptico, contraste WCAG 2.2 AA, micro-telemetría nativa e inspector Modo Lupa.",
+    "description": "Loupe v1.1.0 interactive lab to inspect 60 fps Liquid Lens physics, Morphing Glass Menu, Dynamic Pill, 4-layer Industrial Ice-Glass, top-left directional lighting, strict concentric radii, optical centering, WCAG 2.2 AA contrast, native micro-telemetry, and the Loupe Mode overlay.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Loupe",
@@ -37,13 +38,13 @@
 </head>
 <body>
 
-  <!-- 1. Enlace Accesible de Salto (Skip Link) -->
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <!-- 1. Accessible Skip Link -->
+  <a class="skip-link" href="#main-content" data-i18n="chrome.skipLink">Skip to main content</a>
 
-  <!-- 2. Cabecera Canónica de Un Único <nav> (Breakpoint 880px) -->
+  <!-- 2. Canonical Single-<nav> Header (880px Breakpoint) -->
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a href="index.html" class="brand-identity" aria-label="Loupe Inicio">
+      <a href="index.html" class="brand-identity" aria-label="Loupe Home" data-i18n-aria-label="chrome.brandAria">
         <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="2.1" />
           <line x1="16" y1="2.5" x2="16" y2="5.75" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
@@ -57,33 +58,41 @@
         <span class="brand-badge">v1.1.0</span>
       </a>
 
-      <!-- Navegación Semántica Única (en línea >= 880px, panel desplegable < 880px) -->
-      <nav class="site-nav" id="primary-nav" aria-label="Navegación principal">
+      <!-- Single Semantic Navigation (inline >= 880px, drawer < 880px) -->
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="chrome.navAria">
         <ul class="nav-links">
-          <li><a href="index.html#arquitectura" class="nav-link">Arquitectura</a></li>
-          <li><a href="index.html#playground" class="nav-link">Pruebas</a></li>
-          <li><a href="index.html#auditor-en-vivo" class="nav-link">Auditor</a></li>
-          <li><a href="index.html#calidad" class="nav-link">Calidad</a></li>
-          <li><a href="showcase.html" class="nav-link" aria-current="page">Laboratorio</a></li>
-          <li><a href="news.html" class="nav-link">Novedades</a></li>
+          <li><a href="index.html#architecture" class="nav-link" data-i18n="chrome.nav.arch">Architecture</a></li>
+          <li><a href="index.html#playground" class="nav-link" data-i18n="chrome.nav.playground">Demos</a></li>
+          <li><a href="index.html#live-auditor" class="nav-link" data-i18n="chrome.nav.auditor">Auditor</a></li>
+          <li><a href="index.html#quality" class="nav-link" data-i18n="chrome.nav.quality">Quality</a></li>
+          <li><a href="showcase.html" class="nav-link" aria-current="page" data-i18n="chrome.nav.lab">Lab</a></li>
+          <li><a href="news.html" class="nav-link" data-i18n="chrome.nav.news">Changelog</a></li>
         </ul>
 
         <div class="nav-drawer-controls">
           <div class="nav-controls-group">
-            <span class="drawer-section-title">Esquema de Color</span>
-            <div class="reading-controls" role="group" aria-label="Esquema de color">
-              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Modo automático">Auto</button>
-              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Modo claro">Claro</button>
-              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Modo oscuro">Oscuro</button>
+            <span class="drawer-section-title" data-i18n="chrome.langSection">Language</span>
+            <div class="reading-controls lang-switcher" role="group" aria-label="Interface language" data-i18n-aria-label="chrome.langAria">
+              <button type="button" class="btn-toggle active" data-set-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+              <button type="button" class="btn-toggle" data-set-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
             </div>
           </div>
 
           <div class="nav-controls-group">
-            <span class="drawer-section-title">Tamaño de Lectura</span>
-            <div class="reading-controls" role="group" aria-label="Tamaño de lectura">
-              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Texto compacto">A-</button>
-              <button type="button" class="btn-toggle active" data-set-font="standard" aria-pressed="true" title="Texto estándar">A</button>
-              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Texto amplio">A+</button>
+            <span class="drawer-section-title" data-i18n="chrome.themeSection">Color Scheme</span>
+            <div class="reading-controls" role="group" aria-label="Color scheme" data-i18n-aria-label="chrome.themeAria">
+              <button type="button" class="btn-toggle active" data-set-theme="auto" aria-pressed="true" title="Automatic mode" data-i18n="chrome.theme.auto" data-i18n-title="chrome.theme.autoTitle">Auto</button>
+              <button type="button" class="btn-toggle" data-set-theme="light" aria-pressed="false" title="Light mode" data-i18n="chrome.theme.light" data-i18n-title="chrome.theme.lightTitle">Light</button>
+              <button type="button" class="btn-toggle" data-set-theme="dark" aria-pressed="false" title="Dark mode" data-i18n="chrome.theme.dark" data-i18n-title="chrome.theme.darkTitle">Dark</button>
+            </div>
+          </div>
+
+          <div class="nav-controls-group">
+            <span class="drawer-section-title" data-i18n="chrome.fontSection">Text Size</span>
+            <div class="reading-controls" role="group" aria-label="Text size" data-i18n-aria-label="chrome.fontAria">
+              <button type="button" class="btn-toggle" data-set-font="small" aria-pressed="false" title="Compact text" data-i18n-title="chrome.font.smallTitle">A-</button>
+              <button type="button" class="btn-toggle active" data-set-font="standard" aria-pressed="true" title="Standard text" data-i18n-title="chrome.font.standardTitle">A</button>
+              <button type="button" class="btn-toggle" data-set-font="large" aria-pressed="false" title="Large text" data-i18n-title="chrome.font.largeTitle">A+</button>
             </div>
           </div>
 
@@ -93,9 +102,13 @@
         </div>
       </nav>
 
-      <!-- Acciones Móviles Compactas (< 880px) -->
+      <!-- Compact Mobile Actions (< 880px) -->
       <div class="header-actions-mobile">
-        <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+        <button type="button" class="lang-icon-btn" id="mobile-lang-btn" aria-label="Switch language to Spanish" aria-pressed="false" title="Switch language to Spanish">
+          <span class="lang-icon-label" aria-hidden="true">EN</span>
+        </button>
+
+        <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -112,7 +125,7 @@
           </svg>
         </button>
 
-        <button type="button" class="menu-toggle-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <button type="button" class="menu-toggle-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
           <span class="hamburger-box">
             <span class="hamburger-inner"></span>
           </span>
@@ -121,10 +134,10 @@
     </div>
   </header>
 
-  <!-- 3. Contenido Principal -->
+  <!-- 3. Main Content -->
   <main id="main-content">
 
-    <!-- Cabecera del Laboratorio Interactivo -->
+    <!-- Interactive Lab Header -->
     <section class="section-wrapper section-centered showcase-hero" aria-labelledby="showcase-title">
       <header class="section-header-centered">
         <p class="hero-kicker">
@@ -135,21 +148,21 @@
           </svg>
           Loupe v1.1.0 · Industrial Ice-Glass &amp; Liquid Lens
         </p>
-        <h1 id="showcase-title">Laboratorio de Precisión Óptica y Movimiento Liquid Lens</h1>
-        <p class="section-lead-centered">
-          Comprueba en vivo la física óptica de Loupe v1.1.0: lente líquido deslizante a 60 fps en el hilo compositor, menú morphing con retorno exacto de foco, vidrio Industrial Ice-Glass en cuatro capas, luz única, radios concéntricos y contraste WCAG 2.2 AA. Pulsa L para activar el Modo Lupa.
+        <h1 id="showcase-title" data-i18n="lab.heroTitle">Optical Precision &amp; Liquid Lens Motion Lab</h1>
+        <p class="section-lead-centered" data-i18n="lab.heroLead">
+          Test Loupe v1.1.0 optical physics live: 60 fps compositor-only sliding liquid lens, morphing glass menu with exact focus return, 4-layer Industrial Ice-Glass, single-source lighting, concentric radii, and WCAG 2.2 AA contrast. Press L to toggle Loupe Mode.
         </p>
       </header>
 
       <div class="showcase-toolbar">
-        <nav class="showcase-jump-bar" aria-label="Experimentos del laboratorio">
-          <a href="#lab-liquid-lens" class="showcase-jump-link">1. Liquid Lens</a>
-          <a href="#lab-glass" class="showcase-jump-link">2. Vidrio Físico</a>
-          <a href="#lab-lighting" class="showcase-jump-link">3. Luz Única</a>
-          <a href="#lab-concentric" class="showcase-jump-link">4. Concéntricos</a>
-          <a href="#lab-optical" class="showcase-jump-link">5. Centrado</a>
-          <a href="#lab-wcag" class="showcase-jump-link">6. Contraste AA</a>
-          <a href="#lab-telemetry" class="showcase-jump-link">7. Telemetría</a>
+        <nav class="showcase-jump-bar" aria-label="Lab experiments" data-i18n-aria-label="lab.jumpAria">
+          <a href="#lab-liquid-lens" class="showcase-jump-link" data-i18n="lab.jump1">1. Liquid Lens</a>
+          <a href="#lab-glass" class="showcase-jump-link" data-i18n="lab.jump2">2. Physical Glass</a>
+          <a href="#lab-lighting" class="showcase-jump-link" data-i18n="lab.jump3">3. Single Light</a>
+          <a href="#lab-concentric" class="showcase-jump-link" data-i18n="lab.jump4">4. Concentric</a>
+          <a href="#lab-optical" class="showcase-jump-link" data-i18n="lab.jump5">5. Centering</a>
+          <a href="#lab-wcag" class="showcase-jump-link" data-i18n="lab.jump6">6. AA Contrast</a>
+          <a href="#lab-telemetry" class="showcase-jump-link" data-i18n="lab.jump7">7. Telemetry</a>
         </nav>
 
         <button
@@ -157,29 +170,31 @@
           class="loupe-toggle-btn showcase-loupe-btn"
           data-loupe-toggle
           aria-pressed="false"
-          aria-label="Activar inspector Modo Lupa (atajo L)"
-          title="Alternar Modo Lupa (L)"
+          aria-label="Toggle Loupe Mode optical inspector (shortcut L)"
+          title="Toggle Loupe Mode (L)"
+          data-i18n-aria-label="lab.loupeBtnAria"
+          data-i18n-title="lab.loupeBtnTitle"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             <circle cx="11" cy="11" r="2"></circle>
           </svg>
-          <span>Modo Lupa (L)</span>
+          <span data-i18n="lab.loupeBtn">Loupe Mode (L)</span>
         </button>
       </div>
     </section>
 
-    <!-- Lab 1 (Insignia v1.1.0): Liquid Lens & Morphing UI -->
+    <!-- Lab 1 (Flagship v1.1.0): Liquid Lens & Morphing UI -->
     <section id="lab-liquid-lens" class="section-wrapper section-centered lab-section" aria-labelledby="lab-liquid-lens-heading">
       <header class="section-header-centered">
-        <h2 id="lab-liquid-lens-heading">1. Liquid Lens &amp; Morphing UI</h2>
-        <p class="section-lead-centered">
-          Arrastra la cápsula con puntero, cambia pestañas con teclado o despliega el menú contextual desde el botón circular. Todo corre en el hilo compositor (transform, clip-path y opacity) sin reflows y respetando el presupuesto de desenfoque.
+        <h2 id="lab-liquid-lens-heading" data-i18n="lab1.title">1. Liquid Lens &amp; Morphing UI</h2>
+        <p class="section-lead-centered" data-i18n="lab1.lead">
+          Drag the capsule with pointer or touch, switch tabs via keyboard, or open the contextual menu from the circular button. Every frame runs on the compositor thread (transform, clip-path, and opacity) with zero reflows and strict blur-budget compliance.
         </p>
       </header>
 
-      <!-- Filtro SVG progresivo para refracción óptica en borde del lente (respaldo nítido con --lens-blur) -->
+      <!-- Progressive SVG displacement filter for optical rim refraction (crisp fallback via --lens-blur) -->
       <svg class="liquid-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           <filter id="loupe-lens-refract" x="-8%" y="-8%" width="116%" height="116%">
@@ -193,15 +208,15 @@
         <div class="liquid-lab-layout">
           <div class="liquid-stage-header">
             <div class="liquid-stage-chips">
-              <span class="tech-chip">60 FPS · COMPOSITOR GPU</span>
-              <span class="tech-chip" id="liquid-active-chip">VISTA · RESUMEN</span>
+              <span class="tech-chip" data-i18n="lab1.chipGpu">60 FPS · GPU COMPOSITOR</span>
+              <span class="tech-chip" id="liquid-active-chip">VIEW · SUMMARY</span>
             </div>
             <button type="button" class="btn-secondary liquid-backdrop-toggle" id="btn-toggle-backdrop" aria-pressed="false">
-              Pausar fondo
+              Pause backdrop
             </button>
           </div>
 
-          <!-- Escenario de Refracción Real: tarjetas tipográficas + bandas glaciales deslizándose detrás del cristal -->
+          <!-- Real Refraction Stage: typographic cards + glacial bands gliding behind the glass -->
           <div class="liquid-refraction-stage" id="liquid-refraction-stage">
             <div class="liquid-backdrop-clip" aria-hidden="true">
               <div class="liquid-backdrop-track" id="liquid-backdrop-track">
@@ -209,51 +224,51 @@
                   <div class="liquid-bg-band liquid-bg-band--glacial">
                     <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
                     <strong class="liquid-bg-numeral">420</strong>
-                    <span class="liquid-bg-caption">Rigidez calibrada</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap1">Calibrated stiffness</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--cobalt">
                     <span class="liquid-bg-code">OPTIC-RIM</span>
                     <strong class="liquid-bg-numeral">AA+</strong>
-                    <span class="liquid-bg-caption">Contraste verificado</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap2">Verified contrast</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--frost">
                     <span class="liquid-bg-code">BLUR-BUDGET</span>
                     <strong class="liquid-bg-numeral">&le; 10</strong>
-                    <span class="liquid-bg-caption">Superficies activas</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap3">Active surfaces</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--slate">
                     <span class="liquid-bg-code">COMPOSITOR</span>
                     <strong class="liquid-bg-numeral">0 ms</strong>
-                    <span class="liquid-bg-caption">Reflow por cuadro</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap4">Reflow per frame</span>
                   </div>
                 </div>
                 <div class="liquid-backdrop-strip">
                   <div class="liquid-bg-band liquid-bg-band--glacial">
                     <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
                     <strong class="liquid-bg-numeral">420</strong>
-                    <span class="liquid-bg-caption">Rigidez calibrada</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap1">Calibrated stiffness</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--cobalt">
                     <span class="liquid-bg-code">OPTIC-RIM</span>
                     <strong class="liquid-bg-numeral">AA+</strong>
-                    <span class="liquid-bg-caption">Contraste verificado</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap2">Verified contrast</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--frost">
                     <span class="liquid-bg-code">BLUR-BUDGET</span>
                     <strong class="liquid-bg-numeral">&le; 10</strong>
-                    <span class="liquid-bg-caption">Superficies activas</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap3">Active surfaces</span>
                   </div>
                   <div class="liquid-bg-band liquid-bg-band--slate">
                     <span class="liquid-bg-code">COMPOSITOR</span>
                     <strong class="liquid-bg-numeral">0 ms</strong>
-                    <span class="liquid-bg-caption">Reflow por cuadro</span>
+                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap4">Reflow per frame</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="liquid-stage-foreground">
-              <!-- Espécimen C: Dynamic Pill / Action Toast anclada (CLS = 0, aria-live="polite") -->
+              <!-- Specimen C: Anchored Dynamic Pill / Action Toast (CLS = 0, aria-live="polite") -->
               <div
                 class="loupe-dynamic-pill loupe-dynamic-pill--stage"
                 id="liquid-dynamic-pill"
@@ -262,24 +277,25 @@
                 aria-atomic="true"
               >
                 <span class="loupe-dynamic-pill-dot" aria-hidden="true"></span>
-                <span data-pill-text>Vista activa · Resumen</span>
+                <span data-pill-text>Active view · Summary</span>
               </div>
 
-              <!-- Panel de estado sincronizado con el destino activo del Dock -->
+              <!-- Readout synced with active Dock tab -->
               <div class="liquid-stage-readout" id="liquid-stage-readout" aria-live="polite">
-                <div class="liquid-readout-eyebrow" id="liquid-readout-eyebrow">Espécimen A · Lente deslizante con física de resorte</div>
+                <div class="liquid-readout-eyebrow" id="liquid-readout-eyebrow">Specimen A · Spring-physics sliding lens</div>
                 <p class="liquid-readout-copy" id="liquid-readout-copy">
-                  Haz clic, arrastra sobre la cápsula o usa las flechas del teclado para deslizar el lente con compresión acotada (scaleX &le; 1.08) y bisel prismático solo en el foco activo.
+                  Click, drag across the capsule, or use keyboard arrows to slide the lens with bounded squash &amp; stretch (scaleX &le; 1.08) and prismatic rim strictly on the active focus.
                 </p>
               </div>
 
-              <!-- Espécimen A (Floating Capsule Dock + Lente Deslizante) + Espécimen B (Botón '+' -> Morphing Glass Menu) -->
+              <!-- Specimen A (Floating Capsule Dock + Sliding Lens) + Specimen B ('+' -> Morphing Glass Menu) -->
               <div class="liquid-dock-assembly">
                 <div
                   class="liquid-dock-capsule"
                   id="liquid-lens-dock"
                   role="tablist"
-                  aria-label="Destinos del dock Liquid Lens"
+                  aria-label="Liquid Lens dock destinations"
+                  data-i18n-aria-label="lab1.dockAria"
                 >
                   <span class="liquid-lens-thumb" id="liquid-lens-thumb" data-lens-thumb aria-hidden="true"></span>
 
@@ -287,8 +303,8 @@
                     type="button"
                     class="liquid-dock-tab is-active"
                     role="tab"
-                    id="lens-tab-resumen"
-                    data-lens-tab="Resumen"
+                    id="lens-tab-summary"
+                    data-lens-tab="summary"
                     aria-selected="true"
                     tabindex="0"
                   >
@@ -298,15 +314,15 @@
                     <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"></path>
                     </svg>
-                    <span class="liquid-dock-label">Resumen</span>
+                    <span class="liquid-dock-label" data-i18n="lab1.tab.summary">Summary</span>
                   </button>
 
                   <button
                     type="button"
                     class="liquid-dock-tab"
                     role="tab"
-                    id="lens-tab-capas"
-                    data-lens-tab="Capas"
+                    id="lens-tab-layers"
+                    data-lens-tab="layers"
                     aria-selected="false"
                     tabindex="-1"
                   >
@@ -318,15 +334,15 @@
                       <polyline points="2.5 12.5 12 17.5 21.5 12.5"></polyline>
                       <polyline points="2.5 17 12 22 21.5 17"></polyline>
                     </svg>
-                    <span class="liquid-dock-label">Capas</span>
+                    <span class="liquid-dock-label" data-i18n="lab1.tab.layers">Layers</span>
                   </button>
 
                   <button
                     type="button"
                     class="liquid-dock-tab"
                     role="tab"
-                    id="lens-tab-optica"
-                    data-lens-tab="Óptica"
+                    id="lens-tab-optics"
+                    data-lens-tab="optics"
                     aria-selected="false"
                     tabindex="-1"
                   >
@@ -337,15 +353,15 @@
                       <circle cx="12" cy="12" r="8.5"></circle>
                       <circle cx="12" cy="12" r="3.2"></circle>
                     </svg>
-                    <span class="liquid-dock-label">Óptica</span>
+                    <span class="liquid-dock-label" data-i18n="lab1.tab.optics">Optics</span>
                   </button>
 
                   <button
                     type="button"
                     class="liquid-dock-tab"
                     role="tab"
-                    id="lens-tab-ajustes"
-                    data-lens-tab="Ajustes"
+                    id="lens-tab-settings"
+                    data-lens-tab="settings"
                     aria-selected="false"
                     tabindex="-1"
                   >
@@ -360,11 +376,11 @@
                       <line x1="13" y1="17" x2="20" y2="17"></line>
                       <circle cx="10" cy="17" r="2.5"></circle>
                     </svg>
-                    <span class="liquid-dock-label">Ajustes</span>
+                    <span class="liquid-dock-label" data-i18n="lab1.tab.settings">Settings</span>
                   </button>
                 </div>
 
-                <!-- Espécimen B: Botón circular '+' separado -> Morphing Glass Menu (FLIP + clip-path) -->
+                <!-- Specimen B: Detached Circular '+' Button -> Morphing Glass Menu (FLIP + clip-path) -->
                 <div class="liquid-morph-anchor">
                   <button
                     type="button"
@@ -373,8 +389,10 @@
                     aria-haspopup="menu"
                     aria-expanded="false"
                     aria-controls="liquid-morph-menu"
-                    aria-label="Abrir menú contextual de acciones ópticas"
-                    title="Abrir menú Morphing Glass"
+                    aria-label="Open optical actions contextual menu"
+                    title="Open Morphing Glass Menu"
+                    data-i18n-aria-label="lab1.morphTriggerAria"
+                    data-i18n-title="lab1.morphTriggerTitle"
                   >
                     <svg class="liquid-fab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                       <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -389,20 +407,20 @@
                     aria-labelledby="liquid-morph-trigger"
                     hidden
                   >
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Exportar tokens">
-                      <span>Exportar tokens CSS</span>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="export-tokens">
+                      <span data-i18n="lab1.morph.export">Export CSS tokens</span>
                       <span class="liquid-morph-hint">CSS</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Modo Lupa">
-                      <span>Alternar Modo Lupa</span>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="loupe-mode">
+                      <span data-i18n="lab1.morph.loupe">Toggle Loupe Mode</span>
                       <span class="liquid-morph-hint">L</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Esquema de color">
-                      <span>Cambiar esquema de color</span>
-                      <span class="liquid-morph-hint">Tema</span>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="color-scheme">
+                      <span data-i18n="lab1.morph.theme">Switch color scheme</span>
+                      <span class="liquid-morph-hint" data-i18n="lab1.morph.themeHint">Theme</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="Copiar receta">
-                      <span>Copiar receta Liquid Lens</span>
+                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="copy-recipe">
+                      <span data-i18n="lab1.morph.recipe">Copy Liquid Lens recipe</span>
                       <span class="liquid-morph-hint">ESM</span>
                     </button>
                   </div>
@@ -411,14 +429,14 @@
             </div>
           </div>
 
-          <!-- Calibrador de Sensación Física -->
+          <!-- Physical Feel Calibrator -->
           <div class="liquid-calibrator">
             <div class="liquid-calibrator-presets">
-              <div class="lab-group-label">Calibrador de Sensación Física</div>
-              <div class="lab-segmented" role="group" aria-label="Perfil de física de resorte Liquid Lens">
-                <button type="button" class="lab-seg-btn active" data-spring-preset="snappy" aria-pressed="true">Preciso (Snappy)</button>
-                <button type="button" class="lab-seg-btn" data-spring-preset="fluid" aria-pressed="false">Fluido (Liquid)</button>
-                <button type="button" class="lab-seg-btn" data-spring-preset="reduced" aria-pressed="false">Sin Movimiento (Reduced)</button>
+              <div class="lab-group-label" data-i18n="lab1.calibratorTitle">Physical Feel Calibrator</div>
+              <div class="lab-segmented" role="group" aria-label="Liquid Lens spring physics profile" data-i18n-aria-label="lab1.calibratorAria">
+                <button type="button" class="lab-seg-btn active" data-spring-preset="snappy" aria-pressed="true" data-i18n="lab1.preset.snappy">Snappy</button>
+                <button type="button" class="lab-seg-btn" data-spring-preset="fluid" aria-pressed="false" data-i18n="lab1.preset.fluid">Fluid (Liquid)</button>
+                <button type="button" class="lab-seg-btn" data-spring-preset="reduced" aria-pressed="false" data-i18n="lab1.preset.reduced">No Motion (Reduced)</button>
               </div>
             </div>
 
@@ -442,8 +460,8 @@
                 </div>
               </div>
 
-              <button type="button" class="btn-secondary liquid-copy-params-btn" id="btn-copy-spring">
-                Copiar parámetros
+              <button type="button" class="btn-secondary liquid-copy-params-btn" id="btn-copy-spring" data-i18n="lab1.copyParams">
+                Copy parameters
               </button>
             </div>
           </div>
@@ -451,41 +469,41 @@
       </div>
     </section>
 
-    <!-- Lab 2: Vidrio Físico en Cuatro Capas -->
+    <!-- Lab 2: 4-Layer Physical Glass -->
     <section id="lab-glass" class="section-wrapper section-centered lab-section" aria-labelledby="lab-glass-heading">
       <header class="section-header-centered">
-        <h2 id="lab-glass-heading">2. Vidrio Físico en Cuatro Capas</h2>
-        <p class="section-lead-centered">
-          Activa o desactiva cada capa física para comprobar por qué el vidrio Industrial Ice-Glass nunca se logra reduciendo solo la opacidad.
+        <h2 id="lab-glass-heading" data-i18n="lab2.title">2. Four-Layer Physical Glass</h2>
+        <p class="section-lead-centered" data-i18n="lab2.lead">
+          Toggle each physical layer to see why Industrial Ice-Glass is never achieved by simply lowering opacity.
         </p>
       </header>
 
       <div class="lab-shell lab-shell--split">
         <div class="lab-controls-col">
-          <div class="lab-group-label">Variante de superficie</div>
-          <div class="lab-segmented" role="group" aria-label="Variante de superficie de vidrio">
-            <button type="button" class="lab-seg-btn active" data-glass-variant="neutral" aria-pressed="true">Vidrio Neutro</button>
-            <button type="button" class="lab-seg-btn" data-glass-variant="ice" aria-pressed="false">Vidrio Glacial</button>
-            <button type="button" class="lab-seg-btn" data-glass-variant="flat" aria-pressed="false">Solo Opacidad</button>
+          <div class="lab-group-label" data-i18n="lab2.variantLabel">Surface variant</div>
+          <div class="lab-segmented" role="group" aria-label="Glass surface variant" data-i18n-aria-label="lab2.variantAria">
+            <button type="button" class="lab-seg-btn active" data-glass-variant="neutral" aria-pressed="true" data-i18n="lab2.v.neutral">Neutral Glass</button>
+            <button type="button" class="lab-seg-btn" data-glass-variant="ice" aria-pressed="false" data-i18n="lab2.v.ice">Glacial Glass</button>
+            <button type="button" class="lab-seg-btn" data-glass-variant="flat" aria-pressed="false" data-i18n="lab2.v.flat">Opacity Only</button>
           </div>
 
-          <div class="lab-group-label">Capas físicas obligatorias</div>
-          <div class="layer-toggles-grid" role="group" aria-label="Control individual de capas de vidrio">
+          <div class="lab-group-label" data-i18n="lab2.layersLabel">Mandatory physical layers</div>
+          <div class="layer-toggles-grid" role="group" aria-label="Individual glass layer controls" data-i18n-aria-label="lab2.layersAria">
             <button type="button" class="layer-toggle-btn" data-glass-layer="blur" aria-pressed="true">
-              <span>1. Desenfoque + Saturación</span>
-              <span class="layer-toggle-state">ACTIVA</span>
+              <span data-i18n="lab2.l1">1. Blur + Saturation</span>
+              <span class="layer-toggle-state">ON</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="specular" aria-pressed="true">
-              <span>2. Borde Especular</span>
-              <span class="layer-toggle-state">ACTIVA</span>
+              <span data-i18n="lab2.l2">2. Specular Rim</span>
+              <span class="layer-toggle-state">ON</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="refraction" aria-pressed="true">
-              <span>3. Refracción Interna</span>
-              <span class="layer-toggle-state">ACTIVA</span>
+              <span data-i18n="lab2.l3">3. Internal Refraction</span>
+              <span class="layer-toggle-state">ON</span>
             </button>
             <button type="button" class="layer-toggle-btn" data-glass-layer="elevation" aria-pressed="true">
-              <span>4. Sombra Multicapa</span>
-              <span class="layer-toggle-state">ACTIVA</span>
+              <span data-i18n="lab2.l4">4. Multi-Stop Shadow</span>
+              <span class="layer-toggle-state">ON</span>
             </button>
           </div>
 
@@ -500,12 +518,12 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
           <div class="glass-stage-backdrop">
             <article class="glass-specimen has-blur has-specular has-refraction" id="glass-specimen">
               <div class="glass-specimen-meta">
-                <span>Superficie de muestra</span>
-                <span id="glass-layer-count">4/4 capas físicas activas</span>
+                <span data-i18n="lab2.specimenMeta">Sample surface</span>
+                <span id="glass-layer-count">4/4 physical layers active</span>
               </div>
               <div class="glass-specimen-kpi">99.4%</div>
-              <p class="glass-specimen-desc">
-                El borde especular superior-izquierdo separa el cristal del lienzo glacial mientras el texto conserva contraste WCAG AAA.
+              <p class="glass-specimen-desc" data-i18n="lab2.specimenDesc">
+                The top-left specular rim separates the glass from the glacial canvas while body text preserves WCAG AAA contrast.
               </p>
             </article>
           </div>
@@ -513,31 +531,31 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 3: Ley de Fuente de Luz Única y Detector de Halos Neón -->
+    <!-- Lab 3: Single Light Source Law & Impossible Neon Glow Detector -->
     <section id="lab-lighting" class="section-wrapper section-centered lab-section" aria-labelledby="lab-lighting-heading">
       <header class="section-header-centered">
-        <h2 id="lab-lighting-heading">3. Fuente de Luz Única y Prohibición de Halos Neón</h2>
-        <p class="section-lead-centered">
-          Alterna entre relieve convexo, cavidad cóncava y halo neón artificial. El auditor DOM real de Loupe evalúa cada sombra al instante.
+        <h2 id="lab-lighting-heading" data-i18n="lab3.title">3. Single Light Source &amp; Neon Glow Prohibition</h2>
+        <p class="section-lead-centered" data-i18n="lab3.lead">
+          Switch between convex relief, concave cavity, and artificial neon glow. Loupe's live DOM auditor evaluates each shadow in real time.
         </p>
       </header>
 
       <div class="lab-shell lab-shell--split">
         <div class="lab-controls-col">
-          <div class="lab-group-label">Modelo de iluminación</div>
-          <div class="lab-segmented" role="group" aria-label="Selector de modelo de iluminación">
-            <button type="button" class="lab-seg-btn active" data-light-mode="convex" aria-pressed="true">Convexo</button>
-            <button type="button" class="lab-seg-btn" data-light-mode="concave" aria-pressed="false">Cóncavo</button>
-            <button type="button" class="lab-seg-btn" data-light-mode="glow" aria-pressed="false">Halo Neón</button>
+          <div class="lab-group-label" data-i18n="lab3.modelLabel">Lighting model</div>
+          <div class="lab-segmented" role="group" aria-label="Lighting model selector" data-i18n-aria-label="lab3.modelAria">
+            <button type="button" class="lab-seg-btn active" data-light-mode="convex" aria-pressed="true" data-i18n="lab3.m.convex">Convex</button>
+            <button type="button" class="lab-seg-btn" data-light-mode="concave" aria-pressed="false" data-i18n="lab3.m.concave">Concave</button>
+            <button type="button" class="lab-seg-btn" data-light-mode="glow" aria-pressed="false" data-i18n="lab3.m.glow">Neon Glow</button>
           </div>
 
           <div class="live-audit-pill-box" aria-live="polite">
             <div class="live-audit-status-row">
-              <strong>Auditoría DOM en vivo</strong>
-              <span class="badge-success" id="lighting-audit-badge">APROBADO · 0 INCIDENCIAS</span>
+              <strong data-i18n="lab3.auditTitle">Live DOM audit</strong>
+              <span class="badge-success" id="lighting-audit-badge">PASSED · 0 ISSUES</span>
             </div>
             <p id="lighting-audit-detail">
-              scripts/loupe-auditor.js valida esta sombra física direccional sin falsos positivos.
+              scripts/loupe-auditor.js validates this directional physical shadow with zero false positives.
             </p>
           </div>
         </div>
@@ -549,13 +567,13 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                 <line x1="7" y1="7" x2="17" y2="17"></line>
                 <polyline points="17 7 17 17 7 17"></polyline>
               </svg>
-              Dirección de luz fija: Arriba-Izquierda
+              <span data-i18n="lab3.lightDir">Fixed light direction: Top-Left</span>
             </span>
 
             <div class="lighting-tile mode-convex" id="lighting-tile">
-              <div class="lighting-tile-title" id="lighting-tile-title">Superficie Convexa Elevada</div>
+              <div class="lighting-tile-title" id="lighting-tile-title">Elevated Convex Surface</div>
               <p class="lighting-tile-note" id="lighting-tile-note">
-                Realce especular arriba-izquierda (inset 0 1px 0) y sombra proyectada multicapa abajo-derecha.
+                Top-left specular highlight (inset 0 1px 0) paired with a downward-right multi-stop cast shadow.
               </p>
             </div>
           </div>
@@ -563,25 +581,25 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 4: Calculadora Interactiva de Radios Concéntricos -->
+    <!-- Lab 4: Interactive Concentric Radii Calculator -->
     <section id="lab-concentric" class="section-wrapper section-centered lab-section" aria-labelledby="lab-concentric-heading">
       <header class="section-header-centered">
-        <h2 id="lab-concentric-heading">4. Radios Concéntricos Estrictos</h2>
-        <p class="section-lead-centered">
-          Ajusta el radio exterior y el margen interno para comprobar cómo la fórmula mantiene curvas paralelas sin pellizcos visuales.
+        <h2 id="lab-concentric-heading" data-i18n="lab4.title">4. Strict Concentric Radii</h2>
+        <p class="section-lead-centered" data-i18n="lab4.lead">
+          Adjust outer radius and inner padding to verify how the formula keeps parallel curves without visual pinching.
         </p>
       </header>
 
       <div class="lab-shell lab-shell--split">
         <div class="lab-controls-col">
-          <div class="lab-segmented" role="group" aria-label="Comparativa de concentricidad">
-            <button type="button" class="lab-seg-btn active" data-concentric-mode="exact" aria-pressed="true">Concéntrico (Loupe)</button>
-            <button type="button" class="lab-seg-btn" data-concentric-mode="equal" aria-pressed="false">Radios Iguales (Defecto)</button>
+          <div class="lab-segmented" role="group" aria-label="Concentricity comparison" data-i18n-aria-label="lab4.modeAria">
+            <button type="button" class="lab-seg-btn active" data-concentric-mode="exact" aria-pressed="true" data-i18n="lab4.m.exact">Concentric (Loupe)</button>
+            <button type="button" class="lab-seg-btn" data-concentric-mode="equal" aria-pressed="false" data-i18n="lab4.m.equal">Equal Radii (Defect)</button>
           </div>
 
           <div class="slider-field">
             <div class="slider-header">
-              <label for="slider-outer-radius">Radio exterior (R<sub>externo</sub>)</label>
+              <label for="slider-outer-radius" data-i18n-html="lab4.outerLabel">Outer radius (R<sub>outer</sub>)</label>
               <span class="slider-value" id="val-outer-radius">28px</span>
             </div>
             <input type="range" id="slider-outer-radius" class="loupe-range" min="12" max="40" step="2" value="28" />
@@ -589,26 +607,26 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <div class="slider-field">
             <div class="slider-header">
-              <label for="slider-card-padding">Relleno interior (padding)</label>
+              <label for="slider-card-padding" data-i18n="lab4.padLabel">Inner padding</label>
               <span class="slider-value" id="val-card-padding">10px</span>
             </div>
             <input type="range" id="slider-card-padding" class="loupe-range" min="4" max="24" step="2" value="10" />
           </div>
 
           <div>
-            <button type="button" class="btn-secondary" id="btn-reset-concentric">Restablecer estándar (28px / 10px)</button>
+            <button type="button" class="btn-secondary" id="btn-reset-concentric" data-i18n="lab4.resetBtn">Reset standard (28px / 10px)</button>
           </div>
         </div>
 
         <div class="lab-stage-col">
           <div class="concentric-preview-outer" id="concentric-outer-box">
             <div class="concentric-preview-inner" id="concentric-inner-box">
-              <span class="lab-group-label">Núcleo interior</span>
+              <span class="lab-group-label" data-i18n="lab4.coreLabel">Inner core</span>
               <div class="concentric-formula-chip" id="concentric-formula-output">
-                R_interno = max(4px, 28px − 10px) = 18px
+                R_inner = max(4px, 28px − 10px) = 18px
               </div>
-              <p class="glass-specimen-desc">
-                El perímetro interior comparte exactamente el mismo centro geométrico que el contenedor exterior.
+              <p class="glass-specimen-desc" data-i18n="lab4.coreDesc">
+                The inner perimeter shares the exact same geometric center as the outer container.
               </p>
             </div>
           </div>
@@ -616,81 +634,81 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 5: Centrado Óptico y Alineación por Carriles Gestalt -->
+    <!-- Lab 5: Optical Centering & Gestalt Lane Alignment -->
     <section id="lab-optical" class="section-wrapper section-centered lab-section" aria-labelledby="lab-optical-heading">
       <header class="section-header-centered">
-        <h2 id="lab-optical-heading">5. Centrado Óptico y Carriles Gestalt</h2>
-        <p class="section-lead-centered">
-          Selecciona cualquier glifo, activa la retícula y alterna entre centro geométrico y compensación óptica junto a carriles verticales alineados.
+        <h2 id="lab-optical-heading" data-i18n="lab5.title">5. Optical Centering &amp; Gestalt Lanes</h2>
+        <p class="section-lead-centered" data-i18n="lab5.lead">
+          Select any glyph, toggle the optical reticle, and compare mathematical centering against optical compensation alongside aligned vertical lanes.
         </p>
       </header>
 
       <div class="lab-shell">
         <div class="optical-controls-bar">
-          <div class="lab-segmented" role="group" aria-label="Modo de centrado de íconos">
-            <button type="button" class="lab-seg-btn active" data-optical-mode="optical" aria-pressed="true">Centro Óptico (Loupe)</button>
-            <button type="button" class="lab-seg-btn" data-optical-mode="geometric" aria-pressed="false">Centro Matemático (0px)</button>
+          <div class="lab-segmented" role="group" aria-label="Icon centering mode" data-i18n-aria-label="lab5.modeAria">
+            <button type="button" class="lab-seg-btn active" data-optical-mode="optical" aria-pressed="true" data-i18n="lab5.m.optical">Optical Center (Loupe)</button>
+            <button type="button" class="lab-seg-btn" data-optical-mode="geometric" aria-pressed="false" data-i18n="lab5.m.geometric">Mathematical Center (0px)</button>
           </div>
 
           <button type="button" class="btn-secondary optical-guides-btn" id="btn-toggle-guides" aria-pressed="false">
-            Mostrar retícula óptica
+            Show optical reticle
           </button>
         </div>
 
-        <div class="optical-icons-row" id="optical-icons-row" role="group" aria-label="Selector de glifos asimétricos para inspección óptica">
+        <div class="optical-icons-row" id="optical-icons-row" role="group" aria-label="Asymmetric glyph selector for optical inspection" data-i18n-aria-label="lab5.iconsAria">
           <div class="optical-icon-card is-selected">
-            <button type="button" class="optical-circle-btn" data-optical-glyph="play" aria-pressed="true" aria-label="Inspeccionar compensación óptica del ícono Reproducir">
+            <button type="button" class="optical-circle-btn" data-optical-glyph="play" aria-pressed="true" aria-label="Inspect optical compensation for Play icon" data-i18n-aria-label="lab5.g.playAria">
               <svg class="optical-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
             </button>
-            <span class="optical-icon-label">Reproducir</span>
+            <span class="optical-icon-label" data-i18n="lab5.g.play">Play</span>
             <span class="optical-icon-offset">translateX(+1.5px)</span>
           </div>
 
           <div class="optical-icon-card">
-            <button type="button" class="optical-circle-btn" data-optical-glyph="arrow-ne" aria-pressed="false" aria-label="Inspeccionar compensación óptica de la flecha diagonal">
+            <button type="button" class="optical-circle-btn" data-optical-glyph="arrow-ne" aria-pressed="false" aria-label="Inspect optical compensation for NE Arrow icon" data-i18n-aria-label="lab5.g.arrowAria">
               <svg class="optical-icon-arrow-ne" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </button>
-            <span class="optical-icon-label">Flecha NE</span>
+            <span class="optical-icon-label" data-i18n="lab5.g.arrow">NE Arrow</span>
             <span class="optical-icon-offset">translate(+0.5px, -0.5px)</span>
           </div>
 
           <div class="optical-icon-card">
-            <button type="button" class="optical-circle-btn" data-optical-glyph="chevron-left" aria-pressed="false" aria-label="Inspeccionar compensación óptica del chevron izquierdo">
+            <button type="button" class="optical-circle-btn" data-optical-glyph="chevron-left" aria-pressed="false" aria-label="Inspect optical compensation for Left Chevron icon" data-i18n-aria-label="lab5.g.chevLAria">
               <svg class="optical-icon-chevron-left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
-            <span class="optical-icon-label">Chevron Izq.</span>
+            <span class="optical-icon-label" data-i18n="lab5.g.chevL">Left Chevron</span>
             <span class="optical-icon-offset">translateX(-1px)</span>
           </div>
 
           <div class="optical-icon-card">
-            <button type="button" class="optical-circle-btn" data-optical-glyph="chevron-right" aria-pressed="false" aria-label="Inspeccionar compensación óptica del chevron derecho">
+            <button type="button" class="optical-circle-btn" data-optical-glyph="chevron-right" aria-pressed="false" aria-label="Inspect optical compensation for Right Chevron icon" data-i18n-aria-label="lab5.g.chevRAria">
               <svg class="optical-icon-chevron-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
-            <span class="optical-icon-label">Chevron Der.</span>
+            <span class="optical-icon-label" data-i18n="lab5.g.chevR">Right Chevron</span>
             <span class="optical-icon-offset">translateX(+1px)</span>
           </div>
         </div>
 
-        <div class="code-readout optical-active-readout" id="optical-active-readout" aria-live="polite">Reproducir · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.</div>
+        <div class="code-readout optical-active-readout" id="optical-active-readout" aria-live="polite">Play · Optical mode active (translateX(+1.5px)): the triangle concentrates visual mass on the left edge; shifting +1.5px aligns its optical centroid with the circle.</div>
 
-        <!-- Carriles Gestalt con proximidad estricta (separación interna 8px < separación externa 24px) -->
-        <div class="gestalt-board" aria-label="Ejemplo de carriles verticales y ley de proximidad Gestalt">
+        <!-- Gestalt Lanes with strict proximity (internal gap 8px < external gap 24px) -->
+        <div class="gestalt-board" aria-label="Vertical alignment lanes and Gestalt proximity example" data-i18n-aria-label="lab5.gestaltAria">
           <div class="gestalt-group">
-            <span class="lab-group-label">Grupo A · Superficies y Óptica (separación interna: 8px)</span>
+            <span class="lab-group-label" data-i18n="lab5.groupA">Group A · Surfaces &amp; Optics (internal gap: 8px)</span>
             <div class="gestalt-row">
               <span class="gestalt-icon-lane" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg>
               </span>
-              <span class="gestalt-label-lane">Vidrio físico en 4 capas</span>
+              <span class="gestalt-label-lane" data-i18n="lab5.row1">4-layer physical glass</span>
               <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--100"></span></span>
               <span class="gestalt-metric-lane">4 / 4</span>
             </div>
@@ -698,19 +716,19 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               <span class="gestalt-icon-lane" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>
               </span>
-              <span class="gestalt-label-lane">Radios concéntricos estrictos</span>
+              <span class="gestalt-label-lane" data-i18n="lab5.row2">Strict concentric radii</span>
               <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--ice gestalt-bar-fill--92"></span></span>
               <span class="gestalt-metric-lane">28 → 18px</span>
             </div>
           </div>
 
           <div class="gestalt-group">
-            <span class="lab-group-label">Grupo B · Ergonomía y Acceso (separación entre grupos: 24px)</span>
+            <span class="lab-group-label" data-i18n="lab5.groupB">Group B · Ergonomics &amp; Access (inter-group gap: 24px)</span>
             <div class="gestalt-row">
               <span class="gestalt-icon-lane" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </span>
-              <span class="gestalt-label-lane">Zonas táctiles mínimas garantizadas</span>
+              <span class="gestalt-label-lane" data-i18n="lab5.row3">Minimum touch target floor</span>
               <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--100"></span></span>
               <span class="gestalt-metric-lane">&ge; 44px</span>
             </div>
@@ -718,7 +736,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               <span class="gestalt-icon-lane" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </span>
-              <span class="gestalt-label-lane">Cero deriva visual entre páginas</span>
+              <span class="gestalt-label-lane" data-i18n="lab5.row4">Zero cross-page visual drift</span>
               <span class="gestalt-bar-lane" aria-hidden="true"><span class="gestalt-bar-fill gestalt-bar-fill--ice gestalt-bar-fill--100"></span></span>
               <span class="gestalt-metric-lane">100%</span>
             </div>
@@ -727,27 +745,27 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
       </div>
     </section>
 
-    <!-- Lab 6: Ancla Obsidiana y Medidor Matemático WCAG 2.2 AA en Vivo -->
+    <!-- Lab 6: Obsidian Anchor & Live Mathematical WCAG 2.2 AA Meter -->
     <section id="lab-wcag" class="section-wrapper section-centered lab-section" aria-labelledby="lab-wcag-heading">
       <header class="section-header-centered">
-        <h2 id="lab-wcag-heading">6. Ancla Obsidiana y Contraste WCAG 2.2 AA en Vivo</h2>
-        <p class="section-lead-centered">
-          Cambia el esquema de color para comprobar el contraste real recalculado sobre los tokens Industrial Ice-Glass activos de esta página.
+        <h2 id="lab-wcag-heading" data-i18n="lab6.title">6. Obsidian Anchor &amp; Live WCAG 2.2 AA Contrast</h2>
+        <p class="section-lead-centered" data-i18n="lab6.lead">
+          Switch the color scheme to inspect real contrast ratios recalculated directly from this page's active Industrial Ice-Glass tokens.
         </p>
       </header>
 
       <div class="lab-shell">
-        <div class="lab-segmented" role="group" aria-label="Selector de tema para comprobar contraste WCAG">
-          <button type="button" class="lab-seg-btn active" data-set-theme="auto" aria-pressed="true">Auto</button>
-          <button type="button" class="lab-seg-btn" data-set-theme="light" aria-pressed="false">Modo Claro</button>
-          <button type="button" class="lab-seg-btn" data-set-theme="dark" aria-pressed="false">Modo Oscuro</button>
+        <div class="lab-segmented" role="group" aria-label="Theme selector to inspect WCAG contrast" data-i18n-aria-label="lab6.themeAria">
+          <button type="button" class="lab-seg-btn active" data-set-theme="auto" aria-pressed="true" data-i18n="lab6.btnAuto">Auto</button>
+          <button type="button" class="lab-seg-btn" data-set-theme="light" aria-pressed="false" data-i18n="lab6.btnLight">Light Mode</button>
+          <button type="button" class="lab-seg-btn" data-set-theme="dark" aria-pressed="false" data-i18n="lab6.btnDark">Dark Mode</button>
         </div>
 
         <div class="wcag-grid" id="wcag-live-grid" aria-live="polite">
           <article class="wcag-pair-card" id="wcag-obsidian">
             <div class="wcag-swatch wcag-swatch--obsidian">
-              <span>Ancla Obsidiana</span>
-              <span>Activa</span>
+              <span data-i18n="lab6.s1a">Obsidian Anchor</span>
+              <span data-i18n="lab6.s1b">Active</span>
             </div>
             <div class="wcag-pair-meta">
               <span class="wcag-ratio">--</span>
@@ -757,7 +775,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-primary">
             <div class="wcag-swatch wcag-swatch--primary">
-              <span>Tinta Primaria</span>
+              <span data-i18n="lab6.s2a">Primary Ink</span>
               <span>H1–H6</span>
             </div>
             <div class="wcag-pair-meta">
@@ -768,8 +786,8 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-secondary">
             <div class="wcag-swatch wcag-swatch--secondary">
-              <span>Tinta Secundaria</span>
-              <span>Cuerpo</span>
+              <span data-i18n="lab6.s3a">Secondary Ink</span>
+              <span data-i18n="lab6.s3b">Body</span>
             </div>
             <div class="wcag-pair-meta">
               <span class="wcag-ratio">--</span>
@@ -779,7 +797,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-tertiary">
             <div class="wcag-swatch wcag-swatch--tertiary">
-              <span>Tinta Terciaria</span>
+              <span data-i18n="lab6.s4a">Tertiary Ink</span>
               <span>Meta</span>
             </div>
             <div class="wcag-pair-meta">
@@ -790,8 +808,8 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-accent">
             <div class="wcag-swatch wcag-swatch--accent">
-              <span>Acento Semántico</span>
-              <span>Foco</span>
+              <span data-i18n="lab6.s5a">Semantic Accent</span>
+              <span data-i18n="lab6.s5b">Focus</span>
             </div>
             <div class="wcag-pair-meta">
               <span class="wcag-ratio">--</span>
@@ -801,8 +819,8 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <article class="wcag-pair-card" id="wcag-link">
             <div class="wcag-swatch wcag-swatch--link">
-              <span>Enlace en Línea</span>
-              <span>Vidrio</span>
+              <span data-i18n="lab6.s6a">Inline Link</span>
+              <span data-i18n="lab6.s6b">Glass</span>
             </div>
             <div class="wcag-pair-meta">
               <span class="wcag-ratio">--</span>
@@ -813,7 +831,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
         <div class="hero-cta-group showcase-cta-group">
           <a href="index.html" class="btn-island">
-            <span class="btn-text">Volver a la Página Principal</span>
+            <span class="btn-text" data-i18n="lab6.ctaHome">Back to Home Page</span>
             <span class="btn-icon-bubble" aria-hidden="true">
               <svg class="optical-icon-arrow-ne" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -821,31 +839,31 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </svg>
             </span>
           </a>
-          <a href="news.html" class="btn-secondary">Ver Registro de Cambios v1.1.0</a>
+          <a href="news.html" class="btn-secondary" data-i18n="lab6.ctaNews">View v1.1.0 Changelog</a>
         </div>
       </div>
     </section>
 
-    <!-- Lab 7: Vidrio Espacial y Micro-Telemetría Nativa -->
+    <!-- Lab 7: Spatial Studio Glass & Native Micro-Telemetry -->
     <section id="lab-telemetry" class="section-wrapper section-centered lab-section" aria-labelledby="lab-telemetry-heading">
       <header class="section-header-centered">
-        <h2 id="lab-telemetry-heading">7. Vidrio Espacial y Micro-Telemetría Nativa</h2>
-        <p class="section-lead-centered">
-          Experimenta en vivo la disolución atmosférica con velo de contraste AA, micro-visualizaciones nativas CSS y SVG sin librerías, mini-mapa neutro concéntrico y barras cápsula flotantes con semántica de íconos sólido y trazo.
+        <h2 id="lab-telemetry-heading" data-i18n="lab7.title">7. Spatial Studio Glass &amp; Native Micro-Telemetry</h2>
+        <p class="section-lead-centered" data-i18n="lab7.lead">
+          Experiment live with atmospheric horizon dissolve plus AA contrast scrim, zero-dependency CSS/SVG micro-visualizations, concentric neutral mini-map, and floating capsule docks with solid/stroke icon semantics.
         </p>
       </header>
 
       <div class="lab-shell lab-shell--split">
         <div class="lab-controls-col">
-          <div class="lab-group-label">Contraste sobre horizonte atmosférico</div>
+          <div class="lab-group-label" data-i18n="lab7.scrimHeading">Contrast over atmospheric horizon</div>
           <button type="button" class="layer-toggle-btn active" id="scrim-toggle-btn" aria-pressed="true">
-            <span>Velo de Contraste Atmosférico (AA)</span>
-            <span class="layer-toggle-state">ACTIVA</span>
+            <span data-i18n="lab7.scrimBtnLabel">Atmospheric Contrast Scrim (AA)</span>
+            <span class="layer-toggle-state">ON</span>
           </button>
 
           <div class="telemetry-slider-group">
             <label class="telemetry-slider-label" for="telemetry-arc-slider">
-              <span>Trayectoria de ciclo y barra fina</span>
+              <span data-i18n="lab7.arcLabel">Cycle trajectory &amp; thin bar</span>
               <output id="telemetry-arc-output" for="telemetry-arc-slider">68%</output>
             </label>
             <input type="range" id="telemetry-arc-slider" class="telemetry-range" min="5" max="95" value="68" />
@@ -853,19 +871,19 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
           <div class="telemetry-slider-group">
             <label class="telemetry-slider-label" for="telemetry-spectrum-slider">
-              <span>Índice espectral (indicador de vidrio)</span>
+              <span data-i18n="lab7.spectrumLabel">Spectral index (glass thumb)</span>
               <output id="telemetry-spectrum-output" for="telemetry-spectrum-slider">42 idx</output>
             </label>
             <input type="range" id="telemetry-spectrum-slider" class="telemetry-range" min="4" max="96" value="42" />
           </div>
 
-          <div class="lab-group-label">Arquetipo de Barra Flotante</div>
-          <div class="lab-segmented" role="group" aria-label="Selector de arquetipo de barra flotante">
-            <button type="button" class="lab-seg-btn active" data-dock-archetype="detached" aria-pressed="true">A. Cápsula + Botón Flotante</button>
-            <button type="button" class="lab-seg-btn" data-dock-archetype="centered" aria-pressed="false">B. Botón Central</button>
+          <div class="lab-group-label" data-i18n="lab7.dockHeading">Floating Dock Archetype</div>
+          <div class="lab-segmented" role="group" aria-label="Floating dock archetype selector" data-i18n-aria-label="lab7.dockAria">
+            <button type="button" class="lab-seg-btn active" data-dock-archetype="detached" aria-pressed="true" data-i18n="lab7.dockA">A. Capsule + Detached FAB</button>
+            <button type="button" class="lab-seg-btn" data-dock-archetype="centered" aria-pressed="false" data-i18n="lab7.dockB">B. Center FAB</button>
           </div>
 
-          <div class="code-readout telemetry-dock-feedback" id="telemetry-dock-feedback" aria-live="polite">Arquetipo A: cápsula flotante con botón circular separado del mismo radio y material.</div>
+          <div class="code-readout telemetry-dock-feedback" id="telemetry-dock-feedback" aria-live="polite">Archetype A: floating capsule with a detached circular button sharing the exact radius and material.</div>
         </div>
 
         <div class="lab-stage-col">
@@ -873,28 +891,28 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
             <div class="horizon-atmosphere" aria-hidden="true"></div>
             <div class="horizon-scrim" aria-hidden="true"></div>
 
-            <!-- Cabecera con Disolución Atmosférica + Arco SVG -->
+            <!-- Atmospheric Horizon Dissolve Header + SVG Arc -->
             <div class="horizon-header-block">
               <div class="horizon-header-top">
                 <div class="horizon-metric-bicolor">
                   <span class="horizon-metric-value" id="telemetry-cycle-value">25.1</span>
                   <span class="horizon-metric-unit">°C</span>
                 </div>
-                <span class="horizon-status-pill" id="scrim-status-badge">Velo AA ≥ 4.5:1</span>
+                <span class="horizon-status-pill" id="scrim-status-badge">AA Scrim ≥ 4.5:1</span>
               </div>
 
-              <svg id="trajectory-arc-svg" class="trajectory-arc-svg" viewBox="0 0 280 96" role="img" aria-label="Arco de trayectoria de ciclo al 68%">
+              <svg id="trajectory-arc-svg" class="trajectory-arc-svg" viewBox="0 0 280 96" role="img" aria-label="Cycle trajectory arc at 68%">
                 <path class="trajectory-arc-track" d="M 20 82 Q 140 -14 260 82"></path>
                 <circle id="trajectory-glass-node" class="trajectory-glass-node" cx="183.2" cy="40.2" r="9"></circle>
               </svg>
             </div>
 
-            <!-- Micro-Telemetría CSS/SVG Nativa -->
+            <!-- Native CSS/SVG Micro-Telemetry -->
             <div class="telemetry-tiles-grid">
               <div class="telemetry-tile">
                 <div class="telemetry-tile-header">
-                  <span>Índice Espectral</span>
-                  <span id="telemetry-spectrum-state">Moderado</span>
+                  <span data-i18n="lab7.tileSpectrum">Spectral Index</span>
+                  <span id="telemetry-spectrum-state">Moderate</span>
                 </div>
                 <div class="metric-bicolor">
                   <span class="metric-bicolor-value" id="telemetry-spectrum-value">42</span>
@@ -907,7 +925,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
               <div class="telemetry-tile">
                 <div class="telemetry-tile-header">
-                  <span>Carga de Ciclo</span>
+                  <span data-i18n="lab7.tileLoad">Cycle Load</span>
                   <span id="telemetry-progress-pct">68%</span>
                 </div>
                 <div class="metric-bicolor">
@@ -922,11 +940,11 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
             </div>
 
-            <!-- Armonización de Mini-Mapa Neutro con Radios Concéntricos -->
+            <!-- Harmonized Neutral Mini-Map with Concentric Radii -->
             <div class="telemetry-map-card">
               <div class="telemetry-map-info">
                 <div class="telemetry-tile-header">
-                  <span>Sector Óptico</span>
+                  <span data-i18n="lab7.tileSector">Optical Sector</span>
                 </div>
                 <div class="metric-bicolor">
                   <span class="metric-bicolor-value">12.4</span>
@@ -935,7 +953,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
 
               <div class="telemetry-map-frame">
-                <svg class="telemetry-map-svg" viewBox="0 0 160 100" role="img" aria-label="Vista previa de mapa neutro armonizado con radios concéntricos">
+                <svg class="telemetry-map-svg" viewBox="0 0 160 100" role="img" aria-label="Harmonized neutral map preview with concentric radii" data-i18n-aria-label="lab7.mapAria">
                   <rect width="160" height="100" fill="var(--map-land)"></rect>
                   <path d="M 0 0 L 74 0 C 68 38 56 64 46 100 L 0 100 Z" fill="var(--map-water)"></path>
                   <path d="M 52 100 L 96 0 M 72 100 L 128 0 M 38 54 L 160 32 M 44 76 L 160 66" stroke="var(--map-road)" stroke-width="4" fill="none"></path>
@@ -946,11 +964,11 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </div>
             </div>
 
-            <!-- Barra Flotante Interactiva (Semántica Activo Sólido / Inactivo Trazo 1.5px) -->
+            <!-- Interactive Floating Dock (Active Solid / Inactive 1.5px Stroke Semantics) -->
             <div class="telemetry-dock-stage">
-              <div class="dock-row-detached" id="telemetry-dock-demo" role="group" aria-label="Demostración de barra flotante y semántica de íconos">
+              <div class="dock-row-detached" id="telemetry-dock-demo" role="group" aria-label="Floating dock and icon semantics demo" data-i18n-aria-label="lab7.dockDemoAria">
                 <div class="dock-capsule">
-                  <button type="button" class="dock-item-btn" data-dock-slot="0" aria-pressed="true" aria-label="Resumen">
+                  <button type="button" class="dock-item-btn" data-dock-slot="0" aria-pressed="true" aria-label="Summary" data-i18n-aria-label="lab7.slot0">
                     <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 3.2 4 9.6V20a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1V9.6l-8-6.4Z"></path>
                     </svg>
@@ -959,7 +977,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                     </svg>
                   </button>
 
-                  <button type="button" class="dock-item-btn" data-dock-slot="1" aria-pressed="false" aria-label="Telemetría">
+                  <button type="button" class="dock-item-btn" data-dock-slot="1" aria-pressed="false" aria-label="Telemetry" data-i18n-aria-label="lab7.slot1">
                     <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M4 13a1 1 0 0 1 1-1h3v8H5a1 1 0 0 1-1-1v-6Zm6-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h-4V8Zm6-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-3V4Z"></path>
                     </svg>
@@ -970,7 +988,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                     </svg>
                   </button>
 
-                  <button type="button" class="dock-item-btn" data-dock-slot="2" aria-pressed="false" aria-label="Mapa espacial">
+                  <button type="button" class="dock-item-btn" data-dock-slot="2" aria-pressed="false" aria-label="Spatial map" data-i18n-aria-label="lab7.slot2">
                     <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"></path>
                     </svg>
@@ -980,7 +998,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                     </svg>
                   </button>
 
-                  <button type="button" class="dock-item-btn" data-dock-slot="3" aria-pressed="false" aria-label="Favoritos">
+                  <button type="button" class="dock-item-btn" data-dock-slot="3" aria-pressed="false" aria-label="Favorites" data-i18n-aria-label="lab7.slot3">
                     <svg class="icon-solid" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 20.5 4.8 13.7A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 7.2 7.3L12 20.5Z"></path>
                     </svg>
@@ -990,7 +1008,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                   </button>
                 </div>
 
-                <button type="button" class="dock-fab-btn" id="telemetry-dock-fab" aria-label="Alternar perfil de telemetría">
+                <button type="button" class="dock-fab-btn" id="telemetry-dock-fab" aria-label="Cycle telemetry profile" data-i18n-aria-label="lab7.fabAria">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <line x1="12" y1="5" x2="12" y2="19"></line>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1005,31 +1023,31 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
 
   </main>
 
-  <!-- 4. Pie de Página Semántico -->
+  <!-- 4. Semantic Footer -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <strong>Loupe v1.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).
-        <div class="footer-meta">
-          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Industrial Ice-Glass v1.1.
+        <span data-i18n-html="footer.credits.sub"><strong>Loupe v1.1.0</strong> · Maintained by <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).</span>
+        <div class="footer-meta" data-i18n="footer.meta.sub">
+          Distributed under the MIT License · WCAG 2.2 AA Standards · Three.js WebGL · Industrial Ice-Glass v1.1.
         </div>
         <div class="footer-badge-wrap">
-          <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Grado A+ verificado">
-            <img class="footer-badge-img" src="https://merx.help/badge/A+.svg" alt="Seguridad AgentShield: A+" width="112" height="20" />
+          <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Verified Grade A+" data-i18n-title="footer.shieldTitle">
+            <img class="footer-badge-img" src="https://merx.help/badge/A+.svg" alt="AgentShield Security: A+" width="112" height="20" data-i18n-alt="footer.shieldAlt" />
           </a>
         </div>
       </div>
 
       <ul class="footer-links">
-        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
-        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="news.html">Novedades</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe" target="_blank" rel="noopener noreferrer" data-i18n="footer.link.repo">GitHub Repository</a></li>
+        <li><a href="https://github.com/solopez-pedro/Loupe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.link.license">MIT License</a></li>
+        <li><a href="index.html" data-i18n="footer.link.home">Home</a></li>
+        <li><a href="news.html" data-i18n="footer.link.news">Changelog</a></li>
       </ul>
     </div>
   </footer>
 
-  <!-- 5. Motor Interactivo del Laboratorio -->
+  <!-- 5. Interactive Lab Engine -->
   <script type="module" src="scripts/showcase.js?v=1.1.0"></script>
 
 </body>

@@ -1,11 +1,13 @@
 /**
- * Loupe v1.1.0 — Laboratorio Interactivo Industrial Ice-Glass & Liquid Lens
- * Inicializa la cabecera única compartida (scripts/loupe-chrome.js), el
- * inspector óptico Modo Lupa (scripts/loupe-overlay.js), el motor Liquid Lens
- * a 60 fps (scripts/liquid-lens.js) y los 7 laboratorios interactivos sin
- * controles inertes.
+ * Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Interactive Lab
+ * Initializes shared single-DOM header + EN/ES i18n (scripts/loupe-chrome.js),
+ * Loupe Mode optical inspector (scripts/loupe-overlay.js), 60 fps Liquid Lens
+ * motion engine (scripts/liquid-lens.js), and all 7 interactive labs with zero
+ * Dead UI.
  */
 import { initLoupeChrome } from './loupe-chrome.js';
+import { t } from './loupe-i18n.js';
+import { SHOWCASE_ES } from './i18n-es.js';
 import { initLoupeOverlay } from './loupe-overlay.js';
 import { runLoupeDomAudit } from './loupe-auditor.js';
 import { compositeOver, contrastRatio, parseCssColor } from './lib/wcag-contrast.js';
@@ -42,15 +44,26 @@ async function copyTextWithFallback(text) {
   }
 }
 
+function getSpringLabel(presetKey) {
+  if (presetKey === 'fluid') return t('Fluid (Liquid)', 'Fluido (Liquid)');
+  if (presetKey === 'reduced') return t('No Motion (Reduced)', 'Sin Movimiento (Reduced)');
+  return t('Snappy', 'Preciso (Snappy)');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
-  // 1. Cabecera Única Compartida, Tema, Lectura e Inspector Modo Lupa
+  // 1. Shared Single-DOM Chrome, Theme, Font, EN/ES i18n & Loupe Mode
   // ==========================================================================
   let slidingLensCtrl = null;
 
   initLoupeChrome({
+    pageI18n: SHOWCASE_ES,
     onThemeChange: () => requestAnimationFrame(updateWcagReadouts),
-    onFontChange: () => requestAnimationFrame(() => slidingLensCtrl?.syncLayout?.())
+    onFontChange: () => requestAnimationFrame(() => slidingLensCtrl?.syncLayout?.()),
+    onLangChange: () => {
+      syncAllLabStrings();
+      requestAnimationFrame(() => slidingLensCtrl?.syncLayout?.());
+    }
   });
 
   const loupeOverlay = initLoupeOverlay();
@@ -62,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 1B. Lab 1 (Insignia v1.1.0) · Liquid Lens & Morphing UI (60 fps Compositor)
+  // 1B. Lab 1 (Flagship v1.1.0) · Liquid Lens & Morphing UI (60 fps Compositor)
   // ==========================================================================
   const backdropTrack = document.getElementById('liquid-backdrop-track');
   const backdropToggleBtn = document.getElementById('btn-toggle-backdrop');
@@ -82,26 +95,73 @@ document.addEventListener('DOMContentLoaded', () => {
   const copySpringBtn = document.getElementById('btn-copy-spring');
 
   const LENS_TAB_DETAILS = {
-    Resumen: {
-      eyebrow: 'Espécimen A · Lente deslizante con física de resorte',
-      copy: 'Haz clic, arrastra sobre la cápsula o usa las flechas del teclado para deslizar el lente con compresión acotada (scaleX <= 1.08) y bisel prismático solo en el foco activo.'
+    summary: {
+      labelEn: 'Summary',
+      labelEs: 'Resumen',
+      eyebrowEn: 'Specimen A · Spring-physics sliding lens',
+      eyebrowEs: 'Espécimen A · Lente deslizante con física de resorte',
+      copyEn:
+        'Click, drag across the capsule, or use keyboard arrows to slide the lens with bounded squash & stretch (scaleX <= 1.08) and prismatic rim strictly on the active focus.',
+      copyEs:
+        'Haz clic, arrastra sobre la cápsula o usa las flechas del teclado para deslizar el lente con compresión acotada (scaleX <= 1.08) y bisel prismático solo en el foco activo.'
     },
-    Capas: {
-      eyebrow: 'Presupuesto de desenfoque GPU (blur-budget <= 10)',
-      copy: 'El cristal esmerilado se reserva exclusivamente a la cápsula, el lente activo y el menú flotante; las tarjetas estáticas emplean superficies sólidas para sostener 60 fps.'
+    layers: {
+      labelEn: 'Layers',
+      labelEs: 'Capas',
+      eyebrowEn: 'GPU blur budget (blur-budget <= 10)',
+      eyebrowEs: 'Presupuesto de desenfoque GPU (blur-budget <= 10)',
+      copyEn:
+        'Frosted glass is reserved strictly for the capsule, active lens, and floating menu; static cards use solid machined surfaces to sustain 60 fps.',
+      copyEs:
+        'El cristal esmerilado se reserva exclusivamente a la cápsula, el lente activo y el menú flotante; las tarjetas estáticas emplean superficies sólidas para sostener 60 fps.'
     },
-    Óptica: {
-      eyebrow: 'Refracción progresiva + borde especular arriba-izquierda',
-      copy: 'El lente combina backdrop-filter (--lens-blur), filtro SVG progresivo de desplazamiento y realce especular direccional manteniendo contraste WCAG 2.2 AA en claro y oscuro.'
+    optics: {
+      labelEn: 'Optics',
+      labelEs: 'Óptica',
+      eyebrowEn: 'Progressive refraction + top-left specular rim',
+      eyebrowEs: 'Refracción progresiva + borde especular arriba-izquierda',
+      copyEn:
+        'The lens combines backdrop-filter (--lens-blur), progressive SVG displacement refraction, and directional specular highlights while maintaining WCAG 2.2 AA contrast in light and dark modes.',
+      copyEs:
+        'El lente combina backdrop-filter (--lens-blur), filtro SVG progresivo de desplazamiento y realce especular direccional manteniendo contraste WCAG 2.2 AA en claro y oscuro.'
     },
-    Ajustes: {
-      eyebrow: 'Degradación inmediata ante prefers-reduced-motion',
-      copy: 'Bajo el perfil Sin Movimiento o preferencia del sistema, el bucle rAF se cancela al instante y toda transición pasa a cambio inmediato sin deformación ni desplazamiento.'
+    settings: {
+      labelEn: 'Settings',
+      labelEs: 'Ajustes',
+      eyebrowEn: 'Instant degradation under prefers-reduced-motion',
+      eyebrowEs: 'Degradación inmediata ante prefers-reduced-motion',
+      copyEn:
+        'Under the No Motion preset or OS preference, the rAF loop cancels immediately and every transition snaps cleanly without stretch or travel.',
+      copyEs:
+        'Bajo el perfil Sin Movimiento o preferencia del sistema, el bucle rAF se cancela al instante y toda transición pasa a cambio inmediato sin deformación ni desplazamiento.'
     }
   };
 
+  let activeLensKey = 'summary';
   let activeSpringKey = isReducedMotionPreferred() ? 'reduced' : 'snappy';
   let backdropPaused = isReducedMotionPreferred();
+
+  function renderLensReadout({ announce = false } = {}) {
+    const detail = LENS_TAB_DETAILS[activeLensKey] || LENS_TAB_DETAILS.summary;
+    const label = t(detail.labelEn, detail.labelEs);
+    if (liquidActiveChip) {
+      liquidActiveChip.textContent = `${t('VIEW', 'VISTA')} · ${label.toUpperCase()}`;
+    }
+    if (liquidReadoutEyebrow) {
+      liquidReadoutEyebrow.textContent = t(detail.eyebrowEn, detail.eyebrowEs);
+    }
+    if (liquidReadoutCopy) {
+      liquidReadoutCopy.textContent = t(detail.copyEn, detail.copyEs);
+    }
+    if (announce) {
+      dynamicPillCtrl.show(`${t('Active view', 'Vista activa')} · ${label}`);
+    } else if (liquidPillEl) {
+      const pillTextEl = liquidPillEl.querySelector('[data-pill-text]');
+      if (pillTextEl && !liquidPillEl.classList.contains('is-visible')) {
+        pillTextEl.textContent = `${t('Active view', 'Vista activa')} · ${label}`;
+      }
+    }
+  }
 
   function renderBackdropState() {
     if (backdropTrack) {
@@ -109,7 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (backdropToggleBtn) {
       backdropToggleBtn.setAttribute('aria-pressed', String(backdropPaused));
-      backdropToggleBtn.textContent = backdropPaused ? 'Mover fondo' : 'Pausar fondo';
+      backdropToggleBtn.textContent = backdropPaused
+        ? t('Resume backdrop', 'Mover fondo')
+        : t('Pause backdrop', 'Pausar fondo');
     }
   }
 
@@ -135,12 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
     preset: activeSpringKey,
     enableDrag: true,
     onChange: ({ value }) => {
-      const label = value || 'Resumen';
-      const detail = LENS_TAB_DETAILS[label] || LENS_TAB_DETAILS.Resumen;
-      if (liquidActiveChip) liquidActiveChip.textContent = `VISTA · ${label.toUpperCase()}`;
-      if (liquidReadoutEyebrow) liquidReadoutEyebrow.textContent = detail.eyebrow;
-      if (liquidReadoutCopy) liquidReadoutCopy.textContent = detail.copy;
-      dynamicPillCtrl.show(`Vista activa · ${label}`);
+      activeLensKey = LENS_TAB_DETAILS[value] ? value : 'summary';
+      renderLensReadout({ announce: true });
       refreshLoupeIfActive();
     }
   });
@@ -157,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
       refreshLoupeIfActive();
     },
     onSelect: async ({ value }) => {
-      if (value === 'Exportar tokens') {
+      if (value === 'export-tokens') {
         const snippet = [
           ':root {',
           '  --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);',
@@ -167,13 +225,19 @@ document.addEventListener('DOMContentLoaded', () => {
           '}'
         ].join('\n');
         await copyTextWithFallback(snippet);
-        dynamicPillCtrl.show('Acción aplicada · Tokens CSS copiados');
-      } else if (value === 'Modo Lupa') {
+        dynamicPillCtrl.show(
+          t('Action applied · CSS tokens copied', 'Acción aplicada · Tokens CSS copiados')
+        );
+      } else if (value === 'loupe-mode') {
         const toggleBtn = document.querySelector('[data-loupe-toggle]');
         if (toggleBtn) toggleBtn.click();
         const isOn = loupeOverlay && loupeOverlay.isActive();
-        dynamicPillCtrl.show(isOn ? 'Acción aplicada · Modo Lupa activo' : 'Acción aplicada · Modo Lupa cerrado');
-      } else if (value === 'Esquema de color') {
+        dynamicPillCtrl.show(
+          isOn
+            ? t('Action applied · Loupe Mode active', 'Acción aplicada · Modo Lupa activo')
+            : t('Action applied · Loupe Mode closed', 'Acción aplicada · Modo Lupa cerrado')
+        );
+      } else if (value === 'color-scheme') {
         const isDark =
           document.documentElement.getAttribute('data-theme') === 'dark' ||
           (!document.documentElement.getAttribute('data-theme') &&
@@ -187,14 +251,22 @@ document.addEventListener('DOMContentLoaded', () => {
           document.documentElement.setAttribute('data-theme', nextTheme);
           requestAnimationFrame(updateWcagReadouts);
         }
-        dynamicPillCtrl.show(`Acción aplicada · Esquema ${nextTheme === 'dark' ? 'Cámara Oscura' : 'Óptica Glacial'}`);
-      } else if (value === 'Copiar receta') {
+        const schemeName =
+          nextTheme === 'dark'
+            ? t('Darkroom', 'Cámara Oscura')
+            : t('Glacial Optics', 'Óptica Glacial');
+        dynamicPillCtrl.show(
+          t(`Action applied · ${schemeName} scheme`, `Acción aplicada · Esquema ${schemeName}`)
+        );
+      } else if (value === 'copy-recipe') {
         const recipe =
           "import { createSlidingLens, createMorphingMenu, createDynamicPill } from './scripts/liquid-lens.js';";
         await copyTextWithFallback(recipe);
-        dynamicPillCtrl.show('Acción aplicada · Receta Liquid Lens copiada');
+        dynamicPillCtrl.show(
+          t('Action applied · Liquid Lens recipe copied', 'Acción aplicada · Receta Liquid Lens copiada')
+        );
       } else {
-        dynamicPillCtrl.show(`Acción aplicada · ${value}`);
+        dynamicPillCtrl.show(`${t('Action applied', 'Acción aplicada')} · ${value}`);
       }
     }
   });
@@ -223,7 +295,9 @@ document.addEventListener('DOMContentLoaded', () => {
         backdropPaused = true;
         renderBackdropState();
       }
-      dynamicPillCtrl.show(`Física activa · ${presetObj.label}`);
+      dynamicPillCtrl.show(
+        `${t('Active physics', 'Física activa')} · ${getSpringLabel(activeSpringKey)}`
+      );
     }
   }
 
@@ -239,15 +313,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const presetObj = SPRING_PRESETS[activeSpringKey] || SPRING_PRESETS.snappy;
       const payload = JSON.stringify(presetObj, null, 2);
       const copied = await copyTextWithFallback(payload);
+      const label = getSpringLabel(activeSpringKey);
       dynamicPillCtrl.show(
         copied
-          ? `Parámetros copiados · ${presetObj.label}`
-          : `Perfil activo · stiffness ${presetObj.stiffness}, damping ${presetObj.damping}`
+          ? `${t('Parameters copied', 'Parámetros copiados')} · ${label}`
+          : `${t('Active profile', 'Perfil activo')} · stiffness ${presetObj.stiffness}, damping ${presetObj.damping}`
       );
     });
   }
 
   applySpringPreset(activeSpringKey, { announce: false });
+  renderLensReadout({ announce: false });
 
   window.addEventListener(
     'pagehide',
@@ -260,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   // ==========================================================================
-  // 2. Lab 2 · Inspector de 4 Capas de Vidrio Físico (Industrial Ice-Glass)
+  // 2. Lab 2 · 4-Layer Physical Glass Inspector (Industrial Ice-Glass)
   // ==========================================================================
   const glassSpecimen = document.getElementById('glass-specimen');
   const glassLayerCount = document.getElementById('glass-layer-count');
@@ -298,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(pressed));
       btn.disabled = isFlat;
       const stateEl = btn.querySelector('.layer-toggle-state');
-      if (stateEl) stateEl.textContent = pressed ? 'ACTIVA' : 'INACTIVA';
+      if (stateEl) stateEl.textContent = pressed ? t('ON', 'ACTIVA') : t('OFF', 'INACTIVA');
     });
 
     const activeCount = isFlat
@@ -307,14 +383,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (glassLayerCount) {
       glassLayerCount.textContent = isFlat
-        ? 'Antipatrón plano (0/4 capas)'
-        : `${activeCount}/4 capas físicas activas`;
+        ? t('Flat anti-pattern (0/4 layers)', 'Antipatrón plano (0/4 capas)')
+        : t(`${activeCount}/4 physical layers active`, `${activeCount}/4 capas físicas activas`);
     }
 
     if (glassCssReadout) {
       if (isFlat) {
         glassCssReadout.textContent =
-          '/* Antipatrón: solo transparencia sin física óptica */\n' +
+          t(
+            '/* Anti-pattern: opacity only, zero optical physics */\n',
+            '/* Antipatrón: solo transparencia sin física óptica */\n'
+          ) +
           'background: rgba(255, 255, 255, 0.45);\n' +
           'backdrop-filter: none;\n' +
           'border: none;\n' +
@@ -322,11 +401,17 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const lines = [
           isIce ? 'background: var(--bg-surface-ice);' : 'background-color: var(--bg-surface);',
-          glassState.blur ? 'backdrop-filter: var(--glass-blur);' : '/* Capa 1 desactivada: sin desenfoque */',
-          glassState.specular ? 'border: 1px solid var(--border-hairline);' : '/* Capa 2 desactivada: sin borde especular */',
+          glassState.blur
+            ? 'backdrop-filter: var(--glass-blur);'
+            : t('/* Layer 1 off: no blur */', '/* Capa 1 desactivada: sin desenfoque */'),
+          glassState.specular
+            ? 'border: 1px solid var(--border-hairline);'
+            : t('/* Layer 2 off: no specular rim */', '/* Capa 2 desactivada: sin borde especular */'),
           glassState.refraction && !isIce
             ? 'background-image: linear-gradient(145deg, var(--bg-surface-elevated) 0%, transparent 64%);'
-            : (isIce ? '/* Velo glacial Industrial Ice-Glass activo */' : '/* Capa 3 desactivada: sin refracción */'),
+            : (isIce
+                ? t('/* Industrial Ice-Glass glacial veil active */', '/* Velo glacial Industrial Ice-Glass activo */')
+                : t('/* Layer 3 off: no refraction */', '/* Capa 3 desactivada: sin refracción */')),
           shadows.length ? `box-shadow: ${shadows.join(', ')};` : 'box-shadow: none;'
         ];
         glassCssReadout.textContent = lines.join('\n');
@@ -357,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGlassLab();
 
   // ==========================================================================
-  // 3. Lab 3 · Fuente de Luz Única y Auditor en Vivo de Halos Neón
+  // 3. Lab 3 · Single Light Source & Live Neon Glow Auditor
   // ==========================================================================
   const lightingTile = document.getElementById('lighting-tile');
   const lightingTitle = document.getElementById('lighting-tile-title');
@@ -366,34 +451,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightingAuditDetail = document.getElementById('lighting-audit-detail');
   const lightingButtons = document.querySelectorAll('[data-light-mode]');
 
+  let currentLightMode = 'convex';
+
   const LIGHT_MODES = {
     convex: {
       className: 'lighting-tile mode-convex',
-      title: 'Superficie Convexa Elevada',
-      note: 'Realce especular arriba-izquierda (inset 0 1px 0) y sombra proyectada multicapa abajo-derecha.',
+      titleEn: 'Elevated Convex Surface',
+      titleEs: 'Superficie Convexa Elevada',
+      noteEn: 'Top-left specular highlight (inset 0 1px 0) paired with a downward-right multi-stop cast shadow.',
+      noteEs: 'Realce especular arriba-izquierda (inset 0 1px 0) y sombra proyectada multicapa abajo-derecha.',
       testShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px rgba(20, 21, 24, 0.10)'
     },
     concave: {
       className: 'lighting-tile mode-concave',
-      title: 'Cavidad Cóncava / Riel',
-      note: 'Sombra interior arriba-izquierda (inset 1px 2px 4px) y destello sutil de borde abajo-derecha.',
+      titleEn: 'Concave Cavity / Track',
+      titleEs: 'Cavidad Cóncava / Riel',
+      noteEn: 'Top-left inner shadow (inset 1px 2px 4px) paired with a subtle bottom-right edge catch-light.',
+      noteEs: 'Sombra interior arriba-izquierda (inset 1px 2px 4px) y destello sutil de borde abajo-derecha.',
       testShadow: 'inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85)'
     },
     glow: {
       className: 'lighting-tile mode-glow-bad',
-      title: 'Halo Neón Imposible (Prohibido)',
-      note: 'Halo saturado sin desplazamiento direccional (0 0 32px rgba(99, 102, 241, 0.55)): contradice la física de luz.',
+      titleEn: 'Impossible Neon Glow (Forbidden)',
+      titleEs: 'Halo Neón Imposible (Prohibido)',
+      noteEn: 'Saturated halo with zero directional offset (0 0 32px rgba(99, 102, 241, 0.55)): violates physical lighting.',
+      noteEs: 'Halo saturado sin desplazamiento direccional (0 0 32px rgba(99, 102, 241, 0.55)): contradice la física de luz.',
       testShadow: '0 0 32px rgba(99, 102, 241, 0.55)'
     }
   };
 
   function renderLightingMode(modeKey) {
-    const cfg = LIGHT_MODES[modeKey] || LIGHT_MODES.convex;
+    currentLightMode = LIGHT_MODES[modeKey] ? modeKey : 'convex';
+    const cfg = LIGHT_MODES[currentLightMode];
+    const title = t(cfg.titleEn, cfg.titleEs);
+    const note = t(cfg.noteEn, cfg.noteEs);
     if (lightingTile) lightingTile.className = cfg.className;
-    if (lightingTitle) lightingTitle.textContent = cfg.title;
-    if (lightingNote) lightingNote.textContent = cfg.note;
+    if (lightingTitle) lightingTitle.textContent = title;
+    if (lightingNote) lightingNote.textContent = note;
 
-    // Ejecuta el auditor real de Loupe sobre un nodo aislado con esa sombra
+    // Run real Loupe DOM auditor on an isolated probe with this shadow
     const sandbox = document.createElement('div');
     sandbox.style.position = 'absolute';
     sandbox.style.left = '-9999px';
@@ -401,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const probe = document.createElement('article');
     probe.className = 'card';
     probe.style.boxShadow = cfg.testShadow;
-    probe.textContent = cfg.title;
+    probe.textContent = title;
     sandbox.appendChild(probe);
     document.body.appendChild(sandbox);
     const result = runLoupeDomAudit(sandbox);
@@ -410,13 +506,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightingAuditBadge && lightingAuditDetail) {
       if (result.passed && result.totalIssues === 0) {
         lightingAuditBadge.className = 'badge-success';
-        lightingAuditBadge.textContent = 'APROBADO · 0 INCIDENCIAS';
-        lightingAuditDetail.textContent =
-          'scripts/loupe-auditor.js valida esta sombra física direccional sin falsos positivos.';
+        lightingAuditBadge.textContent = t('PASSED · 0 ISSUES', 'APROBADO · 0 INCIDENCIAS');
+        lightingAuditDetail.textContent = t(
+          'scripts/loupe-auditor.js validates this directional physical shadow with zero false positives.',
+          'scripts/loupe-auditor.js valida esta sombra física direccional sin falsos positivos.'
+        );
       } else {
         lightingAuditBadge.className = 'badge-reject';
-        lightingAuditBadge.textContent = `CRITICAL_REJECT · ${result.totalIssues} INCIDENCIA`;
-        lightingAuditDetail.textContent = result.issues[0].reason;
+        lightingAuditBadge.textContent = t(
+          `CRITICAL_REJECT · ${result.totalIssues} ISSUE`,
+          `CRITICAL_REJECT · ${result.totalIssues} INCIDENCIA`
+        );
+        lightingAuditDetail.textContent = t(
+          'Blocked by Loupe auditor: impossible outward neon glow with zero directional offset violates the Single Light Source Law.',
+          result.issues[0].reason
+        );
       }
     }
   }
@@ -436,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLightingMode('convex');
 
   // ==========================================================================
-  // 4. Lab 4 · Calculadora Interactiva de Radios Concéntricos
+  // 4. Lab 4 · Interactive Concentric Radii Calculator
   // ==========================================================================
   const outerSlider = document.getElementById('slider-outer-radius');
   const padSlider = document.getElementById('slider-card-padding');
@@ -466,8 +570,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (innerFormula) {
       innerFormula.textContent = concentricMode === 'exact'
-        ? `R_interno = max(4px, ${rOuter}px − ${padding}px) = ${rInnerExact}px`
-        : `Defecto (radios iguales): R_externo = ${rOuter}px y R_interno = ${rOuter}px (pellizco en esquinas)`;
+        ? t(
+            `R_inner = max(4px, ${rOuter}px − ${padding}px) = ${rInnerExact}px`,
+            `R_interno = max(4px, ${rOuter}px − ${padding}px) = ${rInnerExact}px`
+          )
+        : t(
+            `Defect (equal radii): R_outer = ${rOuter}px and R_inner = ${rOuter}px (corner pinch)`,
+            `Defecto (radios iguales): R_externo = ${rOuter}px y R_interno = ${rOuter}px (pellizco en esquinas)`
+          );
     }
 
     refreshLoupeIfActive();
@@ -505,7 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderConcentricLab();
 
   // ==========================================================================
-  // 5. Lab 5 · Centrado Óptico de Íconos Asimétricos (Cero Controles Inertes)
+  // 5. Lab 5 · Optical Centering of Asymmetric Icons (Zero Dead UI)
   // ==========================================================================
   const opticalRow = document.getElementById('optical-icons-row');
   const opticalModeButtons = document.querySelectorAll('[data-optical-mode]');
@@ -515,33 +625,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const OPTICAL_GLYPHS = {
     play: {
-      optical:
+      opticalEn:
+        'Play · Optical mode active (translateX(+1.5px)): the triangle concentrates visual mass on the left edge; shifting +1.5px aligns its optical centroid with the circle.',
+      opticalEs:
         'Reproducir · Modo óptico activo (translateX(+1.5px)): el triángulo concentra su masa visual en el borde izquierdo; desplazarlo +1.5px alinea su centroide óptico con el círculo.',
-      geometric:
+      geometricEn:
+        'Play · Mathematical mode (translate(0px, 0px)): centered strictly by bounding box; the right tip leaves visual space and the glyph feels pulled left.',
+      geometricEs:
         'Reproducir · Modo matemático (translate(0px, 0px)): centrado solo por caja delimitadora; la punta derecha deja vacío visual y el ícono parece desplazado a la izquierda.'
     },
     'arrow-ne': {
-      optical:
+      opticalEn:
+        'NE Arrow · Optical mode active (translate(+0.5px, -0.5px)): the arrowhead concentrates mass top-right; shifting +0.5px / -0.5px balances the diagonal inside the circle.',
+      opticalEs:
         'Flecha NE · Modo óptico activo (translate(+0.5px, -0.5px)): la punta diagonal concentra peso visual arriba-derecha; compensar +0.5px / -0.5px equilibra la diagonal dentro del círculo.',
-      geometric:
+      geometricEn:
+        'NE Arrow · Mathematical mode (translate(0px, 0px)): without diagonal offset, the arrowhead feels pulled toward the bottom-left quadrant.',
+      geometricEs:
         'Flecha NE · Modo matemático (translate(0px, 0px)): sin desplazamiento diagonal, la punta parece retraída hacia el cuadrante inferior-izquierdo.'
     },
     'chevron-left': {
-      optical:
+      opticalEn:
+        'Left Chevron · Optical mode active (translateX(-1px)): the open arms pull visual weight right; shifting -1px centers the vertex perceptually.',
+      opticalEs:
         'Chevron Izq. · Modo óptico activo (translateX(-1px)): los extremos abiertos desplazan la masa visual hacia la derecha; moverlo -1px centra el vértice perceptivamente.',
-      geometric:
+      geometricEn:
+        'Left Chevron · Mathematical mode (translate(0px, 0px)): without horizontal correction, the open arms make the chevron feel shifted right.',
+      geometricEs:
         'Chevron Izq. · Modo matemático (translate(0px, 0px)): sin corrección horizontal, las dos ramas abiertas hacen que el chevron parezca corrido hacia la derecha.'
     },
     'chevron-right': {
-      optical:
+      opticalEn:
+        'Right Chevron · Optical mode active (translateX(+1px)): the open arms pull visual weight left; shifting +1px balances the vertex inside the button.',
+      opticalEs:
         'Chevron Der. · Modo óptico activo (translateX(+1px)): los extremos abiertos desplazan la masa visual hacia la izquierda; compensar +1px equilibra el vértice en el botón.',
-      geometric:
+      geometricEn:
+        'Right Chevron · Mathematical mode (translate(0px, 0px)): without horizontal correction, the left opening makes the vertex feel recessed left.',
+      geometricEs:
         'Chevron Der. · Modo matemático (translate(0px, 0px)): sin corrección horizontal, la apertura izquierda hace que el vértice parezca retraído hacia la izquierda.'
     }
   };
 
   let opticalMode = 'optical';
   let activeGlyphKey = 'play';
+  let guidesVisible = false;
 
   const opticalOffsetEls = document.querySelectorAll('.optical-icon-offset');
   opticalOffsetEls.forEach((el) => {
@@ -552,8 +679,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!opticalActiveReadout) return;
     const glyphData = OPTICAL_GLYPHS[activeGlyphKey] || OPTICAL_GLYPHS.play;
     opticalActiveReadout.textContent = opticalMode === 'geometric'
-      ? glyphData.geometric
-      : glyphData.optical;
+      ? t(glyphData.geometricEn, glyphData.geometricEs)
+      : t(glyphData.opticalEn, glyphData.opticalEs);
+  }
+
+  function renderGuidesButton() {
+    if (!guidesToggleBtn) return;
+    guidesToggleBtn.setAttribute('aria-pressed', String(guidesVisible));
+    guidesToggleBtn.textContent = guidesVisible
+      ? t('Hide optical reticle', 'Ocultar retícula óptica')
+      : t('Show optical reticle', 'Mostrar retícula óptica');
   }
 
   opticalGlyphButtons.forEach((btn) => {
@@ -590,26 +725,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (guidesToggleBtn && opticalRow) {
     guidesToggleBtn.addEventListener('click', () => {
-      const pressed = guidesToggleBtn.getAttribute('aria-pressed') === 'true';
-      const next = !pressed;
-      guidesToggleBtn.setAttribute('aria-pressed', String(next));
-      guidesToggleBtn.textContent = next ? 'Ocultar retícula óptica' : 'Mostrar retícula óptica';
-      opticalRow.classList.toggle('show-guides', next);
+      guidesVisible = !guidesVisible;
+      renderGuidesButton();
+      opticalRow.classList.toggle('show-guides', guidesVisible);
     });
   }
 
+  renderGuidesButton();
   renderOpticalReadout();
 
   // ==========================================================================
-  // 6. Lab 6 · Medidor Matemático de Contraste WCAG 2.2 AA en Vivo
-  //    (Motor compartido con scripts/audit-wcag.js vía scripts/lib/wcag-contrast.js)
+  // 6. Lab 6 · Live Mathematical WCAG 2.2 AA Contrast Meter
   // ==========================================================================
   function updateWcagReadouts() {
     const grid = document.getElementById('wcag-live-grid');
     if (!grid) return;
 
     const styles = getComputedStyle(document.documentElement);
-    const baseBg = parseCssColor(styles.getPropertyValue('--bg-main')) || { r: 244, g: 246, b: 250, a: 1 };
+    const baseBg = parseCssColor(styles.getPropertyValue('--bg-main')) || { r: 236, g: 241, b: 246, a: 1 };
 
     const pairs = [
       { id: 'wcag-obsidian', fgVar: '--control-active-text', bgVar: '--control-active-bg', threshold: 4.5 },
@@ -635,7 +768,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const levelEl = card.querySelector('.wcag-level');
       if (ratioEl) ratioEl.textContent = `${ratio.toFixed(2)}:1`;
       if (levelEl) {
-        const level = ratio >= 7 ? 'AAA' : (ratio >= pair.threshold ? 'AA' : 'REVISAR');
+        const level = ratio >= 7 ? 'AAA' : (ratio >= pair.threshold ? 'AA' : t('CHECK', 'REVISAR'));
         levelEl.textContent = level;
         levelEl.className = ratio >= pair.threshold ? 'badge-success wcag-level' : 'badge-reject wcag-level';
       }
@@ -645,7 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWcagReadouts();
 
   // ==========================================================================
-  // 7. Lab 7 · Vidrio Espacial y Micro-Telemetría Nativa
+  // 7. Lab 7 · Spatial Studio Glass & Native Micro-Telemetry
   // ==========================================================================
   const telemetrySurface = document.getElementById('telemetry-specimen-surface');
   const scrimToggleBtn = document.getElementById('scrim-toggle-btn');
@@ -671,10 +804,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const dockFabBtn = document.getElementById('telemetry-dock-fab');
   const dockFeedback = document.getElementById('telemetry-dock-feedback');
 
+  let scrimActive = true;
+  let currentDockArchetype = 'detached';
+  let lastDockFeedbackMode = { kind: 'archetype' };
+
   function updateTrajectoryArc(pct) {
     const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
-    const t = clamped / 100;
-    // Curva cuadrática Bézier: P0(20, 82), P1(140, -14), P2(260, 82)
+    const tVal = clamped / 100;
     const p0x = 20;
     const p0y = 82;
     const p1x = 140;
@@ -682,20 +818,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const p2x = 260;
     const p2y = 82;
 
-    const mt = 1 - t;
-    const cx = mt * mt * p0x + 2 * mt * t * p1x + t * t * p2x;
-    const cy = mt * mt * p0y + 2 * mt * t * p1y + t * t * p2y;
+    const mt = 1 - tVal;
+    const cx = mt * mt * p0x + 2 * mt * tVal * p1x + tVal * tVal * p2x;
+    const cy = mt * mt * p0y + 2 * mt * tVal * p1y + tVal * tVal * p2y;
 
     if (arcNode) {
       arcNode.setAttribute('cx', cx.toFixed(1));
       arcNode.setAttribute('cy', cy.toFixed(1));
     }
     if (arcSvg) {
-      arcSvg.setAttribute('aria-label', `Arco de trayectoria de ciclo al ${clamped}%`);
+      arcSvg.setAttribute(
+        'aria-label',
+        t(`Cycle trajectory arc at ${clamped}%`, `Arco de trayectoria de ciclo al ${clamped}%`)
+      );
     }
     if (arcOutput) arcOutput.textContent = `${clamped}%`;
-    if (cycleMetricVal) cycleMetricVal.textContent = (18 + t * 10.5).toFixed(1);
-    if (energyMetricVal) energyMetricVal.textContent = (0.85 + t * 2.4).toFixed(2);
+    if (cycleMetricVal) cycleMetricVal.textContent = (18 + tVal * 10.5).toFixed(1);
+    if (energyMetricVal) energyMetricVal.textContent = (0.85 + tVal * 2.4).toFixed(2);
     if (progressFill) progressFill.style.setProperty('--progress-pct', `${clamped}%`);
     if (progressPctLabel) progressPctLabel.textContent = `${clamped}%`;
   }
@@ -706,9 +845,72 @@ document.addEventListener('DOMContentLoaded', () => {
     if (spectrumOutput) spectrumOutput.textContent = `${clamped} idx`;
     if (spectrumMetricVal) spectrumMetricVal.textContent = String(clamped);
     if (spectrumStateLabel) {
-      if (clamped < 35) spectrumStateLabel.textContent = 'Óptimo';
-      else if (clamped < 70) spectrumStateLabel.textContent = 'Moderado';
-      else spectrumStateLabel.textContent = 'Elevado';
+      if (clamped < 35) spectrumStateLabel.textContent = t('Optimal', 'Óptimo');
+      else if (clamped < 70) spectrumStateLabel.textContent = t('Moderate', 'Moderado');
+      else spectrumStateLabel.textContent = t('Elevated', 'Elevado');
+    }
+  }
+
+  function renderScrimState() {
+    if (!scrimToggleBtn || !telemetrySurface) return;
+    scrimToggleBtn.setAttribute('aria-pressed', String(scrimActive));
+    scrimToggleBtn.classList.toggle('active', scrimActive);
+    telemetrySurface.classList.toggle('has-scrim', scrimActive);
+    const stateEl = scrimToggleBtn.querySelector('.layer-toggle-state');
+    if (stateEl) stateEl.textContent = scrimActive ? t('ON', 'ACTIVA') : t('OFF', 'INACTIVA');
+    if (scrimStatusBadge) {
+      scrimStatusBadge.textContent = scrimActive
+        ? t('AA Scrim ≥ 4.5:1', 'Velo AA ≥ 4.5:1')
+        : t('No scrim (AA risk)', 'Sin velo (riesgo AA)');
+    }
+  }
+
+  const TELEMETRY_PRESETS = [
+    {
+      arc: 68,
+      spectrum: 42,
+      labelEn: 'Balanced profile (68% cycle · 42 idx)',
+      labelEs: 'Perfil equilibrado (68% ciclo · 42 idx)'
+    },
+    {
+      arc: 86,
+      spectrum: 24,
+      labelEn: 'Peak efficiency profile (86% cycle · 24 idx)',
+      labelEs: 'Perfil eficiencia máxima (86% ciclo · 24 idx)'
+    },
+    {
+      arc: 34,
+      spectrum: 76,
+      labelEn: 'Peak load profile (34% cycle · 76 idx)',
+      labelEs: 'Perfil carga pico (34% ciclo · 76 idx)'
+    }
+  ];
+  let presetIndex = 0;
+
+  function renderDockFeedback() {
+    if (!dockFeedback) return;
+    if (lastDockFeedbackMode.kind === 'slot' && lastDockFeedbackMode.btn) {
+      const slotLabel = lastDockFeedbackMode.btn.getAttribute('aria-label') || '';
+      dockFeedback.textContent = t(
+        `Active destination: ${slotLabel} (solid filled icon; inactive items use 1.5px stroke).`,
+        `Destino activo: ${slotLabel} (ícono relleno sólido; inactivos con trazo de 1.5px).`
+      );
+    } else if (lastDockFeedbackMode.kind === 'fab') {
+      const preset = TELEMETRY_PRESETS[presetIndex];
+      dockFeedback.textContent = t(
+        `Floating button action triggered: ${preset.labelEn}`,
+        `Acción del botón flotante ejecutada: ${preset.labelEs}`
+      );
+    } else {
+      dockFeedback.textContent = currentDockArchetype === 'detached'
+        ? t(
+            'Archetype A: floating capsule with a detached circular button sharing the exact radius and material.',
+            'Arquetipo A: cápsula flotante con botón circular separado del mismo radio y material.'
+          )
+        : t(
+            'Archetype B: floating bar with an elevated central circular action button.',
+            'Arquetipo B: barra flotante con botón circular central elevado.'
+          );
     }
   }
 
@@ -724,35 +926,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (scrimToggleBtn && telemetrySurface) {
     scrimToggleBtn.addEventListener('click', () => {
-      const next = scrimToggleBtn.getAttribute('aria-pressed') !== 'true';
-      scrimToggleBtn.setAttribute('aria-pressed', String(next));
-      scrimToggleBtn.classList.toggle('active', next);
-      telemetrySurface.classList.toggle('has-scrim', next);
-      const stateEl = scrimToggleBtn.querySelector('.layer-toggle-state');
-      if (stateEl) stateEl.textContent = next ? 'ACTIVA' : 'INACTIVA';
-      if (scrimStatusBadge) {
-        scrimStatusBadge.textContent = next ? 'Velo AA ≥ 4.5:1' : 'Sin velo (riesgo AA)';
-      }
+      scrimActive = !scrimActive;
+      renderScrimState();
     });
+    renderScrimState();
   }
 
   dockLayoutButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const archetype = btn.getAttribute('data-dock-archetype');
+      currentDockArchetype = btn.getAttribute('data-dock-archetype') || 'detached';
+      lastDockFeedbackMode = { kind: 'archetype' };
       dockLayoutButtons.forEach((b) => {
         const isSelected = b === btn;
         b.classList.toggle('active', isSelected);
         b.setAttribute('aria-pressed', String(isSelected));
       });
       if (dockContainer) {
-        dockContainer.classList.toggle('dock-row-detached', archetype === 'detached');
-        dockContainer.classList.toggle('dock-bar-centered', archetype === 'centered');
+        dockContainer.classList.toggle('dock-row-detached', currentDockArchetype === 'detached');
+        dockContainer.classList.toggle('dock-bar-centered', currentDockArchetype === 'centered');
       }
-      if (dockFeedback) {
-        dockFeedback.textContent = archetype === 'detached'
-          ? 'Arquetipo A: cápsula flotante con botón circular separado del mismo radio y material.'
-          : 'Arquetipo B: barra flotante con botón circular central elevado.';
-      }
+      renderDockFeedback();
       refreshLoupeIfActive();
     });
   });
@@ -760,18 +953,10 @@ document.addEventListener('DOMContentLoaded', () => {
   dockItemButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       dockItemButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (dockFeedback) {
-        dockFeedback.textContent = `Destino activo: ${btn.getAttribute('aria-label')} (ícono relleno sólido; inactivos con trazo de 1.5px).`;
-      }
+      lastDockFeedbackMode = { kind: 'slot', btn };
+      renderDockFeedback();
     });
   });
-
-  const TELEMETRY_PRESETS = [
-    { arc: 68, spectrum: 42, label: 'Perfil equilibrado (68% ciclo · 42 idx)' },
-    { arc: 86, spectrum: 24, label: 'Perfil eficiencia máxima (86% ciclo · 24 idx)' },
-    { arc: 34, spectrum: 76, label: 'Perfil carga pico (34% ciclo · 76 idx)' }
-  ];
-  let presetIndex = 0;
 
   if (dockFabBtn) {
     dockFabBtn.addEventListener('click', () => {
@@ -781,9 +966,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (spectrumSlider) spectrumSlider.value = String(preset.spectrum);
       updateTrajectoryArc(preset.arc);
       updateSpectrumBar(preset.spectrum);
-      if (dockFeedback) {
-        dockFeedback.textContent = `Acción del botón flotante ejecutada: ${preset.label}`;
-      }
+      lastDockFeedbackMode = { kind: 'fab' };
+      renderDockFeedback();
     });
   }
+
+  function syncAllLabStrings() {
+    renderBackdropState();
+    renderLensReadout({ announce: false });
+    renderGlassLab();
+    renderLightingMode(currentLightMode);
+    renderConcentricLab();
+    renderGuidesButton();
+    renderOpticalReadout();
+    updateWcagReadouts();
+    if (arcSlider) updateTrajectoryArc(arcSlider.value);
+    if (spectrumSlider) updateSpectrumBar(spectrumSlider.value);
+    renderScrimState();
+    renderDockFeedback();
+  }
+
+  syncAllLabStrings();
 });

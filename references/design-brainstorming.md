@@ -1,116 +1,116 @@
-# Brainstorming de Alta Dirección de Arte e Ingeniería Web (Loupe Creative Conception)
+# High-Craft Art Direction & Web Engineering Brainstorming (Loupe Creative Conception)
 
-## 1. Filosofía: Superación del Brainstorming Convencional
+## 1. Philosophy: Going Beyond Conventional Brainstorming
 
-El brainstorming tradicional de desarrollo de software se limita a preguntar qué funciones debe tener un programa. En el diseño y desarrollo web de alta gama, eso es insuficiente: un sitio web es simultáneamente **arquitectura de software, dirección de arte visual, experiencia ergonómica de entrada y comunicación de marca**.
+Traditional software development brainstorming stops at asking which features a program should have. In high-end web design and engineering, that is insufficient: a website is simultaneously **software architecture, visual art direction, ergonomic input experience, and brand communication**.
 
-El **Brainstorming de Loupe** transforma ideas difusas en especificaciones de diseño y arquitectura rigurosas antes de escribir una sola línea de código, garantizando que el proyecto nazca con identidad visual propia y libre de clichés automatizados.
+**Loupe Brainstorming** transforms vague ideas into rigorous design and architectural specifications before writing a single line of code, ensuring the project is born with its own visual identity and free of automated clichés.
 
 <HARD-GATE>
-Queda estrictamente prohibido iniciar la implementación de código, crear archivos de maquetación o instalar librerías hasta que el usuario haya aprobado explícitamente el diseño conceptual o la especificación técnica en el camino seleccionado.
+It is strictly forbidden to begin code implementation, create layout files, or install libraries until the user has explicitly approved the conceptual design or technical specification for the selected path.
 </HARD-GATE>
 
 ---
 
-## 2. Las Cuatro Dimensiones de Exploración (Una Pregunta a la Vez)
+## 2. The Four Exploration Dimensions (One Question at a Time)
 
-Para no abrumar al usuario, la Skill formula **una única pregunta enfocada por mensaje**, explorando cuatro dimensiones clave:
+To avoid overwhelming the user, the Skill asks **a single focused question per message**, exploring four key dimensions:
 
-### Dimensión A: Propósito de Negocio y Audiencia Real
-* ¿Qué problema concreto resuelve este sitio web o qué producto presenta?
-* ¿Quién es el visitante principal y qué acción debe completar con máxima fluidez?
+### Dimension A: Business Purpose & Real Audience
+* What concrete problem does this website solve, or what product does it present?
+* Who is the primary visitor, and what action should they complete with maximum fluidity?
 
-### Dimensión B: Calibración de la Identidad Visual (Brand & Visual Vibe Probing)
-La Skill ayuda a definir el arquetipo estético del proyecto entre siete familias de diseño de alta gama:
-1. **Minimalismo Apple (Cupertino Clean):** Superficies alabastro/obsidiana, materiales *Liquid Glass* (`backdrop-filter: blur()`), tipografía sólida con tracking calibrado y acento azul eléctrico o neutro.
-2. **Editorial Suizo (Swiss Typography):** Alto contraste tipográfico en blanco y negro, grillas geométricas estrictas, asimetría audaz y acento sólido de alto impacto (rojo internacional o cobalto).
-3. **Nordic Organic:** Paleta de tonos orgánicos hueso, pizarra y pino profundo, tipografías refinadas y atmósfera de serenidad funcional.
-4. **Lujo Cálido Contemporáneo (Warm Luxury):** Tonos crema, espresso y terracota sutil, combinando tipografía sans-serif moderna con detalles editoriales de altísima credibilidad.
-5. **Luminous Atmospheric Glass:** Lienzo alabastro con luz ambiental fría/cálida ultra-tenue, vidrio físico de 4 capas con borde especular superior-izquierdo, anclas interactivas en negro obsidiana sólido y datos en cápsulas suaves (ver `references/optical-craft-and-lighting.md`).
-6. **Spatial Studio Glass:** Evolución espacial para dashboards, telemetría, IoT, movilidad y configuradores 3D. Combina disolución atmosférica con *Atmospheric Contrast Scrim*, piso de estudio 3D con sombra de contacto real (`ShadowMaterial`) y callouts flotantes de vidrio, micro-telemetría nativa CSS/SVG (`tabular-nums` valor + unidad), docks cápsula flotantes (activo sólido / inactivo trazo `1.5px`) y mini-mapas de paleta neutra con radios concéntricos (ver `references/spatial-studio-glass.md` y `references/motion-3d.md`).
-7. **Industrial Ice-Glass (Óptica Glacial & Liquid Lens Motion):** Arquetipo de precisión industrial en paleta glacial fría (`#ECF1F6` lienzo diurno con bruma cenital `#DCE7F2` / `#090C12` Cámara Oscura nocturna), superficies mecanizadas de aluminio mate claro (`#F7F9FC` / `#111622`), micro-etiquetas cóncavas monoespaciadas (`.tech-chip`), un único núcleo óptico azul (`#1D5CE6` / `#5EA0FF`), **cero tintes cálidos, durazno o neón**, y movimiento táctil *Liquid Lens* de compositor puro (`references/liquid-lens-motion.md`).
+### Dimension B: Visual Identity Calibration (Brand & Visual Vibe Probing)
+The Skill helps define the project's aesthetic archetype among seven high-end design families:
+1. **Apple Minimalism (Cupertino Clean):** Alabaster/obsidian surfaces, *Liquid Glass* materials (`backdrop-filter: blur()`), solid typography with calibrated tracking, and an electric blue or neutral accent.
+2. **Swiss Editorial (Swiss Typography):** High-contrast black-and-white typography, strict geometric grids, bold asymmetry, and a high-impact solid accent (international red or cobalt).
+3. **Nordic Organic:** Palette of organic bone, slate, and deep pine tones, refined typography, and an atmosphere of functional serenity.
+4. **Contemporary Warm Luxury (Warm Luxury):** Cream, espresso, and subtle terracotta tones, pairing modern sans-serif typography with editorial details of the highest credibility.
+5. **Luminous Atmospheric Glass:** Alabaster canvas with ultra-subtle cool/warm ambient light, 4-layer physical glass with a top-left specular edge, solid obsidian-black interactive anchors, and data presented in soft pills (see `references/optical-craft-and-lighting.md`).
+6. **Spatial Studio Glass:** Spatial evolution for dashboards, telemetry, IoT, mobility, and 3D configurators. Combines atmospheric dissolution with an *Atmospheric Contrast Scrim*, a 3D studio floor with real contact shadows (`ShadowMaterial`) and floating glass callouts, native CSS/SVG micro-telemetry (`tabular-nums` value + unit), floating capsule docks (solid active / `1.5px` stroke inactive), and neutral-palette mini-maps with concentric radii (see `references/spatial-studio-glass.md` and `references/motion-3d.md`).
+7. **Industrial Ice-Glass (Glacial Optics & Liquid Lens Motion):** Industrial precision archetype in a cool glacial palette (`#ECF1F6` daytime canvas with `#DCE7F2` zenith mist / `#090C12` Darkroom night canvas), machined matte light-aluminum surfaces (`#F7F9FC` / `#111622`), concave monospaced micro-tags (`.tech-chip`), a single optical blue core (`#1D5CE6` / `#5EA0FF`), **zero warm, peach, or neon tints**, and compositor-only *Liquid Lens* tactile motion (`references/liquid-lens-motion.md`).
 
-### Dimensión C: Nivel de Interactividad y 3D (Subordinación de Efectos)
-* ¿El producto exige un **configurador interactivo 360° en tiempo real** (e-commerce / producto físico)?
-* ¿Requiere **scroll storytelling cinemático** (Three.js / GSAP)?
-* ¿O se beneficia más de una **experiencia editorial puramente tipográfica y ultraligera** (tiempo de carga récord $< 1\text{ s}$)?
+### Dimension C: Level of Interactivity & 3D (Subordination of Effects)
+* Does the product demand a **real-time 360° interactive configurator** (e-commerce / physical product)?
+* Does it require **cinematic scroll storytelling** (Three.js / GSAP)?
+* Or does it benefit more from a **purely typographic, ultra-lightweight editorial experience** (record load time $< 1\text{ s}$)?
 
-### Dimensión D: Factores de Forma Críticos
-* ¿El tráfico principal será móvil táctil (ergonomía 44px obligatoria)?
-* ¿Requiere visualización en monitores panorámicos (centrado óptico simétrico)?
-* ¿Debe contemplar la experiencia de 10 pies para Smart TV (cruceta D-Pad y foco `:focus-visible` ampliado)?
-
----
-
-## 3. El Desafío Anti-Cliché (*Anti-AI Cliché Challenge*)
-
-Uno de los mayores valores del Brainstorming de Loupe es **proteger al proyecto de ideas viciadas por plantillas genéricas de IA**.
-
-Si el cliente o usuario pide una estructura repetitiva común (ej. *"quiero un hero centrado con un gran titular multicolor y 3 tarjetitas iguales"*), la Skill debe desafiar esa premisa con elegancia y criterio profesional:
-
-> *"Antes de adoptar 3 tarjetas idénticas: ¿tu propuesta de valor realmente se divide en 3 partes de igual peso, o existe una funcionalidad protagonista que merezca el 75% del espacio visual en una grilla Bento asimétrica (8 columnas para el héroe y 4 para soporte)? En interfaces de alta gama, la jerarquía asimétrica comunica mucha mayor autoridad que una fila de cajas repetidas."*
-
-Asimismo, aplica el **Desafío de Concisión y Pureza Visual**:
-> *"Antes de añadir subtítulos explicativos o etiquetas secundarias bajo cada titular o tarjeta: evita las etiquetas secundarias y las descripciones innecesarias. Deja que el diseño y la distribución de los elementos hablen por sí solos. Cada elemento debe cumplir una función clara para el usuario, eliminando eslóganes, adornos superfluos, tarjetas anidadas e información repetida. Muestra explicaciones solo para situaciones anormales o acciones obligatorias mediante divulgación progresiva."*
-
-### 3.1 Protocolo "Study Real Apps" con `21ar/open-ui` (Fuente Opcional y de Solo Lectura)
-Antes de inventar una interacción compleja (*switcher*, *drawer*, carrusel, gesto de *drag*/*swipe* o cambio de estado), consulta el catálogo **`21ar/open-ui`** (`../_refs/open-ui` si existe clon local, o `https://github.com/21ar/open-ui`):
-* **Carácter opcional y de solo lectura:** nunca modifica `open-ui` y **nunca bloquea el flujo**; si no hay acceso a red ni clon local, continúa el diseño aplicando directamente las reglas de `references/`.
-* **Búsqueda rápida (2 ejemplos reales):** revisa `AI.md` y busca en `guides/index.json` (mapas `apps`, `entries` por `reference_code` de 10 dígitos, `images` y `legacy_entries`, o `APPS.md` / `browse/tags.md`). Selecciona **2 referencias reales**: una coincidencia cercana al patrón y método de entrada objetivo, y otra que resuelva una restricción distinta (ej. ancho reducido o etiquetas largas).
-* **Extrae exactamente 3 invariantes antes de especificar:**
-  1. **Trigger:** qué inicia la interacción, cuál es la condición de confirmación (*commit*) y cómo se cancela.
-  2. **Qué permanece anclado:** qué contenedor, cabecera o eje conserva bounds y alineación estables entre estados.
-  3. **Cómo asienta la transición:** separación entre seguimiento del gesto y asentamiento final (*start → peak → settle*), más destino del foco.
-* **Adaptación obligatoria:** traduce la mecánica a los tokens del proyecto destino (sin copiar colores, tipografías ni activos literales) y valida **touch** (`>= 44×44px`), alternativa de **teclado**, **`CLS = 0`** y **`prefers-reduced-motion`**.
+### Dimension D: Critical Form Factors
+* Will primary traffic be touch mobile (mandatory 44px ergonomics)?
+* Does it require presentation on widescreen monitors (symmetric optical centering)?
+* Should it account for the 10-foot Smart TV experience (D-Pad navigation and expanded `:focus-visible` focus ring)?
 
 ---
 
-## 4. Los Tres Caminos de Ejecución de Loupe
+## 3. The Anti-Cliché Challenge (*Anti-AI Cliché Challenge*)
 
-Antes de profundizar, clasifica la solicitud en uno de los tres caminos y decláralo expresamente:
+One of the greatest strengths of Loupe Brainstorming is **protecting the project from ideas tainted by generic AI templates**.
+
+If the client or user asks for a common repetitive layout (e.g., *"I want a centered hero with a big multicolor headline and 3 identical little cards"*), the Skill must challenge that premise with elegance and professional judgment:
+
+> *"Before adopting 3 identical cards: does your value proposition truly split into 3 equal-weight parts, or is there a flagship capability that deserves 75% of the visual space in an asymmetric Bento grid (8 columns for the hero and 4 for supporting content)? In high-end interfaces, asymmetric hierarchy communicates far greater authority than a row of repeated boxes."*
+
+Likewise, apply the **Conciseness & Visual Purity Challenge**:
+> *"Before adding explanatory subtitles or secondary tags under every headline or card: avoid secondary labels and unnecessary descriptions. Let the layout and spatial hierarchy speak for themselves. Every element must serve a clear function for the user, eliminating slogans, superfluous ornaments, nested cards, and repeated information. Show explanations only for abnormal states or mandatory actions via progressive disclosure."*
+
+### 3.1 "Study Real Apps" Protocol with `21ar/open-ui` (Optional, Read-Only Source)
+Before inventing a complex interaction (*switcher*, *drawer*, carousel, *drag*/*swipe* gesture, or state transition), consult the **`21ar/open-ui`** catalog (`../_refs/open-ui` if a local clone exists, or `https://github.com/21ar/open-ui`):
+* **Optional and read-only:** never modify `open-ui` and **never block the workflow**; if there is neither network access nor a local clone, proceed with the design by applying the rules in `references/` directly.
+* **Quick lookup (2 real examples):** review `AI.md` and search `guides/index.json` (`apps` maps, `entries` by 10-digit `reference_code`, `images`, and `legacy_entries`, or `APPS.md` / `browse/tags.md`). Select **2 real references**: one close match to the target pattern and input method, and another that solves a distinct constraint (e.g., narrow viewport or long labels).
+* **Extract exactly 3 invariants before specifying:**
+  1. **Trigger:** what initiates the interaction, what is the confirmation (*commit*) condition, and how it cancels.
+  2. **What stays anchored:** which container, header, or axis preserves stable bounds and alignment across states.
+  3. **How the transition settles:** separation between gesture tracking and final settling (*start → peak → settle*), plus focus destination.
+* **Mandatory adaptation:** translate the mechanics into the target project's tokens (without copying literal colors, fonts, or assets) and validate **touch** (`>= 44×44px`), **keyboard** alternative, **`CLS = 0`**, and **`prefers-reduced-motion`**.
+
+---
+
+## 4. Loupe's Three Execution Paths
+
+Before going deeper, classify the request into one of the three paths and declare it explicitly:
 
 ```text
-Clasificación de la Tarea:
-├── 1. Spike Visual / 3D ──► Probar viabilidad de un shader, Three.js o animación
-├── 2. Bounded (Acotado) ──► Rediseñar o crear una sección existente (Hero, Bento, Footer)
-└── 3. Architectural ─────► Proyecto web nuevo o sistema completo desde cero
+Task Classification:
+├── 1. Visual / 3D Spike ──► Test feasibility of a shader, Three.js, or animation
+├── 2. Bounded ────────────► Redesign or build an existing section (Hero, Bento, Footer)
+└── 3. Architectural ──────► New web project or complete system from scratch
 ```
 
-### Camino 1: Spike Visual o 3D
-* **Propósito:** Responder una duda técnica o de rendimiento antes de comprometerse con una arquitectura (ej. *"¿es viable un configurador de producto 3D en WebGL para móviles sin que baje de 60fps?"*).
-* **Flujo:** Plantea la prueba en 2–3 oraciones $\rightarrow$ Obtén el visto bueno $\rightarrow$ Desarrolla una prueba de concepto ligera $\rightarrow$ Entrega una recomendación técnica concluyente (el código se etiqueta como exploratorio).
+### Path 1: Visual or 3D Spike
+* **Purpose:** Answer a technical or performance question before committing to an architecture (e.g., *"is a 3D WebGL product configurator viable on mobile without dropping below 60fps?"*).
+* **Workflow:** Frame the experiment in 2–3 sentences $\rightarrow$ Get approval $\rightarrow$ Build a lightweight proof of concept $\rightarrow$ Deliver a conclusive technical recommendation (code is labeled exploratory).
 
-### Camino 2: Bounded (Sección o Rediseño Acotado)
-* **Propósito:** Modificar o crear una sección específica dentro de una web existente.
-* **Flujo:** Explora el contexto actual $\rightarrow$ Haz las preguntas indispensables de dirección de arte $\rightarrow$ Presenta una propuesta concisa en el chat (enfoque, tokens usados, adaptación móvil) $\rightarrow$ **DETENTE y espera el visto bueno explícito** $\rightarrow$ Implementa la solución con pruebas de pantalla.
-* **Principio de Contención y Coherencia:** Mantén la coherencia estricta con las pantallas existentes. Prioriza eliminar o simplificar elementos antes que agregar otros nuevos. **No rediseñes toda la página para modificar una sola parte.**
+### Path 2: Bounded (Scoped Section or Redesign)
+* **Purpose:** Modify or create a specific section within an existing website.
+* **Workflow:** Explore the current context $\rightarrow$ Ask the indispensable art-direction questions $\rightarrow$ Present a concise proposal in chat (approach, tokens used, mobile adaptation) $\rightarrow$ **STOP and wait for explicit approval** $\rightarrow$ Implement the solution with screen verification tests.
+* **Containment & Coherence Principle:** Maintain strict consistency with existing screens. Prioritize removing or simplifying elements before adding new ones. **Do not redesign the entire page to modify a single part.**
 
-### Camino 3: Architectural (Proyecto Web Completo)
-* **Propósito:** Crear una web, landing page o tema de WordPress nuevo desde cero.
-* **Flujo:**
-  1. Explorar el contexto y objetivos.
-  2. Preguntas de calibración una a una (Propósito, Vibe de Marca, 3D, Factores de forma).
-  3. **Proponer 2 a 3 enfoques visuales y arquitectónicos** con sus pros, contras y tu recomendación profesional.
-  4. Presentar el diseño conceptual por secciones (Hero, Bento, Contenido, Footer).
-  5. **Redactar la Especificación de Diseño (`DESIGN-SPEC.md`):**
-     * Paleta semántica con regla 60-30-10 (`--bg-main`, `--bg-surface`, `--accent`).
-     * Escala fluida matemática con `clamp()`.
-     * Arquitectura de componentes HTML5 semánticos (cero sopa de divs).
-     * Estrategia de cabecera móvil (Menú de Hamburguesa con Liquid Glass Drawer).
-     * Requisitos de rendimiento y SEO/AEO/GEO.
-  6. Ejecutar la **Auto-Revisión de la Especificación** antes de pedir la aprobación final.
-  7. **Gate de Aprobación Humana:** El usuario debe revisar y aprobar la especificación antes de iniciar el código.
+### Path 3: Architectural (Full Web Project)
+* **Purpose:** Create a new website, landing page, or WordPress theme from scratch.
+* **Workflow:**
+  1. Explore context and goals.
+  2. Calibration questions one by one (Purpose, Brand Vibe, 3D, Form Factors).
+  3. **Propose 2 to 3 visual and architectural approaches** with their pros, cons, and your professional recommendation.
+  4. Present the conceptual design section by section (Hero, Bento, Content, Footer).
+  5. **Draft the Design Specification (`DESIGN-SPEC.md`):**
+     * Semantic palette with the 60-30-10 rule (`--bg-main`, `--bg-surface`, `--accent`).
+     * Mathematical fluid scale using `clamp()`.
+     * Semantic HTML5 component architecture (zero div soup).
+     * Mobile header strategy (Hamburger menu with Liquid Glass Drawer).
+     * Performance and SEO/AEO/GEO requirements.
+  6. Run the **Spec Self-Review** before requesting final approval.
+  7. **Human Approval Gate:** The user must review and approve the specification before any code begins.
 
 ---
 
-## 5. Lista de Auto-Revisión de la Especificación de Diseño (*Spec Self-Review*)
+## 5. Design Specification Self-Review Checklist (*Spec Self-Review*)
 
-Antes de pedir la aprobación del usuario en el Camino Architectural, verifica mentalmente:
-1. **Filtro Anti-AI:** ¿Hay algún degradado en titulares, emojis en H1, halos neón o badges tipo *"AI-Powered"* en la propuesta? Si es así, elimínalos.
-2. **Contrato de Color:** ¿Los pares de fondo y texto están matemáticamente vinculados con contraste WCAG $\ge 4.5:1$?
-3. **Experiencia Móvil:** ¿La cabecera móvil está planificada con menú de hamburguesa y drawer, o se intentó meter la barra de escritorio en el teléfono?
-4. **Control de Recursos 3D:** Si incluye Three.js, ¿está previsto el descarte de VRAM (`dispose()`) y la pausa fuera de pantalla?
-5. **Ambigüedades:** ¿Hay textos tipo "TBD" o "Lorem Ipsum" en la especificación? Remplázalos por propuestas editoriales concretas.
-6. **Pureza de Elementos, Pase Sustractivo y Cero Texto Extra:** ¿Se aplicó el pase sustractivo en dos rondas (*Critique it, then delete more*) eliminando saludos de relleno, subtítulos obvios, badges en filas normales, eslóganes y copy publicitario en controles? ¿Los badges se reservan solo para excepciones y las filas navegables son clickeables de extremo a extremo?
-7. **Study Real Apps, `CLS = 0` y One Skeleton:** ¿Los flujos estándar (checkout, formularios, tablas, ajustes) respetan convenciones probadas y la memoria muscular del usuario? ¿Todo medio/mapa reserva `width`+`height` o `aspect-ratio` (`CLS = 0`) y toda carga asíncrona usa un único skeleton con la geometría final (sin flashear estado vacío)?
-8. **Luz Única, Concentricidad, Sin Modales Anidados y Contraste sobre Vidrio:** ¿Se declara una única fuente de luz direccional (sin glow imposible ni bordes laterales gruesos de color), cero modales anidados, radios concéntricos estrictos ($R_{\text{interno}} = \max(4\text{px}, R_{\text{externo}} - \text{padding})$) y contraste WCAG 2.2 AA ($\ge 4.5:1$ en texto y $\ge 3:1$ en controles) verificado sobre superficies translúcidas (ver `references/optical-craft-and-lighting.md` y `references/anti-ai-design.md`)?
+Before asking the user for approval on the Architectural Path, verify mentally:
+1. **Anti-AI Filter:** Are there any headline gradients, emojis in H1s, neon halos, or *"AI-Powered"* badges in the proposal? If so, remove them.
+2. **Color Contract:** Are background and text token pairs mathematically coupled with WCAG contrast $\ge 4.5:1$?
+3. **Mobile Experience:** Is the mobile header planned with a hamburger menu and drawer, or was the desktop bar squeezed onto a phone?
+4. **3D Resource Control:** If Three.js is included, are VRAM disposal (`dispose()`) and off-screen pausing planned?
+5. **Ambiguities:** Are there any "TBD" or "Lorem Ipsum" placeholders in the specification? Replace them with concrete editorial proposals.
+6. **Element Purity, Subtractive Pass & Zero Extra Copy:** Was the two-round subtractive pass (*Critique it, then delete more*) applied, removing filler greetings, obvious subtitles, badges on normal rows, slogans, and marketing copy on controls? Are badges reserved strictly for exceptions and are navigable rows clickable edge-to-edge?
+7. **Study Real Apps, `CLS = 0` & One Skeleton:** Do standard flows (checkout, forms, tables, settings) respect proven conventions and user muscle memory? Does every media/map element reserve `width`+`height` or `aspect-ratio` (`CLS = 0`), and does every async load use a single skeleton matching the final geometry (without flashing an empty state)?
+8. **Single Light Source, Concentricity, Zero Nested Modals & Contrast Over Glass:** Is a single directional light source declared (no impossible glow or thick colored side borders), zero nested modals, strict concentric radii ($R_{\text{inner}} = \max(4\text{px}, R_{\text{outer}} - \text{padding})$), and WCAG 2.2 AA contrast ($\ge 4.5:1$ for text and $\ge 3:1$ for controls) verified over translucent surfaces (see `references/optical-craft-and-lighting.md` and `references/anti-ai-design.md`)?

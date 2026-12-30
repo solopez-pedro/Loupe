@@ -1,70 +1,70 @@
-# UI Polish, Microinteracciones Invisibles y Transiciones Nativas
+# UI Polish, Invisible Microinteractions, and Native Transitions
 
-## 1. Filosofía de Emil Kowalski: La Ingeniería de Diseño de Alta Gama
+## 1. Emil Kowalski's Philosophy: High-Craft Design Engineering
 
-En el software y la web contemporánea, donde la mayoría de los productos son "suficientemente buenos", el **pulido artesanal (*craft*)** es el verdadero diferenciador.
+In contemporary software and the web, where most products are merely "good enough," **artisanal polish (*craft*)** is the true differentiator.
 
-1. **El Gusto se Entrena, no es Innato:** No es preferencia subjetiva; es el instinto cultivado de estudiar por qué una interfaz se siente extraordinaria, invertir tiempo en desarmar animaciones y cuidar cada micro-decisión.
-2. **Los Detalles Invisibles se Acumulan:** La mayoría de los usuarios no notan conscientemente los detalles individuales. Cuando un menú se expande con inercia elástica o un botón responde instantáneamente a la pulsación, el usuario no piensa en el código; simplemente percibe que la aplicación tiene alma y calidad indiscutible.
-3. **La Belleza es una Ventaja Competitiva:** Los clientes eligen herramientas por la experiencia integral. Una interacción hermosa y fluida no es cosmética superflua; es una ventaja competitiva directa.
+1. **Taste Is Trained, Not Innate:** It is not subjective preference; it is the cultivated instinct built by studying why an interface feels extraordinary, spending time dissecting animations, and caring about every micro-decision.
+2. **Invisible Details Compound:** Most users do not consciously notice individual details. When a menu expands with elastic inertia or a button responds instantaneously to a press, the user does not think about the code; they simply feel that the application has soul and unmistakable quality.
+3. **Beauty Is a Competitive Advantage:** Customers choose tools for the holistic experience. A beautiful, fluid interaction is not superfluous cosmetics; it is a direct competitive advantage.
 
 ---
 
-## 2. Rúbrica de Revisión de Código Antes / Después (Formato Obligatorio)
+## 2. Before / After Code Review Rubric (Mandatory Format)
 
-Al auditar o refactorizar cualquier componente interactivo, la Skill debe evaluar las decisiones bajo esta tabla comparativa:
+When auditing or refactoring any interactive component, the Skill must evaluate decisions using this comparison table:
 
-| Antipatrón Débil (Antes) | Estándar Loupe (Después) | Razón Técnica de Ingeniería |
+| Weak Anti-Pattern (Before) | Loupe Standard (After) | Technical Engineering Rationale |
 | :--- | :--- | :--- |
-| `transition: all 300ms ease;` | `transition: transform 200ms ease-out, opacity 180ms ease;` | Especificar propiedades exactas para evitar animar involuntariamente el layout (*reflows*). |
-| Elemento aparece de `scale(0)` | Aparece de `scale(0.96); opacity: 0;` | En el mundo físico nada surge de la nada; una escala desde 0.96 transmite profundidad natural. |
-| `ease-in` en menús desplegables | `ease-out` o física de resortes (`cubic-bezier`) | `ease-in` se siente perezoso al iniciar; `ease-out` ofrece retroalimentación táctil inmediata. |
-| Sin estado `:active` en botones | `:active { transform: scale(0.97); }` | Los botones físicos se hunden al presionarse; los digitales deben simular la misma elasticidad. |
-| Popover escala desde el centro | `transform-origin: var(--origin-trigger);` | Los paneles desplegables deben nacer visualmente desde el botón que los invocó. |
-| Animación de salida lenta | Salida un 30% más rápida que la entrada | Cuando el usuario cierra un modal, su tarea terminó; la salida debe ser ágil y desvanecerse sin demoras. |
+| `transition: all 300ms ease;` | `transition: transform 200ms ease-out, opacity 180ms ease;` | Specify exact properties to avoid unintentionally animating layout (*reflows*). |
+| Element enters from `scale(0)` | Enters from `scale(0.96); opacity: 0;` | Nothing in the physical world appears out of thin air; scaling from 0.96 conveys natural depth. |
+| `ease-in` on dropdown menus | `ease-out` or spring physics (`cubic-bezier`) | `ease-in` feels sluggish on launch; `ease-out` delivers immediate tactile feedback. |
+| No `:active` state on buttons | `:active { transform: scale(0.97); }` | Physical buttons depress when pushed; digital buttons should mirror that elasticity. |
+| Popover scales from the center | `transform-origin: var(--origin-trigger);` | Dropdown panels should visually emerge from the trigger button that invoked them. |
+| Slow exit animation | Exit 30% faster than entrance | When the user dismisses a modal, their task is finished; the exit should be brisk and fade away without lingering. |
 
 ---
 
-## 3. Arquitectura de Componentes de Agencia de Lujo (Awwwards-Tier)
+## 3. Luxury Agency Component Architecture (Awwwards-Tier)
 
-### 3.1 Doble Bisel y Radios Concéntricos (Double-Bezel Architecture)
-Ninguna tarjeta o contenedor premium debe colocarse plana contra el fondo; se construye como hardware maquinado de precisión (como una placa de vidrio asentada en una bandeja de aluminio):
+### 3.1 Double-Bezel and Concentric Radii (Double-Bezel Architecture)
+No premium card or container should sit flat against the background; construct it like precision-machined hardware (like a glass plate seated inside an aluminum tray):
 
 ```css
 .card-outer-shell {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-outer); /* ej. 24px */
+  border-radius: var(--radius-outer); /* e.g. 24px */
   padding: var(--space-2);             /* 8px */
 }
 
 .card-inner-core {
   background: var(--bg-surface-elevated);
-  /* Radio concéntrico matemático exacto: 24px - 8px = 16px */
+  /* Exact mathematical concentric radius: 24px - 8px = 16px */
   border-radius: calc(var(--radius-outer) - var(--space-2));
   padding: var(--space-6);
   border: 1px solid var(--border-hairline-strong);
 }
 ```
 
-### 3.2 Sombras Ambientales por Capas Multi-Stop (*Layered Ambient Shadows*)
-Prohibido el uso de sombras negras duras (`box-shadow: 0 4px 20px rgba(0,0,0,0.3)`). Se construyen sombras suaves compuestas por tres capas sutiles:
+### 3.2 Multi-Stop Layered Ambient Shadows (*Layered Ambient Shadows*)
+Harsh black drop shadows (`box-shadow: 0 4px 20px rgba(0,0,0,0.3)`) are prohibited. Build soft shadows composed of three subtle layers:
 
 ```css
 :root {
   --shadow-layered: 
-    0 1px 2px rgba(0, 0, 0, 0.04),         /* Capa 1: Sombra de contacto inmediata */
-    0 4px 12px -2px rgba(0, 0, 0, 0.06),   /* Capa 2: Dispersión suave media */
-    0 16px 32px -4px rgba(0, 0, 0, 0.08);  /* Capa 3: Atmósfera ambiental profunda */
+    0 1px 2px rgba(0, 0, 0, 0.04),         /* Layer 1: Immediate contact shadow */
+    0 4px 12px -2px rgba(0, 0, 0, 0.06),   /* Layer 2: Soft medium dispersion */
+    0 16px 32px -4px rgba(0, 0, 0, 0.08);  /* Layer 3: Deep ambient atmosphere */
 }
 ```
 
-### 3.3 Arquitectura de Botón Anidado (*Button-in-Button Island*)
-En botones de llamada a la acción primarios con icono de flecha (`→` o `↗`), el icono no va suelto al lado del texto; se aloja en su propia cápsula circular con micro-desplazamiento cinemático:
+### 3.3 Nested Button Architecture (*Button-in-Button Island*)
+On primary call-to-action buttons with an arrow icon (`→` or `↗`), the icon should not float loosely beside the label; house it in its own circular capsule with kinematic micro-displacement:
 
 ```html
-<a href="#contacto" class="btn-island">
-  <span class="btn-text">Iniciar Proyecto</span>
+<a href="#contact" class="btn-island">
+  <span class="btn-text">Start Project</span>
   <span class="btn-icon-bubble" aria-hidden="true">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
       <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -108,11 +108,11 @@ En botones de llamada a la acción primarios con icono de flecha (`→` o `↗`)
 }
 ```
 
-### 3.4 Relieve Físico Convexo vs. Cóncavo (Luz Única Arriba-Izquierda)
-Toda microinteracción y superficie táctil respeta una única fuente de luz direccional arriba-izquierda (ver `references/optical-craft-and-lighting.md`), diferenciando con claridad qué sobresale y qué está hundido:
+### 3.4 Convex vs. Concave Physical Relief (Single Top-Left Light Source)
+Every microinteraction and tactile surface obeys a single directional top-left light source (see `references/optical-craft-and-lighting.md`), clearly distinguishing what protrudes from what is recessed:
 
 ```css
-/* Superficie elevada (botones, tarjetas, controles flotantes) */
+/* Elevated surface (buttons, cards, floating controls) */
 .surface-convex {
   background: var(--bg-surface);
   backdrop-filter: var(--glass-blur);
@@ -120,7 +120,7 @@ Toda microinteracción y superficie táctil respeta una única fuente de luz dir
   box-shadow: var(--specular-rim), var(--shadow-convex);
 }
 
-/* Cavidad / track hundido (inputs, pistas de segmented control) */
+/* Recessed cavity / track (inputs, segmented control tracks) */
 .surface-concave {
   background: var(--bg-surface-recessed);
   border: 1px solid var(--border-hairline);
@@ -128,8 +128,8 @@ Toda microinteracción y superficie táctil respeta una única fuente de luz dir
 }
 ```
 
-### 3.5 Centrado Óptico de Íconos Asimétricos
-En botones circulares o cápsulas, centrar matemáticamente la caja del SVG hace que íconos con mayor masa visual a un lado (triángulo *Play*, flechas direccionales, chevrons) parezcan desplazados hacia atrás. Se corrigen con un micro-ajuste óptico hacia su extremo más ligero:
+### 3.5 Optical Centering of Asymmetric Icons
+Inside circular buttons or capsules, mathematically centering the SVG bounding box makes icons with heavier visual mass on one side (*Play* triangle, directional arrows, chevrons) appear shifted backward. Compensate with a slight optical nudge toward their lighter end:
 
 ```css
 .icon-btn-circle {
@@ -141,14 +141,14 @@ En botones circulares o cápsulas, centrar matemáticamente la caja del SVG hace
   justify-content: center;
 }
 
-/* Compensación óptica según dirección de la masa visual */
+/* Optical compensation based on visual mass direction */
 .icon-optical-play    { transform: translateX(1.5px); }
 .icon-optical-right   { transform: translateX(1px); }
 .icon-optical-left    { transform: translateX(-1px); }
 ```
 
-### 3.6 Barras Segmentadas en Cápsula y Controles Flotantes (Obsidian Pill & $\ge 44\times44\text{px}$)
-Los selectores de tema, filtros y barras flotantes combinan un track cóncavo en cápsula con pestañas de objetivo táctil mínimo `44×44px`, padding simétrico entre hermanos y estado activo en **negro obsidiana sólido** (`--control-active-bg` / `--control-active-text`):
+### 3.6 Capsule Segmented Bars and Floating Controls (Obsidian Pill & $\ge 44\times44\text{px}$)
+Theme switchers, filters, and floating bars pair a concave capsule track with tabs featuring a minimum `44×44px` touch target, symmetric sibling padding, and a **solid obsidian black** active state (`--control-active-bg` / `--control-active-text`):
 
 ```css
 .segmented-bar {
@@ -188,9 +188,9 @@ Los selectores de tema, filtros y barras flotantes combinan un track cóncavo en
 
 ---
 
-## 4. Transiciones Nativas entre Páginas (View Transitions API)
+## 4. Native Page Transitions (View Transitions API)
 
-Loupe implementa transiciones de navegación fluidas utilizando la **View Transitions API** nativa de los navegadores, eliminando librerías pesadas como Barba.js:
+Loupe implements fluid navigation transitions using the native browser **View Transitions API**, eliminating heavy libraries like Barba.js:
 
 ```javascript
 export function navigateWithViewTransition(url) {
@@ -211,7 +211,7 @@ export function navigateWithViewTransition(url) {
 ```
 
 ```css
-/* Transición nativa suave a nivel de navegador */
+/* Smooth native browser-level transition */
 ::view-transition-old(root) {
   animation: 200ms cubic-bezier(0.2, 0, 0, 1) both fade-out;
 }
@@ -233,11 +233,10 @@ export function navigateWithViewTransition(url) {
 
 ---
 
-## 5. CSS Modern Baseline (2025/2026) Sin Dependencias JS
+## 5. CSS Modern Baseline (2025/2026) Without JS Dependencies
 
-Para popovers, modales, tooltips anclados y revelados editoriales simples, prioriza primitivas nativas documentadas con ejemplos completos en `references/optical-craft-and-lighting.md` (§6):
-* **Popover API + `<dialog>` + `@starting-style` + `transition-behavior: allow-discrete`** para entradas/salidas en Top Layer sin `z-index` hacks.
-* **CSS Anchor Positioning** (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`) en lugar de librerías JS de posicionamiento.
-* **Scroll-Driven Animations** (`animation-timeline: view()`) encapsuladas en `@media (prefers-reduced-motion: no-preference)`.
-* **Color perceptual `oklch()` con respaldo sRGB obligatorio** dentro de `@supports (color: oklch(0 0 0))`.
-
+For popovers, modals, anchored tooltips, and simple editorial reveals, prioritize native primitives documented with complete examples in `references/optical-craft-and-lighting.md` (§6):
+* **Popover API + `<dialog>` + `@starting-style` + `transition-behavior: allow-discrete`** for Top Layer entrances/exits without `z-index` hacks.
+* **CSS Anchor Positioning** (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`) instead of JS positioning libraries.
+* **Scroll-Driven Animations** (`animation-timeline: view()`) scoped inside `@media (prefers-reduced-motion: no-preference)`.
+* **Perceptual `oklch()` color with mandatory sRGB fallback** inside `@supports (color: oklch(0 0 0))`.

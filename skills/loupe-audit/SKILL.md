@@ -17,41 +17,41 @@ license: MIT
 
 # SKILL: Loupe Audit (`/loupe-audit`)
 
-Auditoría quirúrgica y determinista sobre proyectos web existentes (**Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Motion**). **Salta la Fase 1 de brainstorming** y va directo a inspección automatizada, revisión óptica/semántica y reporte accionable.
+Surgical, deterministic audit for existing web projects (**Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Motion**). **Skips Phase 1 brainstorming** and proceeds straight to automated inspection, optical/semantic review, and an actionable report.
 
-## 1. Ejecución de Puertas Deterministas (Primero)
+## 1. Run Deterministic Gates (First)
 
-1. **Auditoría estática de archivos HTML/CSS, Anti-Slop, concéntricos, blur, morph y deriva entre páginas:**
-   * En el repositorio Loupe: `npm run audit:files`
-   * **Auditoría incremental en ramas/PRs (`--changed`):** `npm run audit:files -- --changed` (o `node <ruta-loupe>/scripts/audit-files.js --changed`) para auditar únicamente los archivos `.html`/`.css` modificados en `git diff` sin perder velocidad en repositorios grandes.
-   * En proyectos externos: `node <ruta-loupe>/scripts/audit-files.js <archivos-o-directorio>`
-   * Verifica automáticamente: gradientes/`background-clip: text` en `H1–H6`, emojis en titulares, badges `"AI-Powered"`, halos neón imposibles, enlaces muertos `href="#"` / `javascript:void(0)`, tarjetas anidadas, `input[type="number"]` en montos/cantidades, `value` destructivo, `100vh` sin `100dvh`, `:hover` sin `@media (hover: hover)`, animaciones sin `prefers-reduced-motion`, deriva de tokens entre páginas, **navegación única en el DOM**, **cero estilos `style="..."` inline**, **`blur-budget`** (`<= 10` superficies activas `backdrop-filter: blur()` por vista en CSS y DOM), **`no-layout-morph-transition`** (cero animaciones de `width`/`height` en menús, popovers, píldoras, drawers o lentes), **radios concéntricos (`audit-concentric`)** y las **reglas automatizadas Anti-Slop**: `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable` y `plain-ui-copy`.
-   * Exclusiones explícitas permitidas solo en especímenes educativos: `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` … `/* loupe-ignore-end */` y `data-loupe-ignore="true"`.
-2. **Paridad de Tokens Multi-Superficie (`npm run audit:tokens`):**
-   * Ejecuta `npm run audit:tokens` (o `node <ruta-loupe>/scripts/audit-tokens.js`) para certificar sincronización 100% entre `styles/loupe-tokens.css`, `configs/theme.json` y `themes/loupe-optical-{light,dark}.json`.
-3. **Contraste Matemático WCAG 2.2 AA (con composición alpha):**
-   * Ejecuta `npm run audit:wcag` o `node <ruta-loupe>/scripts/audit-wcag.js <hoja-tokens.css>` para certificar modo claro (*Óptica Glacial*), modo oscuro (*Cámara Oscura*), pares de componentes (lente activo `--lens-surface`, Morphing Glass Menu, Dynamic Pill `--pill-bg`/`--pill-text`, superficie glacial `--bg-surface-ice`, pills de excepción, `.is-copied`, `--text-tertiary`) y *Atmospheric Contrast Scrim* top/mid (`>= 4.5:1` texto, `>= 3:1` UI).
-4. **Inspección Visual Multi-Viewport + Modo Lupa (Flujo Dual):**
-   * **En Antigravity:** delega al **Browser subagent nativo** para abrir la URL o vista previa local en 4 viewports (`375px`, `414px`, `768px`, `1280px`), comprobar cero scroll horizontal, targets `>= 44×44px`, estilos computados y estados `:focus-visible`, y activa **Modo Lupa** (`scripts/loupe-overlay.js`) para verificar visualmente radios concéntricos (`R_ext - pad = R_in`, `±2px`), hitboxes táctiles (`< 44×44px`) y alineación Gestalt.
-   * **En CI u otros agentes:** ejecuta `node <ruta-loupe>/scripts/audit-screen.js <objetivo>`.
+1. **Static HTML/CSS, Anti-Slop, concentric radii, blur, morph & cross-page drift audit:**
+   * Inside the Loupe repository: `npm run audit:files`
+   * **Incremental branch/PR audit (`--changed`):** `npm run audit:files -- --changed` (or `node <loupe-path>/scripts/audit-files.js --changed`) to audit only `.html`/`.css` files modified in `git diff` without slowing down large repositories.
+   * On external projects: `node <loupe-path>/scripts/audit-files.js <files-or-directory>`
+   * Automatically checks: gradients/`background-clip: text` on `H1–H6`, emojis in headings, `"AI-Powered"` badges, impossible neon glows, dead `href="#"` / `javascript:void(0)` links, nested cards, `input[type="number"]` on currency/quantities, destructive example `value`s, `100vh` without `100dvh`, `:hover` without `@media (hover: hover)`, motion without `prefers-reduced-motion`, cross-page token drift, **single-DOM navigation**, **zero inline `style="..."` attributes**, **`blur-budget`** (`<= 10` active `backdrop-filter: blur()` surfaces per view in CSS and live DOM), **`no-layout-morph-transition`** (zero `width`/`height` animations on menus, popovers, pills, drawers, or lenses), **concentric radii (`audit-concentric`)**, and automated **Anti-Slop rules**: `no-colored-left-border`, `no-layout-shift-media` (`CLS = 0`), `no-nested-modals`, `badge-exception-only`, `full-row-clickable`, and `plain-ui-copy`.
+   * Explicit exclusions permitted only for educational specimens: `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` … `/* loupe-ignore-end */`, and `data-loupe-ignore="true"`.
+2. **Multi-Surface Token Parity (`npm run audit:tokens`):**
+   * Run `npm run audit:tokens` (or `node <loupe-path>/scripts/audit-tokens.js`) to verify 100% synchronization across `styles/loupe-tokens.css`, `configs/theme.json`, and `themes/loupe-optical-{light,dark}.json`.
+3. **Mathematical WCAG 2.2 AA Contrast (with alpha compositing):**
+   * Run `npm run audit:wcag` or `node <loupe-path>/scripts/audit-wcag.js <tokens.css>` to certify light mode (*Glacial Optics*), dark mode (*Darkroom*), component pairs (`--lens-surface`, Morphing Glass Menu, Dynamic Pill `--pill-bg`/`--pill-text`, `--bg-surface-ice`, exception pills, `.is-copied`, `--text-tertiary`), and top/mid *Atmospheric Contrast Scrim* (`>= 4.5:1` text, `>= 3:1` UI).
+4. **Multi-Viewport Visual Inspection + Loupe Mode (Dual Flow):**
+   * **In Antigravity:** delegate to the **native Browser subagent** to open the URL or local preview at 4 viewports (`375px`, `414px`, `768px`, `1280px`), verify zero horizontal scroll, `>= 44×44px` touch targets, computed styles, and `:focus-visible` states, and enable **Loupe Mode** (`scripts/loupe-overlay.js`) to inspect concentric radii (`R_ext - pad = R_in`, `±2px`), touch hitboxes (`< 44×44px`), and Gestalt lanes visually.
+   * **In CI or other agents:** run `node <loupe-path>/scripts/audit-screen.js <target>`.
 
-## 2. Revisión Independiente y Semántica (Subagente / Manual)
+## 2. Independent & Semantic Review (Subagent / Manual)
 
-* Si estás en Antigravity y el cambio afecta múltiples pantallas, invoca al subagente de solo lectura `loupe-auditor` para una verificación imparcial sin editar archivos.
-* Evalúa manualmente las reglas semánticas Anti-Slop no reducibles a regex:
-  * **#2 Delete extra text & #5 Critique it, then delete more (Pase Sustractivo en 2 rondas):** detectar subtítulos obvios, textos de ayuda redundantes, saludos de relleno, KPIs de vanidad y bloques que no justifican su espacio.
-  * **#9 Study real apps:** comprobar que checkout, tablas, bandejas y ajustes respetan convenciones probadas y la memoria muscular del usuario (incluidos los invariantes `21ar/open-ui` `1188853640` y `1379141033`).
-  * **#10 Use one skeleton:** comprobar que cargas asíncronas no flashean estados vacíos prematuros y usan un único skeleton con la geometría exacta del componente final (respetando `prefers-reduced-motion`).
-* Consulta bajo demanda los criterios detallados en:
-  * `../../references/anti-ai-design.md` (Catálogo Anti-Slop en 5 categorías)
-  * `../../references/optical-craft-and-lighting.md` (luz única, Industrial Ice-Glass, Liquid Glass de 4 capas, radios concéntricos, compensación de padding óptico, desaceleración física calibrada, Gestalt, centrado óptico)
-  * `../../references/liquid-lens-motion.md` (Sliding Liquid Lens, Morphing Glass Menu FLIP/`clip-path`, Dynamic Pill `CLS = 0`, `blur-budget`, `no-layout-morph-transition` y API `scripts/liquid-lens.js`)
-  * `../../references/spatial-studio-glass.md` (Atmospheric Contrast Scrim `>= 4.5:1`, Micro-Telemetry CSS/SVG, Floating Capsule Docks, armonización de mapas)
-  * `../../references/input-ux.md` (formato de miles en vivo, placeholders no destructivos)
-  * `../../references/quality-assurance.md` (rúbrica de 18 dimensiones y `CRITICAL_REJECT`)
+* In Antigravity, when changes span multiple screens, invoke the read-only `loupe-auditor` subagent for impartial verification without modifying files.
+* Manually evaluate semantic Anti-Slop rules that cannot be reduced to regex:
+  * **#2 Delete extra text & #5 Critique it, then delete more (2-Round Subtractive Pass):** catch obvious subtitles, redundant helper copy, filler greetings, vanity KPIs, and blocks that fail to justify their space.
+  * **#9 Study real apps:** verify checkout, tables, inboxes, and settings honor proven conventions and user muscle memory (including `21ar/open-ui` invariants `1188853640` and `1379141033`).
+  * **#10 Use one skeleton:** verify async loads never flash premature empty states and render one exact-geometry skeleton respecting `prefers-reduced-motion`.
+* Consult detailed criteria on demand:
+  * `../../references/anti-ai-design.md` (5-category Anti-Slop Catalog)
+  * `../../references/optical-craft-and-lighting.md` (single light source, Industrial Ice-Glass, 4-layer Liquid Glass, concentric radii, optical padding compensation, calibrated physical easing, Gestalt lanes, optical centering)
+  * `../../references/liquid-lens-motion.md` (Sliding Liquid Lens, Morphing Glass Menu FLIP/`clip-path`, Dynamic Pill `CLS = 0`, `blur-budget`, `no-layout-morph-transition`, and `scripts/liquid-lens.js` API)
+  * `../../references/spatial-studio-glass.md` (Atmospheric Contrast Scrim `>= 4.5:1`, CSS/SVG Micro-Telemetry, Floating Capsule Docks, map harmonization)
+  * `../../references/input-ux.md` (live thousands formatting, non-destructive placeholders)
+  * `../../references/quality-assurance.md` (18-dimension rubric and `CRITICAL_REJECT`)
 
-## 3. Reglas del Reporte de Auditoría
+## 3. Audit Report Rules
 
-* **Cero métricas inventadas:** separa explícitamente *Validaciones Comprobadas* (comandos y resultados reales) de *Pendientes en Servidor/Navegador Real*.
-* **Priorización clara:** ordena los hallazgos por severidad (`CRITICAL_REJECT` → `HIGH` → `MEDIUM`), indicando `archivo:línea`, regla violada y corrección de raíz.
-* **No edites archivos** salvo que el usuario haya pedido explícitamente auditar **y corregir**.
+* **Zero invented metrics:** explicitly separate *Verified Checks* (real commands and outputs) from *Pending Live Server/Browser Checks*.
+* **Clear prioritization:** sort findings by severity (`CRITICAL_REJECT` → `HIGH` → `MEDIUM`), including `file:line`, violated rule, and root-cause remediation.
+* **Do not edit files** unless the user explicitly asked to audit **and fix**.

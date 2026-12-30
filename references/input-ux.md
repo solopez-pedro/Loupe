@@ -1,346 +1,346 @@
-# Estándar de Entradas de Datos: Formato Numérico en Vivo y Placeholders No Destructivos
+# Data Input Standard: Live Numeric Formatting & Non-Destructive Placeholders
 
-## 1. Filosofía de Ingeniería de Captura de Datos
+## 1. Data-Capture Engineering Philosophy
 
-Un campo de formulario no es una caja de texto: es un contrato entre lo que el usuario piensa y lo que el sistema almacena. La regla es una sola y no admite excepciones:
+A form field is not a text box: it is a contract between what the user thinks and what the system stores. There is one rule, with zero exceptions:
 
-> **El usuario escribe el dato en bruto; la interfaz lo muestra formateado. Nunca se le pide al usuario que formatee nada.**
+> **The user enters raw data; the interface displays it formatted. Never ask the user to format anything.**
 
-Si alguien debe teclear `2000` para pagar veinte mil pesos, la interfaz está fallando. Debe ver `20.000` mientras escribe, sin pulsar nada, sin salir del campo y sin que el cursor salte.
+If someone has to type `2000` to pay twenty thousand pesos, the interface is failing. They must see `20.000` as they type—without pressing anything, without leaving the field, and without the caret jumping.
 
-El segundo principio es simétrico: **un ejemplo nunca es un dato**. Una pista de ejemplo se muestra de fondo, no se escribe dentro del campo, y por lo tanto no hay nada que borrar antes de empezar.
+The second principle is symmetric: **an example is never a value**. An example hint appears in the background, is not written into the field value, and therefore never has to be deleted before typing.
 
-El tercero es de dominio: **si el campo solo admite números, el campo no acepta otra cosa**. Ni letras, ni símbolos, ni espacios, ni siquiera por un instante. Y esa restricción se sostiene al teclear, al pegar, al arrastrar y al autocompletar, no solo en el caso fácil.
+The third is domain-driven: **if a field only accepts numbers, the field accepts nothing else**. Not letters, not symbols, not spaces—not even for a split second. And that constraint holds during typing, pasting, dragging, and autofilling, not just the happy path.
 
 ---
 
-## 2. Regla 1: Formato Numérico en Vivo (Separador de Miles)
+## 2. Rule 1: Live Numeric Formatting (Thousands Separator)
 
-### 2.1 Comportamiento obligatorio
+### 2.1 Mandatory Behavior
 
-| Requisito | Comportamiento esperado |
+| Requirement | Expected Behavior |
 | :--- | :--- |
-| **Mientras se escribe** | El separador de miles aparece en tiempo real: `2` → `20` → `200` → `2.000` → `20.000`. |
-| **Al editar en el medio** | El cursor permanece donde el usuario lo dejó; no salta al final del campo. |
-| **Al pegar** | Un valor pegado (`20000`, `20.000`, `$ 20.000`, `20,000`) se normaliza y se muestra con el formato canónico. |
-| **Al enviar** | El backend recibe el valor crudo (`20000`), nunca el valor con separadores. |
-| **Al volver a cargar** | El valor almacenado se re-formatea para mostrarse. |
-| **Locale** | El separador lo define el locale del proyecto, no una constante escrita a mano. |
+| **While typing** | The thousands separator appears in real time: `2` → `20` → `200` → `2.000` → `20.000`. |
+| **When editing in the middle** | The caret stays where the user left it; it never jumps to the end of the field. |
+| **When pasting** | A pasted value (`20000`, `20.000`, `$ 20.000`, `20,000`) is normalized and displayed in canonical format. |
+| **When submitting** | The backend receives the raw value (`20000`), never the formatted value with separators. |
+| **When reloading** | The stored value is re-formatted for display. |
+| **Locale** | The separator is determined by the project locale, not a hardcoded constant. |
 
-### 2.2 Separadores por locale
+### 2.2 Separators by Locale
 
-| Locale | Valor mostrado | Separador de miles | Separador decimal |
+| Locale | Displayed Value | Thousands Separator | Decimal Separator |
 | :--- | :--- | :--- | :--- |
-| `es-CL`, `es-ES`, `de-DE`, `pt-BR` | `20.000` | punto | coma |
-| `en-US`, `en-GB`, `zh-CN` | `20,000` | coma | punto |
-| `fr-FR` | `20 000` | espacio fino | coma |
+| `es-CL`, `es-ES`, `de-DE`, `pt-BR` | `20.000` | period | comma |
+| `en-US`, `en-GB`, `zh-CN` | `20,000` | comma | period |
+| `fr-FR` | `20 000` | narrow space | comma |
 
-El locale se declara una sola vez en el proyecto (token, configuración o `document.documentElement.lang`) y todos los formateadores lo consumen. Un `toLocaleString()` sin argumento es un defecto: depende del navegador del visitante y produce formatos distintos en la misma página.
+The locale is declared once in the project (token, config, or `document.documentElement.lang`) and consumed by all formatters. Calling `toLocaleString()` without an explicit argument is a defect: it depends on the visitor's browser and yields inconsistent formats on the same page.
 
-### 2.3 Prohibiciones absolutas
+### 2.3 Absolute Prohibitions
 
-* **Prohibido `type="number"` para dinero, cantidades o cualquier valor formateable.** No acepta separadores de miles, la rueda del ratón altera el valor sin intención, el formato decimal depende del locale del sistema operativo y `value` devuelve cadena vacía ante entradas inválidas. Se usa `type="text"` con `inputmode="numeric"`.
-* **Prohibido formatear solo en `blur`.** El usuario debe ver el formato mientras escribe, no descubrirlo al salir del campo.
-* **Prohibido reescribir `value` sin restaurar el cursor.** Es la causa número uno de campos "que se comen" la escritura.
-* **Prohibido enviar el valor formateado al servidor.** `20.000` no es un número; se envía el crudo y se valida en el servidor.
-* **Prohibido usar `Number()` sobre valores que pueden superar `2^53`.** El agrupamiento se hace sobre la cadena de dígitos, no sobre un flotante.
+* **Forbidden: `type="number"` for currency, quantities, or any formattable value.** It does not accept thousands separators, the mouse wheel alters the value unintentionally, decimal formatting depends on the OS locale, and `value` returns an empty string on invalid input. Use `type="text"` with `inputmode="numeric"`.
+* **Forbidden: formatting only on `blur`.** Users must see formatting while typing, not discover it after leaving the field.
+* **Forbidden: rewriting `value` without restoring the caret.** This is the #1 cause of inputs that "eat" keystrokes.
+* **Forbidden: sending the formatted value to the server.** `20.000` is not a number; send the raw value and validate server-side.
+* **Forbidden: using `Number()` on values that may exceed `2^53`.** Grouping operates on the digit string, never on a floating-point number.
 
-### 2.4 Implementación canónica (segura en precisión y en cursor)
+### 2.4 Canonical Implementation (Precision-Safe & Caret-Safe)
 
 ```html
-<label for="monto">Monto a transferir</label>
+<label for="amount">Transfer amount</label>
 <input
-  id="monto"
+  id="amount"
   type="text"
   inputmode="numeric"
   autocomplete="off"
-  placeholder="Ej.: 20.000"
-  aria-describedby="monto-formato"
+  placeholder="e.g., 20,000"
+  aria-describedby="amount-format"
 />
-<p id="monto-formato" class="field-hint">Solo números. Los miles se separan automáticamente.</p>
-<input type="hidden" name="monto" id="monto-raw" />
+<p id="amount-format" class="field-hint">Numbers only. Thousands separators are added automatically.</p>
+<input type="hidden" name="amount" id="amount-raw" />
 ```
 
 ```js
-// El separador proviene del locale del documento, jamás de una constante literal.
-const LOCALE = document.documentElement.lang || 'es-CL';
-const SEPARADOR_MILES = new Intl.NumberFormat(LOCALE).format(12345).replace(/\d/g, '');
+// The separator comes from the document locale, never a literal constant.
+const LOCALE = document.documentElement.lang || 'en-US';
+const THOUSANDS_SEP = new Intl.NumberFormat(LOCALE).format(12345).replace(/\d/g, '');
 
-// Agrupa la cadena de dígitos sin convertirla a Number: no hay pérdida de precisión.
-function agrupar(digitos) {
-  return digitos.replace(/\B(?=(\d{3})+(?!\d))/g, SEPARADOR_MILES);
+// Groups the digit string without converting to Number: zero precision loss.
+function groupDigits(digits) {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS_SEP);
 }
 
-// Normaliza cualquier entrada (pegado, autocompletado, valor inicial) a dígitos puros.
-function aDigitos(texto) {
-  return texto.replace(/[^\d]/g, '');
+// Normalizes any input (paste, autofill, initial value) to pure digits.
+function toDigits(text) {
+  return text.replace(/[^\d]/g, '');
 }
 
-function formatearEnVivo(input, campoCrudo) {
-  const valorPrevio = input.value;
-  const cursorPrevio = input.selectionStart ?? valorPrevio.length;
+function formatLive(input, rawField) {
+  const prevValue = input.value;
+  const prevCaret = input.selectionStart ?? prevValue.length;
 
-  // Cuántos dígitos había antes del cursor: la referencia estable, no los caracteres.
-  const digitosAntesDelCursor = aDigitos(valorPrevio.slice(0, cursorPrevio)).length;
+  // How many digits preceded the caret: the stable anchor, not character index.
+  const digitsBeforeCaret = toDigits(prevValue.slice(0, prevCaret)).length;
 
-  const digitos = aDigitos(valorPrevio);
-  const formateado = agrupar(digitos);
+  const digits = toDigits(prevValue);
+  const formatted = groupDigits(digits);
 
-  if (formateado !== valorPrevio) {
-    input.value = formateado;
+  if (formatted !== prevValue) {
+    input.value = formatted;
   }
 
-  // Restaura el cursor contando dígitos, no índices de cadena.
-  let posicion = 0;
-  let contados = 0;
-  while (posicion < input.value.length && contados < digitosAntesDelCursor) {
-    if (/\d/.test(input.value[posicion])) contados++;
-    posicion++;
+  // Restores the caret by counting digits, not string indices.
+  let position = 0;
+  let counted = 0;
+  while (position < input.value.length && counted < digitsBeforeCaret) {
+    if (/\d/.test(input.value[position])) counted++;
+    position++;
   }
-  input.setSelectionRange(posicion, posicion);
+  input.setSelectionRange(position, position);
 
-  campoCrudo.value = digitos; // lo que viaja al servidor
+  rawField.value = digits; // payload sent to the server
 }
 
-const input = document.getElementById('monto');
-const campoCrudo = document.getElementById('monto-raw');
+const input = document.getElementById('amount');
+const rawField = document.getElementById('amount-raw');
 
-input.addEventListener('input', () => formatearEnVivo(input, campoCrudo));
+input.addEventListener('input', () => formatLive(input, rawField));
 input.addEventListener('paste', () => {
-  // Deja que el navegador inserte el texto pegado y luego normaliza.
-  requestAnimationFrame(() => formatearEnVivo(input, campoCrudo));
+  // Let the browser insert the pasted text, then normalize.
+  requestAnimationFrame(() => formatLive(input, rawField));
 });
 ```
 
-### 2.5 Valores decimales
+### 2.5 Decimal Values
 
-Cuando el campo admite decimales, se separa primero la parte fraccionaria y se agrupa solo la entera:
+When the field accepts decimals, split off the fractional part first and group only the integer part:
 
 ```js
-function formatearDecimal(texto, locale) {
-  const limpio = texto.replace(/[^\d.,]/g, '');
-  const separadorDecimal = new Intl.NumberFormat(locale).format(1.1).replace(/\d/g, '');
-  const [entera, ...resto] = limpio.split(separadorDecimal);
-  const decimales = resto.join('').slice(0, 2);
-  const enteraAgrupada = agrupar(entera);
-  return resto.length ? `${enteraAgrupada}${separadorDecimal}${decimales}` : enteraAgrupada;
+function formatDecimal(text, locale) {
+  const clean = text.replace(/[^\d.,]/g, '');
+  const decimalSep = new Intl.NumberFormat(locale).format(1.1).replace(/\d/g, '');
+  const [integerPart, ...rest] = clean.split(decimalSep);
+  const decimals = rest.join('').slice(0, 2);
+  const groupedInteger = groupDigits(integerPart);
+  return rest.length ? `${groupedInteger}${decimalSep}${decimals}` : groupedInteger;
 }
 ```
 
-El número de decimales se fija por dominio (2 para dinero, 0 para cantidades, 3 para peso), nunca por lo que el usuario escriba.
+The number of decimal places is fixed by the domain (2 for currency, 0 for quantities, 3 for weight), never by whatever the user types.
 
-### 2.6 Accesibilidad del campo numérico
+### 2.6 Accessibility of Numeric Fields
 
-* `inputmode="numeric"` abre el teclado numérico en móviles sin las restricciones de `type="number"`.
-* `aria-describedby` apunta a una pista visible con el formato esperado.
-* El `<label>` visible nunca se sustituye por el placeholder.
-* Un cambio de formato no debe disparar anuncios del lector de pantalla en cada pulsación: no se usa `aria-live` en el valor del campo.
+* `inputmode="numeric"` opens the numeric keypad on mobile without the pitfalls of `type="number"`.
+* `aria-describedby` points to a visible hint describing the expected format.
+* A visible `<label>` is never replaced by a placeholder.
+* A formatting update must not trigger screen-reader announcements on every keystroke: never place `aria-live` on the field's live value.
 
 ---
 
-## 3. Regla 2: Restricción de Entrada a Solo Números
+## 3. Rule 2: Numeric-Only Input Restriction
 
-### 3.1 Comportamiento obligatorio
+### 3.1 Mandatory Behavior
 
-| Situación | Comportamiento esperado |
+| Situation | Expected Behavior |
 | :--- | :--- |
-| **Al teclear una letra o símbolo** | El carácter no aparece en el campo, ni siquiera de forma transitoria. |
-| **Al pegar texto mixto** | `abc123` inserta `123`; el resto se descarta sin romper el valor previo. |
-| **Al arrastrar texto al campo** | Se aplica la misma normalización que al pegar. |
-| **Al autocompletar o dictar** | El valor resultante se normaliza antes de quedar en el campo. |
-| **Al escribir** | Sin mensajes de error por pulsación: el rechazo es silencioso. |
-| **Al salir del campo o enviar** | Si el valor es inválido o está incompleto, se comunica una sola vez, con `aria-invalid`. |
-| **En el servidor** | Se valida tipo y rango siempre, aunque el cliente ya haya filtrado. |
+| **Typing a letter or symbol** | The character never appears in the field, not even transiently. |
+| **Pasting mixed text** | `abc123` inserts `123`; everything else is discarded without corrupting the existing value. |
+| **Dragging text into the field** | Applies the same normalization as pasting. |
+| **Autofill or voice dictation** | The resulting value is normalized before settling in the field. |
+| **While typing** | No per-keystroke error messages: rejection is silent. |
+| **On blur or submit** | If the value is invalid or incomplete, communicate once with `aria-invalid`. |
+| **On the server** | Always validate type and range, even after client-side filtering. |
 
-### 3.2 Las cuatro capas de defensa (todas obligatorias)
+### 3.2 The Four Layers of Defense (All Mandatory)
 
-| Capa | Mecanismo | Qué resuelve |
+| Layer | Mechanism | What It Solves |
 | :--- | :--- | :--- |
-| **Teclado** | `inputmode="numeric"` | Abre el teclado numérico en móviles. |
-| **Navegador** | `pattern="[0-9]*"` | Declara la semántica del campo y habilita la validación nativa. |
-| **Cliente (JS)** | `beforeinput` + sanitización de `paste` y `drop` | Impide la inserción real, incluido lo que no pasa por el teclado. |
-| **Servidor** | Validación de tipo y rango | Cubre cualquier omisión o manipulación del cliente. |
+| **Keyboard** | `inputmode="numeric"` | Opens the numeric keypad on mobile devices. |
+| **Browser** | `pattern="[0-9]*"` | Declares field semantics and enables native validation. |
+| **Client (JS)** | `beforeinput` + `paste` & `drop` sanitization | Prevents actual insertion, including non-keyboard input paths. |
+| **Server** | Type and range validation | Covers any client omission or tampering. |
 
-Una capa sola no basta. `inputmode` es solo una sugerencia de teclado; `pattern` no impide escribir; el filtrado en JS no sustituye la validación del servidor.
+No single layer is enough. `inputmode` is only a keyboard hint; `pattern` does not prevent typing; JS filtering never replaces server-side validation.
 
-### 3.3 Implementación canónica
+### 3.3 Canonical Implementation
 
 ```html
-<label for="codigo">Código postal</label>
+<label for="postal-code">Postal code</label>
 <input
-  id="codigo"
+  id="postal-code"
   type="text"
   inputmode="numeric"
   pattern="[0-9]*"
   maxlength="7"
   autocomplete="postal-code"
-  placeholder="Ej.: 8320000"
+  placeholder="e.g., 94107"
 />
 ```
 
-> **Nota sobre `maxlength`:** en este campo es válido porque el código postal no lleva separadores de miles. En cualquier campo que se formatee con separadores, `maxlength` cuenta los puntos como caracteres y corta el valor antes de tiempo: ahí el límite se aplica sobre los dígitos (§3.6).
+> **Note on `maxlength`:** valid on this field because a postal code has no thousands separators. On any field formatted with separators, `maxlength` counts dots/commas as characters and truncates the value prematurely: enforce the limit on raw digits instead (§3.6).
 
 ```js
-const input = document.getElementById('codigo');
+const input = document.getElementById('postal-code');
 
-// 1. Bloquea la inserción no numérica antes de que llegue al valor.
-input.addEventListener('beforeinput', (evento) => {
-  const esInsercion = evento.inputType.startsWith('insert');
-  if (esInsercion && evento.data && /\D/.test(evento.data)) {
-    evento.preventDefault();
+// 1. Blocks non-numeric insertion before it reaches the value.
+input.addEventListener('beforeinput', (event) => {
+  const isInsertion = event.inputType.startsWith('insert');
+  if (isInsertion && event.data && /\D/.test(event.data)) {
+    event.preventDefault();
   }
 });
 
-// 2. El pegado se sanitiza: entran solo los dígitos, en la posición del cursor.
-input.addEventListener('paste', (evento) => {
-  evento.preventDefault();
-  const texto = (evento.clipboardData || window.clipboardData).getData('text');
-  const digitos = texto.replace(/\D/g, '');
-  if (digitos) {
-    input.setRangeText(digitos, input.selectionStart, input.selectionEnd, 'end');
+// 2. Sanitizes paste: inserts digits only at the caret position.
+input.addEventListener('paste', (event) => {
+  event.preventDefault();
+  const text = (event.clipboardData || window.clipboardData).getData('text');
+  const digits = text.replace(/\D/g, '');
+  if (digits) {
+    input.setRangeText(digits, input.selectionStart, input.selectionEnd, 'end');
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
 
-// 3. El arrastre sigue la misma ruta que el pegado.
-input.addEventListener('drop', (evento) => {
-  evento.preventDefault();
-  const texto = evento.dataTransfer.getData('text');
-  const digitos = texto.replace(/\D/g, '');
-  if (digitos) {
-    input.setRangeText(digitos, input.selectionStart, input.selectionEnd, 'end');
+// 3. Drag-and-drop follows the exact same sanitization path as paste.
+input.addEventListener('drop', (event) => {
+  event.preventDefault();
+  const text = event.dataTransfer.getData('text');
+  const digits = text.replace(/\D/g, '');
+  if (digits) {
+    input.setRangeText(digits, input.selectionStart, input.selectionEnd, 'end');
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
 ```
 
-`beforeinput` es el evento correcto porque describe la intención de la edición antes de aplicarla y cubre teclado, dictado y métodos de entrada. `keydown` y `keypress` son legado: no ven el pegado, ni el arrastre, ni el autocompletado, ni la composición de teclados asiáticos.
+`beforeinput` is the right event because it describes the edit intent before it is applied and covers keyboard input, voice dictation, and input methods. `keydown` and `keypress` are legacy: they miss paste, drag-and-drop, autofill, and CJK IME composition.
 
-### 3.4 Prohibiciones absolutas
+### 3.4 Absolute Prohibitions
 
-* **Prohibido filtrar solo con `keydown` o `keypress`.** No cubre pegado, arrastre, autocompletado ni dictado por voz.
-* **Prohibido `oninput="this.value = this.value.replace(/\D/g,'');"` como única defensa.** Reescribe el valor en cada pulsación y manda el cursor al final; además no bloquea la inserción, solo la corrige después.
-* **Prohibido usar `maxlength` como límite de dígitos en campos con separador de miles.** Cuenta caracteres, y los puntos también cuentan. El límite se aplica sobre los dígitos (§3.6).
-* **Prohibido bloquear sin `pattern` y sin validación en el servidor.**
-* **Prohibido aplicar "solo dígitos" a dominios que admiten letras.** El RUT chileno lleva `K`, las patentes y los códigos alfanuméricos llevan letras. Ahí se valida con el patrón del dominio, no se bloquea a ciegas.
+* **Forbidden: filtering only with `keydown` or `keypress`.** Fails on paste, drag-and-drop, autofill, and voice dictation.
+* **Forbidden: `oninput="this.value = this.value.replace(/\D/g,'');"` as the sole defense.** Rewrites the value on every keystroke and jumps the caret to the end; moreover, it does not prevent insertion—it only strips it afterward.
+* **Forbidden: using `maxlength` as a digit limit on fields with thousands separators.** It counts characters, including separator characters. Count raw digits instead (§3.6).
+* **Forbidden: blocking input without `pattern` and server-side validation.**
+* **Forbidden: applying "digits only" to domains that permit letters.** Chilean RUTs include `K`, license plates and alphanumeric codes contain letters. Validate with the domain's actual pattern rather than blindly blocking.
 
-### 3.5 Feedback y accesibilidad
+### 3.5 Feedback & Accessibility
 
-* Sin errores por pulsación: el rechazo silencioso es el comportamiento correcto, no una falta de feedback.
-* El mensaje aparece al salir del campo o al enviar, una sola vez.
-* `aria-invalid="true"` en el campo y `aria-describedby` apuntando al mensaje visible.
-* El mensaje describe lo que se espera, no acusa al usuario: *"Este campo acepta solo números."*
+* No per-keystroke errors: silent rejection is the correct behavior, not a lack of feedback.
+* Validation messages appear on blur or submit, once.
+* Set `aria-invalid="true"` on the field and `aria-describedby` pointing to the visible message.
+* The message states what is expected without blaming the user: *"This field accepts numbers only."*
 
-### 3.6 Límite de dígitos en campos formateados
+### 3.6 Digit Limit on Formatted Fields
 
 ```js
-// El límite se cuenta en dígitos, nunca en caracteres: los separadores no consumen cupo.
-function limitarDigitos(input, maximo) {
-  const digitos = input.value.replace(/\D/g, '').slice(0, maximo);
-  input.value = agrupar(digitos); // agrupar() se define en §2.4
-  input.dataset.raw = digitos;
+// The limit is counted in digits, never characters: separators do not consume quota.
+function limitDigits(input, maxDigits) {
+  const digits = input.value.replace(/\D/g, '').slice(0, maxDigits);
+  input.value = groupDigits(digits); // groupDigits() is defined in §2.4
+  input.dataset.raw = digits;
 }
 ```
 
 ---
 
-## 4. Regla 3: Placeholders No Destructivos
+## 4. Rule 3: Non-Destructive Placeholders
 
-### 4.1 El ejemplo es una pista visual, no un valor
+### 4.1 An Example Is a Visual Hint, Not a Value
 
-| Mecanismo | Qué es | Se envía | Hay que borrarlo |
+| Mechanism | What It Is | Submitted | Must Be Deleted |
 | :--- | :--- | :--- | :--- |
-| `<label>` | Nombre permanente del campo | No | No |
-| `placeholder` | Ejemplo de fondo, desaparece al escribir | No | No |
-| `value` precargado con "Ej.: ..." | **Defecto grave** | Sí, si el usuario no lo borra | Sí |
-| `<p class="field-hint">` | Instrucción o formato esperado | No | No |
+| `<label>` | Permanent field name | No | No |
+| `placeholder` | Background example, disappears on input | No | No |
+| Pre-filled `value` with `"e.g., ..."` | **Critical defect** | Yes, if the user doesn't clear it | Yes |
+| `<p class="field-hint">` | Instruction or expected format | No | No |
 
-**Prohibido escribir ejemplos dentro del valor del campo.** Un `value="Ej: 2000"` obliga a borrar antes de escribir, contamina el envío del formulario y hace que la validación acepte un dato falso.
+**Forbidden: writing examples inside the field's `value`.** A `value="e.g., 2000"` forces the user to delete text before typing, pollutes form submissions, and lets validation accept fake data.
 
-### 4.2 Formulación correcta del ejemplo
+### 4.2 Proper Example Phrasing
 
-El placeholder responde a *"¿qué va en esta casilla?"*, con el formato real ya aplicado:
+A placeholder answers *"what goes in this box?"*, with the real formatting already applied:
 
 ```html
-<input id="monto" type="text" inputmode="numeric" placeholder="Ej.: 20.000" />
-<input id="telefono" type="tel" placeholder="Ej.: +56 9 1234 5678" />
-<input id="sitio" type="url" placeholder="Ej.: https://misitio.com" />
-<input id="fecha" type="text" placeholder="Ej.: 31-12-2026" />
+<input id="amount" type="text" inputmode="numeric" placeholder="e.g., 20,000" />
+<input id="phone" type="tel" placeholder="e.g., +1 415 555 0199" />
+<input id="website" type="url" placeholder="e.g., https://example.com" />
+<input id="date" type="text" placeholder="e.g., 2026-12-31" />
 ```
 
-Reglas de redacción:
+Authoring rules:
 
-* Prefijo `Ej.:` explícito. Sin él, el texto de fondo se confunde con un valor real.
-* El ejemplo respeta el mismo formato que el campo aplicará al escribir.
-* Unidades cuando aportan: `Ej.: 20.000 CLP`, `Ej.: 1,5 kg`.
-* Nunca repetir el label en el placeholder (`Nombre` + `placeholder="Nombre"` es ruido puro).
+* Explicit example prefix (`e.g.,` / `Ej.:`). Without it, background hint text is mistaken for an actual value.
+* The example follows the exact same format the field applies while typing.
+* Include units when helpful: `e.g., 20,000 USD`, `e.g., 1.5 kg`.
+* Never repeat the label inside the placeholder (`Name` + `placeholder="Name"` is pure noise).
 
-### 4.3 Prohibiciones absolutas
+### 4.3 Absolute Prohibitions
 
-* Prohibido `value` con texto de ejemplo en cualquier campo editable.
-* Prohibido el ejemplo dentro de un `<textarea>` como contenido inicial.
-* Prohibido usar el placeholder como único nombre accesible del campo (desaparece al escribir y no lo lee el lector de pantalla como etiqueta).
-* Prohibido un placeholder que parezca un valor válido y se envíe por accidente: el campo se valida con `required` y con reglas de rango reales.
-* Prohibido un placeholder con contraste insuficiente: el texto de ejemplo también cumple WCAG AA (≥ 4.5:1).
+* Forbidden: `value` containing example text on any editable input.
+* Forbidden: placing example text inside a `<textarea>` as its initial content.
+* Forbidden: using `placeholder` as the field's sole accessible name (it vanishes on input and is not read as a persistent label by screen readers).
+* Forbidden: a placeholder that looks like a valid value and gets submitted accidentally: validate the field with `required` and real range rules.
+* Forbidden: insufficient placeholder contrast: example text must also meet WCAG AA (≥ 4.5:1).
 
 ```css
-/* El placeholder se estiliza explícitamente; el gris por defecto del navegador no es un token. */
+/* Style placeholders explicitly; the browser's default gray is not a design token. */
 ::placeholder {
   color: var(--text-muted);
-  opacity: 1; /* Firefox aplica opacidad propia por defecto */
+  opacity: 1; /* Firefox applies its own default opacity */
 }
 ```
 
 ---
 
-## 5. Matriz de Síntomas y Soluciones
+## 5. Symptom & Solution Matrix
 
-| Síntoma observado | Causa técnica | Solución canónica Loupe |
+| Observed Symptom | Technical Cause | Canonical Loupe Solution |
 | :--- | :--- | :--- |
-| El campo muestra `20000` y el usuario pierde la cuenta de los ceros | No hay formateo en vivo | Agrupar en el evento `input` (§2.4). |
-| El cursor salta al final al corregir un dígito intermedio | Se reescribe `value` sin restaurar la selección | Restaurar el cursor contando dígitos previos (§2.4). |
-| El formato aparece solo al salir del campo | Formateo en `blur` | Formatear en `input`. |
-| El servidor recibe `20.000` y falla la validación | Se envía el valor formateado | Campo oculto con el crudo (§2.4). |
-| La rueda del ratón cambia el monto sin querer | `type="number"` | `type="text"` + `inputmode="numeric"`. |
-| Pegar `$ 20.000` deja basura en el campo | El pegado no se normaliza | Normalizar tras `paste` (§2.4). |
-| El mismo sitio muestra `20.000` en un equipo y `20,000` en otro | `toLocaleString()` sin locale explícito | Locale declarado en el proyecto (§2.2). |
-| Hay que borrar "Ej: 2000" antes de escribir | Ejemplo dentro de `value` | `placeholder` con prefijo `Ej.:` (§4.2). |
-| Un formulario envía el texto de ejemplo como dato | Ejemplo precargado como valor | `placeholder` + `required` + validación real. |
-| El lector de pantalla no anuncia el campo | Placeholder usado como etiqueta | `<label>` visible + `aria-describedby`. |
-| Se pueden escribir letras en un campo de teléfono o código | Solo hay `inputmode`, sin filtro real | `beforeinput` + `pattern` + sanitización de pegado (§3.3). |
-| Pegar `abc123` deja basura o vacía el campo | El pegado no se intercepta | Sanitizar `paste` y `drop` (§3.3). |
-| El cursor salta al final al escribir | `oninput` con `replace` sin restaurar el caret | Filtrar en `beforeinput`, no reescribir el valor (§3.3). |
-| `maxlength` corta el valor antes de lo esperado | Cuenta los separadores de miles como caracteres | Limitar dígitos, no caracteres (§3.6). |
-| El campo de RUT rechaza la letra `K` | "Solo dígitos" aplicado a un dominio alfanumérico | Patrón propio del dominio (§3.4). |
+| Field shows `20000` and the user loses track of zeros | No live formatting | Group digits on the `input` event (§2.4). |
+| Caret jumps to the end when editing a middle digit | Rewriting `value` without restoring selection | Restore caret by counting preceding digits (§2.4). |
+| Formatting only appears after leaving the field | Formatting on `blur` | Format live on `input`. |
+| Server receives `20.000` and fails validation | Formatted value is being submitted | Hidden input carrying raw digits (§2.4). |
+| Mouse wheel unintentionally changes the amount | `type="number"` | `type="text"` + `inputmode="numeric"`. |
+| Pasting `$ 20.000` leaves junk in the field | Paste is not normalized | Normalize after `paste` (§2.4). |
+| The same site shows `20.000` on one device and `20,000` on another | `toLocaleString()` without an explicit locale | Use the project's declared locale (§2.2). |
+| User has to delete "Ej: 2000" before typing | Example placed inside `value` | `placeholder` with explicit `e.g.,` / `Ej.:` prefix (§4.2). |
+| Form submits example text as real data | Pre-filled example value | `placeholder` + `required` + real validation. |
+| Screen reader fails to announce the field | Placeholder used as label | Visible `<label>` + `aria-describedby`. |
+| Letters can be typed into a phone or code field | Only `inputmode` is set, no real filter | `beforeinput` + `pattern` + paste sanitization (§3.3). |
+| Pasting `abc123` leaves junk or clears the field | Paste is not intercepted | Sanitize `paste` and `drop` (§3.3). |
+| Caret jumps to the end while typing | `oninput` with `replace` without restoring caret | Filter in `beforeinput` instead of rewriting value (§3.3). |
+| `maxlength` cuts off the value earlier than expected | Counts thousands separators as characters | Limit raw digits, not characters (§3.6). |
+| RUT field rejects the letter `K` | "Digits only" applied to an alphanumeric domain | Use the domain's own pattern (§3.4). |
 
 ---
 
-## 6. Checklist de Aceptación
+## 6. Acceptance Checklist
 
-Antes de declarar terminado cualquier formulario, se verifica punto por punto:
+Before marking any form complete, verify item by item:
 
-- [ ] Ningún campo monetario o de cantidad usa `type="number"`.
-- [ ] Todo campo numérico formatea en vivo, mientras se escribe.
-- [ ] El cursor no salta al editar en el medio del valor.
-- [ ] Pegar un valor con separadores, símbolo de moneda o espacios produce el formato canónico.
-- [ ] El payload enviado contiene solo dígitos (y el separador decimal cuando aplica).
-- [ ] El separador de miles proviene del locale del proyecto, no de una constante literal.
-- [ ] Ningún campo tiene texto de ejemplo dentro de `value` ni dentro del `<textarea>`.
-- [ ] Cada ejemplo usa el prefijo `Ej.:` y muestra el formato real esperado.
-- [ ] Todo campo tiene `<label>` visible; el placeholder nunca es la única etiqueta.
-- [ ] El placeholder cumple contraste AA y está estilizado con un token del sistema.
-- [ ] Los valores de ejemplo no pueden enviarse como datos válidos.
-- [ ] Todo campo de dominio numérico rechaza letras y símbolos al teclear, pegar y arrastrar.
-- [ ] El filtrado usa `beforeinput` y sanitiza `paste` y `drop`; no depende de `keydown` ni de `keypress`.
-- [ ] Cada campo declara `inputmode` y `pattern` coherentes con su dominio.
-- [ ] Los límites de longitud se cuentan en dígitos, no en caracteres, en campos con separadores.
-- [ ] Los campos alfanuméricos (RUT, patentes, códigos) validan con su patrón propio en lugar de bloquear a ciegas.
-- [ ] El servidor valida tipo y rango aunque el cliente ya haya filtrado.
+- [ ] No currency or quantity field uses `type="number"`.
+- [ ] Every numeric field formats live while typing.
+- [ ] The caret never jumps when editing in the middle of the value.
+- [ ] Pasting a value with separators, currency symbols, or spaces produces the canonical format.
+- [ ] The submitted payload contains digits only (plus decimal separator when applicable).
+- [ ] The thousands separator comes from the project locale, not a hardcoded literal.
+- [ ] No field contains example text inside `value` or inside a `<textarea>`.
+- [ ] Every example uses an explicit prefix (`e.g.,` / `Ej.:`) and shows the real expected format.
+- [ ] Every field has a visible `<label>`; the placeholder is never the sole label.
+- [ ] Placeholders meet WCAG AA contrast and are styled via a system token.
+- [ ] Example values can never be submitted as valid data.
+- [ ] Every numeric-domain field rejects letters and symbols on type, paste, and drop.
+- [ ] Filtering uses `beforeinput` and sanitizes `paste` and `drop`; it does not rely on `keydown` or `keypress`.
+- [ ] Every field declares `inputmode` and `pattern` matching its domain.
+- [ ] Length limits count digits—not characters—on fields with separators.
+- [ ] Alphanumeric fields (RUT, license plates, codes) validate with their own domain pattern instead of blindly blocking letters.
+- [ ] The server validates type and range even though the client already filtered input.
 
 ---
 
-## 7. Ubicación en el Flujo Operativo
+## 7. Placement in the Operational Workflow
 
-* **Fase 5 (Diseño del Sistema):** se definen los tokens de campo, la pista de formato y el locale numérico del proyecto.
-* **Fase 6 (Desarrollo):** se implementa el formateo en vivo y los placeholders no destructivos antes de conectar el envío.
-* **Fase 9 (Auditoría Anti-AI):** se revisa que ningún ejemplo viva dentro de un `value`, que ningún campo numérico quede sin formato en vivo y que ningún campo de dominio numérico acepte texto.
+* **Phase 5 (System Design):** Define field tokens, format hints, and the project's numeric locale.
+* **Phase 6 (Development):** Implement live formatting and non-destructive placeholders before wiring submission.
+* **Phase 9 (Anti-AI Audit):** Verify that no example lives inside a `value`, no numeric field lacks live formatting, and no numeric-domain field accepts text.
