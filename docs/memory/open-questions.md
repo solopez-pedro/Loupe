@@ -1,7 +1,7 @@
-# Preguntas Abiertas
+# Open Questions
 
-| Pregunta | Responsable | Estado | Fecha |
+| Question | Owner | Status | Date |
 | :--- | :--- | :--- | :--- |
-| ¿Renombrar el repositorio remoto en GitHub a `solopez-pedro/Loupe` tras mergear `feat/v1.1-ice-glass-liquid-lens` a `main` y activar el redireccionamiento de GitHub Pages a `https://solopez-pedro.github.io/Loupe/`? | `@solopez-pedro` | pendiente | 2026-12-29 |
-| ¿Ejecutar `agy plugin validate --strict .` en una máquina local con el CLI `agy` instalado antes de etiquetar `v1.1.0` y evaluar publicación en el Antigravity Marketplace? | `@solopez-pedro` | pendiente | 2026-12-29 |
-| ¿Publicar el paquete `loupe-design@1.1.0` en el registro público de npm junto con el release `v1.1.0`? | `@solopez-pedro` | pendiente | 2026-12-29 |
+| Rename the remote GitHub repository to `solopez-pedro/Loupe` and activate the GitHub Pages redirect to `https://solopez-pedro.github.io/Loupe/`? | `@solopez-pedro` | pending | 2026-12-30 |
+| Run `agy plugin validate --strict .` on a local machine with the `agy` CLI installed before tagging `v1.1.0` and evaluating publication on the Antigravity Marketplace? | `@solopez-pedro` | pending | 2026-12-30 |
+| Publish the `loupe-design@1.1.0` package to the public npm registry alongside the `v1.1.0` release? | `@solopez-pedro` | pending | 2026-12-30 |

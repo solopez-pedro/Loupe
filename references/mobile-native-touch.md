@@ -1,34 +1,34 @@
-# Estándar Mobile-Native: Sensación de Aplicación Instalada en Teléfonos
+# Mobile-Native Standard: Installed-App Feel on Phones
 
-## 1. Filosofía de Ingeniería Mobile-First
-Un sitio web moderno no debe sentirse como una página pesada encerrada en un navegador móvil; debe comportarse con la inmediatez, fluidez y ergonomía de una **aplicación nativa de iOS o Android**.
+## 1. Mobile-First Engineering Philosophy
+A modern website should never feel like a heavy page trapped inside a mobile browser; it must behave with the immediacy, fluidity, and ergonomics of a **native iOS or Android application**.
 
-La mayoría de los reportes donde una interfaz se siente "torpe" en el teléfono no son fallas de diseño visual, sino fricciones de la capa de plataforma: retardos táctiles de 300ms, destellos grises al tocar botones, saltos de viewport con la barra de Safari o zooms forzados al escribir en formularios.
+Most reports of an interface feeling "clunky" on a phone are not visual design flaws, but platform-layer friction: 300ms tap delays, gray tap flashes on buttons, viewport jumps from Safari's URL bar, or forced zooming when typing into forms.
 
 ---
 
-## 2. Matriz de Síntomas Móviles y Soluciones Obligatorias
+## 2. Mobile Symptom & Mandatory Solution Matrix
 
-| Defecto Común en Móvil | Causa Técnica | Solución Canónica Loupe |
+| Common Mobile Defect | Technical Cause | Canonical Loupe Solution |
 | :--- | :--- | :--- |
-| **Hover pegado (*Sticky Hover*)** | En pantallas táctiles no hay cursor; el navegador simula un hover en el primer toque y lo deja activo. | Encapsular todo `:hover` dentro de `@media (hover: hover) and (pointer: fine)`. |
-| **Parpadeo gris al pulsar (*Tap Flash*)** | WebKit/Blink añade un resaltado gris semitransparente predeterminado en cada toque. | Inyectar `-webkit-tap-highlight-color: transparent;` en todos los controles interactivos. |
-| **Salto de viewport (Bug del `100vh`)** | La barra de navegación de Safari/Chrome se expande y colapsa, cortando el fondo. | Utilizar `100dvh` (*Dynamic Viewport Height*) para la app y `100svh` para el hero. |
-| **Zoom forzado al tocar inputs** | iOS Safari fuerza un zoom automático si un `<input>` o `<textarea>` tiene menos de 16px. | Garantizar `font-size: 16px` o `1rem` mínimo en todos los campos de formulario. |
-| **Retardo táctil (*Tap Lag*)** | El navegador espera 300ms para comprobar si el usuario hará un doble toque. | Declarar `touch-action: manipulation;` en botones, enlaces y tarjetas interactivas. |
-| **Pull-to-refresh secuestra el scroll** | Al arrastrar hacia abajo un modal o drawer, el navegador recarga toda la página. | Aplicar `overscroll-behavior-y: contain;` (o `none`) en el contenedor del drawer. |
-| **Contenido tapado por el Notch / Dynamic Island** | El área segura de la pantalla del iPhone no está declarada en la cabecera. | `<meta name="viewport" content="..., viewport-fit=cover">` y `padding-top: env(safe-area-inset-top)`. |
-| **Selección accidental de texto en botones** | Al pulsar prolongadamente un botón, el sistema operativo selecciona el texto azul. | Aplicar `user-select: none; -webkit-user-select: none;` en botones y enlaces. |
-| **Carrusel bloquea el scroll vertical** | Los gestos horizontales capturan indebidamente los eventos táctiles verticales. | Declarar `touch-action: pan-y;` en la superficie del carrusel o slider. |
+| **Sticky Hover** | Touchscreens have no pointer; the browser simulates hover on first tap and leaves it stuck active. | Wrap all `:hover` rules inside `@media (hover: hover) and (pointer: fine)`. |
+| **Gray Tap Flash** | WebKit/Blink adds a default semi-transparent gray highlight on every tap. | Apply `-webkit-tap-highlight-color: transparent;` on all interactive controls. |
+| **Viewport Jump (`100vh` Bug)** | Safari/Chrome's navigation bar expands and collapses, clipping the background. | Use `100dvh` (*Dynamic Viewport Height*) for the app shell and `100svh` for the hero. |
+| **Forced Zoom on Input Focus** | iOS Safari triggers an automatic zoom if an `<input>` or `<textarea>` has a font size below 16px. | Enforce a minimum `font-size: 16px` or `1rem` on all form fields. |
+| **Tap Lag** | The browser waits 300ms to check whether the user is performing a double-tap. | Declare `touch-action: manipulation;` on buttons, links, and interactive cards. |
+| **Pull-to-Refresh Hijacks Scroll** | Dragging downward inside a modal or drawer reloads the entire page. | Apply `overscroll-behavior-y: contain;` (or `none`) on the drawer container. |
+| **Content Obscured by Notch / Dynamic Island** | The iPhone safe area is not declared in the document head. | `<meta name="viewport" content="..., viewport-fit=cover">` and `padding-top: env(safe-area-inset-top)`. |
+| **Accidental Text Selection on Buttons** | Long-pressing a button triggers the OS blue text-selection highlight. | Apply `user-select: none; -webkit-user-select: none;` on buttons and links. |
+| **Carousel Blocks Vertical Scroll** | Horizontal gestures improperly capture vertical touch events. | Declare `touch-action: pan-y;` on the carousel or slider surface. |
 
 ---
 
-## 3. Implementación Canónica en Código CSS
+## 3. Canonical CSS Implementation
 
-Las siguientes reglas están integradas en la arquitectura base de Loupe:
+The following rules are built into Loupe's base architecture:
 
 ```css
-/* 1. Viewport Dinámico y Reseteo Táctil Global */
+/* 1. Dynamic Viewport & Global Touch Reset */
 html {
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
@@ -36,40 +36,40 @@ html {
 
 body {
   min-height: 100dvh;
-  /* Respeta el área segura del Notch y la barra inferior de gestos de iOS */
+  /* Respects the Notch safe area and iOS bottom home-indicator bar */
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* 2. Botones con Ergonomía Táctil y Respuesta Inmediata */
+/* 2. Buttons with Touch Ergonomics & Immediate Response */
 button,
 a,
 .btn,
 .interactive-chip {
-  touch-action: manipulation; /* Elimina retardo de 300ms */
-  user-select: none;          /* Evita selección accidental al mantener presionado */
+  touch-action: manipulation; /* Eliminates 300ms tap delay */
+  user-select: none;          /* Prevents accidental selection on long press */
   -webkit-user-select: none;
 }
 
-/* 3. Eliminación de Sticky Hover en Teléfonos */
+/* 3. Eliminating Sticky Hover on Phones */
 @media (hover: hover) and (pointer: fine) {
-  /* Solo dispositivos con cursor preciso (ratón o trackpad) activan el hover */
+  /* Only devices with a precise pointer (mouse or trackpad) activate hover */
   .btn-primary:hover {
     background-color: var(--accent-hover);
     transform: translateY(-1px);
   }
 }
 
-/* 4. Prevención de Zoom Indeseado en Formularios de iOS */
+/* 4. Preventing Unwanted Zoom on iOS Forms */
 input,
 select,
 textarea {
-  font-size: 16px !important; /* Nunca menor a 16px en móvil */
+  font-size: 16px !important; /* Never smaller than 16px on mobile */
 }
 
-/* 5. Aislamiento de Scroll en Drawers y Modales */
+/* 5. Scroll Isolation in Drawers & Modals */
 .mobile-drawer,
 .modal-overlay {
   overscroll-behavior-y: contain;
@@ -79,7 +79,7 @@ textarea {
 
 ---
 
-## 4. Reglas No Negociables
-1. **Prohibición de Bloquear el Zoom (`user-scalable=no`):** Desactivar el escalado con `maximum-scale=1` o `user-scalable=no` es una falla grave de accesibilidad (WCAG 2.2). El zoom se evita fijando los inputs a 16px, jamás bloqueando al usuario.
-2. **Capacidad sobre Dispositivo:** Utiliza siempre `@media (hover: hover)` en lugar de adivinar el dispositivo mediante JavaScript o User-Agent. Un iPad con teclado y trackpad tiene hover; un teléfono no.
-3. **Zonas de Contacto Táctil Mínimas:** Todo control interactivo debe tener un área táctil mínima de **44×44 px**.
+## 4. Non-Negotiable Rules
+1. **Ban on Disabling Zoom (`user-scalable=no`):** Blocking pinch-zoom with `maximum-scale=1` or `user-scalable=no` is a severe accessibility failure (WCAG 2.2). Prevent unwanted zoom by setting inputs to 16px—never by locking out the user.
+2. **Capability Over Device Sniffing:** Always use `@media (hover: hover)` instead of guessing the device via JavaScript or User-Agent. An iPad with a keyboard and trackpad supports hover; a phone does not.
+3. **Minimum Touch Target Zones:** Every interactive control must have a minimum touch area of **44×44 px**.

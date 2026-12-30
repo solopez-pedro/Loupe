@@ -3,7 +3,7 @@
   "name": "loupe",
   "displayName": "Loupe",
   "version": "1.1.0",
-  "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Industrial Ice-Glass, compositor-only Liquid Lens motion, Spatial Studio Glass, Anti-Slop guardrails, single-DOM navigation, blur-budget (<=10), no-layout-morph-transition, concentric radii & token parity audits, WCAG 2.2 AA contrast, Modo Lupa overlay, Three.js UI Material Bench, WordPress FSE, and persistent repository memory.",
+  "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Industrial Ice-Glass, compositor-only Liquid Lens motion, Spatial Studio Glass, Anti-Slop guardrails, single-DOM navigation, blur-budget (<=10), no-layout-morph-transition, concentric radii & token parity audits, WCAG 2.2 AA contrast, Loupe Mode overlay, Three.js UI Material Bench, WordPress FSE, and persistent repository memory.",
   "author": {
     "name": "solopez-pedro",
     "url": "https://github.com/solopez-pedro"
@@ -31,9 +31,9 @@
     "geo"
   ],
   "suggestedPrompts": [
-    "Usa /loupe para diseñar una interfaz con Industrial Ice-Glass y Liquid Lens Motion (presenta DESIGN-SPEC.md antes de programar)",
-    "Usa /loupe-audit para auditar este sitio contra Anti-Slop, blur-budget, no-layout-morph-transition, radios concéntricos, paridad de tokens y WCAG 2.2 AA",
-    "Usa /loupe-mem para inicializar la memoria persistente (AGENTS.md, HANDOFF.md y docs/memory) en este proyecto"
+    "Use /loupe to design an Industrial Ice-Glass & Liquid Lens Motion interface (present DESIGN-SPEC.md before coding)",
+    "Use /loupe-audit to audit this site for Anti-Slop, blur-budget, no-layout-morph-transition, concentric radii, token parity, and WCAG 2.2 AA",
+    "Use /loupe-mem to initialize persistent repository memory (AGENTS.md, HANDOFF.md, and docs/memory) in this project"
   ],
   "skills": ["./skills"],
   "rules": ["./rules"],

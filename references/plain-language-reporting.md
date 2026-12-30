@@ -1,197 +1,197 @@
-# Módulo de Comunicación Final: Cómo Explicar el Trabajo Terminado
+# Final Communication Module: How to Explain Completed Work
 
-## 1. El Problema que Resuelve
+## 1. The Problem It Solves
 
-Quien pide el trabajo casi nunca lee el código. Lee el resultado. Si el reporte final habla de componentes, tokens, endpoints o commits, la persona no puede verificar nada y termina confiando a ciegas o pidiendo que se lo expliquen de nuevo.
+The person who requested the work almost never reads the code. They read the result. If the final report talks about components, tokens, endpoints, or commits, that person cannot verify anything and ends up either trusting blindly or asking for another explanation.
 
-Un reporte técnico dirigido a alguien no técnico no es rigor: es ruido. Y el ruido destruye la confianza que el trabajo real debería producir.
-
----
-
-## 2. Principio Rector
-
-> **La persona no quiere saber cómo lo hiciste. Quiere saber qué cambió para ella.**
-
-El reporte final responde tres preguntas, en este orden:
-
-1. ¿Qué quedó listo?
-2. ¿Qué puedo hacer ahora que antes no podía?
-3. ¿Qué falta o qué tengo que decidir?
-
-Todo lo demás es opcional y va al final.
+A technical report aimed at a non-technical reader is not rigor: it is noise. And noise erodes the trust that real work should build.
 
 ---
 
-## 3. La Prueba del Niño de Diez Años
+## 2. Guiding Principle
 
-Antes de enviar el reporte, cada frase se somete a esta prueba: **¿lo entendería una persona de diez años que no sabe nada de computación?**
+> **The person does not want to know how you built it. They want to know what changed for them.**
 
-Si una frase necesita un glosario, se reescribe. No se explica el término técnico: se traduce a su consecuencia.
+The final report answers three questions, in this order:
 
-| No se dice | Se dice |
+1. What is ready?
+2. What can I do now that I could not do before?
+3. What is still left, or what do I need to decide?
+
+Everything else is optional and goes at the end.
+
+---
+
+## 3. The Ten-Year-Old Test
+
+Before sending the report, put every sentence through this test: **would a ten-year-old who knows nothing about computers understand it?**
+
+If a sentence needs a glossary, rewrite it. Do not explain the technical term—translate it into its visible outcome.
+
+| Don't say | Say instead |
 | :--- | :--- |
-| "Refactoricé el componente de checkout" | "Ordené por dentro la pantalla de pago. Funciona igual, pero ahora es más fácil de cambiar." |
-| "Agregué validación de entrada" | "Ahora la casilla de monto no deja escribir letras." |
-| "Migré los valores a design tokens" | "Unifiqué los colores y los tamaños para que todas las páginas se vean iguales." |
-| "Añadí un endpoint de búsqueda" | "El buscador ahora sí encuentra lo que escribes." |
-| "Corregí el desbordamiento horizontal" | "Ya no hay nada que se salga de la pantalla en el celular." |
-| "Implementé lazy loading" | "Las imágenes ahora cargan cuando bajas, así la página abre más rápido." |
-| "El formulario tiene manejo de errores" | "Si algo sale mal al enviar, ahora te avisa qué pasó en vez de quedarse callado." |
-| "Hice el deploy" | "Ya está publicado. Puedes verlo en el enlace." |
+| "I refactored the checkout component" | "I cleaned up the payment screen under the hood. It works the same, and now it's easier to update." |
+| "I added input validation" | "The amount box now stops you from typing letters." |
+| "I migrated values to design tokens" | "I unified the colors and sizes so every page looks consistent." |
+| "I added a search endpoint" | "The search bar now actually finds what you type." |
+| "I fixed the horizontal overflow" | "Nothing spills off the side of the screen on mobile anymore." |
+| "I implemented lazy loading" | "Images now load as you scroll down, so the page opens faster." |
+| "The form has error handling" | "If something goes wrong when submitting, it now tells you what happened instead of staying silent." |
+| "I deployed it" | "It's live now. You can see it at the link." |
 
-Palabras prohibidas en el reporte final, salvo que la persona las haya usado primero: *componente, token, endpoint, API, commit, repositorio, deploy, refactor, migración, cache, responsive, CSS, HTML, JavaScript, función, clase, variable, base de datos, servidor, bundler, dependencia*.
+Forbidden words in the final report unless the user used them first: *component, token, endpoint, API, commit, repository, deploy, refactor, migration, cache, responsive, CSS, HTML, JavaScript, function, class, variable, database, server, bundler, dependency*.
 
-Si una de esas palabras es inevitable, se explica entre paréntesis en lenguaje llano la primera vez, y no se vuelve a usar.
-
----
-
-## 4. Estructura Obligatoria del Reporte
-
-Cinco bloques, en este orden. Los cuatro primeros son obligatorios; el quinto es opcional.
-
-### Bloque 1 — Qué quedó listo
-Una sola frase. Sin tecnicismos. Es lo primero que la persona lee y debe bastarle para saber si su problema está resuelto.
-
-> *"Ya puedes escribir un monto y verlo con sus puntos desde el primer dígito."*
-
-### Bloque 2 — Qué puedes hacer ahora
-Lista de acciones concretas, en segunda persona, con verbos de uso y no de implementación.
-
-> *"Ahora puedes:*
-> *• Escribir 20000 y verlo como 20.000 mientras escribes.*
-> *• Corregir un número en el medio sin que el cursor salte.*
-> *• Pegar un monto copiado de otro lado y que quede bien formateado."*
-
-### Bloque 3 — Cómo comprobarlo tú mismo
-Pasos numerados, sin código, sin rutas de archivos. La persona debe poder verificarlo en menos de un minuto.
-
-> *"Para probarlo:*
-> *1. Abre la página de pago.*
-> *2. Escribe 20000 en la casilla del monto.*
-> *3. Deberías ver 20.000."*
-
-### Bloque 4 — Qué falta o qué decidir
-Si no queda nada, se dice explícitamente: *"No queda nada pendiente."* Nunca se omite este bloque, porque su ausencia se interpreta como trabajo sin terminar.
-
-Si hay una decisión abierta, se formula como pregunta cerrada con opciones.
-
-### Bloque 5 — Detalle técnico (opcional, al final)
-Solo si la persona lo pidió o si trabaja con alguien técnico que lo va a leer. Se separa con un título claro: *"Para quien necesite el detalle técnico"*. Nunca se mezcla con los bloques anteriores.
+If one of those words is unavoidable, explain it in plain language in parentheses the first time, and do not use it again.
 
 ---
 
-## 5. Línea de Tiempo para Trabajos de Varios Pasos
+## 4. Mandatory Report Structure
 
-Cuando el trabajo tuvo más de tres pasos, una lista de cambios no se entiende. Un recorrido sí.
+Five blocks, in this order. The first four are mandatory; the fifth is optional.
 
-### 5.1 Formato Antes / Ahora / Después
+### Block 1 — What is ready
+A single sentence. Zero jargon. It is the first thing the person reads and should be enough for them to know their problem is solved.
 
-```
-Antes:    escribías 20000 y tenías que contar los ceros a mano.
-Ahora:    escribes 20000 y ves 20.000 al instante.
-Después:  falta que el sistema guarde ese monto. Lo hago en el próximo paso.
-```
+> *"You can now type an amount and see it formatted with thousands separators from the very first digit."*
 
-### 5.2 Formato de recorrido numerado
+### Block 2 — What you can do now
+A list of concrete actions, in second person, using usage verbs rather than implementation verbs.
 
-```
-1. Revisé lo que había          → encontré 3 botones que no hacían nada.
-2. Los arreglé uno por uno      → ahora cada uno abre lo que promete.
-3. Probé en celular, tablet y PC → todo se ve bien en las tres pantallas.
-```
+> *"Now you can:*
+> *• Type 20000 and see it as 20,000 while you type.*
+> *• Fix a digit in the middle without the cursor jumping.*
+> *• Paste an amount copied from somewhere else and have it format cleanly."*
 
-### 5.3 Regla de la flecha
-Cada paso se escribe como **acción → consecuencia visible**. La acción dice qué se hizo; la consecuencia dice qué nota la persona. Un paso sin consecuencia visible no se incluye.
+### Block 3 — How to check it yourself
+Numbered steps, no code, no file paths. The person should be able to verify it in under a minute.
 
----
+> *"To try it out:*
+> *1. Open the payment page.*
+> *2. Type 20000 in the amount box.*
+> *3. You should see 20,000."*
 
-## 6. Prohibiciones Absolutas
+### Block 4 — What's left or needs a decision
+If nothing remains, say so explicitly: *"Nothing is left pending."* Never omit this block, because its absence reads like unfinished work.
 
-* **Prohibido incluir bloques de código** en el reporte final, salvo petición explícita.
-* **Prohibido nombrar archivos, funciones, librerías o comandos** como parte de la explicación principal.
-* **Prohibido decir "se implementó correctamente"** o "todo funciona". Se dice qué puede hacer la persona ahora.
-* **Prohibido afirmar que algo está probado sin haberlo probado.** Si no se probó, se dice: *"No lo pude probar en un celular real."*
-* **Prohibido esconder lo que falló.** Un fallo se cuenta en el mismo lenguaje simple: *"El botón de descarga todavía no funciona; lo dejo anotado."*
-* **Prohibido usar siglas sin desplegar** (API, CMS, SEO, CDN, DNS). Si aparecen, se explican en una línea.
-* **Prohibido un reporte de una sola línea** cuando hubo cambios que la persona debería conocer.
+If there is an open decision, phrase it as a closed question with concrete options.
+
+### Block 5 — Technical details (optional, at the end)
+Only if the person asked for it or works with someone technical who will read it. Separate it with a clear heading: *"For anyone who needs the technical details"*. Never mix it into the earlier blocks.
 
 ---
 
-## 7. Longitud y Formato
+## 5. Timeline for Multi-Step Work
 
-| Situación | Extensión | Formato |
+When the work took more than three steps, a flat list of changes is hard to follow. A walkthrough is not.
+
+### 5.1 Before / Now / Next Format
+
+```
+Before:   you typed 20000 and had to count the zeros by hand.
+Now:      you type 20000 and see 20,000 right away.
+Next:     the system still needs to save that amount. I'll do that in the next step.
+```
+
+### 5.2 Numbered Walkthrough Format
+
+```
+1. Checked what was already there   → found 3 buttons that did nothing.
+2. Fixed them one by one            → each one now opens what it promises.
+3. Tested on phone, tablet, and PC  → everything looks right on all three screens.
+```
+
+### 5.3 The Arrow Rule
+Write each step as **action → visible consequence**. The action states what was done; the consequence states what the person notices. Any step without a visible consequence is left out.
+
+---
+
+## 6. Absolute Prohibitions
+
+* **Never include code blocks** in the final report unless explicitly requested.
+* **Never name files, functions, libraries, or commands** as part of the main explanation.
+* **Never say "implemented correctly"** or "everything works." State what the person can do now.
+* **Never claim something is tested without having tested it.** If it was not tested, say: *"I couldn't test this on a real phone."*
+* **Never hide what failed.** Report a failure in the same plain language: *"The download button still doesn't work; I've noted it down."*
+* **Never use unexpanded acronyms** (API, CMS, SEO, CDN, DNS). If they appear, explain them in one line.
+* **Never send a one-line report** when there were changes the person should know about.
+
+---
+
+## 7. Length and Format
+
+| Situation | Length | Format |
 | :--- | :--- | :--- |
-| Cambio puntual | 3 a 6 líneas | Frase de resultado + cómo probarlo |
-| Varios cambios relacionados | 8 a 15 líneas | Los 4 bloques obligatorios |
-| Trabajo de varias etapas | Hasta 20 líneas | Línea de tiempo + bloques |
+| Single targeted change | 3 to 6 lines | Result sentence + how to test it |
+| Several related changes | 8 to 15 lines | All 4 mandatory blocks |
+| Multi-stage work | Up to 20 lines | Timeline + blocks |
 
-Reglas de escritura:
+Writing rules:
 
-* Una idea por línea. Sin párrafos largos.
-* Viñetas para listas de acciones; números solo para pasos que se ejecutan en orden.
-* Negrita únicamente en el resultado principal, nunca en cada línea.
-* Tablas solo para comparar (antes / ahora).
-* Sin emojis decorativos. Un ✅ o un ⚠️ solo si aporta información real.
-
----
-
-## 8. Ejemplo Comparativo
-
-### Reporte incorrecto
-
-> *"Implementé el formateo de números en el componente AmountInput usando Intl.NumberFormat con el locale del documento, preservando la posición del caret mediante un conteo de dígitos previos. También agregué sanitización en beforeinput y paste para restringir el dominio numérico. Los tests pasan y el build está limpio."*
-
-Problemas: habla de implementación, nombra funciones, asume que la persona sabe qué es un caret y un build, y no dice qué puede hacer ella.
-
-### Reporte correcto
-
-> **Ya puedes escribir un monto y verlo con sus puntos desde el primer dígito.**
->
-> Ahora puedes:
-> • Escribir 20000 y verlo como 20.000 mientras escribes.
-> • Corregir un número en el medio sin que el cursor salte.
-> • Pegar un monto copiado de otro lado y que quede bien formateado.
-> • Escribir letras en esa casilla y que no entren.
->
-> Para probarlo:
-> 1. Abre la página de pago.
-> 2. Escribe 20000 en la casilla del monto.
-> 3. Deberías ver 20.000.
->
-> No queda nada pendiente.
+* One idea per line. No long paragraphs.
+* Bullets for lists of actions; numbers only for steps executed in order.
+* Bold only on the headline result, never on every line.
+* Tables only for comparisons (before / now).
+* No decorative emojis. A ✅ or ⚠️ only when it carries real information.
 
 ---
 
-## 9. Dos Públicos, Dos Registros
+## 8. Comparative Example
 
-El mismo trabajo se documenta dos veces, y nunca se mezclan:
+### Incorrect report
 
-| Destinatario | Archivo | Registro | Contenido |
+> *"I implemented number formatting in the AmountInput component using Intl.NumberFormat with the document locale, preserving caret position via a preceding-digit count. I also added sanitization on beforeinput and paste to restrict the numeric domain. Tests pass and the build is clean."*
+
+Problems: talks about implementation, names functions, assumes the reader knows what a caret and a build are, and never says what they can actually do.
+
+### Correct report
+
+> **You can now type an amount and see it formatted with thousands separators from the very first digit.**
+>
+> Now you can:
+> • Type 20000 and see it as 20,000 while you type.
+> • Fix a digit in the middle without the cursor jumping.
+> • Paste an amount copied from somewhere else and have it format cleanly.
+> • Type letters in that box and have them blocked automatically.
+>
+> To try it out:
+> 1. Open the payment page.
+> 2. Type 20000 in the amount box.
+> 3. You should see 20,000.
+>
+> Nothing is left pending.
+
+---
+
+## 9. Two Audiences, Two Registers
+
+The same work is documented twice, and the two are never mixed:
+
+| Audience | File | Register | Content |
 | :--- | :--- | :--- | :--- |
-| **Otro agente** (sesión futura) | `HANDOFF.md` (`references/agent-memory.md`) | Técnico y preciso | Rutas, decisiones, comandos ejecutados, riesgos |
-| **La persona que pidió** | El mensaje de respuesta | Simple y concreto | Resultado, acciones disponibles, cómo probarlo, qué falta |
+| **Another agent** (future session) | `HANDOFF.md` (`references/agent-memory.md`) | Technical and precise | Paths, decisions, commands executed, risks |
+| **The person who asked** | The reply message | Simple and concrete | Outcome, available actions, how to test it, what remains |
 
-Un reporte humano copiado dentro de `HANDOFF.md` deja al próximo agente sin información útil. Una entrada técnica copiada al mensaje de respuesta deja a la persona sin entender nada. Ambos son errores.
-
----
-
-## 10. Integración con el Flujo Operativo
-
-* **Fase 10 (Validación y Entrega):** el reporte final en lenguaje simple es parte de la entrega, no un extra posterior. Un trabajo sin reporte comprensible está incompleto.
-* **Fase 9 (Auditoría Anti-AI):** se revisa también el texto de la interfaz con el mismo criterio: si un mensaje de la web no se entiende, es un defecto.
-* **Cuando algo falla:** el reporte del fallo sigue las mismas reglas. Se explica qué pasó, qué significa para la persona y qué se hará después, sin stack traces ni códigos de error crudos.
+Copying a human report into `HANDOFF.md` leaves the next agent without usable details. Copying a technical log entry into the reply leaves the requester understanding nothing. Both are mistakes.
 
 ---
 
-## 11. Checklist de Aceptación
+## 10. Integration with the Operational Workflow
 
-- [ ] El primer bloque dice el resultado en una sola frase sin tecnicismos.
-- [ ] Hay una lista de acciones que la persona puede hacer ahora.
-- [ ] Hay pasos numerados para comprobarlo, sin código ni rutas.
-- [ ] El bloque de pendientes existe y es explícito (o dice "no queda nada").
-- [ ] Ninguna palabra de la lista prohibida aparece sin traducir.
-- [ ] No hay bloques de código en el reporte principal.
-- [ ] Si hubo más de tres pasos, hay una línea de tiempo.
-- [ ] Lo que falló o no se pudo probar está dicho con claridad.
-- [ ] El detalle técnico, si existe, está al final y separado.
-- [ ] La persona puede repetir lo que se hizo con sus propias palabras después de leerlo.
+* **Phase 10 (Validation and Delivery):** The plain-language final report is part of the deliverable, not an optional afterthought. Work without an understandable report is incomplete.
+* **Phase 9 (Anti-AI Audit):** Interface copy is reviewed under the same standard: if a message on the site isn't immediately clear, it is a defect.
+* **When something fails:** Failure reports follow the exact same rules. Explain what happened, what it means for the person, and what will happen next—without stack traces or raw error codes.
+
+---
+
+## 11. Acceptance Checklist
+
+- [ ] The first block states the outcome in a single jargon-free sentence.
+- [ ] There is a list of actions the person can perform now.
+- [ ] There are numbered verification steps with no code or file paths.
+- [ ] The pending-items block is present and explicit (or states "nothing is left pending").
+- [ ] No word from the forbidden list appears untranslated.
+- [ ] There are no code blocks in the main report.
+- [ ] If there were more than three steps, a timeline is included.
+- [ ] Anything that failed or could not be tested is stated clearly.
+- [ ] Technical details, if included, are separated at the end.
+- [ ] The person could repeat what was done in their own words after reading it.

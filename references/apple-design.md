@@ -1,36 +1,36 @@
-# Filosofía Visual: Principios de Apple Design (HIG) Aplicados a la Web
+# Visual Philosophy: Apple Design (HIG) Principles Applied to the Web
 
-## 1. Los Tres Pilares Filosóficos de Apple (HIG)
+## 1. Apple's Three Philosophical Pillars (HIG)
 
-Apple basa la arquitectura de sus interfaces en tres principios rectores:
-1. **Claridad (Clarity):** El texto es nítido y legible en cualquier resolución, la iconografía es inequívoca y cada elemento en pantalla tiene un propósito funcional o narrativo definido. La decoración superflua se elimina para dirigir la atención hacia el mensaje.
-2. **Deferencia (Deference):** La interfaz es sutil, silenciosa y se retira al fondo para que el contenido sea el protagonista absoluto. La interfaz existe para servir a la tarea del usuario, no para presumir capacidad gráfica.
-3. **Profundidad (Depth):** Uso de planos Z coherentes, materiales translúcidos y movimiento físico que ayudan a comprender la posición jerárquica dentro del sistema digital.
+Apple grounds its interface architecture in three guiding principles:
+1. **Clarity:** Text is crisp and legible at every resolution, iconography is unambiguous, and every element on screen serves a defined functional or narrative purpose. Superfluous decoration is stripped away to focus attention on the message.
+2. **Deference:** The interface is subtle, quiet, and recedes into the background so content takes center stage. The UI exists to serve the user's task, not to show off graphical prowess.
+3. **Depth:** Consistent Z-planes, translucent materials, and physical motion help users understand hierarchical position within the digital system.
 
 ---
 
-## 2. Anatomía de la Sensación de "Limpieza"
+## 2. Anatomy of the "Clean" Feeling
 
-* **Espacio Negativo Intencionado:** La simplicidad no es un lienzo vacío; es una organización rigurosa donde cada elemento se gana su posición. El espacio alrededor de los módulos evita la fatiga cognitiva y aporta aire editorial.
-* **Jerarquía Tipográfica Estricta:** La tipografía lleva el peso visual de la interfaz. Se emplean escalas matemáticas precisas con contrastes limpios de peso (Regular vs. Semibold) y tracking negativo para grandes tamaños:
+* **Intentional Negative Space:** Simplicity is not an empty canvas; it is disciplined organization where every element earns its place. Breathing room around modules prevents cognitive fatigue and creates editorial poise.
+* **Strict Typographic Hierarchy:** Typography carries the visual weight of the interface. Use precise mathematical scales with crisp weight contrast (Regular vs. Semibold) and negative tracking for large sizes:
   * `H1`: `-0.035em`
   * `H2`: `-0.025em`
   * `H3`: `-0.015em`
-  * `Cuerpo`: `0em` a `+0.01em`
-* **Redacción Concisa y Directiva:** Microcopy breve, directo y estructurado en torno a acciones que el usuario comprende de inmediato, empleando verbos claros y evitando oraciones subordinadas innecesarias.
-* **El Diseño Habla por Sí Solo (Cero Etiquetas Secundarias):** Evita las etiquetas secundarias y las descripciones innecesarias. Deja que el diseño y la distribución de los elementos hablen por sí solos. La tipografía, el espaciado y la composición espacial deben bastar para comunicar la intención. Cada elemento debe cumplir una función clara para el usuario: erradica eslóganes vacíos, tarjetas anidadas, elementos decorativos superfluos e información repetida.
-* **Divulgación Progresiva (*Progressive Disclosure*):** Muestra explicaciones y advertencias solo para situaciones anormales o acciones obligatorias. Coloca los detalles secundarios detrás de mecanismos de divulgación progresiva, haciéndolos visibles únicamente cuando el usuario los requiera.
-* **Coherencia y Contención Visual:** Mantén la coherencia con las pantallas existentes. Prioriza eliminar o simplificar elementos antes que agregar otros nuevos. No rediseñes toda la página para modificar una sola parte.
+  * `Body`: `0em` to `+0.01em`
+* **Concise, Action-Oriented Copy:** Short, direct microcopy built around actions the user immediately understands, using clear verbs and avoiding unnecessary subordinate clauses.
+* **Design Speaks for Itself (Zero Secondary Labels):** Avoid secondary labels and unnecessary descriptions. Let the design and layout speak for themselves. Typography, spacing, and spatial composition should suffice to communicate intent. Every element must serve a clear user purpose: eliminate hollow slogans, nested cards, superfluous decorative elements, and repeated information.
+* **Progressive Disclosure:** Surface explanations and warnings only for abnormal situations or mandatory actions. Place secondary details behind progressive disclosure mechanisms so they appear only when the user needs them.
+* **Coherence and Visual Restraint:** Stay consistent with existing screens. Prioritize removing or simplifying elements before adding new ones. Never redesign an entire page to modify a single section.
 
 ---
 
-## 3. Anatomía de la Sensación "Premium" (*Liquid Glass* Físico y Luz Única)
+## 3. Anatomy of the "Premium" Feeling (Physical *Liquid Glass* and Single Light Source)
 
-* **Fórmula de *Liquid Glass* Físico en 4 Capas:** El vidrio de alta gama nunca se logra bajando `opacity` de forma plana. Todo panel flotante, barra de navegación, tarjeta Bento clave o control segmentado combina cuatro capas físicas obligatorias (ver `references/optical-craft-and-lighting.md`):
-  1. **Superficie translúcida con vibrancy:** `--bg-surface` junto a `backdrop-filter: var(--glass-blur)` (`blur(20px–24px) saturate(165%)`).
-  2. **Borde especular superior-izquierdo + hairline externo:** `--specular-rim` (`inset 0 1px 0` y `inset 1px 0 0`) combinado con `1px solid var(--border-hairline)`.
-  3. **Refracción y espesor óptico interno:** Velo direccional sutil (`linear-gradient(145deg, ...)`) o tinte cálido contenido (`--bg-surface-warm`, máximo 1 tarjeta protagonista por grilla Bento).
-  4. **Elevación multi-stop externa:** Sombra ambiental suave proyectada abajo-derecha (`--shadow-convex` o `--shadow-floating`) que separa el cristal del lienzo sin halos artificiales.
+* **4-Layer Physical *Liquid Glass* Formula:** High-craft glass is never achieved by simply lowering `opacity` uniformly. Every floating panel, navigation bar, key Bento card, or segmented control combines four mandatory physical layers (see `references/optical-craft-and-lighting.md`):
+  1. **Translucent surface with vibrancy:** `--bg-surface` paired with `backdrop-filter: var(--glass-blur)` (`blur(20px–24px) saturate(165%)`).
+  2. **Top-left specular rim + outer hairline:** `--specular-rim` (`inset 0 1px 0` and `inset 1px 0 0`) combined with `1px solid var(--border-hairline)`.
+  3. **Internal refraction and optical thickness:** Subtle directional sheen (`linear-gradient(145deg, ...)`) or restrained warm tint (`--bg-surface-warm`, at most 1 hero card per Bento grid).
+  4. **External multi-stop elevation:** Soft ambient shadow cast toward the bottom-right (`--shadow-convex` or `--shadow-floating`) separating the glass from the canvas without artificial halos.
 
   ```css
   .apple-liquid-glass {
@@ -47,19 +47,19 @@ Apple basa la arquitectura de sus interfaces en tres principios rectores:
     box-shadow: var(--shadow-concave);
   }
   ```
-* **Ley de Fuente de Luz Única (Arriba-Izquierda — Convexo vs. Cóncavo):** Toda la interfaz obedece a una única luz cenital arriba-izquierda. Los elementos **convexos** (botones, tarjetas, docks) capturan el brillo especular en su arista superior-izquierda y proyectan sombra neutra hacia abajo-derecha (`--shadow-convex`); las cavidades **cóncavas** (tracks de barras segmentadas, campos hundidos, diales) reciben sombra interior arriba-izquierda y un leve catch-light inferior-derecho (`--shadow-concave`). Queda prohibido cualquier glow neón que contradiga esta física.
-* **Ancla Interactiva *Obsidian Pill Active* y Acento Semántico:** Las acciones primarias y pestañas activas de controles segmentados utilizan negro obsidiana sólido con tinta blanca (`--control-active-bg` / `--control-active-text`, invertido a fondo `#f4f6fa` con texto `#141518` en modo oscuro) para anclar la mirada con máxima autoridad. El azul cobalto (`--accent`) se reserva a enlaces inline, métricas de tendencia y estados `:focus-visible`.
-* **Adaptabilidad Total (Light & Dark Mode):** Todos los tokens responden tanto a `@media (prefers-color-scheme: dark)` como a overrides manuales (`[data-theme="dark"]` / `[data-theme="light"]`), recalculando bordes especulares, sombras y contraste WCAG 2.2 AA sobre superficies translúcidas.
+* **Single Light Source Law (Top-Left — Convex vs. Concave):** The entire interface obeys a single overhead top-left light source. **Convex** elements (buttons, cards, docks) catch specular highlight along their top-left edge and cast a neutral shadow toward the bottom-right (`--shadow-convex`); **concave** cavities (segmented control tracks, recessed fields, dials) receive an inner top-left shadow and a subtle bottom-right catch-light (`--shadow-concave`). Any neon glow that contradicts this physics is forbidden.
+* ***Obsidian Pill Active* Interactive Anchor and Semantic Accent:** Primary actions and active segmented-control tabs use solid obsidian black with white ink (`--control-active-bg` / `--control-active-text`, inverted to `#f4f6fa` background with `#141518` text in dark mode) to anchor the eye with maximum authority. Cobalt blue (`--accent`) is reserved for inline links, trend metrics, and `:focus-visible` states.
+* **Full Adaptability (Light & Dark Mode):** All tokens respond both to `@media (prefers-color-scheme: dark)` and manual overrides (`[data-theme="dark"]` / `[data-theme="light"]`), recalculating specular rims, shadows, and WCAG 2.2 AA contrast over translucent surfaces.
 
 ---
 
-## 4. Rapidez, Fluidez y Artesanía del Detalle (*Craft*)
+## 4. Speed, Fluidity, and Detail Craft (*Craft*)
 
-* **Movimiento con Propósito y Física de Resortes (*Spring Physics*):** El movimiento responde a la acción del usuario con transiciones basadas en masa, rigidez y amortiguación:
-  * *Microinteracciones / Botones:* Rigidez 500, Amortiguación 35, Masa 0.8 $\rightarrow$ `cubic-bezier(0.2, 0, 0, 1)`.
-  * *Módulos Bento / Despliegues:* Rigidez 300, Amortiguación 30, Masa 1.0 $\rightarrow$ `cubic-bezier(0.16, 1, 0.3, 1)`.
-* **Retroalimentación Inmediata a 60/120 fps:** Respuestas visuales activas (`:active`, `:focus-visible`) inmediatas sin retrasos ni cálculos que bloqueen el hilo principal.
-* **Curvatura Continua ($n=4$) y Radios Concéntricos Estrictos:** Eliminación de bordes toscos aplicando la fórmula armónica obligatoria para tarjetas, sub-tarjetas, barras flotantes y pestañas activas (ver `references/optical-craft-and-lighting.md`):
-  $$R_{\text{interno}} = \max(4\text{px}, \, R_{\text{externo}} - \text{Padding})$$
-* **Centrado Óptico de Íconos Asimétricos:** Los glifos con masa visual desplazada (triángulo *Play*, flechas direccionales, chevrons dentro de botones circulares o cápsulas) no se alinean únicamente por su caja matemática; se compensan ópticamente (`translateX(1px)` a `2px` o ajuste de `padding-left`) para equilibrar el peso percibido.
-* **Grillas Bento Editoriales Asimétricas:** Organización del contenido en rejillas modulares de 12 columnas con expansiones proporcionales (8 columnas para el héroe, 4 para datos de soporte), evitando tarjetas idénticas repetidas en bloque.
+* **Purposeful Motion and Spring Physics:** Motion responds to user input with transitions driven by mass, stiffness, and damping:
+  * *Micro-interactions / Buttons:* Stiffness 500, Damping 35, Mass 0.8 $\rightarrow$ `cubic-bezier(0.2, 0, 0, 1)`.
+  * *Bento Modules / Expansions:* Stiffness 300, Damping 30, Mass 1.0 $\rightarrow$ `cubic-bezier(0.16, 1, 0.3, 1)`.
+* **Immediate 60/120 fps Feedback:** Instant active visual responses (`:active`, `:focus-visible`) with zero delay and no main-thread-blocking calculations.
+* **Continuous Curvature ($n=4$) and Strict Concentric Radii:** Eliminate harsh corners by applying the mandatory harmonic formula across cards, sub-cards, floating bars, and active tabs (see `references/optical-craft-and-lighting.md`):
+  $$R_{\text{inner}} = \max(4\text{px}, \, R_{\text{outer}} - \text{Padding})$$
+* **Optical Centering of Asymmetric Icons:** Glyphs with shifted visual mass (*Play* triangle, directional arrows, chevrons inside circular buttons or pills) are not aligned solely by their mathematical bounding box; they are optically compensated (`translateX(1px)` to `2px` or `padding-left` adjustment) to balance perceived weight.
+* **Asymmetric Editorial Bento Grids:** Organize content on modular 12-column grids with proportional spans (8 columns for the hero, 4 for supporting data), avoiding blocks of repeated identical cards.

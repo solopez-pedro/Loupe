@@ -15,38 +15,38 @@ license: MIT
 
 # SKILL: Loupe Memory & Plain-Language Handoff (`/loupe-mem`)
 
-*El agente olvida; el proyecto recuerda.* Esta skill gestiona la memoria versionada del repositorio y el cierre en lenguaje simple según `../../references/agent-memory.md` y `../../references/plain-language-reporting.md`.
+*The agent forgets; the project remembers.* This skill manages versioned repository memory and plain-language final handoffs per `../../references/agent-memory.md` and `../../references/plain-language-reporting.md`.
 
-## 1. Inicialización de Memoria (Proyecto Nuevo o Incompleto)
+## 1. Memory Initialization (New or Incomplete Project)
 
-Si faltan archivos de memoria, inicialízalos sin sobrescribir trabajo previo (puedes usar `node <ruta-loupe>/scripts/install.js --init-memory --dest <repo>` o crearlos manualmente):
+If memory files are missing, initialize them without overwriting prior work (you can run `node <loupe-path>/scripts/install.js --init-memory --dest <repo>` or create them manually):
 
-* `AGENTS.md` — stack, comandos de build/test/auditoría, convenciones y rutas protegidas.
-* `HANDOFF.md` — bitácora *append-only* (ventana de 20 sesiones; archivar anteriores en `docs/memory/archive/handoff-YYYY.md`).
-* `DESIGN-SPEC.md` — dirección de arte aprobada, tokens y decisiones de layout.
-* `docs/memory/decisions.md` — ADRs ligeros para decisiones costosas de revertir.
-* `docs/memory/components.md` — inventario de componentes reutilizables (ruta, variantes, uso; sin pegar código).
-* `docs/memory/glossary.md` — términos exactos del dominio del cliente.
-* `docs/memory/open-questions.md` — solo decisiones realmente pendientes (con responsable y fecha).
-* `docs/memory/known-issues.md` — defectos abiertos con pasos de reproducción y severidad.
+* `AGENTS.md` — stack, build/test/audit commands, conventions, and protected paths.
+* `HANDOFF.md` — *append-only* session log (20-session rolling window; archive older entries in `docs/memory/archive/handoff-YYYY.md`).
+* `DESIGN-SPEC.md` — approved art direction, tokens, and layout architecture.
+* `docs/memory/decisions.md` — lightweight ADRs for decisions costly to reverse.
+* `docs/memory/components.md` — reusable component registry (path, variants, usage; never paste code).
+* `docs/memory/glossary.md` — exact client/domain terminology.
+* `docs/memory/open-questions.md` — genuinely pending decisions only (with owner and date).
+* `docs/memory/known-issues.md` — open defects with reproduction steps and severity.
 
-## 2. Protocolo de Cierre de Unidad de Trabajo
+## 2. Work Unit Closure Protocol
 
-Antes de declarar una tarea completada:
+Before declaring a task complete:
 
-1. **Añadir entrada *append-only* en `HANDOFF.md`** (nunca reescribir entradas pasadas) con los **6 campos fijos obligatorios** y fecha absoluta `YYYY-MM-DD`:
-   * **Objetivo:** qué problema se resolvió.
-   * **Cambios:** rutas relativas al repo.
-   * **Decisiones:** acuerdos tomados o referencia a ADR.
-   * **Verificación:** comandos realmente ejecutados y su resultado (prohibido escribir `✅` sin haberlo corrido).
-   * **Pendiente:** próximos pasos concretos o `N/A`.
-   * **Riesgo:** `none` o descripción breve con motivo.
-2. **Actualizar `docs/memory/`:** registrar ADRs en `decisions.md`, componentes nuevos/modificados en `components.md`, cerrar preguntas resueltas en `open-questions.md` y actualizar `known-issues.md`.
-3. **Higiene:** cero secretos, cero tokens, cero volcados de chat, cero copias de código generado.
+1. **Append an *append-only* entry to `HANDOFF.md`** (never rewrite prior entries) with the **6 mandatory fixed fields** and absolute date `YYYY-MM-DD`:
+   * **Objective:** what problem was solved.
+   * **Changes:** repository-relative file paths.
+   * **Decisions:** choices made or ADR references.
+   * **Verification:** commands actually run and their real outcomes (never write `✅` without executing them).
+   * **Pending:** concrete next steps or `N/A`.
+   * **Risk:** `none` or a short description with rationale.
+2. **Update `docs/memory/`:** record ADRs in `decisions.md`, new/modified modules in `components.md`, close resolved items in `open-questions.md`, and update `known-issues.md`.
+3. **Hygiene:** zero secrets, zero tokens, zero raw chat dumps, zero pasted generated code.
 
-## 3. Reporte Final en Lenguaje Simple (`../../references/plain-language-reporting.md`)
+## 3. Plain-Language Final Report (`../../references/plain-language-reporting.md`)
 
-Al responder a la persona (salvo que pida detalle técnico explícito):
-* Incluye los **4 bloques obligatorios**: (1) qué quedó listo, (2) qué puede hacer ahora, (3) cómo comprobarlo, (4) qué falta o sigue pendiente.
-* Si hubo más de 3 etapas, preséntalo como **línea de tiempo** (*antes → ahora → después* o recorrido numerado con resultado visible).
-* Sin bloques de código, sin nombres internos de archivos/funciones/librerías y sin siglas sin explicar en el cuerpo principal.
+When replying to the user (unless they explicitly requested technical detail):
+* Include all **4 mandatory blocks**: (1) what is ready, (2) what they can do now, (3) how to verify it, (4) what remains open.
+* If work spanned more than 3 stages, present it as a **timeline** (*before → now → next* or numbered progression with visible outcomes).
+* Keep code blocks, internal file/function/library names, and unexplained acronyms out of the main summary.

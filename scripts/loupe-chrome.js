@@ -1,10 +1,14 @@
 /**
  * Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion") — Shared Single-DOM Site Chrome
  * Centralizes responsive single-<nav> drawer (< 880px), focus trap + inert,
- * dynamic --header-height measurement, persistent theme & font-size state
- * via localStorage (loupe-theme / loupe-font), synchronized aria-pressed,
- * dynamic sun/moon icon, and CustomEvent loupe:themechange.
+ * dynamic --header-height measurement, persistent theme, font-size & language
+ * state via localStorage (loupe-theme / loupe-font / loupe-lang), synchronized
+ * aria-pressed, dynamic sun/moon icon, EN/ES switcher, and CustomEvents
+ * `loupe:themechange` and `loupe:langchange`.
  */
+
+import { initLoupeI18n, getLang, setLang, t } from './loupe-i18n.js';
+import { SHARED_ES } from './i18n-es.js';
 
 const STORAGE_THEME_KEY = 'loupe-theme';
 const STORAGE_FONT_KEY = 'loupe-font';
@@ -37,7 +41,10 @@ export function resolveEffectiveTheme(mode) {
 }
 
 export function initLoupeChrome(options = {}) {
-  const { onThemeChange, onFontChange } = options;
+  const { onThemeChange, onFontChange, onLangChange, pageI18n = {} } = options;
+
+  // Initialize bilingual i18n first (EN primary, ES toggle)
+  initLoupeI18n({ ...SHARED_ES, ...pageI18n });
 
   const header = document.getElementById('site-header') || document.querySelector('.site-header');
   const nav = document.getElementById('primary-nav') || document.querySelector('.site-nav');
@@ -75,14 +82,19 @@ export function initLoupeChrome(options = {}) {
     if (sunIcon) sunIcon.toggleAttribute('hidden', isDark);
     if (moonIcon) moonIcon.toggleAttribute('hidden', !isDark);
     mobileThemeBtn.setAttribute('aria-pressed', String(isDark));
-    mobileThemeBtn.setAttribute(
-      'aria-label',
-      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
-    );
-    mobileThemeBtn.setAttribute(
-      'title',
-      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
-    );
+    const label = isDark
+      ? t('Switch to light mode', 'Cambiar a modo claro')
+      : t('Switch to dark mode', 'Cambiar a modo oscuro');
+    mobileThemeBtn.setAttribute('aria-label', label);
+    mobileThemeBtn.setAttribute('title', label);
+  }
+
+  function syncMenuToggleLabel() {
+    if (!menuToggle) return;
+    const label = drawerOpen
+      ? t('Close navigation menu', 'Cerrar menú de navegación')
+      : t('Open navigation menu', 'Abrir menú de navegación');
+    menuToggle.setAttribute('aria-label', label);
   }
 
   function applyTheme(mode, { persist = true, notify = true } = {}) {
@@ -211,7 +223,7 @@ export function initLoupeChrome(options = {}) {
       if (menuToggle) {
         menuToggle.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+        syncMenuToggleLabel();
       }
     } else if (!drawerOpen) {
       nav.classList.remove('is-open');
@@ -222,7 +234,7 @@ export function initLoupeChrome(options = {}) {
       if (menuToggle) {
         menuToggle.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+        syncMenuToggleLabel();
       }
     }
     syncHeaderHeight();
@@ -238,7 +250,7 @@ export function initLoupeChrome(options = {}) {
     setBackgroundInert(true);
     menuToggle.classList.add('is-active');
     menuToggle.setAttribute('aria-expanded', 'true');
-    menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+    syncMenuToggleLabel();
     document.body.classList.add('drawer-open');
 
     const firstNavLink = nav.querySelector('a[href], button:not([disabled])');
@@ -255,7 +267,7 @@ export function initLoupeChrome(options = {}) {
     setBackgroundInert(false);
     menuToggle.classList.remove('is-active');
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    syncMenuToggleLabel();
     document.body.classList.remove('drawer-open');
 
     if (!desktopQuery.matches) {
@@ -323,6 +335,16 @@ export function initLoupeChrome(options = {}) {
     });
   }
 
+  window.addEventListener('loupe:langchange', (event) => {
+    const lang = event?.detail?.lang || getLang();
+    updateMobileThemeIcon(resolveEffectiveTheme(currentTheme));
+    syncMenuToggleLabel();
+    requestAnimationFrame(syncHeaderHeight);
+    if (typeof onLangChange === 'function') {
+      onLangChange(lang);
+    }
+  });
+
   desktopQuery.addEventListener('change', syncNavInertState);
   window.addEventListener('resize', syncHeaderHeight, { passive: true });
 
@@ -334,6 +356,8 @@ export function initLoupeChrome(options = {}) {
   return {
     applyTheme,
     applyFontSize,
+    setLang,
+    getLang,
     closeDrawer,
     getTheme: () => currentTheme,
     getEffectiveTheme: () => resolveEffectiveTheme(currentTheme),

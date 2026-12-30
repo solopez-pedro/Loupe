@@ -1,5 +1,5 @@
 /**
- * Loupe v1.0.0 — "Modo Lupa" Live Optical Inspector
+ * Loupe v1.1.0 — "Loupe Mode" Live Optical Inspector
  * Zero-dependency ESM overlay (disabled by default, CLS = 0).
  * Inspects in real time:
  *   1. Concentric Radii (R_inner <= max(4, R_outer - pad) + 2)
@@ -7,6 +7,8 @@
  *   3. Gestalt Vertical Alignment Hairlines
  * Activated via [data-loupe-toggle] click or keyboard shortcut `L` (`Esc` closes).
  */
+
+import { t } from './loupe-i18n.js';
 
 const TOUCH_MIN_PX = 44;
 const CONCENTRIC_TOLERANCE_PX = 2;
@@ -390,9 +392,11 @@ export function initLoupeOverlay(options = {}) {
       hud.className = pair.ok
         ? 'loupe-overlay-hud loupe-overlay-hud--ok'
         : 'loupe-overlay-hud loupe-overlay-hud--fail';
+      const rOuterLabel = t('R_outer', 'R_ext');
+      const rInnerLabel = t('R_inner', 'R_int');
       hud.textContent = pair.ok
-        ? `R_ext ${pair.outerR} - pad ${pair.pad} = ${pair.expected}px (R_int ${pair.innerR}px) ✓`
-        : `R_ext ${pair.outerR} - pad ${pair.pad} = ${pair.expected}px ≠ R_int ${pair.innerR}px ✗`;
+        ? `${rOuterLabel} ${pair.outerR} - pad ${pair.pad} = ${pair.expected}px (${rInnerLabel} ${pair.innerR}px) ✓`
+        : `${rOuterLabel} ${pair.outerR} - pad ${pair.pad} = ${pair.expected}px ≠ ${rInnerLabel} ${pair.innerR}px ✗`;
 
       const hudW = 260;
       const hudH = 24;
@@ -415,25 +419,31 @@ export function initLoupeOverlay(options = {}) {
     return { total, passed, failures };
   }
 
+  function formatConcentricText(stats) {
+    const label = t('Concentric', 'Concéntricos');
+    const devWord = t('off', 'desvíos');
+    return stats.failures > 0
+      ? `${label}: ${stats.passed}/${stats.total} (${stats.failures} ${devWord})`
+      : `${label}: ${stats.passed}/${stats.total} ✓`;
+  }
+
   function updatePill(concentricStats, touchStats) {
     if (!pillStatsEl) return;
     const concSpan = document.createElement('span');
     concSpan.className = concentricStats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
-    concSpan.textContent =
-      concentricStats.failures > 0
-        ? `Concéntricos: ${concentricStats.passed}/${concentricStats.total} (${concentricStats.failures} desvíos)`
-        : `Concéntricos: ${concentricStats.passed}/${concentricStats.total} ✓`;
+    concSpan.textContent = formatConcentricText(concentricStats);
 
     const sep = document.createElement('span');
     sep.textContent = '·';
     sep.setAttribute('aria-hidden', 'true');
 
+    const touchLabel = t('Touch', 'Táctil');
     const touchSpan = document.createElement('span');
     touchSpan.className = touchStats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
     touchSpan.textContent =
       touchStats.failures > 0
-        ? `Táctil <44px: ${touchStats.failures}`
-        : `Táctil <44px: 0 ✓`;
+        ? `${touchLabel} <44px: ${touchStats.failures}`
+        : `${touchLabel} <44px: 0 ✓`;
 
     pillStatsEl.replaceChildren(concSpan, sep, touchSpan);
   }
@@ -446,6 +456,16 @@ export function initLoupeOverlay(options = {}) {
     const touchStats = renderTouchHitboxes(vw, vh);
     const concentricStats = renderConcentric(vw, vh);
     updatePill(concentricStats, touchStats);
+    if (pillEl) {
+      pillEl.setAttribute('aria-label', t('Loupe Mode Inspector', 'Inspector Modo Lupa'));
+      const titleEl = pillEl.querySelector('.loupe-overlay-pill-title');
+      if (titleEl) titleEl.textContent = t('Loupe Mode', 'Modo Lupa');
+      const closeEl = pillEl.querySelector('.loupe-overlay-pill-close');
+      if (closeEl) {
+        closeEl.textContent = t('Close', 'Cerrar');
+        closeEl.setAttribute('aria-label', t('Close Loupe Mode', 'Cerrar Modo Lupa'));
+      }
+    }
   }
 
   function scheduleRefresh() {
@@ -472,10 +492,7 @@ export function initLoupeOverlay(options = {}) {
         if (pillStatsEl && pillStatsEl.firstChild) {
           pillStatsEl.firstChild.className =
             stats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
-          pillStatsEl.firstChild.textContent =
-            stats.failures > 0
-              ? `Concéntricos: ${stats.passed}/${stats.total} (${stats.failures} desvíos)`
-              : `Concéntricos: ${stats.passed}/${stats.total} ✓`;
+          pillStatsEl.firstChild.textContent = formatConcentricText(stats);
         }
       }
     });
@@ -514,15 +531,17 @@ export function initLoupeOverlay(options = {}) {
     pillEl.className = 'loupe-overlay-pill';
     pillEl.setAttribute('data-loupe-ignore', 'true');
     pillEl.setAttribute('role', 'region');
-    pillEl.setAttribute('aria-label', 'Inspector Modo Lupa');
+    pillEl.setAttribute('aria-label', t('Loupe Mode Inspector', 'Inspector Modo Lupa'));
 
     const brand = document.createElement('span');
     brand.className = 'loupe-overlay-pill-brand';
     const dot = document.createElement('span');
     dot.className = 'loupe-overlay-pill-dot';
     dot.setAttribute('aria-hidden', 'true');
-    const titleText = document.createTextNode('Modo Lupa');
-    brand.append(dot, titleText);
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'loupe-overlay-pill-title';
+    titleSpan.textContent = t('Loupe Mode', 'Modo Lupa');
+    brand.append(dot, titleSpan);
 
     pillStatsEl = document.createElement('span');
     pillStatsEl.className = 'loupe-overlay-pill-stats';
@@ -535,8 +554,8 @@ export function initLoupeOverlay(options = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'loupe-overlay-pill-close';
-    closeBtn.setAttribute('aria-label', 'Cerrar Modo Lupa');
-    closeBtn.textContent = 'Cerrar';
+    closeBtn.setAttribute('aria-label', t('Close Loupe Mode', 'Cerrar Modo Lupa'));
+    closeBtn.textContent = t('Close', 'Cerrar');
     closeBtn.addEventListener('click', () => disable());
 
     pillEl.append(brand, pillStatsEl, kbd, closeBtn);
@@ -567,6 +586,7 @@ export function initLoupeOverlay(options = {}) {
 
     window.addEventListener('scroll', scheduleRefresh, { passive: true });
     window.addEventListener('resize', scheduleRefresh, { passive: true });
+    window.addEventListener('loupe:langchange', scheduleRefresh);
     document.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.addEventListener('focusin', handleFocusIn);
 
@@ -595,6 +615,7 @@ export function initLoupeOverlay(options = {}) {
 
     window.removeEventListener('scroll', scheduleRefresh);
     window.removeEventListener('resize', scheduleRefresh);
+    window.removeEventListener('loupe:langchange', scheduleRefresh);
     document.removeEventListener('pointermove', handlePointerMove);
     document.removeEventListener('focusin', handleFocusIn);
 

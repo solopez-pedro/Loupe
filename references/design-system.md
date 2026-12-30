@@ -1,43 +1,43 @@
-# Sistema Profesional de Diseño: Tokens Semánticos, Regla 60-30-10 y Contraste WCAG
+# Professional Design System: Semantic Tokens, 60-30-10 Rule & WCAG Contrast
 
-## 1. Contrato de Tokens Semánticos y Parejas Inseparables
+## 1. Semantic Token Contract & Inseparable Pairs
 
-Para evitar que los agentes improvisen colores hexadecimales o generen combinaciones ilegibles (como texto gris sobre fondo negro), el sistema establece **pares de tokens semánticos** donde el color del texto está matemáticamente ligado al fondo de su contenedor:
+To prevent agents from improvising hex colors or producing illegible combinations (such as gray text on a black background), the system establishes **semantic token pairs** where text color is mathematically bound to its container's background:
 
 ```css
 :root,
 [data-theme="light"] {
   /* ==========================================================================
-     1.1 Lienzo Ambiental (60%) y Superficies de Vidrio Físico (30%)
+     1.1 Ambient Canvas (60%) & Physical Glass Surfaces (30%)
      ========================================================================== */
-  --bg-main: #f4f6fa;                          /* 60% Dominante: Base alabastro fría */
-  --bg-ambient-cool: rgba(186, 204, 245, 0.36); /* Velo ambiental frío ultra-tenue */
-  --bg-ambient-warm: rgba(250, 211, 185, 0.34); /* Velo ambiental cálido ultra-tenue */
+  --bg-main: #f4f6fa;                          /* 60% Dominant: Cool alabaster base */
+  --bg-ambient-cool: rgba(186, 204, 245, 0.36); /* Ultra-subtle cool ambient veil */
+  --bg-ambient-warm: rgba(250, 211, 185, 0.34); /* Ultra-subtle warm ambient veil */
 
-  --bg-surface: rgba(255, 255, 255, 0.68);      /* 30% Vidrio físico estándar */
-  --bg-surface-elevated: rgba(255, 255, 255, 0.86); /* Vidrio en primer plano */
-  --bg-surface-recessed: rgba(20, 21, 24, 0.045);   /* Cavidades cóncavas / tracks */
+  --bg-surface: rgba(255, 255, 255, 0.68);      /* 30% Standard physical glass */
+  --bg-surface-elevated: rgba(255, 255, 255, 0.86); /* Foreground glass */
+  --bg-surface-recessed: rgba(20, 21, 24, 0.045);   /* Concave cavities / tracks */
   --bg-surface-warm: linear-gradient(145deg, rgba(254, 224, 203, 0.72), rgba(255, 248, 243, 0.84));
   --bg-overlay: rgba(244, 246, 250, 0.82);
 
   /* ==========================================================================
-     1.2 Parejas Semánticas de Texto (Vinculadas a sus fondos — WCAG AA/AAA)
+     1.2 Semantic Text Pairs (Bound to their backgrounds — WCAG AA/AAA)
      ========================================================================== */
-  --text-primary: #141518;      /* Contraste > 14:1 sobre --bg-main */
-  --text-secondary: #4e5768;    /* Contraste > 6.5:1 (WCAG AA superado) */
-  --text-tertiary: #626c7f;     /* Contraste > 4.6:1 para metadatos */
+  --text-primary: #141518;      /* Contrast > 14:1 on --bg-main */
+  --text-secondary: #4e5768;    /* Contrast > 6.5:1 (Exceeds WCAG AA) */
+  --text-tertiary: #626c7f;     /* Contrast > 4.6:1 for metadata */
 
   /* ==========================================================================
-     1.3 Ancla Interactiva Obsidiana (10%) y Acento Cobalto Semántico
+     1.3 Obsidian Interactive Anchor (10%) & Semantic Cobalt Accent
      ========================================================================== */
-  --control-active-bg: #141518; /* Obsidian Pill Active: botones primarios y pestañas activas */
+  --control-active-bg: #141518; /* Obsidian Pill Active: primary buttons and active tabs */
   --control-active-text: #ffffff;
-  --accent: #2563eb;            /* Enlaces inline, métricas de tendencia y foco accesible */
+  --accent: #2563eb;            /* Inline links, trend metrics, and accessible focus */
   --accent-hover: #1d4ed8;
-  --accent-text: #ffffff;       /* Texto obligatorio sobre --accent */
+  --accent-text: #ffffff;       /* Mandatory text color on --accent */
   --accent-surface: rgba(37, 99, 235, 0.10);
 
-  /* Datos & Visualización en Cápsulas */
+  /* Data & Capsule Visualization */
   --viz-bar-cool: #b9c7ee;
   --viz-bar-warm-start: #f7c3a1;
   --viz-bar-warm-end: #fcebe0;
@@ -47,7 +47,7 @@ Para evitar que los agentes improvisen colores hexadecimales o generen combinaci
   --danger-surface: rgba(220, 38, 38, 0.10);
 
   /* ==========================================================================
-     1.4 Física de Luz Única (Arriba-Izquierda) y Bordes Hairline
+     1.4 Single Light-Source Physics (Top-Left) & Hairline Borders
      ========================================================================== */
   --glass-blur: blur(22px) saturate(165%);
   --border-hairline: rgba(20, 21, 24, 0.075);
@@ -58,7 +58,7 @@ Para evitar que los agentes improvisen colores hexadecimales o generen combinaci
   --shadow-concave: inset 1px 2px 4px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
 
   /* ==========================================================================
-     1.5 Ritmo Modular de Espaciado (Base 4px / 8px)
+     1.5 Modular Spacing Rhythm (4px / 8px Base)
      ========================================================================== */
   --space-1: 4px;
   --space-2: 8px;
@@ -70,7 +70,7 @@ Para evitar que los agentes improvisen colores hexadecimales o generen combinaci
   --space-16: 64px;
 
   /* ==========================================================================
-     1.6 Escala Tipográfica Fluida Matemática con clamp()
+     1.6 Mathematical Fluid Type Scale with clamp()
      ========================================================================== */
   --font-display: clamp(2.5rem, 5vw + 1rem, 4.25rem);      /* H1 */
   --font-h2:      clamp(1.875rem, 3vw + 0.75rem, 2.75rem); /* H2 */
@@ -80,7 +80,7 @@ Para evitar que los agentes improvisen colores hexadecimales o generen combinaci
   --font-caption: 0.8125rem;
 
   /* ==========================================================================
-     1.7 Geometría de Radios Concéntricos (R_inner = max(4px, R_outer - pad))
+     1.7 Concentric Radius Geometry (R_inner = max(4px, R_outer - pad))
      ========================================================================== */
   --radius-outer: 28px;
   --radius-card-pad: 10px;
@@ -151,44 +151,44 @@ Para evitar que los agentes improvisen colores hexadecimales o generen combinaci
 
 ---
 
-## 2. Regla Cromática Global 60-30-10
+## 2. Global 60-30-10 Color Rule
 
-Para garantizar que el sitio mantenga una personalidad consistente de principio a fin, el agente debe aplicar la regla 60-30-10 en cada página:
+To guarantee that the site maintains a consistent personality from start to finish, the agent must apply the 60-30-10 rule on every page:
 
-1. **60% Dominante (Lienzo Ambiental):** Fondo alabastro/obsidiana (`--bg-main`) enriquecido opcionalmente por dos velos de luz atmosférica ultra-tenues (`--bg-ambient-cool` y `--bg-ambient-warm`, siempre `pointer-events: none` y baja saturación).
-2. **30% Secundario (Vidrio Físico & Relieve):** Tarjetas Bento, cabeceras flotantes y contenedores usando `--bg-surface`, `--bg-surface-elevated` y `--bg-surface-recessed` con `--glass-blur`, `--specular-rim` y `--shadow-convex`/`--shadow-concave`. Se admite **máximo 1 superficie protagonista cálida (`--bg-surface-warm`) por grilla Bento**.
-3. **10% Ancla Interactiva y Acento:** Botones primarios y estados seleccionados en **Obsidian Pill Active** (`--control-active-bg` / `--control-active-text`); el azul cobalto (`--accent`) se reserva exclusivamente para enlaces inline, métricas de tendencia y foco de accesibilidad. Prohibido usar `--accent` como fondo de secciones enteras.
-
----
-
-## 3. Ley de Contraste y Prohibición de Colores Hardcodeados
-
-1. **Prohibición de Valores Hardcodeados:**
-   Queda terminantemente prohibido usar códigos hexadecimales directos (`color: #fff`, `background: #000`) dentro de las reglas de los componentes. Todo elemento debe consumir los tokens semánticos del sistema y soportar tanto `@media (prefers-color-scheme: dark)` como overrides explícitos `[data-theme="dark"]` y `[data-theme="light"]`.
-2. **Cumplimiento WCAG 2.2 Nivel AA (Incluyendo Superficies Translúcidas):**
-   * Texto normal: Relación de contraste mínima de **4.5:1** respecto a su superficie contenedora, verificada sobre el peor escenario de fondo detrás de `--bg-surface` y `--bg-surface-warm`.
-   * Texto grande ($\ge 24\text{px}$ o $\ge 18.5\text{px}$ negrita): Contraste mínimo de **3:1**.
-   * Controles interactivos y bordes de formulario: Contraste mínimo de **3:1** contra el fondo adyacente.
+1. **60% Dominant (Ambient Canvas):** Alabaster/obsidian background (`--bg-main`), optionally enriched by two ultra-subtle atmospheric light veils (`--bg-ambient-cool` and `--bg-ambient-warm`, always `pointer-events: none` and low saturation).
+2. **30% Secondary (Physical Glass & Relief):** Bento cards, floating headers, and containers using `--bg-surface`, `--bg-surface-elevated`, and `--bg-surface-recessed` with `--glass-blur`, `--specular-rim`, and `--shadow-convex`/`--shadow-concave`. At most **1 warm hero surface (`--bg-surface-warm`) per Bento grid** is permitted.
+3. **10% Interactive Anchor & Accent:** Primary buttons and selected states use **Obsidian Pill Active** (`--control-active-bg` / `--control-active-text`); cobalt blue (`--accent`) is reserved strictly for inline links, trend metrics, and accessible focus rings. Using `--accent` as the background for entire sections is prohibited.
 
 ---
 
-## 4. Física de Luz Única, Centrado Óptico y Alineación por Carriles Gestalt
+## 3. Law of Contrast & Ban on Hardcoded Colors
 
-Todos los componentes construidos con estos tokens deben respetar las reglas físicas y ópticas detalladas en `references/optical-craft-and-lighting.md`:
-
-1. **Fuente de Luz Única (Arriba-Izquierda):** Las superficies elevadas (*convexas*) combinan `--specular-rim` con `--shadow-convex` o `--shadow-floating`; las cavidades y tracks (*cóncavos*) emplean `--bg-surface-recessed` con `--shadow-concave`. Jamás se mezclan direcciones de luz ni se emiten halos neón saturados.
-2. **Radios Concéntricos Estrictos:** Cualquier elemento hijo dentro de un contenedor redondeado sigue $R_{\text{interno}} = \max(4\text{px}, \, R_{\text{externo}} - \text{padding})$, expresado mediante `--radius-outer`, `--radius-card-pad` y `--radius-inner`.
-3. **Centrado Óptico de Íconos Asimétricos:** Íconos con mayor masa visual a un lado (triángulo *Play*, flechas direccionales, chevrons dentro de círculos o cápsulas) compensan su posición con un desplazamiento óptico (`translateX(1px)` a `2px` o `padding-left` compensado) para percibirse centrados al ojo humano.
-4. **Alineación por Carriles y Proximidad Gestalt:** Listas, tablas y paneles de control mantienen carriles verticales constantes (ícono, etiqueta, valor, acción), `gap_interno < gap_externo` (`8px–12px` vs. `20px–28px`) y paddings rigurosamente simétricos entre controles hermanos.
+1. **Ban on Hardcoded Values:**
+   Using raw hex codes (`color: #fff`, `background: #000`) directly inside component rules is strictly forbidden. Every element must consume the system's semantic tokens and support both `@media (prefers-color-scheme: dark)` and explicit `[data-theme="dark"]` / `[data-theme="light"]` overrides.
+2. **WCAG 2.2 Level AA Compliance (Including Translucent Surfaces):**
+   * Normal text: Minimum contrast ratio of **4.5:1** against its containing surface, verified against the worst-case backdrop behind `--bg-surface` and `--bg-surface-warm`.
+   * Large text ($\ge 24\text{px}$ or $\ge 18.5\text{px}$ bold): Minimum contrast ratio of **3:1**.
+   * Interactive controls and form borders: Minimum contrast ratio of **3:1** against the adjacent background.
 
 ---
 
-## 5. Regla de Centrado Óptico y Equilibrio en Pantallas Panorámicas (Ultra-Wide / 1440px+)
+## 4. Single Light-Source Physics, Optical Centering & Gestalt Lane Alignment
 
-Queda estrictamente prohibido alinear bloques de contenido estrechos (`max-width: 800px`) a la izquierda de la pantalla sin centrar (`margin: 0 auto`), provocando vacíos asimétricos o áreas vacías que desaprovechan el 50% de la pantalla en monitores panorámicos.
+All components built with these tokens must follow the physical and optical rules detailed in `references/optical-craft-and-lighting.md`:
 
-1. **Centrado Simétrico Obligatorio:**
-   * Toda sección con contenido de ancho controlado (formularios, bloques de instalación, consolas de auditoría, tablas y FAQs) debe estar centrada ópticamente con `margin-left: auto; margin-right: auto;`.
-   * Los encabezados de sección (`H2` + párrafo introductorio) deben estar centrados (`text-align: center; margin: 0 auto;`) cuando el contenido que encabezan es simétrico o de una sola columna.
-2. **Equilibrio en el Pie de Página:**
-   * El pie de página (`footer`) debe implementar un contenedor centralizado (`max-width: 1280px; margin: 0 auto; width: 100%;`) que distribuya armónicamente los créditos y los enlaces de navegación, evitando que el contenido quede arrinconado a un lado.
+1. **Single Light Source (Top-Left):** Elevated (*convex*) surfaces combine `--specular-rim` with `--shadow-convex` or `--shadow-floating`; cavities and tracks (*concave*) use `--bg-surface-recessed` with `--shadow-concave`. Never mix light directions or emit saturated neon halos.
+2. **Strict Concentric Radii:** Any child element inside a rounded container follows $R_{\text{inner}} = \max(4\text{px}, \, R_{\text{outer}} - \text{padding})$, expressed via `--radius-outer`, `--radius-card-pad`, and `--radius-inner`.
+3. **Optical Centering of Asymmetric Icons:** Icons with greater visual mass on one side (*Play* triangle, directional arrows, chevrons inside circles or capsules) offset their position optically (`translateX(1px)` to `2px` or compensated `padding-left`) so they appear centered to the human eye.
+4. **Lane Alignment & Gestalt Proximity:** Lists, tables, and control panels maintain consistent vertical lanes (icon, label, value, action), `gap_inner < gap_outer` (`8px–12px` vs. `20px–28px`), and strictly symmetrical padding across sibling controls.
+
+---
+
+## 5. Optical Centering & Balance Rule for Widescreen Displays (Ultra-Wide / 1440px+)
+
+It is strictly forbidden to left-align narrow content blocks (`max-width: 800px`) without centering (`margin: 0 auto`), creating asymmetric voids or empty expanses that waste 50% of the screen on widescreen monitors.
+
+1. **Mandatory Symmetric Centering:**
+   * Every section with width-constrained content (forms, installation blocks, audit consoles, tables, and FAQs) must be optically centered with `margin-left: auto; margin-right: auto;`.
+   * Section headings (`H2` + introductory paragraph) must be centered (`text-align: center; margin: 0 auto;`) whenever the content they introduce is symmetric or single-column.
+2. **Footer Balance:**
+   * The `footer` must implement a centered container (`max-width: 1280px; margin: 0 auto; width: 100%;`) that distributes credits and navigation links harmoniously, preventing content from being pinned into a corner.

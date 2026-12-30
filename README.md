@@ -5,196 +5,198 @@
 [![Quality Gate](https://github.com/solopez-pedro/Loupe/actions/workflows/loupe-quality-gate.yml/badge.svg)](https://github.com/solopez-pedro/Loupe/actions/workflows/loupe-quality-gate.yml)
 [![Deploy GitHub Pages](https://github.com/solopez-pedro/Loupe/actions/workflows/pages.yml/badge.svg)](https://github.com/solopez-pedro/Loupe/actions/workflows/pages.yml)
 [![Version](https://img.shields.io/badge/Version-1.1.0-101522.svg)](https://solopez-pedro.github.io/Loupe/news.html)
-[![Antigravity Native](https://img.shields.io/badge/Antigravity-Native%20Plugin-1D5CE6.svg)](#instalación-y-uso)
+[![Antigravity Native](https://img.shields.io/badge/Antigravity-Native%20Plugin-1D5CE6.svg)](#installation-and-usage)
 [![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA%20%2F%20AAA-116932.svg)](https://solopez-pedro.github.io/Loupe/showcase.html#lab-wcag)
 [![License: MIT](https://img.shields.io/badge/License-MIT-465164.svg)](LICENSE)
 
-> **Sitio en vivo:** [https://solopez-pedro.github.io/Loupe/](https://solopez-pedro.github.io/Loupe/)  
-> **Laboratorio Interactivo Industrial Ice-Glass & Liquid Lens:** [https://solopez-pedro.github.io/Loupe/showcase.html](https://solopez-pedro.github.io/Loupe/showcase.html)  
-> **Historial de Versiones:** [https://solopez-pedro.github.io/Loupe/news.html](https://solopez-pedro.github.io/Loupe/news.html)  
-> **Repositorio:** [https://github.com/solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe) · **Paquete npm:** `loupe-design@1.1.0`  
-> **Compatibilidad:** **Google Antigravity (Plugin Nativo: App, CLI `agy`, IDE y Remote Agents)**, Claude Code, Cursor, Codex, Pi y agentes compatibles con Agent Skills.
+> **Live Website (EN primary · EN/ES toggle):** [https://solopez-pedro.github.io/Loupe/](https://solopez-pedro.github.io/Loupe/)  
+> **Interactive Industrial Ice-Glass & Liquid Lens Lab:** [https://solopez-pedro.github.io/Loupe/showcase.html](https://solopez-pedro.github.io/Loupe/showcase.html)  
+> **Release History:** [https://solopez-pedro.github.io/Loupe/news.html](https://solopez-pedro.github.io/Loupe/news.html)  
+> **Repository:** [https://github.com/solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe) · **npm Package:** `loupe-design@1.1.0`  
+> **Compatibility:** **Google Antigravity (Native Plugin: App, CLI `agy`, IDE, and Remote Agents)**, Claude Code, Cursor, Codex, Pi, and Agent Skills-compatible agents.
 
-**Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")** es un instrumento óptico de precisión para dirección de arte digital e ingeniería frontend. Combina Apple HIG, Optical Craft, el 7.º arquetipo **Industrial Ice-Glass** (paleta glacial fría sin tintes cálidos ni neón), **Liquid Lens Motion** compositor-only (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), **UI Material Bench 3D** y disciplina sustractiva Anti-Slop con puertas de calidad cero-dependencias: **Modo Lupa** en vivo (`scripts/loupe-overlay.js`), paridad triple de tokens (`npm run audit:tokens`), auditoría determinista de **`blur-budget` (`<= 10`)**, **`no-layout-morph-transition`**, radios concéntricos (`audit-concentric`) y diffs incrementales (`--changed`), navegación single-DOM (`scripts/loupe-chrome.js`) y verificación matemática WCAG 2.2 AA en modo claro y oscuro.
+**Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")** is a precision optical instrument for digital art direction and frontend engineering. It combines Apple HIG, Optical Craft, the 7th aesthetic archetype **Industrial Ice-Glass** (cool glacial palette with zero warm tints or neon), compositor-only **Liquid Lens Motion** (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), a **3D UI Material Bench**, and Anti-Slop subtractive discipline backed by zero-dependency quality gates: live **Loupe Mode** (`scripts/loupe-overlay.js`), 3-way token parity (`npm run audit:tokens`), deterministic **`blur-budget` (`<= 10`)**, **`no-layout-morph-transition`**, concentric radii (`audit-concentric`) and incremental diff (`--changed`) auditing, single-DOM navigation (`scripts/loupe-chrome.js`), bilingual `EN / ES` showcase switching (`scripts/loupe-i18n.js`), and mathematical WCAG 2.2 AA contrast verification in light and dark modes.
 
 ---
 
-## Comandos Rápidos (`/loupe`, `/loupe-audit`, `/loupe-mem`)
+## Quick Commands (`/loupe`, `/loupe-audit`, `/loupe-mem`)
 
-Loupe se divide en **3 skills modulares** (optimizadas `< 16 KB` / `< 24 KB` con *negative triggers* explícitos) y un **subagente auditor independiente de solo lectura**:
+Loupe is split into **3 modular skills** (each `< 16 KB` / `< 24 KB` with explicit *negative triggers*) and an **independent read-only auditor subagent**:
 
-| Comando / Agente | Archivo | Cuándo usarlo |
+| Command / Agent | File | When to Use |
 | :--- | :--- | :--- |
-| **`/loupe`** | `SKILL.md` · `skills/loupe/SKILL.md` | Diseñar, construir o rediseñar sitios web, landings, sistemas UI o WordPress Block Themes siguiendo el flujo de 10 fases (incluidos **Industrial Ice-Glass** y **Liquid Lens Motion**) con **Hard Gate** (`DESIGN-SPEC.md` aprobado antes de codificar). |
-| **`/loupe-audit`** | `skills/loupe-audit/SKILL.md` | Auditoría quirúrgica inmediata sobre proyectos existentes (Anti-Slop, `blur-budget`, `no-layout-morph-transition`, `audit-concentric`, `npm run audit:tokens`, WCAG 2.2 AA, Dead UI, Input UX y 18 dimensiones QA) sin entrar en brainstorming. |
-| **`/loupe-mem`** | `skills/loupe-mem/SKILL.md` | Inicializar o actualizar memoria persistente (`AGENTS.md`, `HANDOFF.md` *append-only* de 6 campos, `DESIGN-SPEC.md`, `docs/memory/`) y emitir reportes finales en lenguaje simple. |
-| **`loupe-auditor`** | `agents/loupe-auditor.md` | Subagente independiente estrictamente de **solo lectura** (`view_file`, `run_command`, `send_message`) para verificación imparcial antes de entregar. |
+| **`/loupe`** | `SKILL.md` · `skills/loupe/SKILL.md` | Design, build, or redesign websites, landing pages, UI systems, or WordPress Block Themes following the 10-phase workflow (including **Industrial Ice-Glass** and **Liquid Lens Motion**) with a **Hard Gate** (`DESIGN-SPEC.md` approved before coding). |
+| **`/loupe-audit`** | `skills/loupe-audit/SKILL.md` | Immediate surgical audit on existing projects (Anti-Slop, `blur-budget`, `no-layout-morph-transition`, `audit-concentric`, `npm run audit:tokens`, WCAG 2.2 AA, Dead UI, Input UX, and 18 QA dimensions) without brainstorming. |
+| **`/loupe-mem`** | `skills/loupe-mem/SKILL.md` | Initialize or update persistent repository memory (`AGENTS.md`, append-only 6-field `HANDOFF.md`, `DESIGN-SPEC.md`, `docs/memory/`) and deliver plain-language final reports. |
+| **`loupe-auditor`** | `agents/loupe-auditor.md` | Strictly **read-only** independent subagent (`view_file`, `run_command`, `send_message`) for impartial verification before delivery. |
 
 ---
 
-## Novedades de Loupe v1.1.0: Industrial Ice-Glass & Liquid Lens Motion
+## What's New in Loupe v1.1.0: Industrial Ice-Glass & Liquid Lens Motion
 
-* **7.º Arquetipo Oficial — Industrial Ice-Glass (`styles/loupe-tokens.css`, `references/design-brainstorming.md`):** migración completa a **Óptica Glacial** (`#ECF1F6` lienzo, `#DCE7F2` bruma cenital fría, `#F7F9FC` aluminio mate, `#101522` obsidiana fría, `#1D5CE6` núcleo óptico único, cero tintes cálidos/durazno) y **Cámara Oscura** (`#090C12` lienzo, `#111622` superficie, `#F2F6FA` tinta, `#5EA0FF` acento), con micro-chips cóncavos monoespaciados `.tech-chip` y sincronización 100% en 3 vías (`npm run audit:tokens`).
-* **Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`):** 3 arquetipos reutilizables cero-dependencias estrictamente en el hilo compositor (`transform`, `clip-path`, `opacity`) y calibrados con `--spring-snappy` / `--spring-fluid`:
-  1. **Sliding Liquid Lens (Capsule Dock / Segmented Controls):** basado en `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) con *squash & stretch* acotado (`<= 1.08 / >= 0.94`), refracción SVG progresiva + fallback `--lens-blur` y micro-dispersión `--lens-dispersion-border` solo en el borde activo.
-  2. **Morphing Glass Menu (Button → Popover/Menu):** basado en `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*) con transición FLIP + `clip-path`, filas clickeables `>= 44×44px`, cierre por `Escape`/clic exterior y restauración exacta de foco.
-  3. **Dynamic Pill / Action Toast (`.loupe-dynamic-pill`):** cápsula de estado anclada con `aria-live="polite"` y `CLS = 0`.
-* **Dos Nuevas Reglas Deterministas en el Auditor (`scripts/loupe-auditor.js`, `scripts/audit-wcag.js`):**
-  * **`blur-budget` (`HIGH`):** exige `<= 10` superficies activas `backdrop-filter: blur()` por vista tanto en CSS como en DOM visible simultáneo.
-  * **`no-layout-morph-transition` (`HIGH`):** prohíbe animar `width`/`height`/`min-*`/`max-*` en menús morphing, popovers, píldoras, lentes, drawers o toasts.
-  * **Cobertura WCAG 2.2 AA ampliada:** valida `Liquid Lens Active Ink`, `Morphing Glass Menu Primary Ink`, `Dynamic Pill / Action Toast` y `--bg-surface-ice` en ambos temas.
-* **UI Material Bench 3D (`references/motion-3d.md`, `scripts/landing-3d.js`):** lente óptica biconvexa + aro mecanizado sobre `THREE.ShadowMaterial`, 4 presets de material UI (*Cristal Óptico*, *Vidrio Glacial*, *Gel Fluido*, *Aluminio Frío*), controles compactos `IOR`, `Difusión` y `Luz`, fotograma estático bajo `prefers-reduced-motion: reduce` y `dispose()` determinista en `pagehide`.
-* **Instrumento Óptico Consolidado (`v1.0.0` + `v1.1.0`):** **Modo Lupa** (`scripts/loupe-overlay.js`), cabecera single-DOM (`scripts/loupe-chrome.js`), `audit-concentric`, `--changed` incremental, `hooks.json` (`SessionStart`, `PostToolUse`, `Stop`) y exclusiones `loupe-ignore`.
+* **7th Official Archetype — Industrial Ice-Glass (`styles/loupe-tokens.css`, `references/design-brainstorming.md`):** complete migration to **Glacial Optics** (`#ECF1F6` canvas, `#DCE7F2` cool zenith mist, `#F7F9FC` matte aluminum, `#101522` cold obsidian, `#1D5CE6` single optical accent, zero warm/peach tints) and **Darkroom** (`#090C12` canvas, `#111622` surface, `#F2F6FA` ink, `#5EA0FF` accent), with concave monospace `.tech-chip` pills and 100% 3-way sync (`npm run audit:tokens`).
+* **Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`):** 3 zero-dependency reusable archetypes strictly on the GPU compositor thread (`transform`, `clip-path`, `opacity`) calibrated with `--spring-snappy` / `--spring-fluid`:
+  1. **Sliding Liquid Lens (Capsule Dock / Segmented Controls):** based on `21ar/open-ui` `1188853640` (*Perplexity Plan Tab Switcher*) with bounded *squash & stretch* (`<= 1.08 / >= 0.94`), progressive SVG refraction + `--lens-blur` fallback, and `--lens-dispersion-border` micro-dispersion strictly on the active rim.
+  2. **Morphing Glass Menu (Button → Popover/Menu):** based on `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*) using FLIP + `clip-path`, `>= 44×44px` clickable rows, `Escape`/outside-click dismissal, and exact trigger focus restoration.
+  3. **Dynamic Pill / Action Toast (`.loupe-dynamic-pill`):** anchored status capsule with `aria-live="polite"` and `CLS = 0`.
+* **Two New Deterministic Auditor Rules (`scripts/loupe-auditor.js`, `scripts/audit-wcag.js`):**
+  * **`blur-budget` (`HIGH`):** enforces `<= 10` active `backdrop-filter: blur()` surfaces per view across both CSS and live visible DOM.
+  * **`no-layout-morph-transition` (`HIGH`):** forbids animating `width`/`height`/`min-*`/`max-*` on morphing menus, popovers, pills, lenses, drawers, or toasts.
+  * **Expanded WCAG 2.2 AA Coverage:** verifies `Liquid Lens Active Ink`, `Morphing Glass Menu Primary Ink`, `Dynamic Pill / Action Toast`, and `--bg-surface-ice` in both modes.
+* **3D UI Material Bench (`references/motion-3d.md`, `scripts/landing-3d.js`):** biconvex optical lens + machined bezel over `THREE.ShadowMaterial`, 4 UI-relevant material presets (*Optical Crystal*, *Glacial Glass*, *Fluid Gel*, *Cold Aluminum*), compact `IOR`, `Diffusion`, and `Light` controls, single static frame under `prefers-reduced-motion: reduce`, and deterministic `dispose()` on `pagehide`.
+* **English-Primary Bilingual Showcase (`scripts/loupe-i18n.js`, `scripts/i18n-es.js`):** English is the primary language across the website (`<html lang="en">`) and all documentation, with a top-header `EN | ES` toggle persisted in `localStorage` (`loupe-lang`) across `index.html`, `showcase.html`, and `news.html`.
+* **Consolidated Optical Instrument (`v1.0.0` + `v1.1.0`):** **Loupe Mode** (`scripts/loupe-overlay.js`), single-DOM chrome (`scripts/loupe-chrome.js`), `audit-concentric`, `--changed` incremental auditing, `hooks.json` (`SessionStart`, `PostToolUse`, `Stop`), and `loupe-ignore` exclusions.
 
 ---
 
-## Filosofía Industrial Ice-Glass & Paleta Sincronizada (WCAG 2.2 AA)
+## Industrial Ice-Glass Philosophy & Synced Palette (WCAG 2.2 AA)
 
-Toda la arquitectura visual sigue [DESIGN-SPEC.md](DESIGN-SPEC.md), [references/optical-craft-and-lighting.md](references/optical-craft-and-lighting.md) y [references/liquid-lens-motion.md](references/liquid-lens-motion.md):
+All visual architecture follows [DESIGN-SPEC.md](DESIGN-SPEC.md), [references/optical-craft-and-lighting.md](references/optical-craft-and-lighting.md), and [references/liquid-lens-motion.md](references/liquid-lens-motion.md):
 
-1. **Regla Cromática 60-30-10 Industrial Ice-Glass:** 60% lienzo glacial frío (`#ECF1F6`) / Cámara Oscura (`#090C12`) con bruma cenital fría `#DCE7F2` (cero tintes cálidos ni durazno); 30% **Liquid Glass físico de 4 capas** (`blur-budget <= 10`) y superficies sólidas mecanizadas (`#F7F9FC` / `#111622`); 10% **Ancla Obsidiana Fría** (`#101522` / `#F7F9FC`, `> 16:1`) y acento óptico único (`#1D5CE6` / `#5EA0FF`).
-2. **Fuente de Luz Única (Arriba-Izquierda):** superficies convexas con `--specular-rim` + sombra multi-stop abajo-derecha; cavidades y `.tech-chip` cóncavos con `--shadow-concave`; prohibición determinista de glow neón imposible.
-3. **Disciplina Sustractiva Anti-Slop ([references/anti-ai-design.md](references/anti-ai-design.md)):** 10 reglas de producto en 5 categorías (cero bordes laterales cromáticos, Pase Sustractivo en 2 rondas, cero modales anidados, copy llano, badges solo en excepciones, `CLS = 0`, fila clickeable completa, *Study real apps* y un único skeleton exacto).
+1. **60-30-10 Industrial Ice-Glass Color Rule:** 60% cool glacial canvas (`#ECF1F6`) / Darkroom (`#090C12`) with cool zenith mist `#DCE7F2` (zero warm or peach tints); 30% **4-layer physical Liquid Glass** (`blur-budget <= 10`) and solid machined surfaces (`#F7F9FC` / `#111622`); 10% **Cold Obsidian Anchor** (`#101522` / `#F7F9FC`, `> 16:1`) and single optical accent (`#1D5CE6` / `#5EA0FF`).
+2. **Single Light Source (Top-Left):** convex surfaces use `--specular-rim` + downward-right multi-stop shadow; concave cavities and `.tech-chip` pills use `--shadow-concave`; impossible neon glows are deterministically blocked.
+3. **Anti-Slop Subtractive Discipline ([references/anti-ai-design.md](references/anti-ai-design.md)):** 10 product rules across 5 categories (no colored left borders, 2-round Subtractive Pass, zero nested modals, plain copy, badges for exceptions only, `CLS = 0`, full-row clickable targets, *Study real apps*, and one exact skeleton).
 
-| Rol | Token CSS (`styles/loupe-tokens.css`) | Modo Claro (*Óptica Glacial*) | Modo Oscuro (*Cámara Oscura*) | Verificación (`npm run audit:wcag`) |
+| Role | CSS Token (`styles/loupe-tokens.css`) | Light Mode (*Glacial Optics*) | Dark Mode (*Darkroom*) | Verification (`npm run audit:wcag`) |
 | :--- | :--- | :--- | :--- | :---: |
-| **Lienzo (60%)** | `--bg-main` | `#ecf1f6` | `#090c12` | Base |
-| **Superficie sólida (30%)** | `--bg-surface-solid` | `#f7f9fc` | `#111622` | Superficie |
-| **Vidrio físico (30%)** | `--bg-surface` | `rgba(248, 251, 255, 0.72)` | `rgba(20, 26, 38, 0.72)` | Compuesto alpha |
-| **Tinta primaria** | `--text-primary` | `#101522` | `#f2f6fa` | WCAG AAA (`>= 14:1`) |
-| **Tinta secundaria** | `--text-secondary` | `#465164` | `#a4b1c4` | WCAG AAA (`>= 7:1`) |
-| **Tinta terciaria** | `--text-tertiary` | `#556277` | `#8b99af` | WCAG AA (`>= 4.5:1`) |
-| **Ancla Obsidiana (10%)** | `--control-active-bg` / `-text` | `#101522` / `#f7f9fc` | `#f2f6fa` / `#101522` | WCAG AAA (`> 16:1`) |
-| **Acento óptico único** | `--accent` / `--accent-text` | `#1d5ce6` / `#ffffff` | `#5ea0ff` / `#090c12` | WCAG AA / AAA |
-| **Semánticos** | `--success-solid` / `--danger-solid` / `--warning-solid` | `#116932` / `#b91c1c` / `#9a4408` | `#4ade80` / `#f87171` / `#fbbf24` | Verificado AA/AAA |
+| **Canvas (60%)** | `--bg-main` | `#ecf1f6` | `#090c12` | Base |
+| **Solid surface (30%)** | `--bg-surface-solid` | `#f7f9fc` | `#111622` | Surface |
+| **Physical glass (30%)** | `--bg-surface` | `rgba(248, 251, 255, 0.72)` | `rgba(20, 26, 38, 0.72)` | Alpha-composited |
+| **Primary ink** | `--text-primary` | `#101522` | `#f2f6fa` | WCAG AAA (`>= 14:1`) |
+| **Secondary ink** | `--text-secondary` | `#465164` | `#a4b1c4` | WCAG AAA (`>= 7:1`) |
+| **Tertiary ink** | `--text-tertiary` | `#556277` | `#8b99af` | WCAG AA (`>= 4.5:1`) |
+| **Obsidian anchor (10%)** | `--control-active-bg` / `-text` | `#101522` / `#f7f9fc` | `#f2f6fa` / `#101522` | WCAG AAA (`> 16:1`) |
+| **Single optical accent** | `--accent` / `--accent-text` | `#1d5ce6` / `#ffffff` | `#5ea0ff` / `#090c12` | WCAG AA / AAA |
+| **Semantics** | `--success-solid` / `--danger-solid` / `--warning-solid` | `#116932` / `#b91c1c` / `#9a4408` | `#4ade80` / `#f87171` / `#fbbf24` | Verified AA/AAA |
 
 ---
 
-## Instalación y Uso
+## Installation and Usage
 
-### 1. Google Antigravity (Plugin Nativo + Skills + Hooks + Subagente + Temas)
+### 1. Google Antigravity (Native Plugin + Skills + Hooks + Subagent + Themes)
 
 ```bash
-# Opción A: Clonar e instalar directamente con el CLI de Antigravity
+# Option A: Clone and install directly with the Antigravity CLI
 git clone https://github.com/solopez-pedro/Loupe.git
 agy plugin validate --strict ./Loupe
 agy plugin install ./Loupe
 
-# Opción B: Instalador multi-agente cero-dependencias (incluye temas CLI en ~/.gemini/antigravity-cli/themes/)
+# Option B: Zero-dependency multi-agent installer (includes CLI themes in ~/.gemini/antigravity-cli/themes/)
 node Loupe/scripts/install.js --target antigravity --scope global
 
-# Opcional: instalar en un proyecto específico e inicializar memoria persistente
-node Loupe/scripts/install.js --target antigravity --scope project --dest ./mi-proyecto --init-memory
+# Optional: install into a specific project and initialize persistent memory
+node Loupe/scripts/install.js --target antigravity --scope project --dest ./my-project --init-memory
 ```
 
-Una vez activo en Antigravity, invoca `/loupe`, `/loupe-audit`, `/loupe-mem`, el subagente `loupe-auditor` o aplica los temas con `/theme` (`Loupe Optical Craft (Light)` / `Loupe Optical Craft (Dark)`).
+Once active in Antigravity, invoke `/loupe`, `/loupe-audit`, `/loupe-mem`, the `loupe-auditor` subagent, or apply the themes via `/theme` (`Loupe Optical Craft (Light)` / `Loupe Optical Craft (Dark)`).
 
-### 2. Claude Code, Cursor, Codex, Pi y Ecosistemas Abiertos
+### 2. Claude Code, Cursor, Codex, Pi & Open Ecosystems
 
 ```bash
 # Claude Code (global)
 git clone https://github.com/solopez-pedro/Loupe.git ~/.claude/skills/loupe
 
-# Claude Code (local por proyecto)
+# Claude Code (project-local)
 git clone https://github.com/solopez-pedro/Loupe.git .claude/skills/loupe
 
 # Pi, Codex, Cursor & Open Agent Skills (~/.agents/skills)
 git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe
 
-# O instalar en todos los entornos compatibles de una sola vez
+# Or install across all compatible environments at once
 node Loupe/scripts/install.js --target all --scope global
 ```
 
-### 3. Migración desde `web-atelier` (`--clean-legacy`)
+### 3. Migrating from `web-atelier` (`--clean-legacy`)
 
-Si tenías instalada una versión previa bajo el nombre `web-atelier`, el instalador incluye `--clean-legacy` para retirar de forma segura directorios, temas y enlaces heredados al instalar **Loupe v1.1.0**:
+If you previously installed an older version under the `web-atelier` name, the installer provides `--clean-legacy` to safely remove legacy directories, themes, and links when installing **Loupe v1.1.0**:
 
 ```bash
-# Migración global limpia en Antigravity (retira rutas y temas previos web-atelier)
+# Clean global migration in Antigravity (removes prior web-atelier paths and themes)
 node Loupe/scripts/install.js --target antigravity --scope global --clean-legacy
 
-# Migración limpia en todos los agentes instalados (Claude Code, Cursor, Codex, Pi, Antigravity)
+# Clean migration across all installed agents (Claude Code, Cursor, Codex, Pi, Antigravity)
 node Loupe/scripts/install.js --target all --scope global --clean-legacy
 ```
 
-* En tus proyectos existentes, actualiza las referencias opcionales de exclusión a `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */` y `data-loupe-ignore="true"`, y tus claves de chrome a `loupe-theme` / `loupe-font`.
+* In existing projects, update optional ignore directives to `<!-- loupe-ignore -->`, `/* loupe-ignore-start */` / `/* loupe-ignore-end */`, and `data-loupe-ignore="true"`, and chrome storage keys to `loupe-theme`, `loupe-font`, and `loupe-lang`.
 
-### 4. Desarrollo Local y Puertas de Calidad
+### 4. Local Development & Quality Gates
 
 ```bash
-npm test                        # Suite unitaria Anti-Slop, concéntricos, blur-budget, no-layout-morph-transition, Input UX, deriva y WCAG
-npm run audit:files             # Auditoría completa de index.html, showcase.html, news.html y styles/*.css
-npm run audit:files -- --changed # Auditoría incremental solo sobre archivos HTML/CSS modificados en git
-npm run audit:tokens            # Paridad 100% entre styles/loupe-tokens.css, configs/theme.json y themes/
-npm run audit:wcag              # Contraste matemático WCAG 2.2 AA (Óptica Glacial, Cámara Oscura, Liquid Lens y temas)
-npm run validate:antigravity    # Valida plugin.json (1.1.0), .agents/*.json, skills, rules, subagente, temas y hooks
-npm run audit:syntax            # Sintaxis JS de todos los scripts y hooks
-npm run validate:theme-json     # Validez de configs/theme.json (WordPress FSE v3)
-npm run audit:screen            # Auditoría multi-viewport (Playwright si está instalado, o fallback estático)
+npm test                         # Unit suite: Anti-Slop, concentric radii, blur-budget, no-layout-morph-transition, Input UX, drift & WCAG
+npm run audit:files              # Full static audit of index.html, showcase.html, news.html, and styles/*.css
+npm run audit:files -- --changed # Incremental audit on git-modified HTML/CSS files only
+npm run audit:tokens             # 100% 3-way parity check across styles/loupe-tokens.css, configs/theme.json, and themes/
+npm run audit:wcag               # Mathematical WCAG 2.2 AA contrast verification (Glacial Optics, Darkroom, Liquid Lens & themes)
+npm run validate:antigravity     # Validates plugin.json (1.1.0), .agents/*.json, skills, rules, subagent, themes, and hooks
+npm run audit:syntax             # JS syntax check across all scripts and hooks
+npm run validate:theme-json      # Validates configs/theme.json (WordPress FSE v3)
+npm run audit:screen             # Multi-viewport screen audit (Playwright if installed, or static fallback)
 ```
 
 ---
 
-## Estructura del Repositorio
+## Repository Structure
 
 ```text
 Loupe/
 ├── .antigravity-plugin/
-│   └── plugin.json                        # [v1.1.0] Manifiesto nativo multiproveedor Antigravity (loupe)
+│   └── plugin.json                        # [v1.1.0] Native multi-provider Antigravity manifest (loupe)
 ├── .agents/
-│   ├── skills.json                        # Autodescubrimiento de skills en workspace y Remote Agents
-│   └── agents.json                        # Autodescubrimiento del subagente auditor
+│   ├── skills.json                        # Workspace & Remote Agents skill autodiscovery
+│   └── agents.json                        # Auditor subagent autodiscovery
 ├── agents/
-│   └── loupe-auditor.md                   # [v1.1.0] Subagente independiente solo lectura (view_file, Anti-Slop + blur/morph + concéntricos)
-├── docs/memory/                           # Dogfooding: ADRs (incl. ADR-008), componentes, glosario, preguntas, defectos
+│   └── loupe-auditor.md                   # [v1.1.0] Read-only independent subagent (view_file, Anti-Slop + blur/morph + concentric)
+├── docs/memory/                           # Dogfooding: ADRs (incl. ADR-009), components, glossary, open questions, known issues
 ├── rules/
-│   └── AGENTS.md                          # [v1.1.0] Guardarraíles portables activos del plugin (< 24 KB)
+│   └── AGENTS.md                          # [v1.1.0] Active portable plugin guardrails (< 24 KB)
 ├── skills/
-│   ├── loupe/SKILL.md                     # [v1.1.0] Flujo completo de 10 fases (/loupe)
-│   ├── loupe-audit/SKILL.md               # [v1.1.0] Auditoría quirúrgica sin brainstorming (/loupe-audit)
-│   └── loupe-mem/SKILL.md                 # [v1.1.0] Memoria persistente y reporte simple (/loupe-mem)
+│   ├── loupe/SKILL.md                     # [v1.1.0] Full 10-phase workflow (/loupe)
+│   ├── loupe-audit/SKILL.md               # [v1.1.0] Surgical audit without brainstorming (/loupe-audit)
+│   └── loupe-mem/SKILL.md                 # [v1.1.0] Persistent memory & plain-language handoff (/loupe-mem)
 ├── themes/
-│   ├── loupe-optical-light.json           # Tema Antigravity Óptica Glacial Claro (WCAG AA)
-│   └── loupe-optical-dark.json            # Tema Antigravity Cámara Oscura (WCAG AA)
+│   ├── loupe-optical-light.json           # Antigravity Glacial Optics Light theme (WCAG AA)
+│   └── loupe-optical-dark.json            # Antigravity Darkroom Dark theme (WCAG AA)
 ├── scripts/
-│   ├── lib/wcag-contrast.js               # Motor WCAG 2.2 AA compartido (CLI + navegador)
-│   ├── hooks/{session-start,post-tool-use,stop-gate}.js  # Hooks nativos Antigravity
-│   ├── liquid-lens.js                     # [v1.1.0] Motor Liquid Lens cero-dependencias (Dock, Morphing Menu, Dynamic Pill)
-│   ├── loupe-chrome.js                    # Cabecera single-DOM (<nav>), drawer < 880px, inert y localStorage
-│   ├── loupe-overlay.js                   # Modo Lupa: inspector óptico interactivo en vivo
-│   ├── loupe-auditor.js                   # [v1.1.0] Motor compartido Anti-Slop + audit-concentric + blur-budget + no-layout-morph-transition
-│   ├── audit-files.js                     # Auditor CLI real HTML/CSS (admite --changed)
-│   ├── audit-tokens.js                    # Validador de paridad 100% de tokens Industrial Ice-Glass (CSS / theme.json / temas)
-│   ├── audit-wcag.js                      # [v1.1.0] Auditor CLI WCAG 2.2 AA (tokens, Liquid Lens, Dynamic Pill y temas)
-│   ├── validate-antigravity.js            # Validador integral de compatibilidad Antigravity
-│   ├── install.js                         # Instalador multi-agente (--init-memory, --clean-legacy)
-│   ├── test-auditor.js                    # Suite unitaria (npm test)
-│   ├── audit-screen.js                    # Auditor visual multi-viewport (Playwright / estático)
-│   └── update-skill.js                    # Actualizador local con puertas de calidad
-├── references/                            # 19 módulos de referencia bajo divulgación progresiva (incl. liquid-lens-motion.md)
+│   ├── lib/wcag-contrast.js               # Shared WCAG 2.2 AA alpha-compositing engine (CLI + browser)
+│   ├── hooks/{session-start,post-tool-use,stop-gate}.js  # Native Antigravity lifecycle hooks
+│   ├── liquid-lens.js                     # [v1.1.0] Zero-dependency Liquid Lens engine (Dock, Morphing Menu, Dynamic Pill)
+│   ├── loupe-chrome.js                    # Single-DOM (<nav>) header, < 880px drawer, inert & localStorage
+│   ├── loupe-i18n.js · i18n-es.js         # Zero-dependency EN-primary / ES-toggle bilingual i18n engine
+│   ├── loupe-overlay.js                   # Loupe Mode: live interactive optical inspector overlay
+│   ├── loupe-auditor.js                   # [v1.1.0] Shared Anti-Slop + audit-concentric + blur-budget + no-layout-morph-transition engine
+│   ├── audit-files.js                     # Static CLI HTML/CSS auditor (supports --changed)
+│   ├── audit-tokens.js                    # 100% 3-way Industrial Ice-Glass token parity validator
+│   ├── audit-wcag.js                      # [v1.1.0] CLI WCAG 2.2 AA auditor (tokens, Liquid Lens, Dynamic Pill & themes)
+│   ├── validate-antigravity.js            # Comprehensive Antigravity Native compatibility validator
+│   ├── install.js                         # Multi-agent installer (--init-memory, --clean-legacy)
+│   ├── test-auditor.js                    # Unit test suite (npm test)
+│   ├── audit-screen.js                    # Multi-viewport visual auditor (Playwright / static)
+│   └── update-skill.js                    # Local updater with quality gates
+├── references/                            # 19 progressive-disclosure English reference modules (incl. liquid-lens-motion.md)
 ├── styles/
-│   ├── loupe-tokens.css                   # Única fuente de tokens Industrial Ice-Glass claro/oscuro sincronizada
-│   ├── loupe-chrome.css                   # Estilos de cabecera única, .tech-chip y .loupe-dynamic-pill
-│   └── {landing,showcase,news}.css        # Estilos modulares del showcase (blur-budget <= 10, cero inline)
-├── configs/theme.json                     # WordPress FSE v3 sincronizado con styles/loupe-tokens.css
-├── hooks.json                             # Configuración de hooks (loupe-memory-check, loupe-edit-guard, loupe-stop-gate)
-├── favicon.svg                            # Emblema óptico SVG de Loupe
-├── AGENTS.md                              # Contrato operativo y comandos del repositorio
-├── HANDOFF.md                             # Bitácora append-only con 6 campos fijos
-├── DESIGN-SPEC.md                         # Especificación arquitectónica completa (hasta PARTE H · Loupe v1.1.0)
-├── SKILL.md                               # Punto de entrada raíz (< 16 KB, retrocompatible Claude/Cursor/Codex/Pi)
-├── llms.txt · robots.txt · sitemap.xml    # Descubrimiento SEO/AEO/GEO/LLMO
-├── index.html · showcase.html · news.html # Web showcase y laboratorio interactivo en GitHub Pages
-└── package.json                           # Manifiesto loupe-design@1.1.0 y scripts de calidad
+│   ├── loupe-tokens.css                   # Single source of truth for synced Industrial Ice-Glass light/dark tokens
+│   ├── loupe-chrome.css                   # Shared single-DOM header, EN/ES toggle, .tech-chip & .loupe-dynamic-pill
+│   └── {landing,showcase,news}.css        # Modular showcase styles (blur-budget <= 10, zero inline)
+├── configs/theme.json                     # WordPress FSE v3 synced with styles/loupe-tokens.css
+├── hooks.json                             # Hook configuration (loupe-memory-check, loupe-edit-guard, loupe-stop-gate)
+├── favicon.svg                            # Vector optical emblem for Loupe
+├── AGENTS.md                              # Operational repository contract & validation commands
+├── HANDOFF.md                             # Append-only session log with 6 fixed fields
+├── DESIGN-SPEC.md                         # Complete architectural specification (through PART I)
+├── SKILL.md                               # Root entry point (< 16 KB, backward-compatible with Claude/Cursor/Codex/Pi)
+├── llms.txt · robots.txt · sitemap.xml    # SEO/AEO/GEO/LLMO discovery files
+├── index.html · showcase.html · news.html # English-primary showcase & interactive lab (EN/ES toggle) on GitHub Pages
+└── package.json                           # loupe-design@1.1.0 manifest and quality scripts
 ```
 
 ---
 
-## Origen, Atribución y Licencia
+## Origin, Attribution & License
 
-**Loupe v1.1.0** evoluciona directamente a partir de **WebAtelier v2.6.0**, creado originalmente por **[@BenjaminMurga](https://github.com/BenjaminMurga)**, y de sus iteraciones posteriores (`v2.7.0`–`v3.1.0` y `Loupe v1.0.0`) mantenidas por **[@solopez-pedro](https://github.com/solopez-pedro)**. El archivo [LICENSE](LICENSE) (MIT License) se conserva íntegro y sin alteraciones respetando plenamente el crédito original.
+**Loupe v1.1.0** evolves directly from **WebAtelier v2.6.0**, originally created by **[@BenjaminMurga](https://github.com/BenjaminMurga)**, and subsequent iterations (`v2.7.0`–`v3.1.0` and `Loupe v1.0.0`) maintained by **[@solopez-pedro](https://github.com/solopez-pedro)**. The [LICENSE](LICENSE) file (MIT License) is preserved intact and unaltered in full respect of original attribution.
 
-* **Mantenido por:** [@solopez-pedro](https://github.com/solopez-pedro)
-* **Origen:** WebAtelier v2.6.0 por [@BenjaminMurga](https://github.com/BenjaminMurga)
-* **Repositorio:** [solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe)
-* **Licencia:** [MIT License](LICENSE)
+* **Maintained by:** [@solopez-pedro](https://github.com/solopez-pedro)
+* **Origin:** WebAtelier v2.6.0 by [@BenjaminMurga](https://github.com/BenjaminMurga)
+* **Repository:** [solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe)
+* **License:** [MIT License](LICENSE)

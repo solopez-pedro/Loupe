@@ -11,12 +11,16 @@
  *   loupe:themechange y liberación determinista completa de VRAM en cleanup().
  */
 
+import { t } from './loupe-i18n.js';
+
 const THREE_CDN_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const MATERIAL_PRESETS = {
   optical: {
-    name: 'Cristal Óptico',
-    shortLabel: 'Óptico',
+    nameEn: 'Optical Crystal',
+    nameEs: 'Cristal Óptico',
+    shortEn: 'Optical',
+    shortEs: 'Óptico',
     defaultIor: 1.52,
     defaultDiffusion: 0.04,
     isMetallic: false,
@@ -46,8 +50,10 @@ const MATERIAL_PRESETS = {
     }
   },
   glacial: {
-    name: 'Vidrio Glacial',
-    shortLabel: 'Glacial',
+    nameEn: 'Glacial Glass',
+    nameEs: 'Vidrio Glacial',
+    shortEn: 'Glacial',
+    shortEs: 'Glacial',
     defaultIor: 1.46,
     defaultDiffusion: 0.36,
     isMetallic: false,
@@ -77,8 +83,10 @@ const MATERIAL_PRESETS = {
     }
   },
   gel: {
-    name: 'Gel Fluido',
-    shortLabel: 'Fluido',
+    nameEn: 'Fluid Gel',
+    nameEs: 'Gel Fluido',
+    shortEn: 'Fluid',
+    shortEs: 'Fluido',
     defaultIor: 1.33,
     defaultDiffusion: 0.08,
     isMetallic: false,
@@ -108,8 +116,10 @@ const MATERIAL_PRESETS = {
     }
   },
   aluminum: {
-    name: 'Aluminio Frío',
-    shortLabel: 'Aluminio',
+    nameEn: 'Cold Aluminum',
+    nameEs: 'Aluminio Frío',
+    shortEn: 'Aluminum',
+    shortEs: 'Aluminio',
     defaultIor: 1.5,
     defaultDiffusion: 0.28,
     isMetallic: true,
@@ -142,7 +152,8 @@ const MATERIAL_PRESETS = {
 
 const LIGHT_PRESETS = {
   zenith: {
-    label: 'Cenital Fría',
+    labelEn: 'Cool Zenith',
+    labelEs: 'Cenital Fría',
     ambientColor: 0xf4f7fb,
     ambientIntensity: 0.82,
     keyColor: 0xf8fbff,
@@ -158,7 +169,8 @@ const LIGHT_PRESETS = {
     shadowScale: 1.0
   },
   backlight: {
-    label: 'Contraluz',
+    labelEn: 'Backlight',
+    labelEs: 'Contraluz',
     ambientColor: 0xdce7f2,
     ambientIntensity: 0.56,
     keyColor: 0xa8d1ff,
@@ -174,7 +186,8 @@ const LIGHT_PRESETS = {
     shadowScale: 1.15
   },
   darkroom: {
-    label: 'Cámara Oscura',
+    labelEn: 'Darkroom',
+    labelEs: 'Cámara Oscura',
     ambientColor: 0x94a8c4,
     ambientIntensity: 0.26,
     keyColor: 0xf2f6fa,
@@ -190,6 +203,18 @@ const LIGHT_PRESETS = {
     shadowScale: 1.35
   }
 };
+
+function getPresetName(preset) {
+  return t(preset.nameEn, preset.nameEs);
+}
+
+function getPresetShort(preset) {
+  return t(preset.shortEn, preset.shortEs);
+}
+
+function getLightLabel(light) {
+  return t(light.labelEn, light.labelEs);
+}
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -216,10 +241,11 @@ function computeHudMetric(preset, diffusion) {
 }
 
 function computeHudSpec(preset, ior, diffusion) {
+  const shortLabel = getPresetShort(preset);
   if (preset.isMetallic) {
-    return `R ${diffusion.toFixed(2)} · ${preset.shortLabel}`;
+    return `R ${diffusion.toFixed(2)} · ${shortLabel}`;
   }
-  return `IOR ${ior.toFixed(2)} · ${preset.shortLabel}`;
+  return `IOR ${ior.toFixed(2)} · ${shortLabel}`;
 }
 
 function syncBenchDomState(container, state) {
@@ -266,7 +292,7 @@ function syncBenchDomState(container, state) {
 
   const captionEl = document.getElementById('stage-material-name');
   if (captionEl) {
-    captionEl.textContent = `${preset.name} · ${light.label}`;
+    captionEl.textContent = `${getPresetName(preset)} · ${getLightLabel(light)}`;
   }
 
   const hudMetricEl = document.getElementById('studio-hud-metric');
@@ -360,7 +386,7 @@ function renderStaticFallback(container, initialMaterial = 'optical') {
         <line x1="40" y1="122" x2="52" y2="122" class="bench-svg-tick"></line>
         <line x1="208" y1="122" x2="220" y2="122" class="bench-svg-tick"></line>
       </svg>
-      <span class="stage-fallback-label" id="bench-fallback-status">Banco óptico estático · IOR 1.52</span>
+      <span class="stage-fallback-label" id="bench-fallback-status">Static optical view · IOR 1.52</span>
     </div>
   `;
 
@@ -383,8 +409,9 @@ function renderStaticFallback(container, initialMaterial = 'optical') {
     }
 
     if (statusEl) {
-      const lightLabel = (LIGHT_PRESETS[state.light] || LIGHT_PRESETS.zenith).label;
-      statusEl.textContent = `Vista óptica estática · IOR ${state.ior.toFixed(2)} · D ${state.diffusion.toFixed(2)} · ${lightLabel}`;
+      const lightLabel = getLightLabel(LIGHT_PRESETS[state.light] || LIGHT_PRESETS.zenith);
+      const prefix = t('Static optical view', 'Vista óptica estática');
+      statusEl.textContent = `${prefix} · IOR ${state.ior.toFixed(2)} · D ${state.diffusion.toFixed(2)} · ${lightLabel}`;
     }
   }
 
@@ -398,6 +425,7 @@ function renderStaticFallback(container, initialMaterial = 'optical') {
   }
 
   window.change3DProductMaterial = applyMaterial;
+  window.addEventListener('loupe:langchange', applyFallbackVisuals);
 
   const unbindControls = bindBenchControls({
     onMaterial: applyMaterial,
@@ -419,6 +447,7 @@ function renderStaticFallback(container, initialMaterial = 'optical') {
 
   return function cleanupFallback() {
     unbindControls();
+    window.removeEventListener('loupe:langchange', applyFallbackVisuals);
     delete window.change3DProductMaterial;
   };
 }
@@ -984,9 +1013,14 @@ function mountThreeScene(THREE, container) {
   );
   visibilityObserver.observe(container);
 
+  function onLangChange() {
+    syncBenchDomState(container, state);
+  }
+  window.addEventListener('loupe:langchange', onLangChange);
+
   syncBenchDomState(container, state);
 
-  // Render inicial: exactamente 1 fotograma estático en reduced-motion, o loop activo
+  // Initial render: 1 static frame under reduced-motion, or active loop
   if (prefersReducedMotion) {
     renderFrame();
   } else {
@@ -1002,6 +1036,7 @@ function mountThreeScene(THREE, container) {
     window.removeEventListener('touchmove', onTouchMove);
     window.removeEventListener('touchend', onTouchEnd);
     window.removeEventListener('loupe:themechange', syncShadowTheme);
+    window.removeEventListener('loupe:langchange', onLangChange);
 
     resizeObserver.disconnect();
     visibilityObserver.disconnect();

@@ -1,64 +1,64 @@
-# Arquitectura, Desarrollo y Gobernanza en WordPress
+# WordPress Architecture, Development, and Governance
 
-## 1. Selección de Arquitectura según el Proyecto
+## 1. Architecture Selection by Project
 
-La Skill evalúa y selecciona la arquitectura adecuada sin imponer soluciones innecesariamente complejas:
+The Skill evaluates and selects the appropriate architecture without imposing unnecessary complexity:
 
 ```text
-¿El proyecto requiere transiciones WebGL/3D continuas entre rutas?
-├── SÍ ──► WordPress Headless (WPGraphQL + Next.js / Astro)
-└── NO ──► ¿Requiere edición visual total por clientes no técnicos?
-           ├── SÍ ──► Block Themes Nativos (Full Site Editing + theme.json v3)
-           └── NO ──► Tema Híbrido (Plantillas PHP + Bloques Gutenberg a Medida)
+Does the project require continuous WebGL/3D transitions between routes?
+├── YES ──► Headless WordPress (WPGraphQL + Next.js / Astro)
+└── NO  ──► Does it require full visual editing by non-technical clients?
+            ├── YES ──► Native Block Themes (Full Site Editing + theme.json v3)
+            └── NO  ──► Hybrid Theme (PHP Templates + Custom Gutenberg Blocks)
 ```
 
 ---
 
-## 2. Block Themes Nativos (Gutenberg + FSE)
+## 2. Native Block Themes (Gutenberg + FSE)
 
-Los temas de bloques representan la forma moderna, modular y libre de deuda técnica de construir sobre WordPress:
+Block themes represent the modern, modular, technical-debt-free way to build on WordPress:
 
-### 2.1 Estructura Estándar de Archivos del Tema
+### 2.1 Standard Theme File Structure
 ```text
-mi-tema-premium/
+my-loupe-theme/
 ├── configs/
-│   └── theme.json             # Tokens, paleta sólida y guardarraíles
+│   └── theme.json             # Tokens, solid palette, and guardrails
 ├── parts/
-│   ├── header.html            # Cabecera única semántica
-│   └── footer.html            # Pie de página limpio de créditos genéricos
+│   ├── header.html            # Single semantic header
+│   └── footer.html            # Footer free of generic credits
 ├── patterns/
-│   ├── bento-grid.php         # Patrón editorial de tarjetas Bento
-│   └── hero-editorial.php     # Hero con tipografía sólida
+│   ├── bento-grid.php         # Editorial Bento card pattern
+│   └── hero-editorial.php     # Hero with solid typography
 ├── templates/
-│   ├── index.html             # Bucle principal de entradas
-│   ├── single.html            # Vista de artículo con microdata AEO
-│   └── page.html              # Plantilla base de páginas
-├── functions.php              # Registro de patrones y soporte
-└── style.css                  # Metadatos del tema y reseteo
+│   ├── index.html             # Main post loop
+│   ├── single.html            # Article view with AEO microdata
+│   └── page.html              # Base page template
+├── functions.php              # Pattern registration and theme support
+└── style.css                  # Theme metadata and reset
 ```
 
-### 2.2 Registro de Patrones de Bloques (Block Patterns) en PHP
+### 2.2 Registering Block Patterns in PHP
 ```php
 <?php
 /**
- * Registra patrones editoriales personalizados para Gutenberg.
+ * Registers custom editorial patterns for Gutenberg.
  */
 add_action('init', function () {
     register_block_pattern(
         'apple-wp/bento-editorial',
         [
-            'title'       => __('Grilla Bento Editorial', 'apple-wp'),
-            'description' => __('Estructura asimétrica de 12 columnas inspirada en Apple Design', 'apple-wp'),
+            'title'       => __('Editorial Bento Grid', 'apple-wp'),
+            'description' => __('Asymmetric 12-column grid inspired by Apple Design', 'apple-wp'),
             'categories'  => ['featured', 'columns'],
             'content'     => '<!-- wp:group {"className":"bento-grid","layout":{"type":"default"}} -->
                 <div class="wp-block-group bento-grid">
                     <!-- wp:group {"className":"bento-item bento-item--hero"} -->
                     <div class="wp-block-group bento-item bento-item--hero">
                         <!-- wp:heading {"level":2,"className":"editorial-heading"} -->
-                        <h2 class="wp-block-heading editorial-heading">Precisión técnica sin concesiones</h2>
+                        <h2 class="wp-block-heading editorial-heading">Technical precision without compromise</h2>
                         <!-- /wp:heading -->
                         <!-- wp:paragraph -->
-                        <p>Diseño concebido para destacar el valor real del producto con máxima claridad visual.</p>
+                        <p>Structured design built to highlight real product value with maximum visual clarity.</p>
                         <!-- /wp:paragraph -->
                     </div>
                     <!-- /wp:group -->
@@ -71,18 +71,18 @@ add_action('init', function () {
 
 ---
 
-## 3. Desarrollo de Bloques Personalizados e Interactivity API
+## 3. Custom Block Development and Interactivity API
 
-Para interfaces que demandan interacción reactiva sin recargar la página (selectores de vista, filtros instantáneos o calculadoras), se utiliza la **WordPress Interactivity API** nativa (disponible desde WP 6.5+):
+For interfaces requiring reactive interaction without full page reloads (view switchers, instant filters, or calculators), use the native **WordPress Interactivity API** (available since WP 6.5+):
 
-### 3.1 Definición de `block.json` (Schema v3)
+### 3.1 `block.json` Definition (Schema v3)
 ```json
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "apple-wp/view-controller",
   "version": "1.0.0",
-  "title": "Controlador de Apariencia de Lectura",
+  "title": "Reading Appearance Controller",
   "category": "widgets",
   "supports": {
     "interactivity": true
@@ -93,11 +93,11 @@ Para interfaces que demandan interacción reactiva sin recargar la página (sele
 }
 ```
 
-### 3.2 Renderizado PHP con Directivas Reactivas
+### 3.2 PHP Rendering with Reactive Directives
 ```php
 <?php
 /**
- * render.php - Renderizado del bloque con soporte Interactivity API
+ * render.php - Block rendering with Interactivity API support
  */
 ?>
 <div 
@@ -111,33 +111,33 @@ Para interfaces que demandan interacción reactiva sin recargar la página (sele
     data-wp-on--click="actions.toggleFontSize"
     data-wp-bind--aria-pressed="state.isLargeFont"
   >
-    <?php esc_html_e('Cambiar Tamaño de Texto', 'apple-wp'); ?>
+    <?php esc_html_e('Toggle Text Size', 'apple-wp'); ?>
   </button>
 </div>
 ```
 
 ---
 
-## 4. Reglas de Higiene Técnica y Eliminación de Deuda Técnica de Plantillas
+## 4. Technical Hygiene Rules and Template Technical-Debt Elimination
 
-A partir de los errores reales documentados en los portales WordPress analizados, todo desarrollo debe cumplir obligatoriamente:
+Based on real defects documented across the analyzed WordPress portals, every build must strictly satisfy:
 
-1. **Cero Duplicación de Menús en el DOM:** Prohibido renderizar dos listas idénticas de navegación en el HTML (una para escritorio y otra para móvil). Se debe usar un único `<nav id="site-navigation" aria-label="Navegación principal">` con CSS media queries para la adaptación visual responsive.
-2. **Localización 100% Coherente (i18n):**
-   * Toda cadena visible en plantillas debe estar envuelta en funciones de internacionalización (`__('Texto', 'dominio')`, `_e('Texto', 'dominio')`).
-   * Prohibido dejar textos residuales en inglés como `"Welcome, Login to your account"`, `"type here... Buscar"`, `"No Result"` o `"View All Result"`.
-3. **Limpieza de Tokens y Filtraciones Técnicas:**
-   * Garantizar que archivos de configuración como `ads.txt` jamás se inyecten accidentalmente dentro del `<body>` visible.
-   * Evitar marcadores de formato de PHP sin procesar (`%d`, `%s`) renderizados en el pie de página.
-4. **Saneamiento y Escape Estricto:**
+1. **Zero Menu Duplication in the DOM:** Rendering two identical navigation lists in the HTML (one for desktop and one for mobile) is prohibited. Use a single `<nav id="site-navigation" aria-label="Main navigation">` with CSS media queries for responsive visual adaptation.
+2. **100% Consistent Localization (i18n):**
+   * Every visible string in templates must be wrapped in internationalization functions (`__('Text', 'domain')`, `_e('Text', 'domain')`).
+   * Leaving mixed or untranslated leftover strings such as `"Welcome, Login to your account"`, `"type here... Buscar"`, `"No Result"`, or `"View All Result"` is prohibited.
+3. **Token Hygiene and Technical Leak Prevention:**
+   * Ensure configuration files such as `ads.txt` are never accidentally injected inside the visible `<body>`.
+   * Prevent raw PHP format placeholders (`%d`, `%s`) from rendering in the footer.
+4. **Strict Sanitization and Escaping:**
    ```php
-   // Regla obligatoria: nunca imprimir variables sin escape
-   echo esc_html($titulo);
-   echo esc_attr($id_elemento);
-   echo esc_url($enlace_canonico);
-   echo wp_kses_post($contenido_editorial);
+   // Mandatory rule: never output unescaped variables
+   echo esc_html($title);
+   echo esc_attr($element_id);
+   echo esc_url($canonical_url);
+   echo wp_kses_post($editorial_content);
    ```
-5. **Iconografía SVG Inline en lugar de Icon Fonts Frágiles:**
-   * Reemplazar librerías de fuentes de iconos (FontAwesome, Dashicons en el frontend público) por SVGs inline para evitar caracteres rotos (``) ante fallos de red.
-6. **Eliminación de Créditos Genéricos:**
-   * Remover leyendas automáticas como `"Tema por: Theme Horse"` o `"Funciona gracias a WordPress"`.
+5. **Inline SVG Iconography Instead of Fragile Icon Fonts:**
+   * Replace icon font libraries (FontAwesome, Dashicons on the public frontend) with inline SVGs to prevent broken glyph boxes (``) on network failures.
+6. **Removal of Generic Theme Credits:**
+   * Strip boilerplate credits such as `"Theme by: Theme Horse"` or `"Proudly powered by WordPress"`.
