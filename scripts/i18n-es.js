@@ -390,7 +390,38 @@ export const SHOWCASE_ES = {
   'lab7.slot1': 'Telemetría',
   'lab7.slot2': 'Mapa espacial',
   'lab7.slot3': 'Favoritos',
-  'lab7.fabAria': 'Alternar perfil de telemetría'
+  'lab7.fabAria': 'Alternar perfil de telemetría',
+
+  'lab.jump8': '8. Manual de Animación',
+  'lab8.title': '8. Manual de Animación Curado y Primitivas Calibradas',
+  'lab8.lead':
+    'Prueba en vivo las primitivas cero-dependencias de Loupe (scripts/loupe-motion.js) y explora sin conexión las 208 técnicas MIT de Animation Handbook filtradas según Anti-Slop, WCAG 2.2 AA y movimiento solo en compositor.',
+  'lab8.p1Title': 'Presión Táctil Asimétrica',
+  'lab8.p1Btn': 'Mantén presionado o pulsa Enter',
+  'lab8.p2Title': 'Reordenamiento FLIP (Solo Compositor)',
+  'lab8.p2Btn': 'Mezclar orden',
+  'lab8.p3Title': 'Aparición Escalonada Acotada',
+  'lab8.p3Btn': 'Repetir secuencia',
+  'lab8.p4Title': 'Contador Numérico Tabular',
+  'lab8.p4Unit': 'técnicas indexadas',
+  'lab8.p4Btn': 'Ejecutar contador',
+  'lab8.p5Title': 'Deslizar para Descartar',
+  'lab8.p5Card': 'Arrastra horizontalmente o pulsa Supr',
+  'lab8.p5Hint': '1:1 Pointer Events',
+  'lab8.p5Reset': 'Restaurar tarjeta',
+  'lab8.p6Title': 'Sacudida de Error y Copia Táctil',
+  'lab8.p6InputLabel': 'Validación de campo (sin movimiento en reduced-motion)',
+  'lab8.p6ShakeBtn': 'Probar sacudida',
+  'lab8.p6CopyBtn': 'Copiar comando CLI',
+  'lab8.explorerTitle': 'Índice Offline de Animation Handbook (208 técnicas · MIT)',
+  'lab8.explorerSub':
+    'Cada técnica está clasificada contra las reglas Anti-Slop, blur-budget (<= 10) y no-layout-morph-transition de Loupe v1.1.0.',
+  'lab8.searchLabel': 'Buscar por nombre, slug o caso de uso',
+  'lab8.searchPlaceholder': 'Ej: flip, swipe, scroll, modal, skeleton...',
+  'lab8.categoryLabel': 'Categoría (7 grupos)',
+  'lab8.catAll': 'Todas las categorías (208)',
+  'lab8.tierAria': 'Filtrar por clasificación Loupe',
+  'lab8.sourceLink': 'Repositorio MIT Animation Handbook ↗'
 };
 
 export const NEWS_ES = {

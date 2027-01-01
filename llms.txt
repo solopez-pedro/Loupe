@@ -24,8 +24,8 @@
    - `styles/loupe-tokens.css` centralizes cool glacial tokens (**Glacial Optics** `#ECF1F6` / `#F7F9FC` / `#101522` / `#1D5CE6` and **Darkroom** `#090C12` / `#111622` / `#F2F6FA` / `#5EA0FF`, zero warm/peach tints), concentric radii, top-left lighting physics, *Optical Padding Compensation*, and calibrated motion tokens `--spring-snappy`, `--spring-fluid`, `--duration-lens`, `--lens-*`, and `--pill-*`.
    - `styles/loupe-chrome.css`, `scripts/loupe-chrome.js`, and `scripts/loupe-i18n.js` share the canonical single-`<nav id="primary-nav">` header (`< 880px` accessible drawer with `inert`, focus trap, and dynamic `--header-height`), concave `.tech-chip` pills, `.loupe-dynamic-pill` (`CLS = 0`), `localStorage` persistence (`loupe-theme`, `loupe-font`, `loupe-lang`), `EN | ES` language switcher, `favicon.svg`, and progressive `@view-transition`.
    - `npm run audit:tokens` verifies exact 3-way hex parity across `styles/loupe-tokens.css`, `configs/theme.json`, and `themes/loupe-optical-{light,dark}.json`.
-3. **Liquid Lens Motion (`references/liquid-lens-motion.md`, `scripts/liquid-lens.js`):**
-   - Zero-dependency ESM module providing 3 reusable strictly compositor-only (`transform`, `clip-path`, `opacity`) archetypes grounded in verified `21ar/open-ui` invariants `1188853640` (*Perplexity Plan Tab Switcher*) and `1379141033` (*Linear Issue Actions Popup*): *Sliding Liquid Lens* (bounded *squash & stretch* `<= 1.08/0.94`), *Morphing Glass Menu* (FLIP + `clip-path`, `>= 44×44px` rows, exact trigger focus restoration), and *Dynamic Pill / Action Toast* (`aria-live="polite"`, `CLS = 0`).
+3. **Liquid Lens Motion & Curated Animation Handbook (`references/liquid-lens-motion.md`, `references/animation-handbook.md`, `scripts/liquid-lens.js`, `scripts/loupe-motion.js`, `scripts/animation-catalog.js`):**
+   - Zero-dependency ESM modules providing 3 *Liquid Lens* compositor-only archetypes grounded in verified `21ar/open-ui` invariants `1188853640` (*Perplexity Plan Tab Switcher*) and `1379141033` (*Linear Issue Actions Popup*) plus an offline index of all **208 MIT Animation Handbook techniques** (`matinmonshizadeh/animation-handbook`, classified into `75` Loupe Approved, `109` Calibrate First, and `24` Anti-Slop/WCAG Blocked) and 7 calibrated zero-dependency primitives (`attachTactilePress`, `runFlipTransition`, `observeScrollReveal`, `animateCounter`, `attachSwipeDismiss`, `triggerErrorShake`, `attachCopyMorph`).
 4. **Live Loupe Mode Optical Inspector (`scripts/loupe-overlay.js`):**
    - Zero-dependency optical inspection overlay (off by default, `CLS = 0`), activated via `[data-loupe-toggle]` or keyboard shortcut `L` (`Esc` closes), measuring live concentric radii (`±2px`), touch targets `< 44×44px`, and vertical Gestalt alignment lanes.
 5. **Anti-Slop Guardrails & Deterministic CLI Auditors (`scripts/loupe-auditor.js`, `scripts/audit-files.js`, `scripts/audit-wcag.js`):**
@@ -39,6 +39,7 @@
 
 - Install Antigravity plugin (CLI): `agy plugin validate --strict ./Loupe && agy plugin install ./Loupe`
 - Zero-dependency multi-agent installer (with optional legacy cleanup): `node scripts/install.js --target antigravity|claude|cursor|all --scope global|project --init-memory --clean-legacy`
+- Offline Animation Handbook lookup (208 techniques): `npm run catalog -- --stats` / `node scripts/animation-catalog.js --tier approved --search flip`
 - Static CLI HTML/CSS & visual drift audit: `npm run audit:files`
 - Incremental git-diff audit: `npm run audit:files -- --changed`
 - 3-way token parity verification (CSS / theme.json / themes): `npm run audit:tokens`
