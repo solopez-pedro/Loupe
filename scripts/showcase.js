@@ -2,11 +2,11 @@
  * Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Interactive Lab
  * Initializes shared single-DOM header + EN/ES i18n (scripts/loupe-chrome.js),
  * Loupe Mode optical inspector (scripts/loupe-overlay.js), 60 fps Liquid Lens
- * motion engine (scripts/liquid-lens.js), and all 7 interactive labs with zero
+ * motion engine (scripts/liquid-lens.js), and all 8 interactive labs with zero
  * Dead UI.
  */
 import { initLoupeChrome } from './loupe-chrome.js';
-import { t } from './loupe-i18n.js';
+import { getLang, t } from './loupe-i18n.js';
 import { SHOWCASE_ES } from './i18n-es.js';
 import { initLoupeOverlay } from './loupe-overlay.js';
 import { runLoupeDomAudit } from './loupe-auditor.js';
@@ -18,6 +18,23 @@ import {
   createMorphingMenu,
   createDynamicPill
 } from './liquid-lens.js';
+import {
+  HANDBOOK_CATEGORIES,
+  buildLoupeAnimationPrompt,
+  getAnimationBySlug,
+  getCatalogStats,
+  getRuleNote,
+  queryAnimations
+} from './animation-catalog.js';
+import {
+  animateCounter,
+  attachCopyMorph,
+  attachSwipeDismiss,
+  attachTactilePress,
+  observeScrollReveal,
+  runFlipTransition,
+  triggerErrorShake
+} from './loupe-motion.js';
 
 async function copyTextWithFallback(text) {
   if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -971,6 +988,375 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ==========================================================================
+  // 9. Lab 8: Curated Animation Handbook & Calibrated Motion Primitives
+  // ==========================================================================
+  const hbPressBtn = document.getElementById('handbook-press-btn');
+  const hbPressReadout = document.getElementById('handbook-press-readout');
+  const hbFlipTrack = document.getElementById('handbook-flip-track');
+  const hbFlipBtn = document.getElementById('handbook-flip-btn');
+  const hbStaggerList = document.getElementById('handbook-stagger-list');
+  const hbStaggerBtn = document.getElementById('handbook-stagger-btn');
+  const hbCounterVal = document.getElementById('handbook-counter-val');
+  const hbCounterBtn = document.getElementById('handbook-counter-btn');
+  const hbSwipeCard = document.getElementById('handbook-swipe-card');
+  const hbSwipeReset = document.getElementById('handbook-swipe-reset');
+  const hbShakeTarget = document.getElementById('handbook-shake-target');
+  const hbShakeLabel = document.getElementById('handbook-shake-label');
+  const hbShakeBtn = document.getElementById('handbook-shake-btn');
+  const hbCliCopyBtn = document.getElementById('handbook-cli-copy');
+
+  const hbSearchInput = document.getElementById('handbook-search');
+  const hbCategorySelect = document.getElementById('handbook-category');
+  const hbTierButtons = document.querySelectorAll('[data-handbook-tier]');
+  const hbResultsSummary = document.getElementById('handbook-results-summary');
+  const hbResultsList = document.getElementById('handbook-results-list');
+  const hbMoreBtn = document.getElementById('handbook-more-btn');
+
+  let hbPressState = false;
+  let hbCounterCtrl = null;
+  let hbShakeTimer = 0;
+  let hbCurrentTier = 'all';
+  let hbCurrentCategory = 'all';
+  let hbCurrentSearch = '';
+  let hbVisibleLimit = 12;
+
+  function renderPressReadout() {
+    if (!hbPressReadout) return;
+    hbPressReadout.textContent = hbPressState
+      ? t(
+          'Pressed · scale(0.96) in 80ms (pointer capture active).',
+          'Presionado · scale(0.96) en 80ms (captura de puntero activa).'
+        )
+      : t(
+          'Idle · pointercancel & blur guards active.',
+          'Reposo · guardias pointercancel y blur activas.'
+        );
+  }
+
+  const hbPressCtrl = hbPressBtn
+    ? attachTactilePress(hbPressBtn, {
+        onPressChange: (pressed) => {
+          hbPressState = pressed;
+          renderPressReadout();
+        }
+      })
+    : null;
+
+  if (hbFlipBtn && hbFlipTrack) {
+    hbFlipBtn.addEventListener('click', () => {
+      const chips = Array.from(hbFlipTrack.querySelectorAll('.handbook-flip-chip'));
+      if (chips.length < 2) return;
+      runFlipTransition(chips, () => {
+        hbFlipTrack.appendChild(chips[0]);
+      });
+    });
+  }
+
+  const hbStaggerCtrl = hbStaggerList
+    ? observeScrollReveal(hbStaggerList.querySelectorAll('.handbook-stagger-bar'), {
+        staggerMs: 55,
+        maxDelayMs: 280
+      })
+    : null;
+
+  if (hbStaggerBtn && hbStaggerCtrl) {
+    hbStaggerBtn.addEventListener('click', () => {
+      hbStaggerCtrl.replay();
+    });
+  }
+
+  if (hbCounterBtn && hbCounterVal) {
+    hbCounterBtn.addEventListener('click', () => {
+      hbCounterCtrl?.cancel?.();
+      hbCounterCtrl = animateCounter(hbCounterVal, {
+        from: 0,
+        to: 208,
+        duration: 680,
+        locale: getLang() === 'es' ? 'es-ES' : 'en-US'
+      });
+    });
+  }
+
+  let hbRowCopyCtrls = [];
+
+  const hbSwipeCtrl = hbSwipeCard
+    ? attachSwipeDismiss(hbSwipeCard, {
+        threshold: 88,
+        onDismiss: ({ viaKeyboard }) => {
+          if (viaKeyboard && hbSwipeReset) {
+            hbSwipeReset.focus();
+          }
+        }
+      })
+    : null;
+
+  if (hbSwipeReset && hbSwipeCtrl) {
+    hbSwipeReset.addEventListener('click', () => {
+      hbSwipeCtrl.reset();
+    });
+  }
+
+  if (hbShakeBtn && hbShakeTarget && hbShakeLabel) {
+    hbShakeBtn.addEventListener('click', () => {
+      clearTimeout(hbShakeTimer);
+      hbShakeTarget.classList.add('is-error');
+      hbShakeLabel.textContent = isReducedMotionPreferred()
+        ? t(
+            'Error flagged silently (prefers-reduced-motion active).',
+            'Error marcado sin movimiento (prefers-reduced-motion activo).'
+          )
+        : t(
+            'Invalid value · +-6px compositor shake triggered.',
+            'Valor inválido · sacudida de compositor +-6px activada.'
+          );
+      triggerErrorShake(hbShakeTarget, { distance: 6, duration: 260 });
+      hbShakeTimer = setTimeout(() => {
+        hbShakeTarget.classList.remove('is-error');
+        hbShakeLabel.textContent = t(
+          'Field validation (silent on reduced-motion)',
+          'Validación de campo (sin movimiento en reduced-motion)'
+        );
+      }, 1800);
+    });
+  }
+
+  const hbCliCopyCtrl = hbCliCopyBtn
+    ? attachCopyMorph(hbCliCopyBtn, {
+        getText: () => 'npm run catalog -- --tier approved',
+        getCopiedLabel: () => t('Copied CLI', 'CLI copiado'),
+        getDefaultLabel: () => t('Copy CLI command', 'Copiar comando CLI')
+      })
+    : null;
+
+  function renderHandbookCategoryOptions() {
+    if (!hbCategorySelect) return;
+    const prev = hbCategorySelect.value || 'all';
+    const lang = getLang();
+    hbCategorySelect.innerHTML = '';
+
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = lang === 'es' ? 'Todas las categorías (208)' : 'All categories (208)';
+    hbCategorySelect.appendChild(allOpt);
+
+    for (const cat of HANDBOOK_CATEGORIES) {
+      const opt = document.createElement('option');
+      opt.value = cat.id;
+      opt.textContent = `${lang === 'es' ? cat.es : cat.en} (${cat.count})`;
+      hbCategorySelect.appendChild(opt);
+    }
+
+    hbCategorySelect.value = prev;
+  }
+
+  function renderHandbookTierButtons() {
+    const stats = getCatalogStats();
+    const labels = {
+      all: t(`All (${stats.total})`, `Todas (${stats.total})`),
+      approved: t(`Approved (${stats.byTier.approved})`, `Aprobadas (${stats.byTier.approved})`),
+      calibrate: t(`Calibrate (${stats.byTier.calibrate})`, `Calibrar (${stats.byTier.calibrate})`),
+      blocked: t(`Blocked (${stats.byTier.blocked})`, `Bloqueadas (${stats.byTier.blocked})`),
+      native: t(`Built-In (${stats.withPrimitive})`, `Nativas (${stats.withPrimitive})`)
+    };
+
+    hbTierButtons.forEach((btn) => {
+      const key = btn.getAttribute('data-handbook-tier') || 'all';
+      if (labels[key]) btn.textContent = labels[key];
+      const active = key === hbCurrentTier;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function renderHandbookCatalog() {
+    if (!hbResultsList) return;
+    hbRowCopyCtrls.forEach((ctrl) => ctrl?.destroy?.());
+    hbRowCopyCtrls = [];
+
+    const lang = getLang();
+    const isEs = lang === 'es';
+    const matches = queryAnimations({
+      search: hbCurrentSearch,
+      category: hbCurrentCategory,
+      tier: hbCurrentTier === 'native' ? 'all' : hbCurrentTier,
+      hasPrimitive: hbCurrentTier === 'native'
+    });
+
+    const visible = matches.slice(0, hbVisibleLimit);
+
+    if (hbResultsSummary) {
+      hbResultsSummary.textContent = isEs
+        ? `Mostrando ${visible.length} de ${matches.length} técnicas coincidentes (208 en índice offline)`
+        : `Showing ${visible.length} of ${matches.length} matching techniques (208 indexed offline)`;
+    }
+
+    hbResultsList.innerHTML = '';
+
+    if (visible.length === 0) {
+      const emptyLi = document.createElement('li');
+      emptyLi.className = 'handbook-empty';
+      emptyLi.textContent = isEs
+        ? 'No se encontraron técnicas con ese filtro. Prueba otro término o selecciona "Todas".'
+        : 'No techniques matched that filter. Try another search term or switch back to "All".';
+      hbResultsList.appendChild(emptyLi);
+    } else {
+      const frag = document.createDocumentFragment();
+      for (const item of visible) {
+        const li = document.createElement('li');
+        li.className = 'handbook-row';
+
+        const main = document.createElement('div');
+        main.className = 'handbook-row-main';
+
+        const header = document.createElement('div');
+        header.className = 'handbook-row-header';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'handbook-row-name';
+        nameEl.textContent = item.name;
+        header.appendChild(nameEl);
+
+        const metaEl = document.createElement('span');
+        metaEl.className = 'handbook-row-meta';
+        metaEl.textContent = `${isEs ? item.categoryLabelEs : item.categoryLabel} · ${item.slug}`;
+        header.appendChild(metaEl);
+
+        // Exception-only status flags (Anti-Slop #6: no badges on normal/approved rows)
+        if (item.tier === 'blocked') {
+          const flag = document.createElement('span');
+          flag.className = 'handbook-tier-flag handbook-tier-flag--blocked';
+          flag.textContent = isEs ? 'BLOQUEADA' : 'BLOCKED';
+          header.appendChild(flag);
+        } else if (item.tier === 'calibrate') {
+          const flag = document.createElement('span');
+          flag.className = 'handbook-tier-flag handbook-tier-flag--calibrate';
+          flag.textContent = isEs ? 'CALIBRAR' : 'CALIBRATE';
+          header.appendChild(flag);
+        }
+
+        if (item.primitive) {
+          const nativeTag = document.createElement('span');
+          nativeTag.className = 'handbook-native-tag';
+          nativeTag.textContent = item.primitive;
+          header.appendChild(nativeTag);
+        }
+
+        const summaryEl = document.createElement('p');
+        summaryEl.className = 'handbook-row-summary';
+        summaryEl.textContent = item.bestFor ? `${item.summary} (${item.bestFor})` : item.summary;
+
+        const ruleEl = document.createElement('p');
+        ruleEl.className = 'handbook-row-rule';
+        const altItem = item.alt ? getAnimationBySlug(item.alt) : null;
+        const altSuffix = altItem
+          ? (isEs ? ` Alternativa aprobada: ${altItem.name} (${altItem.slug}).` : ` Approved alternative: ${altItem.name} (${altItem.slug}).`)
+          : '';
+        ruleEl.textContent = `${getRuleNote(item.rule, lang)}${altSuffix}`;
+
+        main.append(header, summaryEl, ruleEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'handbook-row-actions';
+
+        const getRowCopyLabel = () =>
+          item.tier === 'blocked'
+            ? t('Copy safe alternative', 'Copiar guía alternativa')
+            : t('Copy Loupe prompt', 'Copiar prompt Loupe');
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'handbook-copy-btn';
+        copyBtn.textContent = getRowCopyLabel();
+        hbRowCopyCtrls.push(
+          attachCopyMorph(copyBtn, {
+            getText: () => buildLoupeAnimationPrompt(item, getLang()),
+            getCopiedLabel: () => t('Copied', 'Copiado'),
+            getDefaultLabel: getRowCopyLabel,
+            duration: 1600
+          })
+        );
+
+        const demoLink = document.createElement('a');
+        demoLink.className = 'handbook-demo-link';
+        demoLink.href = item.demoUrl;
+        demoLink.target = '_blank';
+        demoLink.rel = 'noopener noreferrer';
+        demoLink.textContent = isEs ? 'Demo original ↗' : 'Upstream demo ↗';
+        demoLink.setAttribute(
+          'aria-label',
+          isEs ? `Abrir demo original de ${item.name} en nueva pestaña` : `Open upstream demo for ${item.name} in new tab`
+        );
+
+        actions.append(copyBtn, demoLink);
+        li.append(main, actions);
+        frag.appendChild(li);
+      }
+      hbResultsList.appendChild(frag);
+    }
+
+    if (hbMoreBtn) {
+      if (matches.length <= 12) {
+        hbMoreBtn.hidden = true;
+      } else {
+        hbMoreBtn.hidden = false;
+        const remaining = matches.length - visible.length;
+        hbMoreBtn.textContent = remaining > 0
+          ? (isEs ? `Mostrar más (${remaining} restantes)` : `Show more (${remaining} remaining)`)
+          : (isEs ? 'Mostrar menos (12)' : 'Show fewer (12)');
+      }
+    }
+  }
+
+  if (hbSearchInput) {
+    hbSearchInput.addEventListener('input', (e) => {
+      hbCurrentSearch = e.target.value || '';
+      hbVisibleLimit = 12;
+      renderHandbookCatalog();
+    });
+  }
+
+  if (hbCategorySelect) {
+    hbCategorySelect.addEventListener('change', (e) => {
+      hbCurrentCategory = e.target.value || 'all';
+      hbVisibleLimit = 12;
+      renderHandbookCatalog();
+    });
+  }
+
+  hbTierButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      hbCurrentTier = btn.getAttribute('data-handbook-tier') || 'all';
+      hbVisibleLimit = 12;
+      renderHandbookTierButtons();
+      renderHandbookCatalog();
+    });
+  });
+
+  if (hbMoreBtn) {
+    hbMoreBtn.addEventListener('click', () => {
+      const totalMatches = queryAnimations({
+        search: hbCurrentSearch,
+        category: hbCurrentCategory,
+        tier: hbCurrentTier === 'native' ? 'all' : hbCurrentTier,
+        hasPrimitive: hbCurrentTier === 'native'
+      }).length;
+      hbVisibleLimit = hbVisibleLimit < totalMatches ? Math.min(totalMatches, hbVisibleLimit + 24) : 12;
+      renderHandbookCatalog();
+    });
+  }
+
+  window.addEventListener('pagehide', () => {
+    hbPressCtrl?.destroy?.();
+    hbStaggerCtrl?.destroy?.();
+    hbCounterCtrl?.cancel?.();
+    hbSwipeCtrl?.destroy?.();
+    hbCliCopyCtrl?.destroy?.();
+    hbRowCopyCtrls.forEach((ctrl) => ctrl?.destroy?.());
+    hbRowCopyCtrls = [];
+    clearTimeout(hbShakeTimer);
+  });
+
   function syncAllLabStrings() {
     renderBackdropState();
     renderLensReadout({ announce: false });
@@ -984,6 +1370,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (spectrumSlider) updateSpectrumBar(spectrumSlider.value);
     renderScrimState();
     renderDockFeedback();
+    renderPressReadout();
+    renderHandbookCategoryOptions();
+    renderHandbookTierButtons();
+    renderHandbookCatalog();
   }
 
   syncAllLabStrings();

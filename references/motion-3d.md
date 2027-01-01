@@ -349,3 +349,13 @@ Before designing or coding a complex interaction (*switcher*, *drawer*, carousel
 * **Project adaptation and mandatory verification:**
   * Always map colors, radii, shadows, and durations to project tokens (`--spring-snappy`, `--spring-fluid`, `--duration-lens`; never copy literal dimensions, hex codes, or curves from a recording as ground truth).
   * Validate before sign-off: **touch** (`>= 44×44px`, no sticky `:hover`), **keyboard** (gesture-equivalent controls and `:focus-visible`), **`CLS = 0`** at rest and during transition, `no-layout-morph-transition` (zero `width`/`height` animations), `blur-budget` (`<= 10` blur surfaces per view), and **`prefers-reduced-motion: reduce`** (direct state switch without lateral travel).
+
+---
+
+## 9. Curated Animation Vocabulary (`references/animation-handbook.md`)
+
+For discrete UI animations across scroll, entrances, page transitions, micro-interactions, typography, 3D, and ambient layers, consult Loupe's curated offline index of all **208 MIT Animation Handbook techniques** ([`references/animation-handbook.md`](animation-handbook.md) · [`scripts/animation-catalog.js`](../scripts/animation-catalog.js), attributed to Matin Monshizadeh):
+
+* **Offline CLI lookup:** `node scripts/animation-catalog.js --tier approved --category 04-micro-interactions` or `node scripts/animation-catalog.js --slug <slug> --prompt`.
+* **Built-in calibrated primitives:** Reuse [`scripts/liquid-lens.js`](../scripts/liquid-lens.js) (3 *Liquid Lens* archetypes) and [`scripts/loupe-motion.js`](../scripts/loupe-motion.js) (`attachTactilePress`, `runFlipTransition`, `observeScrollReveal`, `animateCounter`, `attachSwipeDismiss`, `triggerErrorShake`, `attachCopyMorph`) before writing ad-hoc animation code.
+* **Strict Anti-Slop gate:** Never ship any of the **24 blocked techniques** (impossible neon glows, cursor-chasing trails, heading gradients, photosensitive flashes, blocking preloaders); adopt their approved Loupe alternatives listed in `references/animation-handbook.md`.

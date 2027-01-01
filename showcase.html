@@ -163,6 +163,7 @@
           <a href="#lab-optical" class="showcase-jump-link" data-i18n="lab.jump5">5. Centering</a>
           <a href="#lab-wcag" class="showcase-jump-link" data-i18n="lab.jump6">6. AA Contrast</a>
           <a href="#lab-telemetry" class="showcase-jump-link" data-i18n="lab.jump7">7. Telemetry</a>
+          <a href="#lab-handbook" class="showcase-jump-link" data-i18n="lab.jump8">8. Animation Handbook</a>
         </nav>
 
         <button
@@ -1016,6 +1017,186 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab 8: Curated Animation Handbook & Calibrated Motion Primitives -->
+    <section id="lab-handbook" class="section-wrapper section-centered lab-section" aria-labelledby="lab-handbook-heading">
+      <header class="section-header-centered">
+        <h2 id="lab-handbook-heading" data-i18n="lab8.title">8. Curated Animation Handbook &amp; Calibrated Primitives</h2>
+        <p class="section-lead-centered" data-i18n="lab8.lead">
+          Test Loupe's zero-dependency motion primitives (scripts/loupe-motion.js) live and browse all 208 MIT Animation Handbook techniques offline, filtered against Anti-Slop, WCAG 2.2 AA, and compositor-only physics.
+        </p>
+      </header>
+
+      <div class="lab-shell">
+        <!-- Part A: 6 Calibrated Motion Primitives Sandbox -->
+        <div class="handbook-primitives-grid">
+          <!-- 1. Tactile Press -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p1Title">Asymmetric Tactile Press</h3>
+              <span class="tech-chip">80ms / 180ms</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <button type="button" class="handbook-press-btn" id="handbook-press-btn" data-i18n="lab8.p1Btn">
+                Press and hold or hit Enter
+              </button>
+            </div>
+            <p class="handbook-prim-note" id="handbook-press-readout" aria-live="polite">
+              Idle · pointercancel &amp; blur guards active.
+            </p>
+          </article>
+
+          <!-- 2. FLIP Reorder -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p2Title">FLIP Reorder (Compositor-Only)</h3>
+              <span class="tech-chip">WAAPI</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <div class="handbook-flip-track" id="handbook-flip-track">
+                <div class="handbook-flip-chip" data-flip-id="A"><span>A</span><small>01</small></div>
+                <div class="handbook-flip-chip" data-flip-id="B"><span>B</span><small>02</small></div>
+                <div class="handbook-flip-chip" data-flip-id="C"><span>C</span><small>03</small></div>
+              </div>
+            </div>
+            <div class="handbook-prim-actions">
+              <button type="button" class="btn-secondary" id="handbook-flip-btn" data-i18n="lab8.p2Btn">Shuffle order</button>
+            </div>
+          </article>
+
+          <!-- 3. Stagger Reveal -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p3Title">Capped Stagger Reveal</h3>
+              <span class="tech-chip">&lt;= 280ms</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <div class="handbook-stagger-list" id="handbook-stagger-list">
+                <div class="handbook-stagger-bar">0ms</div>
+                <div class="handbook-stagger-bar">55ms</div>
+                <div class="handbook-stagger-bar">110ms</div>
+                <div class="handbook-stagger-bar">165ms</div>
+              </div>
+            </div>
+            <div class="handbook-prim-actions">
+              <button type="button" class="btn-secondary" id="handbook-stagger-btn" data-i18n="lab8.p3Btn">Replay sequence</button>
+            </div>
+          </article>
+
+          <!-- 4. Tabular Counter -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p4Title">Tabular Numeric Counter</h3>
+              <span class="tech-chip">tabular-nums</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <div class="handbook-counter-row">
+                <span class="handbook-counter-value" id="handbook-counter-val">208</span>
+                <span class="handbook-counter-unit" data-i18n="lab8.p4Unit">indexed techniques</span>
+              </div>
+            </div>
+            <div class="handbook-prim-actions">
+              <button type="button" class="btn-secondary" id="handbook-counter-btn" data-i18n="lab8.p4Btn">Run counter</button>
+            </div>
+          </article>
+
+          <!-- 5. Swipe to Dismiss -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p5Title">Swipe to Dismiss</h3>
+              <span class="tech-chip">Pointer 1:1</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <div class="handbook-swipe-slot">
+                <div class="handbook-swipe-card" id="handbook-swipe-card" tabindex="0">
+                  <span data-i18n="lab8.p5Card">Drag sideways or press Delete</span>
+                  <span class="handbook-swipe-hint" data-i18n="lab8.p5Hint">1:1 Pointer Events</span>
+                </div>
+              </div>
+            </div>
+            <div class="handbook-prim-actions">
+              <button type="button" class="btn-secondary" id="handbook-swipe-reset" data-i18n="lab8.p5Reset">Restore card</button>
+            </div>
+          </article>
+
+          <!-- 6. Error Shake & Copy Morph -->
+          <article class="handbook-prim-card">
+            <div class="handbook-prim-head">
+              <h3 class="handbook-prim-title" data-i18n="lab8.p6Title">Error Shake &amp; Tactile Copy</h3>
+              <span class="tech-chip">+-6px · AA</span>
+            </div>
+            <div class="handbook-prim-stage">
+              <div class="handbook-shake-target" id="handbook-shake-target" role="status" aria-live="polite">
+                <span id="handbook-shake-label" data-i18n="lab8.p6InputLabel">Field validation (silent on reduced-motion)</span>
+              </div>
+            </div>
+            <div class="handbook-prim-actions">
+              <button type="button" class="btn-secondary" id="handbook-shake-btn" data-i18n="lab8.p6ShakeBtn">Test shake</button>
+              <button type="button" class="handbook-copy-btn" id="handbook-cli-copy" data-copy-text="npm run catalog -- --tier approved" data-i18n="lab8.p6CopyBtn">Copy CLI command</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: Offline 208-Technique Catalog Explorer -->
+        <div class="handbook-explorer">
+          <div class="handbook-explorer-head">
+            <div>
+              <h3 class="handbook-explorer-title" data-i18n="lab8.explorerTitle">Offline Animation Handbook Index (208 techniques · MIT)</h3>
+              <p class="handbook-explorer-sub" data-i18n="lab8.explorerSub">
+                Every technique is classified against Loupe v1.1.0 Anti-Slop, blur-budget (&lt;= 10), and no-layout-morph-transition rules.
+              </p>
+            </div>
+            <a
+              href="https://github.com/matinmonshizadeh/animation-handbook"
+              class="handbook-source-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="lab8.sourceLink"
+            >
+              MIT Animation Handbook Repo ↗
+            </a>
+          </div>
+
+          <div class="handbook-controls-bar">
+            <div class="handbook-field">
+              <label for="handbook-search" data-i18n="lab8.searchLabel">Search by name, slug, or use case</label>
+              <input
+                type="search"
+                id="handbook-search"
+                class="handbook-input"
+                placeholder="e.g. flip, swipe, scroll, modal, skeleton..."
+                data-i18n-placeholder="lab8.searchPlaceholder"
+              />
+            </div>
+
+            <div class="handbook-field">
+              <label for="handbook-category" data-i18n="lab8.categoryLabel">Category (7 groups)</label>
+              <select id="handbook-category" class="handbook-select">
+                <option value="all" data-i18n="lab8.catAll">All categories (208)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="handbook-tier-bar" id="handbook-tier-bar" role="group" aria-label="Filter by Loupe classification" data-i18n-aria-label="lab8.tierAria">
+            <button type="button" class="handbook-tier-btn active" data-handbook-tier="all" aria-pressed="true">All (208)</button>
+            <button type="button" class="handbook-tier-btn" data-handbook-tier="approved" aria-pressed="false">Approved (75)</button>
+            <button type="button" class="handbook-tier-btn" data-handbook-tier="calibrate" aria-pressed="false">Calibrate (109)</button>
+            <button type="button" class="handbook-tier-btn" data-handbook-tier="blocked" aria-pressed="false">Blocked (24)</button>
+            <button type="button" class="handbook-tier-btn" data-handbook-tier="native" aria-pressed="false">Built-In (19)</button>
+          </div>
+
+          <div class="handbook-status-row">
+            <span id="handbook-results-summary" aria-live="polite">Showing 12 of 208 techniques</span>
+          </div>
+
+          <ul class="handbook-results-list" id="handbook-results-list"></ul>
+
+          <div class="handbook-more-row">
+            <button type="button" class="btn-secondary" id="handbook-more-btn">Show more techniques</button>
           </div>
         </div>
       </div>

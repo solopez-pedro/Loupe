@@ -30,7 +30,7 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1240px) {
   .showcase-toolbar {
     flex-direction: row;
     justify-content: center;
@@ -63,7 +63,7 @@
   display: none;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1240px) {
   .showcase-jump-bar {
     width: fit-content;
     justify-content: center;
@@ -1975,6 +1975,499 @@
 }
 
 /* --------------------------------------------------------------------------
+   9.5 Lab 8 · Curated Animation Handbook & Calibrated Motion Primitives
+   Strictly solid machined surfaces (0 new backdrop-filter: blur() rules)
+   -------------------------------------------------------------------------- */
+.handbook-primitives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.handbook-prim-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 12px;
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+}
+
+.handbook-prim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.handbook-prim-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.handbook-prim-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 92px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.handbook-prim-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-prim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.handbook-press-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
+}
+
+.handbook-flip-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.handbook-flip-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 6px;
+  border-radius: 4px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-flip-chip small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.handbook-stagger-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.handbook-stagger-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--bg-surface-ice);
+  border: 1px solid var(--border-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-counter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 6px;
+}
+
+.handbook-counter-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-counter-unit {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+}
+
+.handbook-swipe-slot {
+  position: relative;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.handbook-swipe-card {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.handbook-swipe-card.is-dragging {
+  cursor: grabbing;
+}
+
+.handbook-swipe-card.is-dismissed {
+  pointer-events: none;
+}
+
+.handbook-swipe-hint {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.handbook-shake-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+.handbook-shake-target.is-error {
+  border-color: var(--danger-solid);
+  color: var(--danger-solid);
+}
+
+/* Catalog Explorer (208 Offline MIT Techniques — flattened inside .lab-shell) */
+.handbook-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+  box-shadow: none;
+}
+
+.handbook-explorer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.handbook-explorer-title {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.handbook-explorer-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.handbook-controls-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.3fr) minmax(180px, 0.9fr);
+  gap: var(--space-3);
+}
+
+.handbook-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.handbook-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.handbook-input,
+.handbook-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-recessed);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-concave);
+}
+
+.handbook-tier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.handbook-tier-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-recessed);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.handbook-tier-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+.handbook-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.handbook-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.handbook-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+}
+
+.handbook-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.handbook-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.handbook-row-name {
+  font-size: 0.94rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.handbook-row-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+}
+
+.handbook-tier-flag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.handbook-tier-flag--calibrate {
+  background: var(--bg-surface-solid);
+  color: var(--warning-solid);
+  border: 1px solid var(--border-hairline-strong);
+}
+
+.handbook-tier-flag--blocked {
+  background: var(--danger-surface);
+  color: var(--danger-solid);
+  border: 1px solid var(--border-hairline-strong);
+}
+
+.handbook-native-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.handbook-row-summary {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.handbook-row-rule {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.handbook-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.handbook-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.handbook-copy-btn.is-copied {
+  background: var(--success-solid);
+  color: var(--success-contrast-text);
+  border-color: var(--success-solid);
+}
+
+.handbook-demo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.handbook-empty {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--bg-surface-recessed);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.handbook-more-row {
+  display: flex;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handbook-tier-btn:not(.active):hover,
+  .handbook-copy-btn:not(.is-copied):hover {
+    background: var(--bg-surface-ice);
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 760px) {
+  .handbook-controls-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .handbook-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
    10. Utilidades semánticas del pie de página (cero estilos inline)
    -------------------------------------------------------------------------- */
 .footer-repo-link {
@@ -2037,7 +2530,11 @@
   .spectrum-glass-thumb,
   .progress-thin-fill,
   .dock-item-btn,
-  .dock-fab-btn {
+  .dock-fab-btn,
+  .handbook-press-btn,
+  .handbook-swipe-card,
+  .handbook-tier-btn,
+  .handbook-copy-btn {
     transition: none !important;
   }
 }

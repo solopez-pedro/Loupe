@@ -1,5 +1,5 @@
 /**
- * Test Suite de Validación para el Auditor Loupe v1.1.0 (26 bloques)
+ * Test Suite de Validación para el Auditor Loupe v1.1.0 (28 bloques)
  * Valida:
  *  - Huellas de IA en DOM (degradados en titulares, emojis, badges AI-Powered, halos neón, Dead UI href="#")
  *  - Input UX (input[type="number"] en montos/cantidades y value usado como placeholder destructivo)
@@ -12,6 +12,7 @@
  *    y modo incremental CLI audit-files.js --changed
  *  - Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion"): blur-budget (CSS + DOM <= 10 superficies blur)
  *    y no-layout-morph-transition (prohibido animar width/height en morph/menu/popover/pill/lens/drawer/toast/dropdown)
+ *  - Integración Animation Handbook (MIT, 208 técnicas): integridad del catálogo offline + primitivas scripts/loupe-motion.js
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,6 +29,23 @@ import {
 } from './loupe-auditor.js';
 import { auditTokenSync } from './audit-tokens.js';
 import { evaluateContrastPair } from './lib/wcag-contrast.js';
+import {
+  ANIMATION_CATALOG,
+  HANDBOOK_CATEGORIES,
+  buildLoupeAnimationPrompt,
+  getAnimationBySlug,
+  getCatalogStats,
+  getRuleNote,
+  queryAnimations
+} from './animation-catalog.js';
+import {
+  animateCounter,
+  attachCopyMorph,
+  attachSwipeDismiss,
+  attachTactilePress,
+  runFlipTransition,
+  triggerErrorShake
+} from './loupe-motion.js';
 
 global.window = {
   getComputedStyle: (el) => ({
@@ -1339,4 +1357,176 @@ if (
   process.exit(1);
 }
 
-console.log('\n✓ Test Suite de Loupe v1.1.0 superada (26/26 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, Anti-Slop, single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, audit-concentric, audit-tokens (3-way sync), paridad loupe-ignore (HTML/CSS/DOM/PostToolUse), audit-files --changed, blur-budget y no-layout-morph-transition.');
+// Caso 27: Integridad del catálogo offline Animation Handbook (MIT, 208 técnicas en 7 categorías)
+const catStats = getCatalogStats();
+const uniqueSlugs = new Set(ANIMATION_CATALOG.map((item) => item.slug));
+const validTiers = new Set(['approved', 'calibrate', 'blocked']);
+const invalidAlt = ANIMATION_CATALOG.find((item) => {
+  if (!item.alt) return false;
+  const altItem = getAnimationBySlug(item.alt);
+  return !altItem || altItem.tier === 'blocked';
+});
+const missingRuleNote = ANIMATION_CATALOG.find((item) => !getRuleNote(item.rule, 'en') || !getRuleNote(item.rule, 'es'));
+const blockedPromptEn = buildLoupeAnimationPrompt('spotlight-hover', 'en');
+const approvedPromptEs = buildLoupeAnimationPrompt('button-press-scale', 'es');
+const nativeList = queryAnimations({ hasPrimitive: true });
+
+if (
+  catStats.total !== 208 ||
+  uniqueSlugs.size !== 208 ||
+  HANDBOOK_CATEGORIES.length !== 7 ||
+  ANIMATION_CATALOG.some((item) => !validTiers.has(item.tier) || !item.demoUrl.startsWith('https://')) ||
+  catStats.byTier.approved + catStats.byTier.calibrate + catStats.byTier.blocked !== 208 ||
+  catStats.byTier.blocked < 20 ||
+  nativeList.length < 15 ||
+  Boolean(invalidAlt) ||
+  Boolean(missingRuleNote) ||
+  !blockedPromptEn.includes('Do not implement') ||
+  !approvedPromptEs.includes('scripts/loupe-motion.js#attachTactilePress')
+) {
+  console.error('FAIL (Caso 27): scripts/animation-catalog.js debe indexar las 208 técnicas únicas en 7 categorías con tiers válidos, notas EN/ES, alternativas no bloqueadas y generador de prompts calibrado.');
+  console.error({ catStats, uniqueSlugs: uniqueSlugs.size, invalidAlt, missingRuleNote });
+  process.exit(1);
+}
+
+// Caso 28: Primitivas zero-dependency de scripts/loupe-motion.js (compositor-only, pointercancel, blur y reduced-motion)
+function makeMockMotionEl(rect = { left: 0, top: 0, width: 100, height: 44 }) {
+  const listeners = new Map();
+  const classes = new Set();
+  const attrs = new Map();
+  const animateCalls = [];
+  let currentRect = { ...rect };
+  return {
+    style: {},
+    textContent: '',
+    dataset: {},
+    inert: false,
+    setAttribute: (k, v) => attrs.set(k, String(v)),
+    getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+    removeAttribute: (k) => attrs.delete(k),
+    classList: {
+      add: (...cls) => cls.forEach((c) => classes.add(c)),
+      remove: (...cls) => cls.forEach((c) => classes.delete(c)),
+      toggle: (c, force) => (force === undefined ? (classes.has(c) ? classes.delete(c) : classes.add(c)) : (force ? classes.add(c) : classes.delete(c))),
+      contains: (c) => classes.has(c)
+    },
+    addEventListener: (type, fn) => {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type).add(fn);
+    },
+    removeEventListener: (type, fn) => listeners.get(type)?.delete(fn),
+    dispatch: (type, evt = {}) => {
+      for (const fn of listeners.get(type) || []) fn(evt);
+    },
+    listenerCount: () => Array.from(listeners.values()).reduce((sum, s) => sum + s.size, 0),
+    getBoundingClientRect: () => currentRect,
+    setRect: (next) => {
+      currentRect = { ...currentRect, ...next };
+    },
+    animate: (keyframes, opts) => {
+      animateCalls.push({ keyframes, opts });
+      return { cancel() {} };
+    },
+    animateCalls
+  };
+}
+
+const pressEl = makeMockMotionEl();
+const pressCtrl = attachTactilePress(pressEl);
+pressEl.dispatch('pointerdown', { button: 0, pointerId: 1 });
+const pressedAfterDown = pressEl.classList.contains('is-pressed') && pressCtrl.isPressed() === true;
+pressEl.dispatch('pointercancel', { pointerId: 1 });
+const releasedAfterCancel = !pressEl.classList.contains('is-pressed') && pressCtrl.isPressed() === false;
+pressEl.dispatch('keydown', { key: 'Enter', repeat: false });
+const pressedAfterKey = pressCtrl.isPressed() === true;
+pressEl.dispatch('blur');
+const releasedAfterBlur = pressCtrl.isPressed() === false;
+pressCtrl.destroy();
+const pressCleaned = pressEl.listenerCount() === 0;
+
+const flipEl = makeMockMotionEl({ left: 0, top: 0, width: 120, height: 48 });
+const flipRes = runFlipTransition(
+  [flipEl],
+  () => flipEl.setRect({ left: 160, top: 20 }),
+  { reducedMotion: false }
+);
+const flipReducedRes = runFlipTransition(
+  [flipEl],
+  () => flipEl.setRect({ left: 0, top: 0 }),
+  { reducedMotion: true }
+);
+
+const counterEl = makeMockMotionEl();
+animateCounter(counterEl, { from: 0, to: 208, suffix: ' tech', reducedMotion: true });
+
+const shakeEl = makeMockMotionEl();
+const shakeAnim = triggerErrorShake(shakeEl, { distance: 6, reducedMotion: false });
+const shakeReduced = triggerErrorShake(shakeEl, { distance: 6, reducedMotion: true });
+
+let swipeViaKeyboard = false;
+const swipeEl = makeMockMotionEl();
+const swipeCtrl = attachSwipeDismiss(swipeEl, {
+  onDismiss: ({ viaKeyboard }) => {
+    swipeViaKeyboard = Boolean(viaKeyboard);
+  }
+});
+swipeEl.dispatch('keydown', { key: 'Delete', preventDefault() {} });
+const swipeDismissedCleanly =
+  swipeViaKeyboard === true &&
+  swipeEl.getAttribute('aria-hidden') === 'true' &&
+  swipeEl.inert === true;
+swipeCtrl.reset();
+const swipeRestoredCleanly =
+  swipeEl.getAttribute('aria-hidden') === null &&
+  swipeEl.inert === false;
+swipeCtrl.destroy();
+const swipeCleaned = swipeEl.listenerCount() === 0;
+
+// Rapid double-click copy morph test
+const prevNavigator = global.navigator;
+Object.defineProperty(global, 'navigator', {
+  configurable: true,
+  value: { clipboard: { writeText: async () => {} } }
+});
+const copyBtnEl = makeMockMotionEl();
+copyBtnEl.textContent = 'Copy Loupe prompt';
+const copyCtrl = attachCopyMorph(copyBtnEl, {
+  getText: () => 'prompt text',
+  getCopiedLabel: () => 'Copied',
+  getDefaultLabel: () => 'Copy Loupe prompt',
+  duration: 25
+});
+copyBtnEl.dispatch('click');
+await new Promise((r) => setTimeout(r, 5));
+copyBtnEl.dispatch('click');
+await new Promise((r) => setTimeout(r, 45));
+const copyRestoredAfterDoubleClick =
+  copyBtnEl.textContent === 'Copy Loupe prompt' && !copyBtnEl.classList.contains('is-copied');
+copyCtrl.destroy();
+const copyCleaned = copyBtnEl.listenerCount() === 0;
+Object.defineProperty(global, 'navigator', { configurable: true, value: prevNavigator });
+
+if (
+  !pressedAfterDown ||
+  !releasedAfterCancel ||
+  !pressedAfterKey ||
+  !releasedAfterBlur ||
+  !pressCleaned ||
+  flipRes.animations.length !== 1 ||
+  flipEl.animateCalls.length !== 1 ||
+  !String(flipEl.animateCalls[0].keyframes[0].transform).includes('translate3d(-160.00px, -20.00px, 0)') ||
+  flipReducedRes.animations.length !== 0 ||
+  counterEl.textContent !== '208 tech' ||
+  !shakeAnim ||
+  shakeReduced !== null ||
+  !swipeDismissedCleanly ||
+  !swipeRestoredCleanly ||
+  !swipeCleaned ||
+  !copyRestoredAfterDoubleClick ||
+  !copyCleaned
+) {
+  console.error('FAIL (Caso 28): scripts/loupe-motion.js debe gestionar pointercancel/blur, FLIP solo compositor, animateCounter, triggerErrorShake, attachSwipeDismiss (aria-hidden/inert) y attachCopyMorph (doble clic) respetando prefers-reduced-motion.');
+  process.exit(1);
+}
+
+console.log('\n✓ Test Suite de Loupe v1.1.0 superada (28/28 bloques): Anti-AI DOM, Input UX, CSS/HTML estático, deriva visual, WCAG 2.2 AA, Anti-Slop, single-dom-nav, no-inline-literal-color, valid-label-for, listas anidadas, audit-concentric, audit-tokens (3-way sync), paridad loupe-ignore (HTML/CSS/DOM/PostToolUse), audit-files --changed, blur-budget, no-layout-morph-transition, Animation Handbook Catalog (208) y Loupe Motion Primitives.');

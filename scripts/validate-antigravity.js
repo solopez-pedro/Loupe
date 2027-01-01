@@ -340,9 +340,14 @@ function validateHooks() {
 }
 
 function validateReferences() {
-  const requiredRefs = ['references/liquid-lens-motion.md'];
+  const requiredRefs = [
+    'references/liquid-lens-motion.md',
+    'references/animation-handbook.md',
+    'scripts/animation-catalog.js',
+    'scripts/loupe-motion.js'
+  ];
   for (const refPath of requiredRefs) {
-    check(fs.existsSync(refPath), `Falta referencia obligatoria v1.1.0: ${refPath}`);
+    check(fs.existsSync(refPath), `Falta referencia/módulo obligatorio v1.1.0: ${refPath}`);
     if (!fs.existsSync(refPath)) continue;
     const size = fs.statSync(refPath).size;
     check(size > 100, `${refPath}: está vacío o incompleto (${size} bytes)`);
@@ -372,7 +377,7 @@ if (errors.length === 0) {
   console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.1.0")');
   console.log('✓ .agents/skills.json y .agents/agents.json válidos');
   console.log('✓ 4 archivos SKILL.md (< 24 KB, description <= 1024 chars, negative triggers)');
-  console.log('✓ Referencia obligatoria references/liquid-lens-motion.md verificada');
+  console.log('✓ Referencias obligatorias (liquid-lens-motion.md, animation-handbook.md, animation-catalog.js, loupe-motion.js) verificadas');
   console.log('✓ AGENTS.md y rules/AGENTS.md válidos (< 24 KB)');
   console.log('✓ Subagente solo lectura agents/loupe-auditor.md válido (view_file, sin read_file)');
   console.log('✓ Temas adaptativos Loupe Optical Light & Dark válidos (WCAG 2.2 AA)');

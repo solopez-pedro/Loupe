@@ -44,6 +44,7 @@ Loupe is split into **3 modular skills** (each `< 16 KB` / `< 24 KB` with explic
   * **`no-layout-morph-transition` (`HIGH`):** forbids animating `width`/`height`/`min-*`/`max-*` on morphing menus, popovers, pills, lenses, drawers, or toasts.
   * **Expanded WCAG 2.2 AA Coverage:** verifies `Liquid Lens Active Ink`, `Morphing Glass Menu Primary Ink`, `Dynamic Pill / Action Toast`, and `--bg-surface-ice` in both modes.
 * **3D UI Material Bench (`references/motion-3d.md`, `scripts/landing-3d.js`):** biconvex optical lens + machined bezel over `THREE.ShadowMaterial`, 4 UI-relevant material presets (*Optical Crystal*, *Glacial Glass*, *Fluid Gel*, *Cold Aluminum*), compact `IOR`, `Diffusion`, and `Light` controls, single static frame under `prefers-reduced-motion: reduce`, and deterministic `dispose()` on `pagehide`.
+* **Curated Animation Handbook Library (`references/animation-handbook.md`, `scripts/animation-catalog.js`, `scripts/loupe-motion.js`):** offline zero-dependency index of all **208 MIT techniques** from [matinmonshizadeh/animation-handbook](https://github.com/matinmonshizadeh/animation-handbook) classified against Loupe rules (`75` approved, `109` calibrate, `24` Anti-Slop/WCAG blocked with approved alternatives) plus 7 compositor-only motion primitives (`attachTactilePress`, `runFlipTransition`, `observeScrollReveal`, `animateCounter`, `attachSwipeDismiss`, `triggerErrorShake`, `attachCopyMorph`) and an interactive explorer in `showcase.html#lab-handbook`.
 * **English-Primary Bilingual Showcase (`scripts/loupe-i18n.js`, `scripts/i18n-es.js`):** English is the primary language across the website (`<html lang="en">`) and all documentation, with a top-header `EN | ES` toggle persisted in `localStorage` (`loupe-lang`) across `index.html`, `showcase.html`, and `news.html`.
 * **Consolidated Optical Instrument (`v1.0.0` + `v1.1.0`):** **Loupe Mode** (`scripts/loupe-overlay.js`), single-DOM chrome (`scripts/loupe-chrome.js`), `audit-concentric`, `--changed` incremental auditing, `hooks.json` (`SessionStart`, `PostToolUse`, `Stop`), and `loupe-ignore` exclusions.
 
@@ -161,6 +162,8 @@ Loupe/
 │   ├── lib/wcag-contrast.js               # Shared WCAG 2.2 AA alpha-compositing engine (CLI + browser)
 │   ├── hooks/{session-start,post-tool-use,stop-gate}.js  # Native Antigravity lifecycle hooks
 │   ├── liquid-lens.js                     # [v1.1.0] Zero-dependency Liquid Lens engine (Dock, Morphing Menu, Dynamic Pill)
+│   ├── loupe-motion.js                    # [v1.1.0] Zero-dependency calibrated motion primitives (Tactile Press, FLIP, Stagger, Counter, Swipe, Shake, Copy)
+│   ├── animation-catalog.js               # [v1.1.0] Offline 208-technique MIT Animation Handbook catalog (75 approved / 109 calibrate / 24 blocked)
 │   ├── loupe-chrome.js                    # Single-DOM (<nav>) header, < 880px drawer, inert & localStorage
 │   ├── loupe-i18n.js · i18n-es.js         # Zero-dependency EN-primary / ES-toggle bilingual i18n engine
 │   ├── loupe-overlay.js                   # Loupe Mode: live interactive optical inspector overlay
@@ -173,7 +176,7 @@ Loupe/
 │   ├── test-auditor.js                    # Unit test suite (npm test)
 │   ├── audit-screen.js                    # Multi-viewport visual auditor (Playwright / static)
 │   └── update-skill.js                    # Local updater with quality gates
-├── references/                            # 19 progressive-disclosure English reference modules (incl. liquid-lens-motion.md)
+├── references/                            # 20 progressive-disclosure English reference modules (incl. liquid-lens-motion.md & animation-handbook.md)
 ├── styles/
 │   ├── loupe-tokens.css                   # Single source of truth for synced Industrial Ice-Glass light/dark tokens
 │   ├── loupe-chrome.css                   # Shared single-DOM header, EN/ES toggle, .tech-chip & .loupe-dynamic-pill
@@ -183,7 +186,7 @@ Loupe/
 ├── favicon.svg                            # Vector optical emblem for Loupe
 ├── AGENTS.md                              # Operational repository contract & validation commands
 ├── HANDOFF.md                             # Append-only session log with 6 fixed fields
-├── DESIGN-SPEC.md                         # Complete architectural specification (through PART I)
+├── DESIGN-SPEC.md                         # Complete architectural specification (through PART J)
 ├── SKILL.md                               # Root entry point (< 16 KB, backward-compatible with Claude/Cursor/Codex/Pi)
 ├── llms.txt · robots.txt · sitemap.xml    # SEO/AEO/GEO/LLMO discovery files
 ├── index.html · showcase.html · news.html # English-primary showcase & interactive lab (EN/ES toggle) on GitHub Pages
@@ -194,9 +197,10 @@ Loupe/
 
 ## Origin, Attribution & License
 
-**Loupe v1.1.0** evolves directly from **WebAtelier v2.6.0**, originally created by **[@BenjaminMurga](https://github.com/BenjaminMurga)**, and subsequent iterations (`v2.7.0`–`v3.1.0` and `Loupe v1.0.0`) maintained by **[@solopez-pedro](https://github.com/solopez-pedro)**. The [LICENSE](LICENSE) file (MIT License) is preserved intact and unaltered in full respect of original attribution.
+**Loupe v1.1.0** evolves directly from **WebAtelier v2.6.0**, originally created by **[@BenjaminMurga](https://github.com/BenjaminMurga)**, and subsequent iterations (`v2.7.0`–`v3.1.0` and `Loupe v1.0.0`) maintained by **[@solopez-pedro](https://github.com/solopez-pedro)**. Its curated offline 208-technique motion catalog and calibrated primitives integrate concepts from **[Animation Handbook](https://github.com/matinmonshizadeh/animation-handbook)** by **[@matinmonshizadeh](https://github.com/matinmonshizadeh)** (MIT License). The [LICENSE](LICENSE) file (MIT License) is preserved intact and unaltered in full respect of original attribution.
 
 * **Maintained by:** [@solopez-pedro](https://github.com/solopez-pedro)
 * **Origin:** WebAtelier v2.6.0 by [@BenjaminMurga](https://github.com/BenjaminMurga)
+* **Curated Motion Reference:** [Animation Handbook](https://github.com/matinmonshizadeh/animation-handbook) by [@matinmonshizadeh](https://github.com/matinmonshizadeh) (MIT License)
 * **Repository:** [solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe)
 * **License:** [MIT License](LICENSE)
