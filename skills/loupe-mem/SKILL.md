@@ -8,7 +8,7 @@ description: >-
   setting up project memory, closing a work unit, writing an ADR, or summarizing
   completed work clearly. Don't use for visual design, coding new UI, or running
   Anti-Slop/WCAG audits (use loupe or loupe-audit).
-version: 1.1.0
+version: 1.2.0
 author: solopez-pedro
 license: MIT
 ---

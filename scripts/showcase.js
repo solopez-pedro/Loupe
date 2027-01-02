@@ -1,9 +1,10 @@
 /**
- * Loupe v1.2.0 — Industrial Ice-Glass & Liquid Lens Interactive Lab
+ * Loupe v1.2.0 — Full Liquid Glass Suite & Optical Precision Interactive Lab
  * Initializes shared single-DOM header + EN/ES i18n (scripts/loupe-chrome.js),
  * Loupe Mode optical inspector (scripts/loupe-overlay.js), 60 fps Liquid Lens
- * motion engine (scripts/liquid-lens.js), Optical Glass Material Workbench,
- * and all 8 interactive labs with zero Dead UI.
+ * SDF refraction & motion engine (scripts/liquid-lens.js), the 3 real-world
+ * Liquid Glass mini-apps (lab-player.js, lab-feed.js, lab-dashboard.js),
+ * Optical Glass Material Workbench, and all 8 interactive labs with zero Dead UI.
  */
 import { initLoupeChrome } from './loupe-chrome.js';
 import { getLang, t } from './loupe-i18n.js';
@@ -15,13 +16,14 @@ import {
   SPRING_PRESETS,
   isReducedMotionPreferred,
   createSlidingLens,
-  createMorphingMenu,
   createDynamicPill,
-  buildRadialLensMapDataUrl,
   computeSpringCurvePoints,
-  attachSpecularTilt,
-  createOpticalLoupe
+  syncSvgLensFilter,
+  bindResponsiveLensFilter
 } from './liquid-lens.js';
+import { initLabPlayer } from './lab-player.js';
+import { initLabFeed } from './lab-feed.js';
+import { initLabDashboard } from './lab-dashboard.js';
 import {
   HANDBOOK_CATEGORIES,
   buildLoupeAnimationPrompt,
@@ -71,28 +73,31 @@ function getSpringLabel(presetKey) {
   return t('Snappy', 'Preciso (Snappy)');
 }
 
-function emitSuiteToast(message, tone = 'neutral') {
+function emitSuiteToast(message, opts = 'neutral') {
+  const detail =
+    typeof opts === 'object' && opts !== null
+      ? { message, tone: opts.tone || 'neutral', ...opts }
+      : { message, tone: opts || 'neutral' };
   try {
-    window.dispatchEvent(new CustomEvent('loupe:toast', { detail: { message, tone } }));
+    window.dispatchEvent(new CustomEvent('loupe:toast', { detail }));
   } catch {
     // Ignore event dispatch issues in restricted environments
   }
-}
-
-function formatTimecode(totalSec) {
-  const safe = Math.max(0, Math.round(Number(totalSec) || 0));
-  const mins = Math.floor(safe / 60);
-  const secs = safe % 60;
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 1. Shared Single-DOM Chrome, Theme, Font, EN/ES i18n & Loupe Mode
   // ==========================================================================
-  let slidingLensCtrl = null;
-  let opticalLoupeCtrl = null;
+  let appSwitcherCtrl = null;
   let renderGlassLabFn = null;
+  let syncAllLensFiltersFn = null;
+  let activeAppKey = 'player';
+  const appControllers = {
+    player: null,
+    feed: null,
+    dashboard: null
+  };
 
   initLoupeChrome({
     pageI18n: SHOWCASE_ES,
@@ -100,17 +105,19 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(() => {
         updateWcagReadouts();
         renderGlassLabFn?.();
+        Object.values(appControllers).forEach((ctrl) => ctrl?.onThemeChange?.());
       }),
     onFontChange: () =>
       requestAnimationFrame(() => {
-        slidingLensCtrl?.syncLayout?.();
-        opticalLoupeCtrl?.syncBounds?.();
+        appSwitcherCtrl?.syncLayout?.();
+        appControllers[activeAppKey]?.onActivate?.();
+        syncAllLensFiltersFn?.();
       }),
     onLangChange: () => {
       syncAllLabStrings();
       requestAnimationFrame(() => {
-        slidingLensCtrl?.syncLayout?.();
-        opticalLoupeCtrl?.syncBounds?.();
+        appSwitcherCtrl?.syncLayout?.();
+        syncAllLensFiltersFn?.();
       });
     }
   });
@@ -131,167 +138,79 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 1B. Lab 1 (Flagship v1.2.0) · Liquid Lens & Spatial Glass Lab
+  // 1B. Lab 1 (Flagship v1.2.0) · Full Liquid Glass 3-App Suite
   // ==========================================================================
-  const lab1Section = document.getElementById('lab-liquid-lens');
-  const stageEl = document.getElementById('liquid-refraction-stage');
-  const backdropTrack = document.getElementById('liquid-backdrop-track');
-  const backdropToggleBtn = document.getElementById('btn-toggle-backdrop');
-  const envButtons = document.querySelectorAll('[data-backdrop-env].liquid-env-btn');
-  const liquidActiveChip = document.getElementById('liquid-active-chip');
-  const liquidBlurChip = document.getElementById('liquid-blur-chip');
-  const liquidDockEl = document.getElementById('liquid-lens-dock');
-  const liquidThumbEl = document.getElementById('liquid-lens-thumb');
-  const liquidMorphTrigger = document.getElementById('liquid-morph-trigger');
-  const liquidMorphMenu = document.getElementById('liquid-morph-menu');
+  const appSwitcherEl = document.getElementById('lg-app-switcher');
+  const appSwitcherThumbEl = document.getElementById('lg-app-switcher-thumb');
+  const appStageEl = document.getElementById('lg-app-stage');
+  const frameButtons = document.querySelectorAll('[data-lg-frame]');
+  const stageHintEl = document.getElementById('lg-stage-hint');
   const liquidPillEl = document.getElementById('liquid-dynamic-pill');
+  const liquidBlurChip = document.getElementById('liquid-blur-chip');
+
+  const appPanels = {
+    player: document.getElementById('app-panel-player'),
+    feed: document.getElementById('app-panel-feed'),
+    dashboard: document.getElementById('app-panel-dashboard')
+  };
+
+  // 3-Shape SVG SDF Refraction Filters
+  const refractCardFilter = document.getElementById('loupe-refract-card');
+  const refractPillFilter = document.getElementById('loupe-refract-pill');
+  const refractCircleFilter = document.getElementById('loupe-refract-circle');
+
+  // Collapsible Physics, Optics & GPU Telemetry Calibrator Drawer refs
   const springPresetButtons = document.querySelectorAll('[data-spring-preset]');
-  const paramStiffnessEl = document.getElementById('param-stiffness');
-  const paramDampingEl = document.getElementById('param-damping');
-  const paramIorEl = document.getElementById('param-ior');
-  const paramStretchEl = document.getElementById('param-stretch');
+  const refractScaleButtons = document.querySelectorAll('[data-refract-scale]');
   const stiffnessSlider = document.getElementById('slider-spring-stiffness');
   const dampingSlider = document.getElementById('slider-spring-damping');
   const stiffnessValEl = document.getElementById('val-spring-stiffness');
   const dampingValEl = document.getElementById('val-spring-damping');
+  const paramStiffnessEl = document.getElementById('param-stiffness');
+  const paramDampingEl = document.getElementById('param-damping');
+  const paramIorEl = document.getElementById('param-ior');
+  const paramStretchEl = document.getElementById('param-stretch');
   const copySpringBtn = document.getElementById('btn-copy-spring');
-  const copyLab1CodeBtn = document.getElementById('btn-copy-lab1-code');
-  const lab1CodeSnippet = document.getElementById('lab1-code-snippet');
-
-  // Procedural radial biconvex lens displacement map for #loupe-lens-refract
-  const lensDispImg = document.getElementById('loupe-lens-disp-img');
-  const lensDispMap = document.getElementById('loupe-lens-disp-map');
-  if (lensDispImg) {
-    const radialUrl = buildRadialLensMapDataUrl(128);
-    if (radialUrl) {
-      lensDispImg.setAttribute('href', radialUrl);
-    }
-  }
-
-  // Specimen panels
-  const specimenPanels = {
-    console: document.getElementById('lens-panel-console'),
-    loupe: document.getElementById('lens-panel-loupe'),
-    morph: document.getElementById('lens-panel-morph'),
-    physics: document.getElementById('lens-panel-physics')
-  };
-
-  // Tab 1 · Spatial Console refs
-  const consoleCardEl = document.getElementById('liquid-console-card');
-  const consoleWaveformEl = document.getElementById('console-waveform');
-  const consoleTitleEl = document.getElementById('console-track-title');
-  const consoleFormatEl = document.getElementById('console-track-format');
-  const consoleSubEl = document.getElementById('console-track-sub');
-  const consoleSeekSlider = document.getElementById('console-seek-slider');
-  const consoleProgressFill = document.getElementById('console-progress-fill');
-  const consoleTimeElapsedEl = document.getElementById('console-time-elapsed');
-  const consoleTimeTotalEl = document.getElementById('console-time-total');
-  const consoleStatusEl = document.getElementById('console-status-readout');
-  const consolePlayBtn = document.getElementById('console-play-btn');
-  const consolePrevBtn = document.getElementById('console-prev-btn');
-  const consoleNextBtn = document.getElementById('console-next-btn');
-  const spatialModeButtons = document.querySelectorAll('[data-spatial-mode]');
-
-  // Tab 2 · Optical Loupe refs
-  const loupeArenaEl = document.getElementById('liquid-loupe-arena');
-  const loupePuckEl = document.getElementById('liquid-loupe-puck');
-  const loupeCoordsEl = document.getElementById('loupe-puck-coords');
-  const loupeTelemetryEl = document.getElementById('loupe-telemetry-readout');
-  const refractScaleButtons = document.querySelectorAll('[data-refract-scale]');
-  const centerLoupeBtn = document.getElementById('btn-center-loupe');
-
-  // Tab 3 · Morph & Pill refs
-  const launchMorphBtn = document.getElementById('btn-launch-morph');
-  const triggerActionPillBtn = document.getElementById('btn-trigger-action-pill');
-  const cyclePillToneBtn = document.getElementById('btn-cycle-pill-tone');
-  const morphEventLogEl = document.getElementById('morph-event-log');
-
-  // Tab 4 · Physics & GPU refs
+  const springSettleChip = document.getElementById('spring-settle-chip');
+  const springOvershootChip = document.getElementById('spring-overshoot-chip');
+  const physicsDampingRatioChip = document.getElementById('physics-damping-ratio');
   const springCurvePathEl = document.getElementById('spring-curve-path');
   const springCurveAreaEl = document.getElementById('spring-curve-area');
   const springCurveDotEl = document.getElementById('spring-curve-dot');
-  const springSettleChip = document.getElementById('spring-settle-chip');
-  const springOvershootChip = document.getElementById('spring-overshoot-chip');
-  const springZetaChip = document.getElementById('spring-zeta-chip');
   const gpuBlurMeterVal = document.getElementById('gpu-blur-meter-val');
   const gpuRafStatus = document.getElementById('gpu-raf-status');
   const gpuStretchVal = document.getElementById('gpu-stretch-val');
+  const copyLab1CodeBtn = document.getElementById('btn-copy-lab1-code');
+  const lab1CodeSnippet = document.getElementById('lab1-code-snippet');
 
-  const LENS_TABS = {
-    console: { labelEn: 'Console', labelEs: 'Consola' },
-    loupe: { labelEn: 'Loupe', labelEs: 'Lupa' },
-    morph: { labelEn: 'Morph', labelEs: 'Morph' },
-    physics: { labelEn: 'Physics', labelEs: 'Física' }
+  const APP_META = {
+    player: {
+      labelEn: 'Spatial Player',
+      labelEs: 'Reproductor Espacial',
+      hintEn: 'Spatial Player · Drag the timeline scrubber, switch views, or collapse to MiniPlayer.',
+      hintEs: 'Reproductor Espacial · Arrastra la barra táctil, cambia de vista o colapsa a MiniPlayer.'
+    },
+    feed: {
+      labelEn: 'Scroll Feed',
+      labelEs: 'Feed Editorial',
+      hintEn: 'Scroll Feed · Scroll cards beneath floating glass bars, filter categories, or open any article inline.',
+      hintEs: 'Feed Editorial · Desplaza tarjetas bajo las barras de vidrio, filtra categorías o abre artículos en línea.'
+    },
+    dashboard: {
+      labelEn: 'Spatial Dashboard',
+      labelEs: 'Panel Espacial',
+      hintEn: 'Spatial Dashboard · Tune IOR & Frost, toggle the draggable Inspection Loupe, or open the FLIP + menu.',
+      hintEs: 'Panel Espacial · Ajusta IOR y escarcha, activa la lupa arrastrable o abre el menú FLIP (+).'
+    }
   };
 
-  const CONSOLE_TRACKS = [
-    {
-      titleEn: 'Glacial Acoustics',
-      titleEs: 'Acústica Glacial',
-      subEn: 'Industrial Ice-Glass · Mastering Reference 01',
-      subEs: 'Industrial Ice-Glass · Referencia de Estudio 01',
-      format: '48kHz · 24-bit',
-      durationSec: 228
-    },
-    {
-      titleEn: 'Optical Studio Field',
-      titleEs: 'Campo Óptico de Estudio',
-      subEn: 'Biconvex Crown Glass · Spatial Calibration 02',
-      subEs: 'Cristal Biconvexo · Calibración Espacial 02',
-      format: '96kHz · 32-bit',
-      durationSec: 194
-    },
-    {
-      titleEn: 'Darkroom Acoustic Floor',
-      titleEs: 'Piso Acústico Cámara Oscura',
-      subEn: 'Low-Noise Reference · Compositor Thread 03',
-      subEs: 'Referencia Silenciosa · Hilo Compositor 03',
-      format: '48kHz · 24-bit',
-      durationSec: 262
-    }
-  ];
-
-  const BACKDROP_ENVS = ['grid', 'horizon', 'type'];
-  let activeBackdropEnv = 'grid';
-  let activeLensKey = 'console';
-  let activeSpringKey = isReducedMotionPreferred() ? 'reduced' : 'snappy';
-  let customStiffness = SPRING_PRESETS[activeSpringKey].stiffness || 420;
-  let customDamping = SPRING_PRESETS[activeSpringKey].damping || 32;
-  let backdropUserPaused = isReducedMotionPreferred();
-  let backdropInViewport = true;
-
-  // Spatial Console state
-  let consoleTrackIdx = 0;
-  let consolePlaying = false;
-  let consoleProgressPct = 36;
-  let consoleSpatialMode = 'stereo';
-  let consoleTickTimer = 0;
-
-  // Morph & Pill telemetry state
-  let pillToneIdx = 0;
-  const morphLogEntries = [];
-
-  function appendMorphLog(enMsg, esMsg) {
-    const now = new Date();
-    const stamp = `${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-    morphLogEntries.unshift({ stamp, en: enMsg, es: esMsg });
-    if (morphLogEntries.length > 4) morphLogEntries.pop();
-    renderMorphLog();
-  }
-
-  function renderMorphLog() {
-    if (!morphEventLogEl) return;
-    if (morphLogEntries.length === 0) {
-      morphEventLogEl.textContent = t(
-        'Ready · Click "Open Morphing Menu (+)" or press Escape inside the menu to trace FLIP + exact focus return.',
-        'Listo · Pulsa «Abrir Menú Morphing (+)» o Escape dentro del menú para trazar FLIP y el retorno exacto de foco.'
-      );
-      return;
-    }
-    morphEventLogEl.textContent = morphLogEntries
-      .map((entry) => `[${entry.stamp}] ${t(entry.en, entry.es)}`)
-      .join('\n');
-  }
+  let activeSpringPreset = isReducedMotionPreferred() ? 'reduced' : 'snappy';
+  let activeSpringParams = {
+    stiffness: SPRING_PRESETS[activeSpringPreset]?.stiffness || 420,
+    damping: SPRING_PRESETS[activeSpringPreset]?.damping || 32
+  };
+  let activeRefractScale = 8;
+  let activeFrameMode = 'desktop';
 
   function measureVisibleBlurNodes() {
     let count = 0;
@@ -319,247 +238,337 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function renderBackdropState() {
-    const effectivePaused = backdropUserPaused || !backdropInViewport || isReducedMotionPreferred();
-    if (backdropTrack) {
-      backdropTrack.classList.toggle('is-paused', effectivePaused);
-    }
-    if (backdropToggleBtn) {
-      backdropToggleBtn.setAttribute('aria-pressed', String(backdropUserPaused));
-      backdropToggleBtn.textContent = backdropUserPaused
-        ? t('Resume backdrop', 'Mover fondo')
-        : t('Pause backdrop', 'Pausar fondo');
-    }
-  }
-
-  function setBackdropEnv(envKey, { announce = false } = {}) {
-    activeBackdropEnv = BACKDROP_ENVS.includes(envKey) ? envKey : 'grid';
-    if (stageEl) stageEl.setAttribute('data-backdrop-env', activeBackdropEnv);
-    envButtons.forEach((btn) => {
-      const active = btn.getAttribute('data-backdrop-env') === activeBackdropEnv;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-    if (announce) {
-      const names = {
-        grid: t('Optical Grid', 'Retícula Óptica'),
-        horizon: t('Atmospheric Horizon', 'Horizonte Atmosférico'),
-        type: t('Editorial Type', 'Tipografía Editorial')
-      };
-      dynamicPillCtrl.show(`${t('Backdrop', 'Fondo')} · ${names[activeBackdropEnv]}`);
-    }
-  }
-
-  envButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setBackdropEnv(btn.getAttribute('data-backdrop-env'), { announce: true });
-    });
-  });
-
-  if (backdropToggleBtn) {
-    backdropToggleBtn.addEventListener('click', () => {
-      backdropUserPaused = !backdropUserPaused;
-      renderBackdropState();
-    });
-  }
-
-  // Pause backdrop drift when Lab 1 is scrolled out of viewport
-  let lab1Observer = null;
-  if (lab1Section && typeof IntersectionObserver === 'function') {
-    lab1Observer = new IntersectionObserver(
-      (entries) => {
-        backdropInViewport = Boolean(entries[0]?.isIntersecting);
-        renderBackdropState();
-      },
-      { threshold: 0.05 }
-    );
-    lab1Observer.observe(lab1Section);
-  }
-  renderBackdropState();
-
   const dynamicPillCtrl = createDynamicPill({
     element: liquidPillEl,
-    preset: activeSpringKey,
+    preset: activeSpringPreset,
     defaultDuration: 3400
   });
 
-  function renderConsoleState() {
-    const track = CONSOLE_TRACKS[consoleTrackIdx] || CONSOLE_TRACKS[0];
-    if (consoleTitleEl) consoleTitleEl.textContent = t(track.titleEn, track.titleEs);
-    if (consoleSubEl) consoleSubEl.textContent = t(track.subEn, track.subEs);
-    if (consoleFormatEl) consoleFormatEl.textContent = track.format;
+  // 3-Shape SDF Refraction Scale Helpers & Responsive Observers
+  function getCardRefractScale() {
+    return Math.round(activeRefractScale * 1.25);
+  }
 
-    const elapsedSec = Math.round((consoleProgressPct / 100) * track.durationSec);
-    if (consoleTimeElapsedEl) consoleTimeElapsedEl.textContent = formatTimecode(elapsedSec);
-    if (consoleTimeTotalEl) consoleTimeTotalEl.textContent = formatTimecode(track.durationSec);
-    if (consoleSeekSlider) consoleSeekSlider.value = String(Math.round(consoleProgressPct));
-    if (consoleProgressFill) {
-      consoleProgressFill.style.setProperty('--console-progress', (consoleProgressPct / 100).toFixed(4));
-    }
+  function getPillRefractScale() {
+    return activeRefractScale;
+  }
 
-    if (consoleWaveformEl) {
-      consoleWaveformEl.classList.toggle('is-playing', consolePlaying && !isReducedMotionPreferred());
-    }
-    if (consolePlayBtn) {
-      consolePlayBtn.setAttribute('aria-pressed', String(consolePlaying));
-      consolePlayBtn.setAttribute(
-        'aria-label',
-        consolePlaying
-          ? t('Pause acoustic preview', 'Pausar vista previa acústica')
-          : t('Play acoustic preview', 'Reproducir vista previa acústica')
-      );
-      const playSvg = consolePlayBtn.querySelector('.console-icon-play');
-      const pauseSvg = consolePlayBtn.querySelector('.console-icon-pause');
-      if (playSvg) playSvg.hidden = consolePlaying;
-      if (pauseSvg) pauseSvg.hidden = !consolePlaying;
-    }
+  function getCircleRefractScale() {
+    return Math.round(activeRefractScale * 1.5);
+  }
 
-    const modeLabels = {
-      stereo: t('Stereo', 'Estéreo'),
-      binaural: t('Binaural', 'Binaural'),
-      studio: t('Studio', 'Estudio')
-    };
-    if (consoleStatusEl) {
-      consoleStatusEl.textContent = consolePlaying
-        ? `${t('Playing', 'Reproduciendo')} · ${modeLabels[consoleSpatialMode]}`
-        : `${t('Paused', 'En pausa')} · ${modeLabels[consoleSpatialMode]}`;
-    }
-
-    spatialModeButtons.forEach((btn) => {
-      const active = btn.getAttribute('data-spatial-mode') === consoleSpatialMode;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
+  // Seed initial SDF maps immediately so even initially-hidden targets have valid maps
+  if (refractCardFilter) {
+    syncSvgLensFilter(refractCardFilter, {
+      shape: 'rect',
+      width: 620,
+      height: 136,
+      radius: 24,
+      bevelRatio: 0.28,
+      scale: getCardRefractScale()
+    });
+  }
+  if (refractPillFilter) {
+    syncSvgLensFilter(refractPillFilter, {
+      shape: 'pill',
+      width: 168,
+      height: 44,
+      bevelRatio: 0.32,
+      scale: getPillRefractScale()
+    });
+  }
+  if (refractCircleFilter) {
+    syncSvgLensFilter(refractCircleFilter, {
+      shape: 'circle',
+      width: 132,
+      height: 132,
+      bevelRatio: 0.34,
+      scale: getCircleRefractScale()
     });
   }
 
-  function stopConsoleTicker() {
-    if (consoleTickTimer) {
-      window.clearInterval(consoleTickTimer);
-      consoleTickTimer = 0;
-    }
-  }
+  const playerDeckEl = document.getElementById('player-deck');
+  const feedCatBarEl = document.getElementById('feed-cat-bar');
+  const dashLoupePuckEl = document.getElementById('dash-loupe-puck');
+  const feedTopBtnEl = document.getElementById('feed-top-btn');
 
-  function setConsolePlaying(nextPlaying, { announce = false } = {}) {
-    consolePlaying = Boolean(nextPlaying);
-    stopConsoleTicker();
-    if (consolePlaying) {
-      consoleTickTimer = window.setInterval(() => {
-        consoleProgressPct = consoleProgressPct >= 99 ? 0 : consoleProgressPct + 0.8;
-        renderConsoleState();
-      }, 600);
-    }
-    renderConsoleState();
-    if (announce) {
-      const track = CONSOLE_TRACKS[consoleTrackIdx];
-      dynamicPillCtrl.show(
-        consolePlaying
-          ? `${t('Playing', 'Reproduciendo')} · ${t(track.titleEn, track.titleEs)}`
-          : `${t('Paused', 'En pausa')} · ${t(track.titleEn, track.titleEs)}`,
-        {
-          tone: consolePlaying ? 'success' : 'neutral',
-          actionLabel: consolePlaying ? t('Pause', 'Pausar') : t('Resume', 'Reanudar'),
-          onAction: () => setConsolePlaying(!consolePlaying, { announce: true })
-        }
-      );
-    }
-  }
+  const cardFilterCtrl =
+    playerDeckEl && refractCardFilter
+      ? bindResponsiveLensFilter(playerDeckEl, refractCardFilter, {
+          shape: 'rect',
+          radius: 24,
+          bevelRatio: 0.28,
+          scale: getCardRefractScale()
+        })
+      : null;
 
-  if (consolePlayBtn) {
-    consolePlayBtn.addEventListener('click', () => {
-      setConsolePlaying(!consolePlaying, { announce: true });
-    });
-  }
+  const pillFilterTarget = appSwitcherThumbEl || feedCatBarEl;
+  const pillFilterCtrl =
+    pillFilterTarget && refractPillFilter
+      ? bindResponsiveLensFilter(pillFilterTarget, refractPillFilter, {
+          shape: 'pill',
+          bevelRatio: 0.32,
+          scale: getPillRefractScale()
+        })
+      : null;
 
-  function switchConsoleTrack(delta) {
-    const prevIdx = consoleTrackIdx;
-    consoleTrackIdx = (consoleTrackIdx + delta + CONSOLE_TRACKS.length) % CONSOLE_TRACKS.length;
-    consoleProgressPct = 14;
-    renderConsoleState();
-    const track = CONSOLE_TRACKS[consoleTrackIdx];
-    dynamicPillCtrl.show(
-      `${t('Track', 'Pista')} · ${t(track.titleEn, track.titleEs)}`,
-      {
-        tone: 'neutral',
-        actionLabel: t('Undo', 'Deshacer'),
-        onAction: () => {
-          consoleTrackIdx = prevIdx;
-          renderConsoleState();
-          dynamicPillCtrl.show(t('Track restored', 'Pista restaurada'), { tone: 'success' });
-        }
-      }
-    );
-  }
+  const circleFilterTarget = dashLoupePuckEl || feedTopBtnEl;
+  const circleFilterCtrl =
+    circleFilterTarget && refractCircleFilter
+      ? bindResponsiveLensFilter(circleFilterTarget, refractCircleFilter, {
+          shape: 'circle',
+          bevelRatio: 0.34,
+          scale: getCircleRefractScale()
+        })
+      : null;
 
-  if (consolePrevBtn) consolePrevBtn.addEventListener('click', () => switchConsoleTrack(-1));
-  if (consoleNextBtn) consoleNextBtn.addEventListener('click', () => switchConsoleTrack(1));
+  function syncAllLensFilters() {
+    const cardScale = getCardRefractScale();
+    const pillScale = getPillRefractScale();
+    const circleScale = getCircleRefractScale();
 
-  if (consoleSeekSlider) {
-    consoleSeekSlider.addEventListener('input', (e) => {
-      consoleProgressPct = Number(e.target.value) || 0;
-      renderConsoleState();
-    });
-  }
+    cardFilterCtrl?.setScale?.(cardScale);
+    pillFilterCtrl?.setScale?.(pillScale);
+    circleFilterCtrl?.setScale?.(circleScale);
 
-  spatialModeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const prevMode = consoleSpatialMode;
-      consoleSpatialMode = btn.getAttribute('data-spatial-mode') || 'stereo';
-      renderConsoleState();
-      dynamicPillCtrl.show(
-        `${t('Spatial profile', 'Perfil espacial')} · ${btn.textContent.trim()}`,
-        {
-          actionLabel: t('Undo', 'Deshacer'),
-          onAction: () => {
-            consoleSpatialMode = prevMode;
-            renderConsoleState();
-            dynamicPillCtrl.show(t('Spatial profile restored', 'Perfil espacial restaurado'));
-          }
-        }
-      );
-    });
-  });
-
-  const consoleSpecularCtrl = consoleCardEl ? attachSpecularTilt(consoleCardEl, { maxShift: 18 }) : null;
-  renderConsoleState();
-
-  // Tab 2 · Draggable Optical Loupe
-  opticalLoupeCtrl = createOpticalLoupe({
-    stage: loupeArenaEl,
-    puck: loupePuckEl,
-    preset: activeSpringKey,
-    onMove: ({ x, y, velocity, stretch }) => {
-      if (loupeCoordsEl) loupeCoordsEl.textContent = `${x}, ${y}`;
-      if (loupeTelemetryEl) {
-        loupeTelemetryEl.textContent = `VEL ${velocity} · STRETCH ${stretch.toFixed(2)}x`;
-      }
-    }
-  });
-
-  refractScaleButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const scaleVal = btn.getAttribute('data-refract-scale') || '8';
-      refractScaleButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
+    if (refractCardFilter) {
+      syncSvgLensFilter(refractCardFilter, {
+        shape: 'rect',
+        width: playerDeckEl?.offsetWidth || 620,
+        height: playerDeckEl?.offsetHeight || 136,
+        radius: 24,
+        bevelRatio: 0.28,
+        scale: cardScale
       });
-      if (lensDispMap) lensDispMap.setAttribute('scale', scaleVal);
-      dynamicPillCtrl.show(`${t('Rim refraction', 'Refracción de borde')} · ${scaleVal}px`);
+    }
+    if (refractPillFilter) {
+      const pillRef = activeAppKey === 'feed' && feedCatBarEl?.offsetWidth ? feedCatBarEl : appSwitcherThumbEl;
+      syncSvgLensFilter(refractPillFilter, {
+        shape: 'pill',
+        width: pillRef?.offsetWidth || 168,
+        height: pillRef?.offsetHeight || 44,
+        bevelRatio: 0.32,
+        scale: pillScale
+      });
+    }
+    if (refractCircleFilter) {
+      const circleRef =
+        dashLoupePuckEl && !dashLoupePuckEl.hidden ? dashLoupePuckEl : feedTopBtnEl;
+      syncSvgLensFilter(refractCircleFilter, {
+        shape: 'circle',
+        width: circleRef?.offsetWidth || 132,
+        height: circleRef?.offsetHeight || 132,
+        bevelRatio: 0.34,
+        scale: circleScale
+      });
+    }
+  }
+  syncAllLensFiltersFn = syncAllLensFilters;
+
+  async function handleDashboardAction(action) {
+    if (action === 'export-tokens') {
+      const glassReadout = document.getElementById('glass-css-readout');
+      const fallbackSnippet = [
+        ':root {',
+        '  --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);',
+        '  --spring-fluid: cubic-bezier(0.16, 1, 0.3, 1);',
+        '  --lens-blur: blur(20px) saturate(175%);',
+        '  --lens-surface: rgba(248, 251, 255, 0.64);',
+        '}'
+      ].join('\n');
+      const snippet = glassReadout?.textContent?.trim() || fallbackSnippet;
+      await copyTextWithFallback(snippet);
+      const msg = t('CSS tokens copied from Lab 2', 'Tokens CSS copiados desde Lab 2');
+      dynamicPillCtrl.show(msg, {
+        tone: 'success',
+        actionLabel: t('Open Lab 2', 'Ir a Lab 2'),
+        onAction: () => {
+          document.getElementById('lab-glass')?.scrollIntoView({
+            behavior: isReducedMotionPreferred() ? 'auto' : 'smooth'
+          });
+        }
+      });
+      emitSuiteToast(msg, { tone: 'success' });
+      return;
+    }
+
+    if (action === 'loupe-mode') {
+      const toggleBtn = document.querySelector('[data-loupe-toggle]');
+      if (toggleBtn) toggleBtn.click();
+      const isOn = loupeOverlay && loupeOverlay.isActive();
+      dynamicPillCtrl.show(
+        isOn
+          ? t('Loupe Mode optical inspector active', 'Inspector óptico Modo Lupa activo')
+          : t('Loupe Mode closed', 'Modo Lupa cerrado')
+      );
+      return;
+    }
+
+    if (action === 'color-scheme') {
+      const isDark =
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        (!document.documentElement.getAttribute('data-theme') &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const nextTheme = isDark ? 'light' : 'dark';
+      const themeBtn = document.querySelector(`[data-set-theme="${nextTheme}"]`);
+      if (themeBtn) {
+        themeBtn.click();
+      } else {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        requestAnimationFrame(() => {
+          updateWcagReadouts();
+          renderGlassLabFn?.();
+          Object.values(appControllers).forEach((ctrl) => ctrl?.onThemeChange?.());
+        });
+      }
+      const schemeName =
+        nextTheme === 'dark'
+          ? t('Darkroom', 'Cámara Oscura')
+          : t('Glacial Optics', 'Óptica Glacial');
+      dynamicPillCtrl.show(
+        t(`Color scheme · ${schemeName}`, `Esquema de color · ${schemeName}`)
+      );
+    }
+  }
+
+  // Shared context object passed to all 3 real-world Liquid Glass mini-app modules
+  const suiteCtx = {
+    showStagePill: (message, opts = {}) => {
+      dynamicPillCtrl?.show?.(message, opts);
+    },
+    showSuiteToast: (message, opts = {}) => {
+      emitSuiteToast(message, opts);
+    },
+    getSpringPreset: () => activeSpringPreset,
+    getSpringParams: () => ({ ...activeSpringParams }),
+    getRefractScale: () => activeRefractScale,
+    onBlurBudgetChange: () => {
+      requestAnimationFrame(() => {
+        updateBlurBudgetTelemetry();
+        refreshLoupeIfActive();
+      });
+    },
+    onStretchChange: (sx) => {
+      const num = Number(sx);
+      if (gpuStretchVal && Number.isFinite(num)) {
+        gpuStretchVal.textContent = `${num.toFixed(2)}x`;
+      }
+    },
+    onDashboardAction: handleDashboardAction,
+    t
+  };
+
+  // Mount the 3 independent Liquid Glass mini-app controllers
+  if (appPanels.player) {
+    appControllers.player = initLabPlayer(appPanels.player, suiteCtx);
+  }
+  if (appPanels.feed) {
+    appControllers.feed = initLabFeed(appPanels.feed, suiteCtx);
+  }
+  if (appPanels.dashboard) {
+    appControllers.dashboard = initLabDashboard(appPanels.dashboard, suiteCtx);
+  }
+
+  function renderStageHint() {
+    if (!stageHintEl) return;
+    const meta = APP_META[activeAppKey] || APP_META.player;
+    stageHintEl.textContent = t(meta.hintEn, meta.hintEs);
+  }
+
+  function switchActiveApp(nextKey, { announce = false } = {}) {
+    const resolvedKey = APP_META[nextKey] ? nextKey : 'player';
+    const prevKey = activeAppKey;
+    if (prevKey !== resolvedKey) {
+      appControllers[prevKey]?.onDeactivate?.();
+    }
+    activeAppKey = resolvedKey;
+
+    Object.entries(appPanels).forEach(([key, panelEl]) => {
+      if (!panelEl) return;
+      const isActive = key === activeAppKey;
+      panelEl.hidden = !isActive;
+      panelEl.inert = !isActive;
+    });
+
+    renderStageHint();
+
+    requestAnimationFrame(() => {
+      appControllers[activeAppKey]?.onActivate?.();
+      syncAllLensFilters();
+      updateBlurBudgetTelemetry();
+      refreshLoupeIfActive();
+    });
+
+    const meta = APP_META[activeAppKey];
+    if (announce) {
+      dynamicPillCtrl.show(`${t('Active app', 'App activa')} · ${t(meta.labelEn, meta.labelEs)}`);
+    } else if (liquidPillEl) {
+      const pillTextEl = liquidPillEl.querySelector('[data-pill-text]');
+      if (pillTextEl && !liquidPillEl.classList.contains('is-visible')) {
+        pillTextEl.textContent = `${t('Active app', 'App activa')} · ${t(meta.labelEn, meta.labelEs)}`;
+      }
+    }
+  }
+
+  appSwitcherCtrl = createSlidingLens({
+    container: appSwitcherEl,
+    itemSelector: '.lg-app-tab',
+    lensElement: appSwitcherThumbEl,
+    activeAttr: 'aria-selected',
+    preset: activeSpringPreset,
+    enableDrag: true,
+    onChange: ({ element, value }) => {
+      const nextKey = element?.getAttribute?.('data-app-tab') || value;
+      switchActiveApp(nextKey, { announce: true });
+    },
+    onPhysicsFrame: ({ stretchX, active }) => {
+      if (gpuRafStatus) {
+        gpuRafStatus.textContent = active ? 'ACTIVE · 60 FPS' : 'IDLE · 0%';
+      }
+      if (gpuStretchVal) {
+        gpuStretchVal.textContent = `${stretchX.toFixed(2)}x`;
+      }
+    }
+  });
+
+  // Desktop (100%) vs Mobile (390px) Frame Viewport Toggle
+  function setFrameMode(mode, { announce = false } = {}) {
+    activeFrameMode = mode === 'mobile' ? 'mobile' : 'desktop';
+    if (appStageEl) {
+      appStageEl.dataset.frame = activeFrameMode;
+    }
+    frameButtons.forEach((btn) => {
+      const isActive = btn.getAttribute('data-lg-frame') === activeFrameMode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+    requestAnimationFrame(() => {
+      appSwitcherCtrl?.syncLayout?.();
+      appControllers[activeAppKey]?.onActivate?.();
+      syncAllLensFilters();
+      refreshLoupeIfActive();
+    });
+    if (announce) {
+      dynamicPillCtrl.show(
+        activeFrameMode === 'mobile'
+          ? t('Viewport frame · Mobile 390px', 'Marco de vista · Móvil 390px')
+          : t('Viewport frame · Desktop 100%', 'Marco de vista · Escritorio 100%')
+      );
+    }
+  }
+
+  frameButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setFrameMode(btn.getAttribute('data-lg-frame') || 'desktop', { announce: true });
     });
   });
 
-  if (centerLoupeBtn) {
-    centerLoupeBtn.addEventListener('click', () => {
-      opticalLoupeCtrl?.center({ animate: true });
-      dynamicPillCtrl.show(t('Optical loupe centered', 'Lupa óptica centrada'));
-    });
-  }
-
-  // Tab 4 · Live SVG Spring Impulse Curve
+  // Live SVG Spring Step Response Curve x(t) & ζ Readout
   function renderSpringCurve() {
-    const isReduced = activeSpringKey === 'reduced' || isReducedMotionPreferred();
-    const k = isReduced ? 0 : customStiffness;
-    const c = isReduced ? 0 : customDamping;
+    const isReduced = activeSpringPreset === 'reduced' || isReducedMotionPreferred();
+    const k = isReduced ? 0 : activeSpringParams.stiffness;
+    const c = isReduced ? 0 : activeSpringParams.damping;
     const { points, settleMs, overshootPct, dampingRatio } = computeSpringCurvePoints({
       stiffness: k,
       damping: c,
@@ -601,206 +610,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (springOvershootChip) {
       springOvershootChip.textContent = `${t('OVERSHOOT', 'SOBREIMPULSO')} ${overshootPct.toFixed(1)}%`;
     }
-    if (springZetaChip) {
-      springZetaChip.textContent = `ζ ${dampingRatio.toFixed(2)}`;
+    if (physicsDampingRatioChip) {
+      physicsDampingRatioChip.textContent = `ζ ${dampingRatio.toFixed(2)}`;
     }
-  }
-
-  function switchSpecimenPanel(panelKey, { announce = false } = {}) {
-    activeLensKey = LENS_TABS[panelKey] ? panelKey : 'console';
-    const meta = LENS_TABS[activeLensKey];
-
-    Object.entries(specimenPanels).forEach(([key, panelEl]) => {
-      if (!panelEl) return;
-      const isActive = key === activeLensKey;
-      panelEl.hidden = !isActive;
-      panelEl.inert = !isActive;
-    });
-
-    if (liquidActiveChip) {
-      liquidActiveChip.textContent = `${t('MODE', 'MODO')} · ${t(meta.labelEn, meta.labelEs).toUpperCase()}`;
-    }
-
-    if (activeLensKey === 'loupe') {
-      requestAnimationFrame(() => opticalLoupeCtrl?.syncBounds({ recenter: true }));
-    } else if (activeLensKey === 'physics') {
-      renderSpringCurve();
-    }
-
-    if (announce) {
-      dynamicPillCtrl.show(`${t('Active view', 'Vista activa')} · ${t(meta.labelEn, meta.labelEs)}`);
-    } else if (liquidPillEl) {
-      const pillTextEl = liquidPillEl.querySelector('[data-pill-text]');
-      if (pillTextEl && !liquidPillEl.classList.contains('is-visible')) {
-        pillTextEl.textContent = `${t('Active view', 'Vista activa')} · ${t(meta.labelEn, meta.labelEs)}`;
-      }
-    }
-
-    requestAnimationFrame(() => {
-      updateBlurBudgetTelemetry();
-      refreshLoupeIfActive();
-    });
-  }
-
-  slidingLensCtrl = createSlidingLens({
-    container: liquidDockEl,
-    itemSelector: '.liquid-dock-tab',
-    lensElement: liquidThumbEl,
-    activeAttr: 'aria-selected',
-    preset: activeSpringKey,
-    enableDrag: true,
-    onChange: ({ value }) => {
-      switchSpecimenPanel(value, { announce: true });
-    },
-    onPhysicsFrame: ({ stretchX, active }) => {
-      if (gpuRafStatus) {
-        gpuRafStatus.textContent = active ? 'ACTIVE · 60 FPS' : 'IDLE · 0%';
-      }
-      if (gpuStretchVal) {
-        gpuStretchVal.textContent = `${stretchX.toFixed(2)}x`;
-      }
-    }
-  });
-
-  const morphingMenuCtrl = createMorphingMenu({
-    trigger: liquidMorphTrigger,
-    menu: liquidMorphMenu,
-    itemSelector: '.liquid-morph-item',
-    preset: activeSpringKey,
-    onOpen: () => {
-      appendMorphLog(
-        'FLIP clip-path open (0 reflows) → focus moved to menuitem[0].',
-        'Apertura FLIP clip-path (0 reflows) → foco movido a menuitem[0].'
-      );
-      requestAnimationFrame(() => {
-        updateBlurBudgetTelemetry();
-        refreshLoupeIfActive();
-      });
-    },
-    onClose: () => {
-      appendMorphLog(
-        'Menu closed → focus restored strictly to #liquid-morph-trigger.',
-        'Menú cerrado → foco restaurado exactamente en #liquid-morph-trigger.'
-      );
-      requestAnimationFrame(() => {
-        updateBlurBudgetTelemetry();
-        refreshLoupeIfActive();
-      });
-    },
-    onSelect: async ({ value }) => {
-      if (value === 'cycle-backdrop') {
-        const nextIdx = (BACKDROP_ENVS.indexOf(activeBackdropEnv) + 1) % BACKDROP_ENVS.length;
-        setBackdropEnv(BACKDROP_ENVS[nextIdx], { announce: true });
-      } else if (value === 'export-tokens') {
-        const snippet = [
-          ':root {',
-          '  --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);',
-          '  --spring-fluid: cubic-bezier(0.16, 1, 0.3, 1);',
-          '  --lens-blur: blur(20px) saturate(175%);',
-          '  --lens-surface: rgba(248, 251, 255, 0.64);',
-          '}'
-        ].join('\n');
-        await copyTextWithFallback(snippet);
-        const msg = t('Action applied · CSS tokens copied', 'Acción aplicada · Tokens CSS copiados');
-        dynamicPillCtrl.show(msg, { tone: 'success' });
-        emitSuiteToast(msg, 'success');
-      } else if (value === 'loupe-mode') {
-        const toggleBtn = document.querySelector('[data-loupe-toggle]');
-        if (toggleBtn) toggleBtn.click();
-        const isOn = loupeOverlay && loupeOverlay.isActive();
-        dynamicPillCtrl.show(
-          isOn
-            ? t('Action applied · Loupe Mode active', 'Acción aplicada · Modo Lupa activo')
-            : t('Action applied · Loupe Mode closed', 'Acción aplicada · Modo Lupa cerrado')
-        );
-      } else if (value === 'color-scheme') {
-        const isDark =
-          document.documentElement.getAttribute('data-theme') === 'dark' ||
-          (!document.documentElement.getAttribute('data-theme') &&
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
-        const nextTheme = isDark ? 'light' : 'dark';
-        const themeBtn = document.querySelector(`[data-set-theme="${nextTheme}"]`);
-        if (themeBtn) {
-          themeBtn.click();
-        } else {
-          document.documentElement.setAttribute('data-theme', nextTheme);
-          requestAnimationFrame(() => {
-            updateWcagReadouts();
-            renderGlassLabFn?.();
-          });
-        }
-        const schemeName =
-          nextTheme === 'dark'
-            ? t('Darkroom', 'Cámara Oscura')
-            : t('Glacial Optics', 'Óptica Glacial');
-        dynamicPillCtrl.show(
-          t(`Action applied · ${schemeName} scheme`, `Acción aplicada · Esquema ${schemeName}`)
-        );
-      } else if (value === 'copy-recipe') {
-        const recipe =
-          "import { createSlidingLens, createOpticalLoupe, createMorphingMenu, createDynamicPill } from './scripts/liquid-lens.js';";
-        await copyTextWithFallback(recipe);
-        const msg = t('Action applied · Liquid Lens recipe copied', 'Acción aplicada · Receta Liquid Lens copiada');
-        dynamicPillCtrl.show(msg, { tone: 'success' });
-        emitSuiteToast(msg, 'success');
-      } else {
-        dynamicPillCtrl.show(`${t('Action applied', 'Acción aplicada')} · ${value}`);
-      }
-    }
-  });
-
-  // Tab 3 · Morph & Pill buttons
-  if (launchMorphBtn) {
-    launchMorphBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      morphingMenuCtrl.open();
-    });
-  }
-
-  if (triggerActionPillBtn) {
-    triggerActionPillBtn.addEventListener('click', () => {
-      appendMorphLog(
-        'Dynamic Pill expanded (transform + clip-path, CLS = 0) with 44px Undo action.',
-        'Píldora Dinámica expandida (transform + clip-path, CLS = 0) con acción Deshacer de 44px.'
-      );
-      dynamicPillCtrl.show(
-        t('Optical preset archived', 'Perfil óptico archivado'),
-        {
-          tone: 'warning',
-          duration: 4800,
-          actionLabel: t('Undo', 'Deshacer'),
-          onAction: () => {
-            appendMorphLog(
-              'Pill Undo action invoked → state restored without layout shift.',
-              'Acción Deshacer ejecutada → estado restaurado sin salto de diseño.'
-            );
-            dynamicPillCtrl.show(t('Preset restored · CLS = 0', 'Perfil restaurado · CLS = 0'), { tone: 'success' });
-          }
-        }
-      );
-    });
-  }
-
-  if (cyclePillToneBtn) {
-    cyclePillToneBtn.addEventListener('click', () => {
-      const states = [
-        { tone: 'neutral', en: 'Compositor state · Neutral idle', es: 'Estado compositor · Reposo neutro' },
-        { tone: 'success', en: 'Audit check · 0 reflows verified', es: 'Auditoría · 0 reflows verificados' },
-        { tone: 'warning', en: 'Blur monitor · Stay <= 10 surfaces', es: 'Monitor blur · Mantener <= 10 superficies' }
-      ];
-      pillToneIdx = (pillToneIdx + 1) % states.length;
-      const st = states[pillToneIdx];
-      dynamicPillCtrl.show(t(st.en, st.es), { tone: st.tone });
-      appendMorphLog(`Pill tone switched to "${st.tone}".`, `Tono de píldora cambiado a «${st.tone}».`);
-    });
   }
 
   function syncSpringTelemetryUI() {
-    const presetObj = SPRING_PRESETS[activeSpringKey] || SPRING_PRESETS.snappy;
-    const isReduced = activeSpringKey === 'reduced';
-    const kDisplay = isReduced ? 0 : customStiffness;
-    const cDisplay = isReduced ? 0 : customDamping;
+    const presetObj = SPRING_PRESETS[activeSpringPreset] || SPRING_PRESETS.snappy;
+    const isReduced = activeSpringPreset === 'reduced';
+    const kDisplay = isReduced ? 0 : activeSpringParams.stiffness;
+    const cDisplay = isReduced ? 0 : activeSpringParams.damping;
 
     if (paramStiffnessEl) paramStiffnessEl.textContent = String(kDisplay);
     if (paramDampingEl) paramDampingEl.textContent = String(cDisplay);
@@ -808,11 +627,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paramStretchEl) paramStretchEl.textContent = `${presetObj.maxStretch.toFixed(2)}x`;
     if (stiffnessSlider) {
       stiffnessSlider.disabled = isReduced;
-      if (!isReduced) stiffnessSlider.value = String(customStiffness);
+      if (!isReduced) stiffnessSlider.value = String(activeSpringParams.stiffness);
     }
     if (dampingSlider) {
       dampingSlider.disabled = isReduced;
-      if (!isReduced) dampingSlider.value = String(customDamping);
+      if (!isReduced) dampingSlider.value = String(activeSpringParams.damping);
     }
     if (stiffnessValEl) stiffnessValEl.textContent = String(kDisplay);
     if (dampingValEl) dampingValEl.textContent = String(cDisplay);
@@ -821,19 +640,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applySpringPreset(presetKey, { announce = false } = {}) {
     const presetObj = SPRING_PRESETS[presetKey] || SPRING_PRESETS.snappy;
-    activeSpringKey = presetObj.id;
-    if (activeSpringKey !== 'reduced') {
-      customStiffness = presetObj.stiffness;
-      customDamping = presetObj.damping;
+    activeSpringPreset = presetObj.id;
+    if (activeSpringPreset !== 'reduced') {
+      activeSpringParams = {
+        stiffness: presetObj.stiffness,
+        damping: presetObj.damping
+      };
     }
 
-    slidingLensCtrl.setPreset(activeSpringKey);
-    opticalLoupeCtrl?.setPreset(activeSpringKey);
-    morphingMenuCtrl.setPreset(activeSpringKey);
-    dynamicPillCtrl.setPreset(activeSpringKey);
+    appSwitcherCtrl?.setPreset?.(activeSpringPreset);
+    dynamicPillCtrl?.setPreset?.(activeSpringPreset);
+    Object.values(appControllers).forEach((ctrl) => ctrl?.setSpringPreset?.(activeSpringPreset));
 
     springPresetButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-spring-preset') === activeSpringKey;
+      const isSelected = btn.getAttribute('data-spring-preset') === activeSpringPreset;
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-pressed', String(isSelected));
     });
@@ -841,12 +661,8 @@ document.addEventListener('DOMContentLoaded', () => {
     syncSpringTelemetryUI();
 
     if (announce) {
-      if (activeSpringKey === 'reduced' && !backdropUserPaused) {
-        backdropUserPaused = true;
-        renderBackdropState();
-      }
       dynamicPillCtrl.show(
-        `${t('Active physics', 'Física activa')} · ${getSpringLabel(activeSpringKey)}`
+        `${t('Active physics', 'Física activa')} · ${getSpringLabel(activeSpringPreset)}`
       );
     }
   }
@@ -858,43 +674,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function applyCustomSpringParams() {
+    appSwitcherCtrl?.setSpringParams?.({ ...activeSpringParams });
+    Object.values(appControllers).forEach((ctrl) =>
+      ctrl?.setSpringParams?.({ ...activeSpringParams })
+    );
+    syncSpringTelemetryUI();
+  }
+
   if (stiffnessSlider) {
     stiffnessSlider.addEventListener('input', (e) => {
-      customStiffness = Number(e.target.value) || 420;
-      slidingLensCtrl.setSpringParams({ stiffness: customStiffness, damping: customDamping });
-      opticalLoupeCtrl?.setSpringParams({ stiffness: customStiffness, damping: customDamping });
-      syncSpringTelemetryUI();
+      activeSpringParams = {
+        ...activeSpringParams,
+        stiffness: Number(e.target.value) || 420
+      };
+      applyCustomSpringParams();
     });
   }
 
   if (dampingSlider) {
     dampingSlider.addEventListener('input', (e) => {
-      customDamping = Number(e.target.value) || 32;
-      slidingLensCtrl.setSpringParams({ stiffness: customStiffness, damping: customDamping });
-      opticalLoupeCtrl?.setSpringParams({ stiffness: customStiffness, damping: customDamping });
-      syncSpringTelemetryUI();
+      activeSpringParams = {
+        ...activeSpringParams,
+        damping: Number(e.target.value) || 32
+      };
+      applyCustomSpringParams();
     });
   }
 
+  // SDF Rim Refraction Scale Switcher (4px / 8px / 12px)
+  refractScaleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const scaleNum = Number(btn.getAttribute('data-refract-scale')) || 8;
+      activeRefractScale = scaleNum;
+      refractScaleButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      syncAllLensFilters();
+      Object.values(appControllers).forEach((ctrl) => ctrl?.setRefractScale?.(activeRefractScale));
+      dynamicPillCtrl.show(`${t('SDF rim refraction', 'Refracción SDF de borde')} · ${scaleNum}px`);
+    });
+  });
+
+  // Copy CSS + JSON Parameters
   if (copySpringBtn) {
     copySpringBtn.addEventListener('click', async () => {
-      const presetObj = SPRING_PRESETS[activeSpringKey] || SPRING_PRESETS.snappy;
-      const payload = JSON.stringify(
+      const presetObj = SPRING_PRESETS[activeSpringPreset] || SPRING_PRESETS.snappy;
+      const kVal = activeSpringPreset === 'reduced' ? 0 : activeSpringParams.stiffness;
+      const cVal = activeSpringPreset === 'reduced' ? 0 : activeSpringParams.damping;
+      const cssBlock = [
+        '/* Loupe v1.2.0 Liquid Lens CSS + SDF Refraction */',
+        ':root {',
+        `  --spring-profile: "${activeSpringPreset}";`,
+        `  --lens-refract-pill-scale: ${getPillRefractScale()};`,
+        `  --lens-refract-card-scale: ${getCardRefractScale()};`,
+        `  --lens-refract-circle-scale: ${getCircleRefractScale()};`,
+        '}'
+      ].join('\n');
+      const jsonBlock = JSON.stringify(
         {
-          ...presetObj,
-          stiffness: activeSpringKey === 'reduced' ? 0 : customStiffness,
-          damping: activeSpringKey === 'reduced' ? 0 : customDamping
+          preset: activeSpringPreset,
+          stiffness: kVal,
+          damping: cVal,
+          ior: presetObj.ior,
+          maxStretch: presetObj.maxStretch,
+          refractScalePx: activeRefractScale
         },
         null,
         2
       );
+      const payload = `${cssBlock}\n\n${jsonBlock}`;
       const copied = await copyTextWithFallback(payload);
-      const label = getSpringLabel(activeSpringKey);
+      const label = getSpringLabel(activeSpringPreset);
       const msg = copied
-        ? `${t('Parameters copied', 'Parámetros copiados')} · ${label}`
-        : `${t('Active profile', 'Perfil activo')} · stiffness ${customStiffness}, damping ${customDamping}`;
+        ? `${t('CSS + JSON copied', 'CSS + JSON copiados')} · ${label}`
+        : `${t('Active profile', 'Perfil activo')} · k ${kVal}, c ${cVal}`;
       dynamicPillCtrl.show(msg, { tone: copied ? 'success' : 'neutral' });
-      if (copied) emitSuiteToast(msg, 'success');
+      if (copied) emitSuiteToast(msg, { tone: 'success' });
     });
   }
 
@@ -906,21 +764,20 @@ document.addEventListener('DOMContentLoaded', () => {
       })
     : null;
 
-  applySpringPreset(activeSpringKey, { announce: false });
-  switchSpecimenPanel(activeLensKey, { announce: false });
+  applySpringPreset(activeSpringPreset, { announce: false });
+  switchActiveApp(activeAppKey, { announce: false });
 
   window.addEventListener(
     'pagehide',
     () => {
-      stopConsoleTicker();
-      lab1Observer?.disconnect?.();
       labRevealCtrl?.destroy?.();
-      consoleSpecularCtrl?.destroy?.();
-      slidingLensCtrl?.destroy?.();
-      opticalLoupeCtrl?.destroy?.();
-      morphingMenuCtrl?.destroy?.();
+      appSwitcherCtrl?.destroy?.();
       dynamicPillCtrl?.destroy?.();
       lab1CodeCopyCtrl?.destroy?.();
+      cardFilterCtrl?.destroy?.();
+      pillFilterCtrl?.destroy?.();
+      circleFilterCtrl?.destroy?.();
+      Object.values(appControllers).forEach((ctrl) => ctrl?.destroy?.());
     },
     { once: true }
   );
@@ -2123,11 +1980,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function syncAllLabStrings() {
-    renderBackdropState();
-    switchSpecimenPanel(activeLensKey, { announce: false });
-    renderConsoleState();
-    renderMorphLog();
+    renderStageHint();
     syncSpringTelemetryUI();
+    Object.values(appControllers).forEach((ctrl) => ctrl?.onLangChange?.());
+    updateBlurBudgetTelemetry();
     renderGlassLab();
     renderLightingMode(currentLightMode);
     renderConcentricLab();

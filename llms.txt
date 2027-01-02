@@ -1,8 +1,8 @@
-# Loupe · Industrial Ice-Glass, Liquid Lens Motion & Antigravity Native Design System Skill
+# Loupe · Complete Optical Suite, Full Liquid Glass Lab & Antigravity Native Design System Skill
 
-> Loupe (`loupe-design` v1.1.0) is a multi-provider native plugin and skill for optical-precision frontend engineering and Anti-Slop discipline built for AI coding agents (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). It combines Apple Design (HIG), Optical Craft, the 7th aesthetic archetype Industrial Ice-Glass (Glacial Optics `#ECF1F6` / Darkroom `#090C12`, zero warm or peach tints), compositor-only Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), single-DOM navigation (`styles/loupe-chrome.css` + `scripts/loupe-chrome.js`), English-primary bilingual EN/ES switching (`scripts/loupe-i18n.js`), the live Loupe Mode optical inspector (`scripts/loupe-overlay.js`), mathematical concentric radii auditing (`audit-concentric`, `±2px`), `blur-budget` (`<= 10`), `no-layout-morph-transition`, 3-way token parity (`npm run audit:tokens`), git-diff incremental auditing (`npm run audit:files -- --changed`), alpha-composited WCAG 2.2 AA/AAA contrast verification, progressive `@view-transition`, lifecycle hooks, a read-only auditor subagent (`agents/loupe-auditor.md`), WordPress FSE (`configs/theme.json` v3), Three.js UI Material Bench WebGL, and SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
+> Loupe (`loupe-design` v1.2.0) is a multi-provider native plugin and skill for optical-precision frontend engineering and Anti-Slop discipline built for AI coding agents (Google Antigravity App/CLI/IDE/Remote Agents, Claude Code, Cursor, Codex, Pi). It combines Apple Design (HIG), Optical Craft, the 7th aesthetic archetype Industrial Ice-Glass (Glacial Optics `#ECF1F6` / Darkroom `#090C12`, zero warm or peach tints), compositor-only Liquid Lens Motion (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), single-DOM navigation (`styles/loupe-chrome.css` + `scripts/loupe-chrome.js`), English-primary bilingual EN/ES switching (`scripts/loupe-i18n.js`), the live Loupe Mode optical inspector (`scripts/loupe-overlay.js`), mathematical concentric radii auditing (`audit-concentric`, `±2px`), `blur-budget` (`<= 10`), `no-layout-morph-transition`, 3-way token parity (`npm run audit:tokens`), git-diff incremental auditing (`npm run audit:files -- --changed`), alpha-composited WCAG 2.2 AA/AAA contrast verification, progressive `@view-transition`, lifecycle hooks, a read-only auditor subagent (`agents/loupe-auditor.md`), WordPress FSE (`configs/theme.json` v3), Three.js UI Material Bench WebGL, and SEO/AEO/GEO/LLMO (`sitemap.xml`, `robots.txt`, JSON-LD).
 
-- Version: 1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
+- Version: 1.2.0 ("Complete Optical Suite & Full Liquid Glass Lab")
 - npm Package: `loupe-design`
 - Primary Language: English (with interactive EN/ES toggle across the web showcase)
 - Maintained by: @solopez-pedro (https://github.com/solopez-pedro)
@@ -13,10 +13,10 @@
 - Changelog: https://solopez-pedro.github.io/Loupe/news.html
 - Sitemap (SEO/GEO): https://solopez-pedro.github.io/Loupe/sitemap.xml
 
-## Core Pillars of Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion)
+## Core Pillars of Loupe v1.2.0 (Complete Optical Suite & Full Liquid Glass Lab)
 
 1. **Google Antigravity Native Plugin + Multi-Agent Parity:**
-   - `.antigravity-plugin/plugin.json` manifest (`name: "loupe"`, `version: "1.1.0"`), workspace & Remote Agents autodiscovery via `.agents/skills.json` and `.agents/agents.json`, and an optimized root `SKILL.md` (`< 16 KB`, `description <= 1024` chars with negative triggers) for direct compatibility with Claude Code, Cursor, Codex, and Pi.
+   - `.antigravity-plugin/plugin.json` manifest (`name: "loupe"`, `version: "1.2.0"`), workspace & Remote Agents autodiscovery via `.agents/skills.json` and `.agents/agents.json`, and an optimized root `SKILL.md` (`< 16 KB`, `description <= 1024` chars with negative triggers) for direct compatibility with Claude Code, Cursor, Codex, and Pi.
    - Three modular slash-command skills: `/loupe` (complete 10-phase workflow with real-app study and 2-round subtractive pass), `/loupe-audit` (surgical automated and semantic audit), and `/loupe-mem` (persistent repository memory and plain-language reporting).
    - Native hooks in `hooks.json`: `SessionStart`, `PostToolUse` (instant `.html`/`.css` auditing with full `loupe-ignore` parity), and `Stop` (`continuationActive` loop-prevention guard).
    - Independent read-only auditor subagent (`agents/loupe-auditor.md` using `view_file`) and adaptive light/dark themes (`themes/loupe-optical-light.json` and `themes/loupe-optical-dark.json`) synced with `styles/loupe-tokens.css` and verified WCAG 2.2 AA.

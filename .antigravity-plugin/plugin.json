@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "loupe",
   "displayName": "Loupe",
-  "version": "1.1.0",
-  "description": "Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Industrial Ice-Glass, compositor-only Liquid Lens motion, Spatial Studio Glass, Anti-Slop guardrails, single-DOM navigation, blur-budget (<=10), no-layout-morph-transition, concentric radii & token parity audits, WCAG 2.2 AA contrast, Loupe Mode overlay, Three.js UI Material Bench, WordPress FSE, and persistent repository memory.",
+  "version": "1.2.0",
+  "description": "Loupe v1.2.0 (Complete Optical Suite & Full Liquid Glass Lab): Digital art direction and frontend engineering kit combining Apple HIG, Optical Craft, Industrial Ice-Glass, compositor-only Liquid Lens motion, Spatial Studio Glass, Anti-Slop guardrails, single-DOM navigation, blur-budget (<=10), no-layout-morph-transition, concentric radii & token parity audits, WCAG 2.2 AA contrast, Loupe Mode overlay, Three.js UI Material Bench, WordPress FSE, and persistent repository memory.",
   "author": {
     "name": "solopez-pedro",
     "url": "https://github.com/solopez-pedro"

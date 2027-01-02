@@ -1,13 +1,22 @@
 /* ==========================================================================
-   Loupe v1.1.0 — Laboratorio Interactivo Industrial Ice-Glass & Liquid Lens
-   Solo estilos específicos de showcase.html. Cabecera única, panel móvil,
-   botones base, píldora dinámica, pie y guardarraíles provienen de
-   styles/loupe-tokens.css y styles/loupe-chrome.css.
+   Loupe v1.2.0 — Full Liquid Glass Application Suite & Optical Precision Lab
+   Showcase-specific styles only. Shared single-<nav> header, mobile drawer,
+   base buttons, dynamic pill, footer, and guardrails come from
+   styles/loupe-tokens.css and styles/loupe-chrome.css.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Cabecera del Laboratorio, Riel de Salto Responsivo y Botón Modo Lupa
+   1. Lab Header, Responsive Jump Rail, Loupe Mode Button & Anchor Margins
    -------------------------------------------------------------------------- */
+section[id],
+.lab-section[id] {
+  scroll-margin-top: calc(var(--header-height, 68px) + 20px);
+}
+
+.tech-chip--raw {
+  text-transform: none;
+}
+
 .showcase-hero {
   padding-top: var(--space-8);
   padding-bottom: var(--space-8);
@@ -122,10 +131,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   1B. Lab 1 (Flagship v1.2.0) · Liquid Lens & Spatial Glass Stage
-   Strict blur-budget <= 7/10 in showcase.css; compositor-only animations.
+   1B. Lab 1 (Flagship v1.2.0) · Full Liquid Glass 3-App Suite
+   Static blur-budget in showcase.css = 6/10; compositor-only animations.
    -------------------------------------------------------------------------- */
-.liquid-svg-defs {
+.loupe-svg-defs {
   position: absolute;
   width: 0;
   height: 0;
@@ -133,36 +142,187 @@
   pointer-events: none;
 }
 
-.liquid-lab-layout {
+/* Outer Shell: exact concentric 28px outer / 12px pad -> 16px inner viewport */
+.lab-shell.lg-suite-shell {
+  max-width: 1120px;
+  border-radius: 28px;
+  padding: 12px;
+}
+
+.lg-suite-layout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 12px;
   min-width: 0;
 }
 
-.liquid-stage-header {
+/* Suite Top Bar: Sliding Liquid Lens Switcher + Frame Toggle + Telemetry Chips */
+.lg-suite-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  padding: 4px 4px 0;
 }
 
-.liquid-stage-chips {
+/* Recessed Machined Track (0 blur -> ZERO glass-on-glass under .liquid-lens-thumb) */
+.lg-app-switcher {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, auto);
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lg-app-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.lg-app-switcher.is-dragging {
+  cursor: grabbing;
+}
+
+/* Blur Budget Slot 1/6 in showcase.css · Shared Liquid Glass Material */
+.lg-glass-surface {
+  --specular-x: 22%;
+  --specular-y: 18%;
+  --lg-refract-url: url(#loupe-refract-pill);
+  --lg-refract-filter: var(--glass-blur);
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image:
+    var(--lens-caustic-sheen),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--bg-surface-elevated) 46%, transparent) 0%,
+      transparent 62%
+    );
+  backdrop-filter: var(--lg-refract-filter);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+}
+
+.lg-glass--card {
+  --lg-refract-url: url(#loupe-refract-card);
+}
+
+.lg-glass--pill {
+  --lg-refract-url: url(#loupe-refract-pill);
+}
+
+.lg-glass--circle {
+  --lg-refract-url: url(#loupe-refract-circle);
+}
+
+/* Blur Budget Slot 2/6 in showcase.css · Gliding Liquid Lens Pill */
+.liquid-lens-thumb {
+  --lg-refract-filter: var(--lens-blur);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: var(--lens-surface);
+  backdrop-filter: var(--lg-refract-filter);
+  -webkit-backdrop-filter: var(--lens-blur);
+  box-shadow: var(--lens-specular), var(--shadow-convex);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+@supports (backdrop-filter: blur(1px) url(#loupe-refract-pill)) {
+  .lg-glass-surface {
+    --lg-refract-filter: var(--glass-blur) var(--lg-refract-url);
+  }
+
+  .liquid-lens-thumb {
+    --lg-refract-filter: var(--lens-blur) url(#loupe-refract-pill);
+  }
+}
+
+.liquid-lens-thumb[data-ready="true"] {
+  opacity: 1;
+}
+
+.liquid-lens-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--lens-dispersion-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-app-tab {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.lg-app-tab .icon-solid {
+  display: none;
+}
+
+.lg-app-tab .icon-stroke {
+  display: block;
+}
+
+.lg-app-tab[aria-selected="true"] {
+  color: var(--text-primary);
+}
+
+.lg-app-tab[aria-selected="true"] .icon-solid {
+  display: block;
+}
+
+.lg-app-tab[aria-selected="true"] .icon-stroke {
+  display: none;
+}
+
+.lg-suite-toolbar-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
 
-.liquid-stage-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.liquid-env-switcher {
+.lg-frame-toggle {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -173,7 +333,17 @@
   box-shadow: var(--shadow-concave);
 }
 
-.liquid-env-btn {
+@media (max-width: 767px) {
+  .lg-frame-toggle {
+    display: none;
+  }
+}
+
+.lg-frame-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   min-width: 44px;
   padding: 0 12px;
@@ -186,234 +356,63 @@
   font-weight: 600;
   cursor: pointer;
   transition:
-    background-color var(--duration-normal) ease,
-    color var(--duration-normal) ease,
+    background-color 160ms ease,
+    color 160ms ease,
     transform 140ms var(--ease-loupe-press);
 }
 
-.liquid-env-btn:active {
+.lg-frame-btn:active {
   transform: scale(0.96);
 }
 
-.liquid-env-btn.active {
+.lg-frame-btn.active {
   background: var(--control-active-bg);
   color: var(--control-active-text);
   box-shadow: var(--shadow-convex);
 }
 
-.liquid-backdrop-toggle {
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  font-size: 0.82rem;
-}
-
-.liquid-backdrop-toggle[aria-pressed="true"] {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  border-color: var(--control-active-bg);
-}
-
-/* Real Refraction Stage: 3 switchable optical environments */
-.liquid-refraction-stage {
-  position: relative;
-  border-radius: var(--radius-outer);
-  border: 1px solid var(--border-hairline-strong);
-  background: var(--bg-main);
-  box-shadow: var(--shadow-concave);
-  min-height: 472px;
-  display: flex;
-  flex-direction: column;
-  overflow: visible;
-  isolation: isolate;
-}
-
-.liquid-backdrop-clip {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.liquid-backdrop-grid-layer {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.9;
-  z-index: 1;
-}
-
-.liquid-refraction-stage[data-backdrop-env="horizon"] .liquid-backdrop-grid-layer {
-  background-image:
-    radial-gradient(62% 55% at 20% 24%, var(--horizon-sky-glow), transparent 68%),
-    linear-gradient(180deg, var(--horizon-sky-start) 0%, var(--horizon-sky-mid) 52%, var(--bg-main) 100%);
-  background-size: 100% 100%;
-  opacity: 0.88;
-}
-
-.liquid-refraction-stage[data-backdrop-env="type"] .liquid-backdrop-grid-layer {
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 23px,
-      var(--lens-refract-grid, var(--border-hairline)) 23px,
-      var(--lens-refract-grid, var(--border-hairline)) 24px
-    );
-  background-size: 100% 24px;
-  opacity: 0.95;
-}
-
-@keyframes liquid-backdrop-drift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.liquid-backdrop-track {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: stretch;
-  width: max-content;
-  will-change: transform;
-  animation: liquid-backdrop-drift 26s linear infinite;
-  z-index: 0;
-}
-
-.liquid-backdrop-track.is-paused {
-  animation-play-state: paused;
-}
-
-.liquid-refraction-stage[data-backdrop-env="horizon"] .liquid-backdrop-track {
-  opacity: 0.45;
-}
-
-.liquid-refraction-stage[data-backdrop-env="type"] .liquid-bg-band {
-  background: var(--bg-surface-solid);
-  border-color: var(--border-hairline-strong);
-}
-
-.liquid-refraction-stage[data-backdrop-env="type"] .liquid-bg-numeral {
-  font-size: clamp(2.8rem, 5.5vw, 4.2rem);
-  opacity: 0.96;
-}
-
-.liquid-backdrop-strip {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  flex-shrink: 0;
-}
-
-.liquid-bg-band {
-  width: 220px;
-  border-radius: 14px;
-  padding: var(--space-5);
-  border: 1px solid var(--border-hairline);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-3);
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.liquid-bg-band--glacial {
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--viz-bar-ice-start) 52%, var(--bg-main)) 0%,
-    var(--bg-surface-solid) 100%
-  );
-}
-
-.liquid-bg-band--cobalt {
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--accent) 40%, var(--bg-main)) 0%,
-    color-mix(in srgb, var(--viz-bar-cool) 44%, var(--bg-surface-solid)) 100%
-  );
-}
-
-.liquid-bg-band--frost {
-  background: linear-gradient(
-    155deg,
-    var(--bg-surface-solid) 0%,
-    color-mix(in srgb, var(--viz-bar-cool) 58%, var(--bg-main)) 100%
-  );
-}
-
-.liquid-bg-band--slate {
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--text-primary) 18%, var(--bg-main)) 0%,
-    color-mix(in srgb, var(--accent) 24%, var(--bg-surface-solid)) 100%
-  );
-}
-
-.liquid-bg-code {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.liquid-bg-numeral {
-  font-size: clamp(2.1rem, 4vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.88;
-  font-variant-numeric: tabular-nums;
-}
-
-.liquid-bg-caption {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.liquid-stage-foreground {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.lg-suite-chips {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding: 72px var(--space-3) var(--space-5);
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-@media (min-width: 640px) {
-  .liquid-stage-foreground {
-    padding: 76px var(--space-6) var(--space-6);
-  }
+/* Dedicated Non-Overlapping Stage Toast Slot (CLS = 0, never overlaps app chrome) */
+.lg-toast-rail {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-3);
 }
 
-/* Specimen C: Multi-State Dynamic Command Pill (CLS = 0, compositor-only) */
+.lg-stage-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 1.35;
+  transition: opacity 160ms var(--ease-loupe-out);
+}
+
+.lg-toast-rail:has(.loupe-dynamic-pill--stage.is-visible) .lg-stage-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .loupe-dynamic-pill--stage {
   position: absolute;
-  top: var(--space-4);
-  bottom: auto;
+  top: 0;
+  bottom: 0;
   left: 0;
   right: 0;
-  margin-inline: auto;
-  z-index: 20;
-  max-width: calc(100% - 24px);
+  margin: auto;
+  z-index: 25;
+  max-width: calc(100% - 16px);
   padding: 4px 6px 4px 16px;
-  transform: translate3d(0, -10px, 0) scale(0.94);
+  transform: translate3d(0, -6px, 0) scale(0.95);
 }
 
 .loupe-dynamic-pill--stage.is-visible {
@@ -467,25 +466,44 @@
   transform: scale(0.95);
 }
 
-/* Panels Viewport (stable min-height for CLS = 0) */
-.liquid-panels-viewport {
+/* Responsive App Stage Viewport (16px concentric inside 28px/12px .lg-suite-shell) */
+.lg-app-stage-wrap {
   width: 100%;
-  max-width: 680px;
-  min-height: 292px;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.liquid-specimen-panel {
+.lg-app-stage {
+  position: relative;
   width: 100%;
-  animation: liquid-panel-enter 220ms var(--spring-fluid) both;
+  max-width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-main);
+  box-shadow: var(--shadow-concave);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  container-name: lg-stage;
 }
 
-@keyframes liquid-panel-enter {
+.lg-app-stage[data-frame="mobile"] {
+  max-width: 390px;
+  border-radius: 28px;
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.lg-app-panel {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  animation: lg-panel-enter 220ms var(--spring-fluid) both;
+}
+
+@keyframes lg-panel-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 6px, 0) scale(0.985);
+    transform: translate3d(0, 6px, 0) scale(0.99);
   }
   to {
     opacity: 1;
@@ -493,141 +511,113 @@
   }
 }
 
-/* Shared Active Liquid Glass Surface (Blur Budget Slot 1/7 in showcase.css) */
-.liquid-glass-surface {
-  --specular-x: 22%;
-  --specular-y: 18%;
-  position: relative;
-  background-color: var(--bg-surface);
-  background-image:
-    radial-gradient(
-      68% 62% at var(--specular-x) var(--specular-y),
-      var(--lens-caustic-sheen, color-mix(in srgb, var(--bg-surface-elevated) 68%, transparent)) 0%,
-      transparent 68%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--bg-surface-elevated) 44%, transparent) 0%,
-      transparent 60%
-    );
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
+/* --------------------------------------------------------------------------
+   APP 1: SPATIAL MEDIA PLAYER ("Glacial Acoustics")
+   -------------------------------------------------------------------------- */
+.lg-player-app {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 540px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Panel 1: Spatial Acoustic Console (exact concentric 24px outer - 12px pad = 12px inner) */
-.liquid-console-card {
+.lg-player-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lg-player-backdrop-svg {
   width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-  border-radius: 24px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.liquid-console-top {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-}
-
-.liquid-console-art {
-  height: 78px;
-  border-radius: 12px;
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  padding: 14px 10px;
-}
-
-.waveform-bar {
-  width: 5px;
   height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  transform-origin: bottom center;
-  transform: scaleY(0.32);
-  transition: transform 200ms var(--ease-loupe-out);
+  display: block;
+  object-fit: cover;
+  transition: filter 320ms var(--ease-loupe-out);
 }
 
-.waveform-bar--1 { transform: scaleY(0.36); }
-.waveform-bar--2 { transform: scaleY(0.72); }
-.waveform-bar--3 { transform: scaleY(0.52); }
-.waveform-bar--4 { transform: scaleY(0.92); }
-.waveform-bar--5 { transform: scaleY(0.64); }
-.waveform-bar--6 { transform: scaleY(0.80); }
-.waveform-bar--7 { transform: scaleY(0.42); }
-
-@keyframes console-wave-pulse {
-  0%, 100% { transform: scaleY(0.26); }
-  50% { transform: scaleY(0.96); }
+.lg-player-app[data-track-theme="1"] .lg-player-backdrop-svg {
+  filter: hue-rotate(16deg) saturate(1.1);
 }
 
-.liquid-console-art.is-playing .waveform-bar {
-  animation: console-wave-pulse 920ms var(--spring-fluid) infinite;
+.lg-player-app[data-track-theme="2"] .lg-player-backdrop-svg {
+  filter: hue-rotate(-14deg) brightness(0.92);
 }
 
-.liquid-console-art.is-playing .waveform-bar--2 { animation-delay: -180ms; animation-duration: 780ms; }
-.liquid-console-art.is-playing .waveform-bar--3 { animation-delay: -410ms; animation-duration: 1040ms; }
-.liquid-console-art.is-playing .waveform-bar--4 { animation-delay: -110ms; animation-duration: 720ms; }
-.liquid-console-art.is-playing .waveform-bar--5 { animation-delay: -560ms; animation-duration: 860ms; }
-.liquid-console-art.is-playing .waveform-bar--6 { animation-delay: -290ms; animation-duration: 940ms; }
-.liquid-console-art.is-playing .waveform-bar--7 { animation-delay: -680ms; animation-duration: 810ms; }
+.lg-player-app[data-track-theme="3"] .lg-player-backdrop-svg {
+  filter: hue-rotate(28deg) saturate(1.18);
+}
 
-.liquid-console-meta {
+.lg-player-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--horizon-scrim-top) 0%,
+    var(--horizon-scrim-mid) 46%,
+    var(--horizon-scrim-top) 100%
+  );
+  opacity: 0.72;
+}
+
+.lg-player-top-wrap {
+  position: relative;
+  z-index: 4;
+  padding: 16px 16px 0;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  justify-content: center;
 }
 
-.liquid-console-heading-row {
+.lg-player-topbar {
+  width: 100%;
+  max-width: 780px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--radius-pill);
 }
 
-.liquid-console-title {
-  margin: 0;
-  font-size: 1.05rem;
+.lg-player-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.liquid-console-sub {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-.console-spatial-group {
+.lg-player-spatial-group,
+.lg-player-top-actions {
   display: inline-flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
+  flex-wrap: wrap;
 }
 
-.console-spatial-btn {
+.lg-player-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 11px;
+  padding: 0 12px;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-recessed);
+  background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-family);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition:
     background-color 160ms ease,
     color 160ms ease,
@@ -635,32 +625,378 @@
     transform 140ms var(--ease-loupe-press);
 }
 
-.console-spatial-btn:active {
-  transform: scale(0.96);
+.lg-player-pill-btn:active {
+  transform: scale(0.95);
 }
 
-.console-spatial-btn.active {
+.lg-player-pill-btn.active,
+.lg-player-pill-btn[aria-pressed="true"] {
   background: var(--control-active-bg);
   color: var(--control-active-text);
   border-color: var(--control-active-bg);
 }
 
-.liquid-console-timeline {
+.lg-player-center {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  min-height: 256px;
+}
+
+.lg-player-cover-view {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  transition: opacity 220ms var(--ease-loupe-out), transform 260ms var(--spring-fluid);
+}
+
+.lg-player-artwork-card {
+  width: 168px;
+  height: 168px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  padding: 6px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.lg-player-cover-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 14px;
+}
+
+.lg-player-track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  color: var(--horizon-text);
+}
+
+.lg-player-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--horizon-text);
+}
+
+.lg-player-artist {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--horizon-text-muted);
+}
+
+.lg-player-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--horizon-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live Compositor-Only Optical Waveform (scaleY only) */
+.lg-player-waveform {
+  margin-top: 6px;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--horizon-scrim-top);
+  border: 1px solid color-mix(in srgb, var(--horizon-text) 16%, transparent);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.lg-wave-bar {
+  width: 5px;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--horizon-text);
+  transform-origin: bottom center;
+  transform: scaleY(0.3);
+  transition: transform 200ms var(--ease-loupe-out);
+}
+
+.lg-wave-bar--1 { transform: scaleY(0.32); }
+.lg-wave-bar--2 { transform: scaleY(0.68); }
+.lg-wave-bar--3 { transform: scaleY(0.48); }
+.lg-wave-bar--4 { transform: scaleY(0.90); }
+.lg-wave-bar--5 { transform: scaleY(0.62); }
+.lg-wave-bar--6 { transform: scaleY(0.84); }
+.lg-wave-bar--7 { transform: scaleY(0.40); }
+.lg-wave-bar--8 { transform: scaleY(0.76); }
+.lg-wave-bar--9 { transform: scaleY(0.55); }
+.lg-wave-bar--10 { transform: scaleY(0.88); }
+.lg-wave-bar--11 { transform: scaleY(0.44); }
+.lg-wave-bar--12 { transform: scaleY(0.30); }
+
+@keyframes lg-wave-pulse {
+  0%, 100% { transform: scaleY(0.24); }
+  50% { transform: scaleY(0.96); }
+}
+
+.lg-player-waveform.is-playing .lg-wave-bar {
+  animation: lg-wave-pulse 880ms var(--spring-fluid) infinite;
+}
+
+.lg-player-waveform.is-playing .lg-wave-bar--2 { animation-delay: -160ms; animation-duration: 740ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--3 { animation-delay: -320ms; animation-duration: 980ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--4 { animation-delay: -90ms; animation-duration: 700ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--5 { animation-delay: -480ms; animation-duration: 840ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--6 { animation-delay: -240ms; animation-duration: 910ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--7 { animation-delay: -600ms; animation-duration: 790ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--8 { animation-delay: -140ms; animation-duration: 860ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--9 { animation-delay: -390ms; animation-duration: 760ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--10 { animation-delay: -520ms; animation-duration: 930ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--11 { animation-delay: -270ms; animation-duration: 810ms; }
+.lg-player-waveform.is-playing .lg-wave-bar--12 { animation-delay: -640ms; animation-duration: 960ms; }
+
+/* View B: Inline Lyrics & Queue (solid elevated surface, 0 blur; 20px / 12px -> 8px concentric) */
+.lg-player-queue-view {
+  width: 100%;
+  max-width: 780px;
+}
+
+.lg-player-queue-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.lg-lyrics-col,
+.lg-queue-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lg-queue-heading {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.lg-lyrics-list,
+.lg-queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.console-progress-wrap {
+.lg-lyric-line {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lg-lyric-line.is-current {
+  background: var(--accent-surface);
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  font-weight: 700;
+}
+
+.lg-queue-row {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--bg-surface-recessed);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-loupe-press);
+}
+
+.lg-queue-row:active {
+  transform: scale(0.985);
+}
+
+.lg-queue-row.is-active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+.lg-queue-num,
+.lg-queue-dur {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.lg-queue-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.lg-queue-name {
+  font-size: 0.84rem;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg-queue-sub {
+  font-size: 0.74rem;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Floating Liquid Glass Player Deck (24px / 12px -> 12px concentric) */
+.lg-player-deck-wrap {
+  position: relative;
+  z-index: 6;
+  padding: 0 16px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.lg-player-deck {
+  width: 100%;
+  max-width: 620px;
+  border-radius: 24px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: transform, clip-path;
+  transition:
+    transform var(--duration-lens) var(--spring-fluid),
+    clip-path var(--duration-lens) var(--spring-fluid);
+}
+
+.lg-player-mini-meta {
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lg-player-mini-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg-player-mini-sub {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* MiniPlayer Compact Mode (compositor-only transform/opacity — zero width/height transitions) */
+.lg-player-app[data-mini="true"] .lg-player-cover-view {
+  opacity: 0.28;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.lg-player-deck[data-mini="true"] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  transform: translate3d(0, 4px, 0) scale(0.97);
+}
+
+.lg-player-deck[data-mini="true"] .lg-player-mini-meta {
+  display: flex;
+}
+
+.lg-player-deck[data-mini="true"] .lg-player-scrubber-wrap,
+.lg-player-deck[data-mini="true"] #player-fav-btn,
+.lg-player-deck[data-mini="true"] .lg-vol-anchor {
+  display: none;
+}
+
+.lg-player-deck[data-mini="true"] .lg-player-controls-row {
+  width: auto;
+  justify-content: flex-end;
+}
+
+/* Glass-on-Touch Scrubber (1:1 attachGlassScrubber, scaleX fill + glowing knob) */
+.lg-player-scrubber-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 6px 0;
+}
+
+.lg-scrub-track {
   position: relative;
   min-height: 44px;
   display: flex;
   align-items: center;
+  touch-action: none;
+  cursor: pointer;
 }
 
-.console-progress-track {
+.lg-scrub-rail {
+  position: relative;
   width: 100%;
-  height: 6px;
+  height: 7px;
   border-radius: var(--radius-pill);
   background: var(--progress-thin-track);
   box-shadow: var(--shadow-concave);
@@ -668,59 +1004,85 @@
   pointer-events: none;
 }
 
-.console-progress-fill {
+.lg-scrub-fill {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--progress-thin-fill);
+  background: var(--accent);
   transform-origin: left center;
-  transform: scaleX(var(--console-progress, 0.36));
-  transition: transform 140ms var(--ease-loupe-out);
+  transform: scaleX(var(--scrubber-value, 0.36));
+  will-change: transform;
 }
 
-.console-seek-range {
+.lg-scrub-knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-thumb-bg);
+  border: 1.5px solid var(--glass-thumb-border);
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(calc(var(--scrubber-x, 120px) - 50%), 0, 0) scale(var(--scrubber-scale, 1));
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.lg-scrub-knob.is-active,
+.lg-scrub-knob[data-active="true"] {
+  background: var(--bg-surface-solid);
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+}
+
+.lg-scrub-input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 44px;
   opacity: 0;
-  cursor: pointer;
   margin: 0;
+  cursor: pointer;
 }
 
-.console-time-row {
+.lg-player-timecodes {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-.liquid-console-deck {
+/* Plain Crisp Transport Symbols directly on Glass Deck (ZERO glass-on-glass!) */
+.lg-player-controls-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: 6px;
-  border-radius: 12px;
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
 }
 
-.console-transport-btn,
-.console-play-btn {
+.lg-player-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-player-icon-btn,
+.lg-player-play-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
   border-radius: var(--radius-pill);
+  border: 0;
   cursor: pointer;
   transition:
     background-color 160ms ease,
@@ -728,144 +1090,910 @@
     transform 140ms var(--ease-loupe-press);
 }
 
-.console-transport-btn {
+.lg-player-icon-btn {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-solid);
+  background: transparent;
   color: var(--text-primary);
-  box-shadow: var(--specular-rim);
 }
 
-.console-play-btn {
-  width: 48px;
-  height: 48px;
-  border: 1px solid transparent;
+.lg-player-icon-btn .icon-solid {
+  display: none;
+}
+
+.lg-player-icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.lg-player-icon-btn[aria-pressed="true"] .icon-solid {
+  display: block;
+}
+
+.lg-player-icon-btn[aria-pressed="true"] .icon-stroke {
+  display: none;
+}
+
+.lg-player-play-btn {
+  width: 50px;
+  height: 50px;
   background: var(--control-active-bg);
   color: var(--control-active-text);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--control-active-text) 24%, transparent), var(--shadow-convex);
+  box-shadow: var(--shadow-convex);
 }
 
-.console-transport-btn:active,
-.console-play-btn:active {
-  transform: scale(0.94);
+.lg-player-icon-btn:active,
+.lg-player-play-btn:active {
+  transform: scale(0.93);
 }
 
-/* Panel 2: Draggable Physical Optical Loupe */
-.liquid-loupe-workbench {
+/* Vertical Pill Volume Popover (compositor-only reveal; zero width/height transitions) */
+.lg-vol-anchor {
+  position: relative;
+}
+
+.lg-vol-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  z-index: 20;
+  width: 54px;
+  padding: 12px 6px;
+  border-radius: var(--radius-pill);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  width: 100%;
-}
-
-/* Concentric: 16px outer - 10px pad = 6px inner target field */
-.liquid-loupe-arena {
-  position: relative;
-  min-height: 224px;
-  border-radius: 16px;
-  padding: 10px;
-  background: var(--bg-surface-solid);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--shadow-concave);
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.loupe-target-field {
-  height: 100%;
-  min-height: 202px;
-  border-radius: 6px;
-  padding: var(--space-4);
-  background:
-    linear-gradient(to right, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
-    var(--bg-main);
-  background-size: 20px 20px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
   align-items: center;
+  gap: 8px;
+  transform-origin: bottom center;
+  will-change: transform, opacity, clip-path;
+  animation: lg-popover-in 200ms var(--spring-snappy) both;
 }
 
-@media (max-width: 560px) {
-  .loupe-target-field {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+@keyframes lg-popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-.loupe-target-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-
-.loupe-target-label {
+.lg-vol-output {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
-}
-
-.loupe-target-specimen {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.loupe-target-scale {
+.lg-vol-range {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 44px;
+  height: 112px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   APP 2: EDITORIAL SCROLL FEED ("Optical Dispatch")
+   -------------------------------------------------------------------------- */
+.lg-feed-app {
+  position: relative;
+  height: 540px;
+  background: var(--bg-main);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lg-feed-top-scrim,
+.lg-feed-bottom-scrim {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lg-feed-top-scrim {
+  top: 0;
+  height: 88px;
+  background: linear-gradient(180deg, var(--bg-main) 18%, transparent 100%);
+}
+
+.lg-feed-bottom-scrim {
+  bottom: 0;
+  height: 92px;
+  background: linear-gradient(0deg, var(--bg-main) 14%, transparent 100%);
+}
+
+.lg-feed-topbar-wrap {
+  position: absolute;
+  top: 12px;
+  inset-inline: 12px;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lg-feed-topbar {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: var(--radius-pill);
+}
+
+.lg-feed-cat-tablist {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, auto);
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Crisp Specular Frosted Indicator (0 extra blur -> ZERO glass-on-glass inside blurred bar) */
+.lg-feed-cat-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: var(--control-active-bg);
+  box-shadow: var(--shadow-convex);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.lg-feed-cat-thumb[data-ready="true"] {
+  opacity: 1;
+}
+
+.lg-feed-cat-tab {
+  position: relative;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.lg-feed-cat-tab[aria-selected="true"] {
+  color: var(--control-active-text);
+}
+
+.lg-feed-count {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lg-feed-search-panel {
+  position: absolute;
+  top: 72px;
+  inset-inline: 16px;
+  z-index: 10;
+  max-width: 520px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.lg-feed-search-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+}
+
+.lg-feed-search-clear {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Real Vertically Scrollable Stage (540px tall; cards pass underneath floating glass chrome) */
+.lg-feed-scroller {
+  height: 540px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 84px 16px 96px;
+}
+
+.lg-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* Non-Glass Illustrated Editorial Card (concentric 18px outer / 6px pad -> 12px art) */
+.lg-feed-card {
+  border-radius: 18px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  overflow: hidden;
+  transition: transform 180ms var(--spring-snappy), border-color 180ms ease;
+}
+
+.lg-feed-card-btn {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.lg-feed-card-art {
+  width: 100%;
+  aspect-ratio: 320 / 128;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.lg-feed-card-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lg-feed-card-body {
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lg-feed-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.lg-feed-card-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.lg-feed-card-excerpt {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--text-secondary);
 }
 
-.loupe-ring-outer {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  padding: 8px;
-  border: 1.5px solid var(--accent);
+.lg-feed-empty {
+  margin: 48px auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Bottom Floating Liquid Glass Toolbar + Detached Back-to-Top Orb (attachScrollMinimize) */
+.lg-feed-dock-wrap {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 14px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.lg-feed-bottom-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  will-change: transform, clip-path, opacity;
+  transition:
+    transform var(--duration-lens) var(--spring-fluid),
+    clip-path var(--duration-lens) var(--spring-fluid),
+    opacity 200ms ease;
+}
+
+.lg-feed-bottom-bar[data-minimized="true"] {
+  transform: translate3d(0, 10px, 0) scale(0.86);
+  opacity: 0.94;
+}
+
+.lg-feed-bar-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-loupe-press);
 }
 
-.loupe-ring-inner {
+.lg-feed-bar-btn:active {
+  transform: scale(0.95);
+}
+
+.lg-feed-bar-btn .icon-solid {
+  display: none;
+}
+
+.lg-feed-bar-btn[aria-pressed="true"],
+.lg-feed-bar-btn[aria-expanded="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.lg-feed-bar-btn[aria-pressed="true"] .icon-solid {
+  display: block;
+}
+
+.lg-feed-bar-btn[aria-pressed="true"] .icon-stroke {
+  display: none;
+}
+
+.lg-feed-orb-btn {
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.75);
+  will-change: transform, opacity;
+  transition:
+    transform var(--duration-lens) var(--spring-snappy),
+    opacity 200ms ease;
+}
+
+.lg-feed-orb-btn[data-visible="true"],
+.lg-feed-orb-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Inline Spatial Article Reader Overlay */
+.lg-feed-reader {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: var(--bg-surface-solid);
+  display: flex;
+  flex-direction: column;
+  animation: lg-panel-enter 200ms var(--spring-fluid) both;
+}
+
+.lg-feed-reader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface-elevated);
+}
+
+.lg-feed-reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lg-feed-reader-btn[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+.lg-feed-reader-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 32px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lg-feed-reader-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.lg-feed-reader-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lg-feed-reader-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+}
+
+.lg-feed-reader-body {
+  margin: 4px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.lg-feed-reader-spec {
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   APP 3: SPATIAL TELEMETRY DASHBOARD ("Studio Control Center")
+   -------------------------------------------------------------------------- */
+.lg-dash-app {
+  position: relative;
+  min-height: 540px;
+  background: var(--bg-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.lg-dash-canvas {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  padding-bottom: 84px;
+}
+
+.lg-dash-horizon {
+  position: relative;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+}
+
+.lg-dash-app.has-scrim .horizon-scrim {
+  opacity: 1;
+}
+
+.lg-dash-horizon-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--horizon-text);
+}
+
+.lg-dash-horizon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lg-dash-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--horizon-text);
+}
+
+.lg-dash-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--horizon-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-dash-horizon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lg-dash-scrim-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--horizon-text) 32%, transparent);
+  background: var(--horizon-scrim-top);
+  color: var(--horizon-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 140ms var(--ease-loupe-press);
+}
+
+.lg-dash-scrim-btn:active {
+  transform: scale(0.95);
+}
+
+.lg-dash-body {
+  position: relative;
+  z-index: 2;
+  padding: 0 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 3 Clickable Animated SVG Metric Rings */
+.lg-dash-rings-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lg-dash-ring-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 76px;
+  border-radius: 16px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 140ms var(--ease-loupe-press);
+}
+
+.lg-dash-ring-card:active {
+  transform: scale(0.98);
+}
+
+.lg-dash-ring-card.is-selected,
+.lg-dash-ring-card[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.lg-ring-svg {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.lg-ring-track {
+  fill: none;
+  stroke: var(--progress-thin-track);
+  stroke-width: 5.5;
+}
+
+.lg-ring-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 157.08;
+  stroke-dashoffset: var(--ring-offset, 12);
+  transition: stroke-dashoffset 420ms var(--spring-fluid);
+}
+
+.lg-ring-arc--clarity {
+  --ring-offset: 4;
+  stroke: var(--accent);
+}
+
+.lg-ring-arc--fps {
+  --ring-offset: 8;
+  stroke: var(--success-solid);
+}
+
+.lg-ring-arc--wcag {
+  --ring-offset: 12;
+  stroke: var(--control-active-bg);
+}
+
+.lg-ring-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lg-ring-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-ring-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.lg-dash-detail-panel {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lg-dash-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.lg-dash-detail-formula {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-dash-detail-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Split Row: Calibration Card + Concentric Mini-Map Card (18px / 12px -> 6px) */
+.lg-dash-split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 12px;
+}
+
+.lg-dash-app[data-dash-view="optics"] #dash-card-map {
+  display: none;
+}
+
+.lg-dash-app[data-dash-view="optics"] .lg-dash-split-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lg-dash-app[data-dash-view="sector"] #dash-card-calibration {
+  display: none;
+}
+
+.lg-dash-app[data-dash-view="sector"] .lg-dash-split-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lg-dash-card {
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#dash-card-calibration {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lg-dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lg-dash-card-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lg-dash-load-num {
+  font-size: 1.35rem;
+}
+
+.lg-dash-load-fill {
+  --progress-scale: 0.74;
+}
+
+.lg-dash-steppers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lg-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+}
+
+.lg-stepper-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.lg-stepper-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.lg-stepper-val {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-stepper-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lg-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 120ms var(--ease-loupe-press);
+}
+
+.lg-stepper-btn:active {
+  transform: scale(0.92);
+}
+
+.lg-dash-sector-coords {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Concentric 18px card - 12px pad = 6px inner map frame */
+.lg-dash-map-frame {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--map-land);
+  aspect-ratio: 240 / 132;
+}
+
+.lg-dash-map-svg {
   width: 100%;
   height: 100%;
-  border-radius: 10px;
-  border: 1.5px dashed var(--text-primary);
   display: block;
 }
 
-.loupe-target-bars {
-  display: grid;
-  grid-template-columns: repeat(4, 14px);
-  gap: 5px;
-  align-items: end;
-  height: 52px;
-}
-
-.loupe-target-bars span {
-  display: block;
-  border-radius: 4px;
-  background: var(--accent);
-}
-
-.loupe-target-bars span:nth-child(1) { height: 28px; background: var(--viz-bar-cool); }
-.loupe-target-bars span:nth-child(2) { height: 48px; background: var(--accent); }
-.loupe-target-bars span:nth-child(3) { height: 38px; background: var(--success-solid); }
-.loupe-target-bars span:nth-child(4) { height: 22px; background: var(--control-active-bg); }
-
-.liquid-loupe-puck {
+/* Toggleable Draggable Optical Inspection Loupe Puck */
+.lg-dash-loupe-puck {
   position: absolute;
   top: 0;
   left: 0;
@@ -878,15 +2006,17 @@
   justify-content: center;
   padding-bottom: 12px;
   will-change: transform;
-  z-index: 4;
-  box-shadow: var(--lens-specular), var(--shadow-floating);
+  z-index: 12;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.liquid-loupe-puck.is-dragging {
+.lg-dash-loupe-puck.is-dragging {
   cursor: grabbing;
 }
 
-.liquid-loupe-puck::before {
+.lg-dash-loupe-puck::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -903,7 +2033,7 @@
 .loupe-puck-crosshair-y {
   position: absolute;
   pointer-events: none;
-  background: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 46%, transparent);
 }
 
 .loupe-puck-crosshair-x {
@@ -934,364 +2064,102 @@
   font-variant-numeric: tabular-nums;
 }
 
-.liquid-loupe-controls {
+/* Dashboard Floating Bottom Control Dock + Detached '+' FAB & FLIP Morphing Menu */
+.lg-dash-dock-assembly {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 14px;
+  z-index: 16;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
 }
 
-.loupe-refract-group {
+.lg-dash-dock {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: 3px;
+  padding: 5px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
+  max-width: calc(100% - 66px);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.loupe-refract-btn {
-  min-height: 44px;
+.lg-dash-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.lg-dash-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-width: 44px;
-  padding: 0 11px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-family);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-loupe-press);
 }
 
-.loupe-refract-btn.active {
+.lg-dash-dock-btn:active {
+  transform: scale(0.95);
+}
+
+.lg-dash-dock-btn .icon-solid {
+  display: none;
+}
+
+.lg-dash-dock-btn[aria-pressed="true"] {
   background: var(--control-active-bg);
   color: var(--control-active-text);
 }
 
-.loupe-telemetry-pill {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-surface-solid);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-.loupe-center-btn {
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 0.8rem;
-}
-
-/* Panel 3: Morph & Pill Command Surface (0 blur; concentric 16px - 12px = 4px + 2px -> 6px) */
-.liquid-morph-workbench {
-  width: 100%;
-  border-radius: 16px;
-  padding: 12px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-convex);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.morph-wb-head {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.morph-wb-title {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.morph-wb-desc {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-}
-
-.morph-wb-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.morph-event-log {
-  min-height: 4.5rem;
-  font-size: 0.76rem;
-}
-
-/* Panel 4: Live Spring Impulse Curve & GPU Blur-Budget Meter (0 extra blur) */
-.liquid-physics-workbench {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.physics-curve-panel {
-  border-radius: 14px;
-  padding: 12px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-convex);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.physics-curve-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.physics-curve-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.spring-curve-svg {
-  width: 100%;
-  height: 112px;
+.lg-dash-dock-btn[aria-pressed="true"] .icon-solid {
   display: block;
 }
 
-.spring-grid-line {
-  stroke: var(--border-hairline-strong);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-
-.spring-grid-line--base {
-  stroke-dasharray: none;
-  stroke: var(--border-hairline);
-}
-
-.spring-curve-area {
-  fill: var(--accent-surface);
-}
-
-.spring-curve-path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.spring-curve-dot {
-  fill: var(--control-active-bg);
-  stroke: var(--bg-surface-solid);
-  stroke-width: 2;
-}
-
-.physics-gpu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-@media (max-width: 600px) {
-  .physics-gpu-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.physics-gpu-cell {
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--specular-rim);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.physics-gpu-val {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.physics-gpu-sub {
-  font-size: 0.74rem;
-  color: var(--text-tertiary);
-}
-
-/* Specimen A + B: Floating Capsule Dock + Sliding Lens + '+' Morphing Button */
-.liquid-dock-assembly {
-  position: relative;
-  z-index: 15;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  max-width: 100%;
-}
-
-@media (min-width: 560px) {
-  .liquid-dock-assembly {
-    gap: var(--space-3);
-  }
-}
-
-/* Blur Budget Slot 2/7 in showcase.css (capsule dock only; FAB uses crisp machined glass) */
-.liquid-dock-capsule {
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(46px, 1fr);
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.liquid-dock-capsule.is-dragging {
-  cursor: grabbing;
-}
-
-/* Blur Budget Slot 3/7 in showcase.css (progressive SVG rim refraction via CSS custom property) */
-.liquid-lens-thumb {
-  --lens-blur-filter: var(--lens-blur);
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  border-radius: var(--radius-pill);
-  background: var(--lens-surface);
-  backdrop-filter: var(--lens-blur-filter);
-  -webkit-backdrop-filter: var(--lens-blur);
-  box-shadow: var(--lens-specular), var(--shadow-convex);
-  pointer-events: none;
-  will-change: transform;
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-
-@supports (backdrop-filter: blur(1px) url(#loupe-lens-refract)) {
-  .liquid-lens-thumb {
-    --lens-blur-filter: var(--lens-blur) url(#loupe-lens-refract);
-  }
-}
-
-.liquid-lens-thumb[data-ready="true"] {
-  opacity: 1;
-}
-
-.liquid-lens-thumb::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: var(--lens-dispersion-border);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.liquid-dock-tab {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 48px;
-  min-height: 48px;
-  padding: 4px 6px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-family);
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1.1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 180ms ease;
-}
-
-@media (min-width: 560px) {
-  .liquid-dock-capsule {
-    padding: 5px;
-    gap: 4px;
-  }
-
-  .liquid-dock-tab {
-    flex-direction: row;
-    gap: 7px;
-    min-width: 44px;
-    min-height: 46px;
-    padding: 0 16px;
-    font-size: 0.84rem;
-  }
-}
-
-.liquid-dock-tab .icon-solid {
+.lg-dash-dock-btn[aria-pressed="true"] .icon-stroke {
   display: none;
 }
 
-.liquid-dock-tab .icon-stroke {
-  display: block;
+.lg-dash-loupe-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
-.liquid-dock-tab[aria-selected="true"] {
-  color: var(--text-primary);
+.lg-dock-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-hairline-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
 }
 
-.liquid-dock-tab[aria-selected="true"] .icon-solid {
-  display: block;
-}
-
-.liquid-dock-tab[aria-selected="true"] .icon-stroke {
-  display: none;
-}
-
-/* Specimen B: Circular '+' FAB (machined elevated surface, 0 extra blur) + Morphing Menu */
+/* Detached Circular '+' FAB (0 extra blur) + FLIP Morphing Glass Menu */
 .liquid-morph-anchor {
   position: relative;
   flex-shrink: 0;
+  pointer-events: auto;
 }
 
 .liquid-dock-fab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   min-width: 44px;
   min-height: 44px;
   border-radius: var(--radius-pill);
@@ -1304,13 +2172,6 @@
     background-color 180ms ease,
     color 180ms ease,
     transform 180ms var(--spring-snappy);
-}
-
-@media (min-width: 560px) {
-  .liquid-dock-fab {
-    width: 56px;
-    height: 56px;
-  }
 }
 
 .liquid-dock-fab:active {
@@ -1331,7 +2192,7 @@
   transform: rotate(45deg);
 }
 
-/* Blur Budget Slot 4/7 in showcase.css · Concentric 20px outer - 6px pad = 14px inner rows */
+/* Blur Budget Slot 3/6 in showcase.css · Concentric 20px outer - 6px pad = 14px inner rows */
 .liquid-morph-menu {
   position: absolute;
   right: 0;
@@ -1380,55 +2241,203 @@
   flex-shrink: 0;
 }
 
-/* Physical Feel Calibrator (Presets + Continuous Sliders) */
-.liquid-calibrator {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-inner);
+/* --------------------------------------------------------------------------
+   Container Queries: Native 390px Mobile Frame Adaptation across all 3 Apps
+   -------------------------------------------------------------------------- */
+@container lg-stage (max-width: 540px) {
+  .lg-player-topbar {
+    border-radius: 20px;
+    padding: 8px 10px;
+    justify-content: center;
+  }
+
+  .lg-player-cover-view {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .lg-player-artwork-card {
+    width: 132px;
+    height: 132px;
+  }
+
+  .lg-player-track-info {
+    align-items: center;
+  }
+
+  .lg-player-queue-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-feed-topbar {
+    padding: 4px 6px;
+  }
+
+  .lg-feed-count {
+    display: none;
+  }
+
+  .lg-feed-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-feed-bar-label {
+    display: none;
+  }
+
+  .lg-feed-bar-btn {
+    padding: 0 12px;
+  }
+
+  .lg-dash-rings-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-dash-split-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-dash-steppers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-dash-dock-btn span {
+    display: none;
+  }
+
+  .lg-dash-dock-btn {
+    padding: 0 10px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Collapsible Physics, Optics & GPU Telemetry Drawer (16px concentric inside 28px/12px)
+   -------------------------------------------------------------------------- */
+.lg-calibrator-drawer {
+  border-radius: 16px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim);
+  overflow: hidden;
 }
 
-@media (min-width: 900px) {
-  .liquid-calibrator {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: end;
-    gap: var(--space-5);
-  }
+.lg-calibrator-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
 }
 
-.liquid-calibrator-presets,
-.liquid-calibrator-telemetry {
+.lg-calibrator-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lg-calibrator-summary-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lg-calibrator-summary-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lg-calibrator-body {
+  padding: 4px 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-@media (min-width: 640px) {
-  .liquid-calibrator-telemetry {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.liquid-calibrator-sliders {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  padding-top: var(--space-3);
+  gap: 14px;
   border-top: 1px solid var(--border-hairline);
 }
 
-@media (min-width: 640px) {
-  .liquid-calibrator-sliders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.lg-calibrator-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 10px;
+}
+
+@media (min-width: 860px) {
+  .lg-calibrator-row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
   }
+}
+
+.lg-calibrator-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lg-refract-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loupe-refract-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.loupe-refract-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.loupe-refract-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.lg-calibrator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 860px) {
+  .lg-calibrator-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.lg-calibrator-sliders-col,
+.lg-calibrator-telemetry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
 }
 
 .calibrator-slider-field {
@@ -1440,13 +2449,12 @@
 .liquid-params-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
-  flex: 1;
-  min-width: 0;
+  gap: 8px;
+  margin-top: auto;
 }
 
 .liquid-param-cell {
-  padding: var(--space-2) var(--space-2);
+  padding: 8px 6px;
   border-radius: 6px;
   background: var(--bg-surface-recessed);
   border: 1px solid var(--border-hairline);
@@ -1460,7 +2468,7 @@
 
 .liquid-param-key {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: var(--text-tertiary);
   text-transform: uppercase;
@@ -1478,12 +2486,101 @@
 .liquid-copy-params-btn {
   flex-shrink: 0;
   min-height: 44px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
-/* Progressive Inspect & Copy Code Drawer (0 extra blur) */
-.code-drawer {
+.physics-curve-panel {
   border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.physics-curve-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lg-cal-curve-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.spring-curve-svg {
+  width: 100%;
+  height: 92px;
+  display: block;
+}
+
+.spring-grid-line {
+  stroke: var(--border-hairline-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.spring-grid-line--base {
+  stroke-dasharray: none;
+  stroke: var(--border-hairline);
+}
+
+.spring-curve-area {
+  fill: var(--accent-surface);
+}
+
+.spring-curve-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spring-curve-dot {
+  fill: var(--control-active-bg);
+  stroke: var(--bg-surface-solid);
+  stroke-width: 2;
+}
+
+.physics-gpu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .physics-gpu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.physics-gpu-cell {
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.physics-gpu-val {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Progressive Inspect & Copy Code Drawer (16px concentric inside 28px/12px; 0 extra blur) */
+.code-drawer {
+  border-radius: 16px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim);
@@ -1530,12 +2627,36 @@
   justify-content: flex-end;
 }
 
+/* All Lab 1 :hover states strictly guarded for fine pointer devices */
 @media (hover: hover) and (pointer: fine) {
-  .liquid-dock-tab:not([aria-selected="true"]):hover,
-  .liquid-env-btn:not(.active):hover,
-  .loupe-refract-btn:not(.active):hover,
-  .console-spatial-btn:not(.active):hover {
+  .lg-app-tab:not([aria-selected="true"]):hover,
+  .lg-frame-btn:not(.active):hover,
+  .lg-player-pill-btn:not(.active):not([aria-pressed="true"]):hover,
+  .lg-feed-cat-tab:not([aria-selected="true"]):hover,
+  .lg-feed-bar-btn:not([aria-pressed="true"]):hover,
+  .lg-dash-dock-btn:not([aria-pressed="true"]):hover,
+  .loupe-refract-btn:not(.active):hover {
     color: var(--text-primary);
+  }
+
+  .lg-player-icon-btn:hover {
+    background: var(--bg-surface-recessed);
+  }
+
+  .lg-lyric-line:not(.is-current):hover,
+  .lg-queue-row:not(.is-active):hover,
+  .liquid-morph-item:hover,
+  .lg-stepper-btn:hover {
+    background: var(--bg-surface-elevated);
+  }
+
+  .lg-feed-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hairline-strong);
+  }
+
+  .lg-dash-ring-card:hover {
+    border-color: var(--border-hairline-strong);
   }
 
   .liquid-dock-fab:not([aria-expanded="true"]):hover {
@@ -1543,19 +2664,11 @@
     transform: translateY(-1px);
   }
 
-  .liquid-morph-item:hover {
-    background: var(--bg-surface-recessed);
-  }
-
-  .console-transport-btn:hover {
-    background: var(--bg-surface-elevated);
-    transform: translateY(-1px);
-  }
-
   .loupe-dynamic-pill-action:hover {
     background: color-mix(in srgb, currentColor 24%, transparent);
   }
 
+  .lg-calibrator-summary:hover,
   .code-drawer-summary:hover {
     background: var(--bg-surface-recessed);
   }
@@ -1910,7 +3023,7 @@
 
 .wb-metrics-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.38fr);
   gap: var(--space-2);
   padding: 8px;
   border-radius: 12px;
@@ -1942,7 +3055,8 @@
   justify-content: space-between;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -3447,14 +4561,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   11. Respeto a prefers-reduced-transparency y prefers-reduced-motion
+   11. Respect prefers-reduced-transparency and prefers-reduced-motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   .showcase-jump-bar,
-  .liquid-glass-surface,
-  .liquid-dock-capsule,
-  .liquid-dock-fab,
+  .lg-glass-surface,
   .liquid-lens-thumb,
+  .lg-feed-cat-thumb,
+  .liquid-dock-fab,
   .liquid-morph-menu,
   .glass-specimen,
   .dock-capsule,
@@ -3474,9 +4588,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liquid-backdrop-track,
-  .liquid-specimen-panel,
-  .liquid-console-art.is-playing .waveform-bar {
+  .lg-app-panel,
+  .lg-feed-reader,
+  .lg-vol-popover,
+  .lg-player-waveform.is-playing .lg-wave-bar {
     animation: none !important;
     transform: none !important;
   }
@@ -3484,19 +4599,37 @@
   .showcase-jump-link,
   .lab-seg-btn,
   .layer-toggle-btn,
-  .liquid-env-btn,
+  .lg-app-tab,
+  .lg-frame-btn,
+  .lg-stage-hint,
   .liquid-lens-thumb,
-  .liquid-dock-tab,
+  .lg-feed-cat-thumb,
+  .lg-feed-cat-tab,
+  .lg-player-backdrop-svg,
+  .lg-player-pill-btn,
+  .lg-player-cover-view,
+  .lg-wave-bar,
+  .lg-lyric-line,
+  .lg-queue-row,
+  .lg-player-deck,
+  .lg-scrub-knob,
+  .lg-player-icon-btn,
+  .lg-player-play-btn,
+  .lg-feed-card,
+  .lg-feed-bottom-bar,
+  .lg-feed-bar-btn,
+  .lg-feed-orb-btn,
+  .lg-feed-reader-btn,
+  .lg-dash-scrim-btn,
+  .lg-dash-ring-card,
+  .lg-ring-arc,
+  .lg-stepper-btn,
+  .lg-dash-dock-btn,
   .liquid-dock-fab,
   .liquid-fab-icon,
   .liquid-morph-item,
   .loupe-dynamic-pill--stage,
   .loupe-dynamic-pill-action,
-  .console-spatial-btn,
-  .console-progress-fill,
-  .console-transport-btn,
-  .console-play-btn,
-  .waveform-bar,
   .loupe-refract-btn,
   .glass-specimen,
   .lighting-tile,

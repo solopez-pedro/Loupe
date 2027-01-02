@@ -1,7 +1,7 @@
-# DESIGN-SPEC.md — Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion")
+# DESIGN-SPEC.md — Loupe v1.2.0 ("Complete Optical Suite & Full Liquid Glass Lab")
 
-- **Active State:** `v1.1.0` ("Industrial Ice-Glass & Liquid Lens Motion") + English-Primary Bilingual Localization (`EN / ES` top-header switcher) — see **PART H** and **PART I** below
-- **Scope:** Architectural specification evolution (`v2.7.0 → v3.1.0 → Loupe v1.0.0 → Loupe v1.1.0 → EN-Primary Bilingual`) incorporating the 7th official archetype **Industrial Ice-Glass**, the compositor-only **Liquid Lens Motion** system (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), the **3D UI Material Bench**, deterministic `blur-budget` & `no-layout-morph-transition` rules, and the English-primary web showcase & full English documentation with zero-dependency `EN / ES` switching (`scripts/loupe-i18n.js` + `scripts/i18n-es.js`).
+- **Active State:** `v1.2.0` ("Complete Optical Suite & Full Liquid Glass Lab") building on `v1.1.0` ("Industrial Ice-Glass & Liquid Lens Motion") + English-Primary Bilingual Localization (`EN / ES` top-header switcher) — see **PART H** through **PART K** below
+- **Scope:** Architectural specification evolution (`v2.7.0 → v3.1.0 → Loupe v1.0.0 → Loupe v1.1.0 → Loupe v1.2.0`) incorporating the 7th official archetype **Industrial Ice-Glass**, the compositor-only **Liquid Lens Motion** system (`references/liquid-lens-motion.md` + `scripts/liquid-lens.js`), the **3D UI Material Bench**, deterministic `blur-budget` & `no-layout-morph-transition` rules, the English-primary web showcase & full English documentation with zero-dependency `EN / ES` switching (`scripts/loupe-i18n.js` + `scripts/i18n-es.js`), and the unified `1.2.0` Complete Optical Suite & Full Liquid Glass Lab.
 - **Non-Negotiable Invariants:** Single `<nav>` in the DOM (`< 880px`), `blur-budget` (`<= 10` active `backdrop-filter: blur()` surfaces per view), `no-layout-morph-transition` (zero `width`/`height` animations on menus/popovers/pills/lenses), 100% parity across `styles/loupe-tokens.css`, `configs/theme.json`, and `themes/loupe-optical-{light,dark}.json`, WCAG 2.2 AA contrast (`>= 4.5:1`) across all states (including `--lens-surface`, `--pill-bg`/`--pill-text`, `--bg-surface-ice`, hover/copied, exception pills, and mid-scrim), `CLS = 0`, zero Dead UI, zero inline `style="..."`, and strict concentric radii.
 
 ---
@@ -162,3 +162,11 @@ Grounded in `21ar/open-ui` `1379141033` (*Linear Issue Actions Popup*):
   - **`blocked` (`24` techniques):** Rejected by default (`CRITICAL_REJECT`, Anti-Slop, WCAG 2.2/2.3.1), each linked to a non-blocked Loupe alternative and localized EN/ES prompt guidance.
 - **Zero-Dependency Motion Primitives (`scripts/loupe-motion.js`):** `attachTactilePress` (`button-press-scale` with `pointercancel` & `blur` guards), `runFlipTransition` (`flip-technique` compositor-only WAAPI), `observeScrollReveal` (`stagger-reveal` capped delay), `animateCounter` (`counter-animation` with `tabular-nums`), `attachSwipeDismiss` (`swipe-to-dismiss` 1:1 Pointer Events + keyboard), `triggerErrorShake` (`error-shake` silenced on reduced motion), and `attachCopyMorph` (`copy-to-clipboard` with AA `.is-copied`).
 - **Interactive Showcase Lab (`showcase.html#lab-handbook`):** Lab 8 provides a live calibrated primitives sandbox (Tactile Press, FLIP Reorder, Stagger Reveal, Counter, Swipe-to-Dismiss, Error Shake) plus an offline searchable/filterable explorer of all 208 techniques with EN/ES Loupe-calibrated prompt copy — built strictly on solid machined surfaces (0 new `backdrop-filter: blur()` rules to keep `blur-budget <= 10`).
+
+---
+
+## PART K — Loupe v1.2.0 ("Complete Optical Suite & Full Liquid Glass Lab")
+
+- **Unified Release Identity:** Consolidates `package.json` (`loupe-design@1.2.0`), `.antigravity-plugin/plugin.json` (`loupe@1.2.0`), `scripts/validate-antigravity.js`, `AGENTS.md`, `rules/AGENTS.md`, all 4 `SKILL.md` surfaces, `agents/loupe-auditor.md`, `README.md`, `llms.txt`, and `DESIGN-SPEC.md` cleanly to `1.2.0` while preserving historical `v1.0.0` and `v1.1.0` lineage.
+- **Complete Optical Suite & Full Liquid Glass Lab:** Expands the showcase lab and Liquid Lens motion engine on top of `v1.1.0` Industrial Ice-Glass tokens without breaking any existing non-negotiable invariant (`blur-budget <= 10`, `no-layout-morph-transition`, single-DOM `<nav>`, 100% 3-way token parity, WCAG 2.2 AA contrast in light & dark modes, `CLS = 0`, zero inline styles, and strict concentric radii).
+

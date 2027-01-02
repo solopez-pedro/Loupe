@@ -1,5 +1,5 @@
 /**
- * Loupe v1.1.0 — Main Landing Page Interactive Engine
+ * Loupe v1.2.0 — Main Landing Page Interactive Engine
  * ("Industrial Ice-Glass & Liquid Lens Motion")
  * Delegates shared single-DOM header, theme, text-size, Loupe Mode, Command
  * Palette, and EN/ES i18n to scripts/loupe-chrome.js; integrates the 3D UI
@@ -238,12 +238,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const to = parseFloat(el.getAttribute('data-counter-to') || '0');
       const decimals = parseInt(el.getAttribute('data-counter-decimals') || '0', 10);
       const suffix = el.getAttribute('data-counter-suffix') || '';
+      const safeTo = Number.isFinite(to) ? to : 0;
+      if (safeTo === 0) {
+        el.textContent = `0${suffix}`;
+        return;
+      }
       const counter = animateCounter(el, {
         from: Number.isFinite(from) ? from : 0,
-        to: Number.isFinite(to) ? to : 0,
+        to: safeTo,
         decimals: Number.isFinite(decimals) ? decimals : 0,
         suffix,
-        duration: 640,
+        duration: 380,
         locale: 'en-US'
       });
       activeCounters.push(counter);
@@ -407,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 6. Playground Panel 1: "UI Slop vs. Loupe v1.1 Standard" + Roving Nav
+  // 6. Playground Panel 1: "UI Slop vs. Loupe v1.2 Standard" + Roving Nav
   // ==========================================================================
   const btnUnslopBad = document.getElementById('toggle-unslop-bad');
   const btnUnslopGood = document.getElementById('toggle-unslop-good');
@@ -428,8 +433,8 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     } else {
       unslopNotes.innerHTML = t(
-        '<span class="note-status-good">Loupe v1.1 Standard:</span> plain copy, neutral 1px dividers, full-row clickable targets with directional chevrons, and a badge reserved strictly for the exception ("Delayed").',
-        '<span class="note-status-good">Estándar Loupe v1.1:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).'
+        '<span class="note-status-good">Loupe v1.2 Standard:</span> plain copy, neutral 1px dividers, full-row clickable targets with directional chevrons, and a badge reserved strictly for the exception ("Delayed").',
+        '<span class="note-status-good">Estándar Loupe v1.2:</span> redacción llana, divisores neutros de 1px, filas interactivas completas con indicador direccional e insignia reservada únicamente para la excepción («Retrasado»).'
       );
     }
   }
@@ -557,8 +562,8 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     } else {
       previewNotes.innerHTML = t(
-        '<span class="note-status-good">Loupe v1.1 Standard:</span> single top-left light source, Industrial Ice-Glass surface, obsidian interactive anchor, and solid high-contrast typography.',
-        '<span class="note-status-good">Estándar Loupe v1.1:</span> fuente de luz única arriba-izquierda, superficie Industrial Ice-Glass, ancla interactiva obsidiana y tipografía sólida de alto contraste.'
+        '<span class="note-status-good">Loupe v1.2 Standard:</span> single top-left light source, Industrial Ice-Glass surface, obsidian interactive anchor, and solid high-contrast typography.',
+        '<span class="note-status-good">Estándar Loupe v1.2:</span> fuente de luz única arriba-izquierda, superficie Industrial Ice-Glass, ancla interactiva obsidiana y tipografía sólida de alto contraste.'
       );
     }
   }
@@ -633,7 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return t('Case: AI Cliché & UI Slop Specimen', 'Caso: Espécimen con Clichés de IA y UI Slop');
     }
     if (state.mode === 'good') {
-      return t('Case: Loupe v1.1.0 Landing Page (Live DOM)', 'Caso: Página Principal Loupe v1.1.0 (DOM en Vivo)');
+      return t('Case: Loupe v1.2.0 Landing Page (Live DOM)', 'Caso: Página Principal Loupe v1.2.0 (DOM en Vivo)');
     }
     const langLabel = (state.syntax || customSyntax).toUpperCase();
     return t(`Custom ${langLabel} Snippet`, `Fragmento ${langLabel} Personalizado`);
@@ -655,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : null;
 
     const lines = [
-      '# /loupe-audit Report (Loupe v1.1.0)',
+      '# /loupe-audit Report (Loupe v1.2.0)',
       `- **Target:** ${caseName}`,
       `- **Verdict:** ${verdict}`,
       `- **Severity:** CRITICAL_REJECT: ${result.criticalCount || 0} · HIGH: ${result.highCount || 0} · MEDIUM: ${result.mediumCount || 0}`
@@ -783,7 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnRunGood.addEventListener('click', () => {
       setAuditModeButtons('good');
       consoleOutput.innerHTML = `<p class="console-placeholder">${escapeHtml(
-        t('Analyzing Loupe v1.1.0 live DOM...', 'Analizando DOM vivo de Loupe v1.1.0...')
+        t('Analyzing Loupe v1.2.0 live DOM...', 'Analizando DOM vivo de Loupe v1.2.0...')
       )}</p>`;
       setTimeout(() => {
         const oldSandbox = document.getElementById('ai-simulation-sandbox');
@@ -1158,8 +1163,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (result.issues.length === 0) {
       const badgeLabel = t('PASSED', 'APROBADO');
       const passBody = t(
-        `<strong>100% Loupe v1.1.0 Compliant:</strong> single <code>&lt;nav&gt;</code>, verified concentric radii (<code>audit-concentric</code>), active GPU budget (<code>blur-budget &le; 10</code>${escapeHtml(blurSummary)}), zero layout-morph transitions, zero heading gradients, <code>CLS = 0</code>, and WCAG 2.2 AA contrast.`,
-        `<strong>100% Conforme con Loupe v1.1.0:</strong> un único <code>&lt;nav&gt;</code>, radios concéntricos verificados (<code>audit-concentric</code>), presupuesto GPU activo (<code>blur-budget &le; 10</code>${escapeHtml(blurSummary)}), cero transiciones de layout morph, cero degradados en titulares, <code>CLS = 0</code> y contraste WCAG 2.2 AA.`
+        `<strong>100% Loupe v1.2.0 Compliant:</strong> single <code>&lt;nav&gt;</code>, verified concentric radii (<code>audit-concentric</code>), active GPU budget (<code>blur-budget &le; 10</code>${escapeHtml(blurSummary)}), zero layout-morph transitions, zero heading gradients, <code>CLS = 0</code>, and WCAG 2.2 AA contrast.`,
+        `<strong>100% Conforme con Loupe v1.2.0:</strong> un único <code>&lt;nav&gt;</code>, radios concéntricos verificados (<code>audit-concentric</code>), presupuesto GPU activo (<code>blur-budget &le; 10</code>${escapeHtml(blurSummary)}), cero transiciones de layout morph, cero degradados en titulares, <code>CLS = 0</code> y contraste WCAG 2.2 AA.`
       );
       html += `
         <div class="log-entry">

@@ -6,6 +6,12 @@
  *   2. Morphing Glass Menu (FLIP transform + clip-path + opacity, exact focus restoration)
  *   3. Dynamic Pill / Action Toast (CLS = 0, aria-live="polite", compositor-only expansion)
  *
+ * Plus museum-grade Liquid Glass optical & interactive primitives:
+ *   4. Superellipse / Rounded-Rect SDF Displacement Map + Responsive SVG Filter Sync
+ *      (`buildRoundedRectLensMapDataUrl`, `syncSvgLensFilter`, `bindResponsiveLensFilter`)
+ *   5. HIG Scroll-Minimize Controller (`attachScrollMinimize`)
+ *   6. "Quiet at Rest, Glass on Touch" Scrubber (`attachGlassScrubber`)
+ *
  * Strict invariants:
  *   - Animates ONLY GPU compositor properties (`transform`, `clip-path`, `opacity`)
  *   - Zero `width`/`height` transitions or layout thrashing inside animation loops
@@ -77,6 +83,17 @@ export function isReducedMotionPreferred() {
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
+}
+
+function safeRaf(fn) {
+  if (typeof requestAnimationFrame === 'function') return requestAnimationFrame(fn);
+  return setTimeout(() => fn(typeof performance !== 'undefined' ? performance.now() : Date.now()), 16);
+}
+
+function safeCancelRaf(id) {
+  if (!id) return;
+  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id);
+  else clearTimeout(id);
 }
 
 function subscribeReducedMotion(callback) {
@@ -1200,6 +1217,413 @@ export function buildRadialLensMapDataUrl(size = 128) {
   }
 }
 
+const ROUNDED_LENS_CACHE = new Map();
+const ROUNDED_LENS_CACHE_LIMIT = 64;
+const SVG_FILTER_SYNC_STATE = new WeakMap();
+
+/**
+ * Resolves aspect-ratio-accurate SDF dimensions, corner radius, bevel ratio,
+ * optical scale hint, and canonical cache key for rounded-rect / pill / circle lenses.
+ */
+function resolveRoundedLensParams(options = {}) {
+  const shape = options.shape === 'pill' || options.shape === 'circle' ? options.shape : 'rect';
+  const hasWidth = options.width !== undefined && options.width !== null && Number.isFinite(Number(options.width));
+  const hasHeight = options.height !== undefined && options.height !== null && Number.isFinite(Number(options.height));
+
+  const rawW = Math.max(16, hasWidth ? Number(options.width) : 256);
+  const rawH = Math.max(16, hasHeight ? Number(options.height) : 96);
+
+  let effectiveRawW = rawW;
+  let effectiveRawH = rawH;
+  if (shape === 'circle') {
+    const side = hasWidth && !hasHeight
+      ? rawW
+      : (hasHeight && !hasWidth ? rawH : Math.min(rawW, rawH));
+    effectiveRawW = side;
+    effectiveRawH = side;
+  }
+
+  const MAX_SIDE = 192;
+  const longest = Math.max(effectiveRawW, effectiveRawH);
+  const downscale = longest > MAX_SIDE ? MAX_SIDE / longest : 1;
+  const w = clamp(Math.round(effectiveRawW * downscale), 16, MAX_SIDE);
+  const h = clamp(Math.round(effectiveRawH * downscale), 16, MAX_SIDE);
+
+  const maxRadius = Math.min(w, h) * 0.5;
+  let r;
+  if (shape === 'pill' || shape === 'circle') {
+    r = maxRadius;
+  } else {
+    const rawR = Number.isFinite(Number(options.radius)) ? Math.max(0, Number(options.radius)) : 24;
+    r = clamp(rawR * downscale, 0, maxRadius);
+  }
+
+  const bevel = clamp(
+    Number.isFinite(Number(options.bevelRatio)) ? Number(options.bevelRatio) : 0.30,
+    0.06,
+    0.48
+  );
+  const strength = clamp(
+    Number.isFinite(Number(options.strength)) ? Number(options.strength) : 1,
+    0,
+    2
+  );
+  const scaleHint = clamp(
+    Math.round(Math.min(effectiveRawW, effectiveRawH) * bevel * 0.42 * Math.max(0.25, strength)),
+    6,
+    28
+  );
+
+  const rKey = Math.round(r);
+  const bevelKey = bevel.toFixed(2);
+  const strengthKey = strength.toFixed(2);
+  const cacheKey = `${shape}:${w}:${h}:${rKey}:${bevelKey}:${strengthKey}`;
+
+  return { shape, w, h, r, bevel, strength, scaleHint, cacheKey };
+}
+
+/**
+ * Aspect-ratio-accurate Superellipse / Rounded-Rectangle SDF Displacement Map generator
+ * (inspired by Animation Handbook `06-3d-advanced/liquid-glass` & Apple iOS 26/27 Liquid Glass).
+ *
+ * - Inner core (`dist > bevelPx`) stays strictly neutral `rgb(128, 128, 128)` so foreground
+ *   typography has ZERO distortion.
+ * - Outer bevel band (`0 <= dist <= bevelPx`) computes exact analytical SDF normal vectors
+ *   with smooth cubic/Fresnel refraction, gentle 15% convex magnification pull, and a thin
+ *   specular rim edge fold encoded into Red (X) and Green (Y) channels around 128.
+ * - Results are cached in an internal Map keyed by `${shape}:${w}:${h}:${r}:${bevel}:${strength}`.
+ */
+export function buildRoundedRectLensMapDataUrl(options = {}) {
+  const { w, h, r, bevel, strength, scaleHint, cacheKey } = resolveRoundedLensParams(options);
+
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+    return { dataUrl: '', width: w, height: h, scaleHint };
+  }
+
+  const cached = ROUNDED_LENS_CACHE.get(cacheKey);
+  if (cached) {
+    return { ...cached, scaleHint };
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx) {
+    return { dataUrl: '', width: w, height: h, scaleHint };
+  }
+
+  const img = ctx.createImageData(w, h);
+  const data = img.data;
+
+  const halfW = w * 0.5;
+  const halfH = h * 0.5;
+  const innerHalfW = Math.max(0, halfW - r);
+  const innerHalfH = Math.max(0, halfH - r);
+  const bevelPx = Math.max(2, Math.min(halfW, halfH) * bevel);
+
+  for (let y = 0; y < h; y++) {
+    const cy = (y + 0.5) - halfH;
+    const qy = Math.abs(cy) - innerHalfH;
+    const oy = qy > 0 ? qy : 0;
+
+    for (let x = 0; x < w; x++) {
+      const cx = (x + 0.5) - halfW;
+      const qx = Math.abs(cx) - innerHalfW;
+      const ox = qx > 0 ? qx : 0;
+
+      const outsideDist = Math.hypot(ox, oy);
+      const insideDist = Math.min(Math.max(qx, qy), 0);
+      // Exact signed distance to rounded-rect / pill / circle boundary (< 0 inside)
+      const sd = outsideDist + insideDist - r;
+      const dist = -sd;
+
+      let dx = 0;
+      let dy = 0;
+
+      if (dist >= 0 && dist <= bevelPx && strength > 0) {
+        // Exact outward unit normal (nx, ny)
+        let nx = 0;
+        let ny = 0;
+        if (outsideDist > 1e-5) {
+          nx = (cx >= 0 ? 1 : -1) * (ox / outsideDist);
+          ny = (cy >= 0 ? 1 : -1) * (oy / outsideDist);
+        } else if (qx > qy + 2) {
+          nx = cx >= 0 ? 1 : -1;
+        } else if (qy > qx + 2) {
+          ny = cy >= 0 ? 1 : -1;
+        } else {
+          // Smooth corner-normal blend when bevelPx exceeds corner radius
+          const blend = clamp(0.5 + (qx - qy) * 0.25, 0, 1);
+          const gx = (cx >= 0 ? 1 : -1) * blend;
+          const gy = (cy >= 0 ? 1 : -1) * (1 - blend);
+          const glen = Math.hypot(gx, gy) || 1;
+          nx = gx / glen;
+          ny = gy / glen;
+        }
+
+        // Normalized bevel coordinate: 0 at inner flat core boundary -> 1 at outer edge
+        const edgeT = clamp(1 - dist / bevelPx, 0, 1);
+        const smoothCubic = edgeT * edgeT * (3 - 2 * edgeT);
+        // Gentle 15% convex magnification pull + smooth Fresnel bevel curvature
+        const magPull = 0.15 * smoothCubic;
+        const fresnelSlope = 0.82 * Math.pow(edgeT, 1.85) * (1 - 0.22 * Math.pow(edgeT, 3));
+        // Thin specular edge fold right at the outermost 18% of the glass bezel
+        const rimT = edgeT > 0.82 ? clamp((edgeT - 0.82) / 0.18, 0, 1) : 0;
+        const edgeFold = 0.28 * rimT * rimT * (3 - 2 * rimT);
+
+        // Negative along outward normal pulls background inward (convex refraction)
+        const mag = (-(magPull + fresnelSlope) + edgeFold) * strength;
+        dx = nx * mag;
+        dy = ny * mag;
+      }
+
+      const idx = (y * w + x) * 4;
+      data[idx] = clamp(Math.round(128 + dx * 124), 0, 255);
+      data[idx + 1] = clamp(Math.round(128 + dy * 124), 0, 255);
+      data[idx + 2] = 128;
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  let dataUrl = '';
+  try {
+    dataUrl = canvas.toDataURL('image/png');
+  } catch {
+    dataUrl = '';
+  }
+
+  const entry = { dataUrl, width: w, height: h, scaleHint };
+  if (dataUrl) {
+    if (ROUNDED_LENS_CACHE.size >= ROUNDED_LENS_CACHE_LIMIT) {
+      const oldestKey = ROUNDED_LENS_CACHE.keys().next().value;
+      if (oldestKey !== undefined) ROUNDED_LENS_CACHE.delete(oldestKey);
+    }
+    ROUNDED_LENS_CACHE.set(cacheKey, entry);
+  }
+  return { ...entry };
+}
+
+/**
+ * Synchronizes an SVG `<filter>` element's `<feImage>` `href` and `<feDisplacementMap>` `scale`
+ * ONLY when dimensions, shape, bevel, strength, or scale actually change.
+ */
+export function syncSvgLensFilter(
+  filterEl,
+  {
+    width = 256,
+    height = 96,
+    radius = 24,
+    bevelRatio = 0.30,
+    strength = 1,
+    scale,
+    shape = 'rect'
+  } = {}
+) {
+  if (!filterEl || typeof filterEl.querySelector !== 'function') {
+    return { updated: false, dataUrl: '', width: 0, height: 0, scale: 0 };
+  }
+
+  const params = resolveRoundedLensParams({ width, height, radius, bevelRatio, strength, shape });
+  const prev = SVG_FILTER_SYNC_STATE.get(filterEl);
+  const feImage = filterEl.querySelector('feImage');
+  const feDisp = filterEl.querySelector('feDisplacementMap');
+
+  let mapData;
+  let updated = false;
+  const currentHref = feImage ? feImage.getAttribute('href') : '';
+  const mapChanged = !prev || prev.cacheKey !== params.cacheKey || (feImage && !currentHref);
+
+  if (mapChanged) {
+    mapData = buildRoundedRectLensMapDataUrl({
+      width,
+      height,
+      radius,
+      bevelRatio,
+      strength,
+      shape
+    });
+    if (feImage && mapData.dataUrl && currentHref !== mapData.dataUrl) {
+      feImage.setAttribute('href', mapData.dataUrl);
+      updated = true;
+    }
+  } else {
+    mapData = {
+      dataUrl: prev.dataUrl,
+      width: prev.width,
+      height: prev.height,
+      scaleHint: params.scaleHint
+    };
+  }
+
+  const resolvedScale = Number.isFinite(Number(scale))
+    ? Math.max(0, Number(scale))
+    : mapData.scaleHint;
+  const normalizedScale = Number(resolvedScale.toFixed(2));
+
+  if (feDisp && (!prev || prev.scale !== normalizedScale)) {
+    feDisp.setAttribute('scale', String(normalizedScale));
+    updated = true;
+  }
+
+  SVG_FILTER_SYNC_STATE.set(filterEl, {
+    cacheKey: params.cacheKey,
+    dataUrl: mapData.dataUrl,
+    width: mapData.width,
+    height: mapData.height,
+    scale: normalizedScale
+  });
+
+  return {
+    updated,
+    dataUrl: mapData.dataUrl,
+    width: mapData.width,
+    height: mapData.height,
+    scale: normalizedScale
+  };
+}
+
+/**
+ * Binds an element's responsive dimensions (via debounced `ResizeObserver`) to an SVG `<filter>`
+ * displacement map, regenerating only when geometry or scale changes.
+ * Returns `{ update, setScale, destroy }`.
+ */
+export function bindResponsiveLensFilter(targetEl, filterEl, options = {}) {
+  if (!targetEl || !filterEl) {
+    return {
+      update() {
+        return { updated: false, dataUrl: '', width: 0, height: 0, scale: 0 };
+      },
+      setScale() {},
+      destroy() {}
+    };
+  }
+
+  let currentOptions = { ...options };
+  let explicitScale = Number.isFinite(Number(options.scale)) ? Math.max(0, Number(options.scale)) : undefined;
+  const debounceMs = clamp(
+    Number.isFinite(Number(options.debounceMs)) ? Number(options.debounceMs) : 90,
+    16,
+    500
+  );
+  let debounceTimer = 0;
+  let lastDims = null;
+  let destroyed = false;
+
+  function resolveTargetRadius(rect, shape) {
+    if (Number.isFinite(Number(currentOptions.radius))) {
+      return Math.max(0, Number(currentOptions.radius));
+    }
+    if (shape === 'pill' || shape === 'circle') {
+      return Math.min(rect.width, rect.height) * 0.5;
+    }
+    if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+      const parsed = parseFloat(window.getComputedStyle(targetEl).borderTopLeftRadius);
+      if (Number.isFinite(parsed) && parsed >= 0) return parsed;
+    }
+    return 24;
+  }
+
+  function update(overrides = {}) {
+    if (destroyed) return { updated: false, dataUrl: '', width: 0, height: 0, scale: 0 };
+    if (overrides && typeof overrides === 'object') {
+      currentOptions = { ...currentOptions, ...overrides };
+      if (overrides.scale !== undefined) {
+        explicitScale = Number.isFinite(Number(overrides.scale))
+          ? Math.max(0, Number(overrides.scale))
+          : undefined;
+      }
+    }
+
+    const rect = typeof targetEl.getBoundingClientRect === 'function'
+      ? targetEl.getBoundingClientRect()
+      : { width: Number(currentOptions.width) || 256, height: Number(currentOptions.height) || 96 };
+
+    if (!rect || rect.width < 2 || rect.height < 2) {
+      return { updated: false, dataUrl: '', width: 0, height: 0, scale: explicitScale ?? 0 };
+    }
+
+    // Quantize to 2px increments to avoid sub-pixel resize thrashing
+    const width = Math.max(16, Math.round(rect.width / 2) * 2);
+    const height = Math.max(16, Math.round(rect.height / 2) * 2);
+    const shape = currentOptions.shape || 'rect';
+    const radius = resolveTargetRadius({ width, height }, shape);
+    lastDims = { width, height, radius, shape };
+
+    const result = syncSvgLensFilter(filterEl, {
+      width,
+      height,
+      radius,
+      bevelRatio: currentOptions.bevelRatio,
+      strength: currentOptions.strength,
+      scale: explicitScale,
+      shape
+    });
+
+    if (result.updated && typeof currentOptions.onUpdate === 'function') {
+      currentOptions.onUpdate(result);
+    }
+    return result;
+  }
+
+  function setScale(nextScale) {
+    if (destroyed) return;
+    explicitScale = Number.isFinite(Number(nextScale)) ? Math.max(0, Number(nextScale)) : undefined;
+    if (lastDims) {
+      syncSvgLensFilter(filterEl, {
+        width: lastDims.width,
+        height: lastDims.height,
+        radius: lastDims.radius,
+        bevelRatio: currentOptions.bevelRatio,
+        strength: currentOptions.strength,
+        scale: explicitScale,
+        shape: lastDims.shape
+      });
+    } else {
+      const res = update();
+      if (!res.updated && explicitScale !== undefined) {
+        const feDisp = filterEl.querySelector && filterEl.querySelector('feDisplacementMap');
+        if (feDisp) feDisp.setAttribute('scale', String(Number(explicitScale.toFixed(2))));
+      }
+    }
+  }
+
+  function scheduleResizeUpdate() {
+    if (destroyed) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      debounceTimer = 0;
+      update();
+    }, debounceMs);
+  }
+
+  let resizeObserver = null;
+  if (typeof ResizeObserver === 'function') {
+    resizeObserver = new ResizeObserver(scheduleResizeUpdate);
+    resizeObserver.observe(targetEl);
+  }
+
+  // Immediate initial sync if target is already laid out
+  update();
+
+  return {
+    update,
+    setScale,
+    destroy() {
+      destroyed = true;
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+        debounceTimer = 0;
+      }
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+    }
+  };
+}
+
 /**
  * Pure deterministic spring step-response sampler (0 -> 1) for live SVG impulse telemetry.
  */
@@ -1696,6 +2120,628 @@ export function createOpticalLoupe({
       puck.removeEventListener('keydown', onKeyDown);
       if (resizeObserver) resizeObserver.disconnect();
       unsubReduced();
+    }
+  };
+}
+
+/**
+ * HIG Scroll-Minimize Controller (`tabBarMinimizeBehavior(.onScrollDown)`) — Compositor-Only.
+ *
+ * Uses a passive `scroll` listener batched into a single `requestAnimationFrame` (zero layout
+ * thrashing: all scroll reads happen before any DOM writes):
+ *   - Scrolling down past `thresholdPx` sets `bar.dataset.minimized = 'true'` and
+ *     `accessory?.setAttribute('data-placement', 'inline')`.
+ *   - Scrolling up by `deltaPx` or reaching `scrollTop <= 16` restores `bar.dataset.minimized = 'false'`
+ *     and `accessory?.setAttribute('data-placement', 'expanded')`.
+ *   - Synchronizes `backToTop` visibility + `--scroll-ratio` (`0..1`) for emerging glass orbs.
+ *   - Respects `prefers-reduced-motion: reduce` and returns `{ refresh, expand, minimize, destroy }`.
+ */
+export function attachScrollMinimize({
+  scroller,
+  bar = null,
+  accessory = null,
+  backToTop = null,
+  thresholdPx = 42,
+  deltaPx = 10,
+  onStateChange = null
+} = {}) {
+  if (!scroller || (!bar && !backToTop && !accessory)) {
+    return {
+      refresh() {},
+      expand() {},
+      minimize() {},
+      destroy() {}
+    };
+  }
+
+  const safeThreshold = Math.max(16, Number.isFinite(Number(thresholdPx)) ? Number(thresholdPx) : 42);
+  const safeDelta = Math.max(2, Number.isFinite(Number(deltaPx)) ? Number(deltaPx) : 10);
+  const isGlobalScroller =
+    (typeof window !== 'undefined' && scroller === window) ||
+    (typeof document !== 'undefined' && scroller === document);
+  const scrollEventTarget =
+    typeof document !== 'undefined' && scroller === document && typeof window !== 'undefined'
+      ? window
+      : scroller;
+
+  let minimized = false;
+  let lastScrollTop = 0;
+  let lastRatio = -1;
+  let lastBackToTopVisible = null;
+  let anchorScrollTop = 0;
+  let direction = 'none';
+  let rafId = 0;
+  let destroyed = false;
+
+  function readScrollMetrics() {
+    let rawTop = 0;
+    let scrollHeight = 0;
+    let clientHeight = 0;
+
+    if (isGlobalScroller) {
+      const docEl = typeof document !== 'undefined'
+        ? (document.scrollingElement || document.documentElement)
+        : null;
+      rawTop = (typeof window !== 'undefined' && Number.isFinite(window.scrollY))
+        ? window.scrollY
+        : (docEl ? docEl.scrollTop || 0 : 0);
+      scrollHeight = docEl ? docEl.scrollHeight || 0 : 0;
+      clientHeight = (typeof window !== 'undefined' && window.innerHeight)
+        ? window.innerHeight
+        : (docEl ? docEl.clientHeight || 0 : 0);
+    } else {
+      rawTop = Number(scroller.scrollTop) || 0;
+      scrollHeight = Number(scroller.scrollHeight) || 0;
+      clientHeight = Number(scroller.clientHeight) || 0;
+    }
+
+    const maxScroll = Math.max(0, scrollHeight - clientHeight);
+    // Clamp rubber-band overscroll (iOS/macOS) to [0, maxScroll] when scrollable
+    const scrollTop = maxScroll > 0 ? clamp(rawTop, 0, maxScroll) : Math.max(0, rawTop);
+    const ratio = maxScroll > 0 ? clamp(scrollTop / maxScroll, 0, 1) : 0;
+    return { scrollTop, maxScroll, ratio };
+  }
+
+  function applyBarState(nextMinimized, { force = false, silent = false, scrollTop = lastScrollTop, ratio = Math.max(0, lastRatio) } = {}) {
+    const changed = force || nextMinimized !== minimized;
+    minimized = Boolean(nextMinimized);
+
+    if (bar && changed) {
+      bar.dataset.minimized = minimized ? 'true' : 'false';
+      bar.classList.toggle('is-minimized', minimized);
+      bar.dataset.reducedMotion = isReducedMotionPreferred() ? 'true' : 'false';
+    }
+
+    if (accessory && changed) {
+      accessory.setAttribute('data-placement', minimized ? 'inline' : 'expanded');
+    }
+
+    if (!silent && changed && typeof onStateChange === 'function') {
+      onStateChange({
+        minimized,
+        scrollTop,
+        scrollRatio: ratio,
+        backToTopVisible: Boolean(lastBackToTopVisible)
+      });
+    }
+  }
+
+  function applyScrollChrome(scrollTop, ratio) {
+    const ratioChanged = Math.abs(ratio - lastRatio) >= 0.0005;
+    if (ratioChanged) {
+      lastRatio = ratio;
+      const ratioStr = ratio.toFixed(4);
+      if (bar) bar.style.setProperty('--scroll-ratio', ratioStr);
+      if (backToTop) backToTop.style.setProperty('--scroll-ratio', ratioStr);
+    }
+
+    if (backToTop) {
+      const visible = scrollTop > safeThreshold;
+      if (visible !== lastBackToTopVisible) {
+        lastBackToTopVisible = visible;
+        backToTop.dataset.visible = visible ? 'true' : 'false';
+        backToTop.classList.toggle('is-visible', visible);
+        backToTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        backToTop.tabIndex = visible ? 0 : -1;
+      }
+    }
+  }
+
+  function processScrollFrame() {
+    rafId = 0;
+    if (destroyed) return;
+
+    // 1. Batched read phase
+    const { scrollTop, maxScroll, ratio } = readScrollMetrics();
+
+    // 2. Compute next state with direction hysteresis
+    let nextMinimized = minimized;
+    if (scrollTop <= 16 || maxScroll <= 0) {
+      nextMinimized = false;
+      direction = 'none';
+      anchorScrollTop = scrollTop;
+    } else {
+      const diff = scrollTop - lastScrollTop;
+      if (diff > 0.5) {
+        if (direction !== 'down') {
+          direction = 'down';
+          anchorScrollTop = lastScrollTop;
+        }
+        if (!minimized && scrollTop > safeThreshold && (scrollTop - anchorScrollTop) >= safeDelta) {
+          nextMinimized = true;
+        }
+      } else if (diff < -0.5) {
+        if (direction !== 'up') {
+          direction = 'up';
+          anchorScrollTop = lastScrollTop;
+        }
+        if (minimized && (anchorScrollTop - scrollTop) >= safeDelta) {
+          nextMinimized = false;
+        }
+      }
+    }
+
+    lastScrollTop = scrollTop;
+
+    // 3. Batched write phase (compositor-safe attributes & CSS vars only)
+    applyScrollChrome(scrollTop, ratio);
+    applyBarState(nextMinimized, { scrollTop, ratio });
+  }
+
+  function onScroll() {
+    if (destroyed || rafId) return;
+    rafId = safeRaf(processScrollFrame);
+  }
+
+  function onBackToTopClick(event) {
+    if (destroyed || (event && event.defaultPrevented)) return;
+    const behavior = isReducedMotionPreferred() ? 'auto' : 'smooth';
+    if (isGlobalScroller && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior });
+    } else if (typeof scroller.scrollTo === 'function') {
+      scroller.scrollTo({ top: 0, behavior });
+    } else {
+      scroller.scrollTop = 0;
+    }
+    expand();
+  }
+
+  function refresh() {
+    if (destroyed) return;
+    if (rafId) {
+      safeCancelRaf(rafId);
+      rafId = 0;
+    }
+    const { scrollTop, maxScroll, ratio } = readScrollMetrics();
+    lastScrollTop = scrollTop;
+    anchorScrollTop = scrollTop;
+    direction = 'none';
+    if (bar) {
+      bar.dataset.reducedMotion = isReducedMotionPreferred() ? 'true' : 'false';
+    }
+    applyScrollChrome(scrollTop, ratio);
+    if (scrollTop <= 16 || maxScroll <= 0) {
+      applyBarState(false, { scrollTop, ratio });
+    }
+  }
+
+  function expand() {
+    if (destroyed) return;
+    const { scrollTop, ratio } = readScrollMetrics();
+    lastScrollTop = scrollTop;
+    anchorScrollTop = scrollTop;
+    direction = 'none';
+    applyScrollChrome(scrollTop, ratio);
+    applyBarState(false, { scrollTop, ratio });
+  }
+
+  function minimize() {
+    if (destroyed) return;
+    const { scrollTop, ratio } = readScrollMetrics();
+    lastScrollTop = scrollTop;
+    anchorScrollTop = scrollTop;
+    direction = 'none';
+    applyScrollChrome(scrollTop, ratio);
+    applyBarState(true, { scrollTop, ratio });
+  }
+
+  // Initialize state synchronously without emitting spurious change event
+  const initial = readScrollMetrics();
+  lastScrollTop = initial.scrollTop;
+  anchorScrollTop = initial.scrollTop;
+  applyScrollChrome(initial.scrollTop, initial.ratio);
+  applyBarState(false, { force: true, silent: true, scrollTop: initial.scrollTop, ratio: initial.ratio });
+
+  if (scrollEventTarget && typeof scrollEventTarget.addEventListener === 'function') {
+    scrollEventTarget.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (backToTop && typeof backToTop.addEventListener === 'function') {
+    backToTop.addEventListener('click', onBackToTopClick);
+  }
+  const unsubReduced = subscribeReducedMotion(() => {
+    if (!destroyed && bar) {
+      bar.dataset.reducedMotion = isReducedMotionPreferred() ? 'true' : 'false';
+    }
+  });
+
+  return {
+    refresh,
+    expand,
+    minimize,
+    destroy() {
+      destroyed = true;
+      if (rafId) {
+        safeCancelRaf(rafId);
+        rafId = 0;
+      }
+      if (scrollEventTarget && typeof scrollEventTarget.removeEventListener === 'function') {
+        scrollEventTarget.removeEventListener('scroll', onScroll);
+      }
+      if (backToTop && typeof backToTop.removeEventListener === 'function') {
+        backToTop.removeEventListener('click', onBackToTopClick);
+      }
+      unsubReduced();
+    }
+  };
+}
+
+/**
+ * Apple HIG "Quiet at Rest, Glass on Touch" Interactive Scrubber Primitive.
+ *
+ * - 1:1 Pointer Events (`pointerdown`/`pointermove`/`pointerup`/`pointercancel` with `setPointerCapture`)
+ * - Keyboard accessible (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`/`PageUp`/`PageDown`)
+ *   on `input` or on `track` (configured with `role="slider"`)
+ * - Updates `fill` strictly via `transform: scaleX(v)` (ZERO `width` animation or per-move layout reads)
+ * - Toggles `knob.dataset.active = 'true'` during drag for tactile glass expansion (`scale(1.28)`),
+ *   collapsing cleanly to `scale(1)` under `prefers-reduced-motion: reduce`
+ * - Returns `{ setValue, getValue, destroy }`
+ */
+export function attachGlassScrubber({
+  track,
+  fill = null,
+  knob = null,
+  input = null,
+  value = 0.35,
+  step = 0.02,
+  largeStep = 0.1,
+  onSeek = null,
+  onCommit = null
+} = {}) {
+  let currentValue = clamp(Number.isFinite(Number(value)) ? Number(value) : 0.35, 0, 1);
+
+  if (!track) {
+    return {
+      setValue(nextVal) {
+        currentValue = clamp(Number.isFinite(Number(nextVal)) ? Number(nextVal) : currentValue, 0, 1);
+      },
+      getValue() {
+        return currentValue;
+      },
+      destroy() {}
+    };
+  }
+
+  const safeStep = clamp(Number.isFinite(Number(step)) ? Number(step) : 0.02, 0.001, 0.25);
+  const safeLargeStep = clamp(Number.isFinite(Number(largeStep)) ? Number(largeStep) : 0.1, safeStep, 0.5);
+
+  let trackWidth = 0;
+  let cachedRect = null;
+  let dragging = false;
+  let activePointerId = null;
+  let isActive = false;
+  let keyboardPulseTimer = 0;
+  let destroyed = false;
+
+  function getInputRange() {
+    if (!input) return { min: 0, max: 1 };
+    const min = input.min !== '' && Number.isFinite(Number(input.min)) ? Number(input.min) : 0;
+    const max = input.max !== '' && Number.isFinite(Number(input.max)) ? Number(input.max) : 1;
+    return max > min ? { min, max } : { min: 0, max: 1 };
+  }
+
+  function readTrackWidth() {
+    if (typeof track.getBoundingClientRect !== 'function') return;
+    const rect = track.getBoundingClientRect();
+    if (rect && rect.width > 0) {
+      trackWidth = rect.width;
+    }
+  }
+
+  function renderVisuals({ syncInput = true } = {}) {
+    const valStr = currentValue.toFixed(4);
+    const pctStr = `${(currentValue * 100).toFixed(2)}%`;
+    const activeStr = isActive ? 'true' : 'false';
+    const scale = isActive && !isReducedMotionPreferred() ? 1.28 : 1;
+    const xPx = trackWidth > 0 ? currentValue * trackWidth : 0;
+
+    track.dataset.active = activeStr;
+    track.classList.toggle('is-active', isActive);
+    track.style.setProperty('--scrubber-value', valStr);
+    track.style.setProperty('--scrubber-pct', pctStr);
+    track.style.setProperty('--scrubber-x', `${xPx.toFixed(2)}px`);
+
+    if (!input || track.getAttribute('role') === 'slider') {
+      track.setAttribute('aria-valuenow', String(Math.round(currentValue * 100)));
+    }
+
+    if (fill) {
+      fill.style.transformOrigin = '0 50%';
+      fill.style.transform = `scaleX(${valStr})`;
+    }
+
+    if (knob) {
+      knob.dataset.active = activeStr;
+      knob.classList.toggle('is-active', isActive);
+      knob.style.setProperty('--scrubber-value', valStr);
+      knob.style.setProperty('--scrubber-pct', pctStr);
+      knob.style.setProperty('--scrubber-x', `${xPx.toFixed(2)}px`);
+      knob.style.setProperty('--scrubber-scale', String(scale));
+      knob.style.transform = `translate3d(calc(${xPx.toFixed(2)}px - 50%), 0, 0) scale(${scale})`;
+    }
+
+    if (input && syncInput) {
+      const { min, max } = getInputRange();
+      const mapped = min + currentValue * (max - min);
+      const formatted = max - min <= 1 ? mapped.toFixed(4) : String(Number(mapped.toFixed(3)));
+      if (String(input.value) !== formatted) {
+        input.value = formatted;
+      }
+    }
+  }
+
+  function setActiveState(nextActive) {
+    const normalized = Boolean(nextActive);
+    if (isActive === normalized) return;
+    isActive = normalized;
+    renderVisuals({ syncInput: false });
+  }
+
+  function clearKeyboardPulse() {
+    if (keyboardPulseTimer) {
+      clearTimeout(keyboardPulseTimer);
+      keyboardPulseTimer = 0;
+    }
+  }
+
+  function pulseKeyboardActive() {
+    clearKeyboardPulse();
+    setActiveState(true);
+    keyboardPulseTimer = setTimeout(() => {
+      keyboardPulseTimer = 0;
+      if (!dragging && !destroyed) setActiveState(false);
+    }, 180);
+  }
+
+  function valueFromClientX(clientX) {
+    const rect = cachedRect || (typeof track.getBoundingClientRect === 'function' ? track.getBoundingClientRect() : null);
+    if (!rect || rect.width <= 0) return currentValue;
+    trackWidth = rect.width;
+    return clamp((clientX - rect.left) / rect.width, 0, 1);
+  }
+
+  function applyValue(nextVal, { syncInput = true, emitSeek = false, emitCommit = false, source = 'api' } = {}) {
+    currentValue = clamp(Number.isFinite(Number(nextVal)) ? Number(nextVal) : currentValue, 0, 1);
+    renderVisuals({ syncInput });
+    if (emitSeek && typeof onSeek === 'function') {
+      onSeek(currentValue, { value: currentValue, source, dragging });
+    }
+    if (emitCommit && typeof onCommit === 'function') {
+      onCommit(currentValue, { value: currentValue, source });
+    }
+  }
+
+  function onPointerDown(event) {
+    if (destroyed) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+    clearKeyboardPulse();
+    cachedRect = typeof track.getBoundingClientRect === 'function' ? track.getBoundingClientRect() : null;
+    if (cachedRect && cachedRect.width > 0) {
+      trackWidth = cachedRect.width;
+    }
+
+    dragging = true;
+    activePointerId = event.pointerId ?? null;
+    isActive = true;
+
+    if (event.cancelable) event.preventDefault();
+    const focusTarget = input || track;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      try {
+        focusTarget.focus({ preventScroll: true });
+      } catch {
+        // Ignore focus errors in detached environments
+      }
+    }
+
+    if (activePointerId !== null && typeof track.setPointerCapture === 'function') {
+      try {
+        track.setPointerCapture(activePointerId);
+      } catch {
+        // Ignore capture errors on synthetic events
+      }
+    }
+
+    const nextVal = valueFromClientX(event.clientX);
+    applyValue(nextVal, { syncInput: true, emitSeek: true, source: 'pointer' });
+  }
+
+  function onPointerMove(event) {
+    if (destroyed || !dragging) return;
+    if (activePointerId !== null && event.pointerId !== undefined && event.pointerId !== activePointerId) {
+      return;
+    }
+    const nextVal = valueFromClientX(event.clientX);
+    applyValue(nextVal, { syncInput: true, emitSeek: true, source: 'pointer' });
+  }
+
+  function finishPointer(event, shouldCommit) {
+    if (!dragging) return;
+    if (activePointerId !== null && event && event.pointerId !== undefined && event.pointerId !== activePointerId) {
+      return;
+    }
+    const pid = activePointerId;
+    dragging = false;
+    activePointerId = null;
+    cachedRect = null;
+    isActive = false;
+
+    if (pid !== null && typeof track.releasePointerCapture === 'function') {
+      try {
+        if (!track.hasPointerCapture || track.hasPointerCapture(pid)) {
+          track.releasePointerCapture(pid);
+        }
+      } catch {
+        // Ignore release errors
+      }
+    }
+
+    renderVisuals({ syncInput: true });
+    if (shouldCommit && typeof onCommit === 'function') {
+      onCommit(currentValue, { value: currentValue, source: 'pointer' });
+    }
+  }
+
+  function onPointerUp(event) {
+    finishPointer(event, true);
+  }
+
+  function onPointerCancel(event) {
+    finishPointer(event, false);
+  }
+
+  function onLostPointerCapture(event) {
+    finishPointer(event, false);
+  }
+
+  function onKeyDown(event) {
+    if (destroyed) return;
+    const delta = event.shiftKey ? safeLargeStep : safeStep;
+    let nextVal = null;
+
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      nextVal = clamp(currentValue + delta, 0, 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      nextVal = clamp(currentValue - delta, 0, 1);
+    } else if (event.key === 'PageUp') {
+      nextVal = clamp(currentValue + safeLargeStep, 0, 1);
+    } else if (event.key === 'PageDown') {
+      nextVal = clamp(currentValue - safeLargeStep, 0, 1);
+    } else if (event.key === 'Home') {
+      nextVal = 0;
+    } else if (event.key === 'End') {
+      nextVal = 1;
+    }
+
+    if (nextVal !== null) {
+      event.preventDefault();
+      pulseKeyboardActive();
+      applyValue(nextVal, { syncInput: true, emitSeek: true, emitCommit: true, source: 'keyboard' });
+    }
+  }
+
+  function onInputEvent() {
+    if (destroyed || dragging || !input) return;
+    const { min, max } = getInputRange();
+    const norm = clamp((Number(input.value) - min) / (max - min), 0, 1);
+    applyValue(norm, { syncInput: false, emitSeek: true, source: 'input' });
+  }
+
+  function onInputChange() {
+    if (destroyed || dragging || !input) return;
+    const { min, max } = getInputRange();
+    const norm = clamp((Number(input.value) - min) / (max - min), 0, 1);
+    applyValue(norm, { syncInput: false, emitCommit: true, source: 'input' });
+  }
+
+  function onBlur() {
+    clearKeyboardPulse();
+    if (!dragging) setActiveState(false);
+  }
+
+  // Configure ARIA semantics when track itself acts as the slider
+  if (!input) {
+    if (!track.getAttribute('role')) track.setAttribute('role', 'slider');
+    if (track.getAttribute('tabindex') === null) track.setAttribute('tabindex', '0');
+    if (!track.getAttribute('aria-valuemin')) track.setAttribute('aria-valuemin', '0');
+    if (!track.getAttribute('aria-valuemax')) track.setAttribute('aria-valuemax', '100');
+  }
+
+  // Initial geometry + render
+  readTrackWidth();
+  renderVisuals({ syncInput: true });
+
+  const keyTarget = input || track;
+  track.addEventListener('pointerdown', onPointerDown);
+  track.addEventListener('pointermove', onPointerMove);
+  track.addEventListener('pointerup', onPointerUp);
+  track.addEventListener('pointercancel', onPointerCancel);
+  track.addEventListener('lostpointercapture', onLostPointerCapture);
+  keyTarget.addEventListener('keydown', onKeyDown);
+  keyTarget.addEventListener('blur', onBlur);
+
+  if (input) {
+    input.addEventListener('input', onInputEvent);
+    input.addEventListener('change', onInputChange);
+  }
+
+  let resizeObserver = null;
+  if (typeof ResizeObserver === 'function') {
+    resizeObserver = new ResizeObserver(() => {
+      if (destroyed) return;
+      readTrackWidth();
+      renderVisuals({ syncInput: false });
+    });
+    resizeObserver.observe(track);
+  }
+
+  const unsubReduced = subscribeReducedMotion(() => {
+    if (!destroyed) renderVisuals({ syncInput: false });
+  });
+
+  return {
+    setValue(nextVal, { emit = false } = {}) {
+      if (destroyed) return;
+      readTrackWidth();
+      applyValue(nextVal, {
+        syncInput: true,
+        emitSeek: Boolean(emit),
+        emitCommit: false,
+        source: 'api'
+      });
+    },
+    getValue() {
+      return currentValue;
+    },
+    destroy() {
+      destroyed = true;
+      clearKeyboardPulse();
+      dragging = false;
+      activePointerId = null;
+      cachedRect = null;
+      isActive = false;
+      track.removeEventListener('pointerdown', onPointerDown);
+      track.removeEventListener('pointermove', onPointerMove);
+      track.removeEventListener('pointerup', onPointerUp);
+      track.removeEventListener('pointercancel', onPointerCancel);
+      track.removeEventListener('lostpointercapture', onLostPointerCapture);
+      keyTarget.removeEventListener('keydown', onKeyDown);
+      keyTarget.removeEventListener('blur', onBlur);
+      if (input) {
+        input.removeEventListener('input', onInputEvent);
+        input.removeEventListener('change', onInputChange);
+      }
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      unsubReduced();
+      track.dataset.active = 'false';
+      track.classList.remove('is-active');
+      if (knob) {
+        knob.dataset.active = 'false';
+        knob.classList.remove('is-active');
+      }
     }
   };
 }

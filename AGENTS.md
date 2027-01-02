@@ -1,6 +1,6 @@
 # AGENTS.md — Loupe Repository Contract
 
-> **Repository:** `solopez-pedro/Loupe` · **npm Package:** `loupe-design` · **Active Version:** `1.1.0` ("Industrial Ice-Glass & Liquid Lens Motion")  
+> **Repository:** `solopez-pedro/Loupe` · **npm Package:** `loupe-design` · **Active Version:** `1.2.0` ("Complete Optical Suite & Full Liquid Glass Lab")  
 > **Compatibility:** Google Antigravity (App, CLI `agy`, IDE, Remote Agents), Claude Code, Cursor, Codex, and Pi.
 
 ---

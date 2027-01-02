@@ -98,22 +98,22 @@ html:active-view-transition-type(nav-back)::view-transition-new(loupe-page-main)
   animation: loupe-vt-in-back 260ms var(--spring-fluid) both;
 }
 
-html[data-vt-kind="theme-iris"]::view-transition-old(root),
-html[data-vt-kind="theme-iris"]::view-transition-old(loupe-header),
-html[data-vt-kind="theme-iris"]::view-transition-old(loupe-page-main) {
+html[data-vt-kind="theme-iris"] .site-header,
+html[data-vt-kind="theme-iris"] .brand-mark,
+html[data-vt-kind="theme-iris"] main {
+  view-transition-name: none !important;
+}
+
+html[data-vt-kind="theme-iris"]::view-transition-old(root) {
   animation: none;
   mix-blend-mode: normal;
+  z-index: 1;
 }
 
 html[data-vt-kind="theme-iris"]::view-transition-new(root) {
-  animation: loupe-theme-iris 320ms var(--spring-fluid) both;
+  animation: loupe-theme-iris 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   mix-blend-mode: normal;
-  z-index: 200;
-}
-
-html[data-vt-kind="theme-iris"]::view-transition-new(loupe-header),
-html[data-vt-kind="theme-iris"]::view-transition-new(loupe-page-main) {
-  animation: none;
+  z-index: 2;
 }
 
 /* ==========================================================================
@@ -857,7 +857,7 @@ code {
     font-size: 0.7rem;
   }
 
-  .nav-github-cta {
+  .btn-primary.nav-github-cta {
     width: auto;
     min-height: 44px;
     padding: 0 9px;
@@ -931,7 +931,7 @@ code {
     font-size: 0.78rem;
   }
 
-  .nav-github-cta {
+  .btn-primary.nav-github-cta {
     min-height: 44px;
     padding: 0 var(--space-3);
     font-size: 0.8rem;
@@ -989,17 +989,96 @@ code {
     display: inline-flex;
   }
 
-  .nav-github-cta {
+  .btn-primary.nav-github-cta {
     padding: 0 var(--space-3);
     font-size: 0.82rem;
   }
 }
 
+@media (min-width: 880px) and (pointer: fine) {
+  .nav-link {
+    min-height: 36px;
+    height: 36px;
+  }
+
+  .reading-controls,
+  .theme-switcher,
+  .font-size-controls {
+    min-height: 38px;
+    padding: 3px;
+    align-items: center;
+  }
+
+  .reading-controls .btn-toggle,
+  .theme-switcher .btn-toggle,
+  .font-size-controls .btn-toggle {
+    min-height: 30px;
+    height: 30px;
+    min-width: 26px;
+    padding: 0 6px;
+    line-height: 1;
+  }
+
+  .cmd-trigger-btn,
+  .header-loupe-btn {
+    min-height: 38px;
+    height: 38px;
+    min-width: 38px;
+    width: 38px;
+  }
+
+  .btn-primary.nav-github-cta,
+  .nav-github-cta {
+    min-height: 38px;
+    height: 38px;
+    padding-block: 0;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .reading-controls .btn-toggle,
+  .theme-switcher .btn-toggle,
+  .font-size-controls .btn-toggle {
+    min-width: 30px;
+    padding: 0 9px;
+  }
+}
+
+@media (min-width: 1240px) and (pointer: fine) {
+  .reading-controls .btn-toggle,
+  .theme-switcher .btn-toggle,
+  .font-size-controls .btn-toggle {
+    min-width: 34px;
+    padding: 0 10px;
+  }
+
+  .cmd-trigger-btn {
+    width: auto;
+    padding-inline: 11px;
+    gap: 6px;
+  }
+}
+
 @media (min-width: 880px) and (pointer: coarse) {
+  .nav-link {
+    min-height: 44px;
+  }
+
   .reading-controls .btn-toggle,
   .theme-switcher .btn-toggle,
   .font-size-controls .btn-toggle {
     min-width: 44px;
+    min-height: 44px;
+  }
+
+  .cmd-trigger-btn,
+  .header-loupe-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .btn-primary.nav-github-cta,
+  .nav-github-cta {
     min-height: 44px;
   }
 }
@@ -1766,12 +1845,12 @@ body.loupe-inspect-picking * {
    ========================================================================== */
 dialog.loupe-cmd-dialog {
   margin: auto;
-  padding: var(--radius-card-pad);
+  padding: 0;
   width: min(640px, calc(100vw - 24px));
   max-height: min(78dvh, 620px);
   border-radius: var(--radius-outer);
   border: 1px solid var(--border-hairline-strong);
-  background: var(--bg-surface-recessed);
+  background: var(--bg-surface-solid);
   color: var(--text-primary);
   box-shadow: var(--specular-rim), var(--shadow-floating);
   overflow: hidden;
@@ -1785,12 +1864,22 @@ dialog.loupe-cmd-dialog {
 }
 
 dialog.loupe-cmd-dialog::backdrop {
-  background: color-mix(in srgb, var(--control-active-bg) 42%, transparent);
+  background: color-mix(in srgb, var(--control-active-bg) 38%, transparent);
   opacity: 0;
   transition:
     opacity 180ms ease-out,
     overlay 220ms allow-discrete,
     display 220ms allow-discrete;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) dialog.loupe-cmd-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg-main) 74%, transparent);
+  }
+}
+
+[data-theme="dark"] dialog.loupe-cmd-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg-main) 74%, transparent);
 }
 
 dialog.loupe-cmd-dialog[open] {
@@ -1819,10 +1908,10 @@ dialog.loupe-cmd-dialog[open]::backdrop {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  max-height: calc(min(78dvh, 620px) - (var(--radius-card-pad) * 2));
-  border-radius: var(--radius-inner);
+  max-height: min(78dvh, 620px);
+  border-radius: inherit;
   background: var(--bg-surface-solid);
-  border: 1px solid var(--border-hairline);
+  border: 0;
   overflow: hidden;
 }
 
@@ -1845,12 +1934,19 @@ dialog.loupe-cmd-dialog[open]::backdrop {
   min-width: 0;
   min-height: 44px;
   border: 0;
+  border-radius: 10px;
+  padding-inline: 10px;
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-family);
   font-size: 0.96rem;
   font-weight: 500;
   outline: none;
+}
+
+.loupe-cmd-input:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px !important;
 }
 
 .loupe-cmd-input::placeholder {

@@ -1,7 +1,7 @@
 ---
 name: loupe-audit
 description: >-
-  Surgical Loupe v1.1.0 quality audit for existing websites and UI codebases.
+  Surgical Loupe v1.2.0 quality audit for existing websites and UI codebases.
   Checks the Anti-Slop catalog, single-DOM nav, inline drift, concentric radii
   (audit-concentric), blur-budget (<=10 blur surfaces), no-layout-morph-transition,
   token parity (audit:tokens), Industrial Ice-Glass & Optical Craft lighting,
@@ -10,14 +10,14 @@ description: >-
   QA, or find Anti-AI / accessibility issues in an existing web project. Don't
   use for greenfield site design, visual brainstorming, or project memory setup
   (use loupe or loupe-mem).
-version: 1.1.0
+version: 1.2.0
 author: solopez-pedro
 license: MIT
 ---
 
 # SKILL: Loupe Audit (`/loupe-audit`)
 
-Surgical, deterministic audit for existing web projects (**Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Motion**). **Skips Phase 1 brainstorming** and proceeds straight to automated inspection, optical/semantic review, and an actionable report.
+Surgical, deterministic audit for existing web projects (**Loupe v1.2.0 — Complete Optical Suite & Full Liquid Glass Lab**). **Skips Phase 1 brainstorming** and proceeds straight to automated inspection, optical/semantic review, and an actionable report.
 
 ## 1. Run Deterministic Gates (First)
 

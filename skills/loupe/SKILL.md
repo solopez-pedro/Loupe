@@ -12,7 +12,7 @@ description: >-
   landings, UI systems, or WordPress Block Themes. Don't use for backend-only
   APIs, database migrations, DevOps/infra scripts, non-web CLI tools, or quick
   audits without redesign (use loupe-audit).
-version: 1.1.0
+version: 1.2.0
 author: solopez-pedro
 license: MIT
 repository: https://github.com/solopez-pedro/Loupe
@@ -20,10 +20,10 @@ compatibility: >-
   Antigravity (App, CLI, IDE, Remote Agents), Claude Code, Cursor, Codex, Pi.
 ---
 
-# SKILL: Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion)
+# SKILL: Loupe v1.2.0 (Complete Optical Suite & Full Liquid Glass Lab)
 
 > **Maintained by:** [@solopez-pedro](https://github.com/solopez-pedro) · **Repository:** [solopez-pedro/Loupe](https://github.com/solopez-pedro/Loupe)  
-> **License:** MIT · **Version:** 1.1.0  
+> **License:** MIT · **Version:** 1.2.0  
 > **Plugin resource paths:** reference modules and scripts live in `../../references/` and `../../scripts/` (or `./references/` and `./scripts/` from the repository root).
 
 ---

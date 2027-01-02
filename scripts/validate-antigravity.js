@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Loupe v1.1.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
+ * Loupe v1.2.0 - Antigravity Native Plugin, Skills, Subagent, Hooks & Theme Validator
  * Validates all Antigravity customization contracts (schema, token budgets, 24KB body limits,
  * hook stdin/stdout camelCase contracts, read-only subagent tools, references, and adaptive themes).
  */
@@ -93,7 +93,7 @@ function validatePluginManifest() {
       !/^(Antigravity|Gemini|Claude|Cursor)\b/i.test(manifest.displayName),
     'plugin.json: displayName inválido (no debe comenzar con nombres de cliente)'
   );
-  check(manifest.version === '1.1.0', `plugin.json: version debe ser "1.1.0" (actual: "${manifest.version}")`);
+  check(manifest.version === '1.2.0', `plugin.json: version debe ser "1.2.0" (actual: "${manifest.version}")`);
   check(typeof manifest.description === 'string' && manifest.description.length > 10, 'plugin.json: falta description');
   check(
     !manifest.suggestedPrompts || (Array.isArray(manifest.suggestedPrompts) && manifest.suggestedPrompts.length <= 3),
@@ -347,7 +347,7 @@ function validateReferences() {
     'scripts/loupe-motion.js'
   ];
   for (const refPath of requiredRefs) {
-    check(fs.existsSync(refPath), `Falta referencia/módulo obligatorio v1.1.0: ${refPath}`);
+    check(fs.existsSync(refPath), `Falta referencia/módulo obligatorio v1.2.0: ${refPath}`);
     if (!fs.existsSync(refPath)) continue;
     const size = fs.statSync(refPath).size;
     check(size > 100, `${refPath}: está vacío o incompleto (${size} bytes)`);
@@ -364,7 +364,7 @@ validateThemes();
 validateHooks();
 
 console.log('\n============================================================');
-console.log('  Loupe v1.1.0 · Validador de Compatibilidad Antigravity');
+console.log('  Loupe v1.2.0 · Validador de Compatibilidad Antigravity');
 console.log('============================================================\n');
 
 if (warnings.length > 0) {
@@ -374,7 +374,7 @@ if (warnings.length > 0) {
 }
 
 if (errors.length === 0) {
-  console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.1.0")');
+  console.log('✓ .antigravity-plugin/plugin.json válido (name: "loupe", version: "1.2.0")');
   console.log('✓ .agents/skills.json y .agents/agents.json válidos');
   console.log('✓ 4 archivos SKILL.md (< 24 KB, description <= 1024 chars, negative triggers)');
   console.log('✓ Referencias obligatorias (liquid-lens-motion.md, animation-handbook.md, animation-catalog.js, loupe-motion.js) verificadas');

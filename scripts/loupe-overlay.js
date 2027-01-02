@@ -13,6 +13,8 @@
 import { t } from './loupe-i18n.js';
 
 const TOUCH_MIN_PX = 44;
+const DESKTOP_FINE_MIN_PX = 24;
+const DESKTOP_BREAKPOINT_PX = 880;
 const CONCENTRIC_TOLERANCE_PX = 2;
 const BLUR_BUDGET_LIMIT = 10;
 const INTERACTIVE_SELECTOR =
@@ -21,6 +23,18 @@ const OVERLAY_ROOT_ID = 'loupe-overlay-root';
 const OVERLAY_PILL_ID = 'loupe-overlay-pill';
 
 let activeSingleton = null;
+
+export function getMinTargetPx() {
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: fine)').matches &&
+    window.innerWidth >= DESKTOP_BREAKPOINT_PX
+  ) {
+    return DESKTOP_FINE_MIN_PX;
+  }
+  return TOUCH_MIN_PX;
+}
 
 export function computeConcentricExpectation(outerRadius, padding) {
   return Math.max(4, Math.round(outerRadius - padding));
@@ -240,9 +254,13 @@ export function initLoupeOverlay(options = {}) {
     const padT = Math.round(Number.parseFloat(style.paddingTop) || 0);
     const padL = Math.round(Number.parseFloat(style.paddingLeft) || 0);
     const hasBlur = hasActiveBackdropBlur(style);
+    const minTarget = getMinTargetPx();
     const isInteractive = el.matches(INTERACTIVE_SELECTOR);
+    const targetKind = minTarget === DESKTOP_FINE_MIN_PX ? 'target' : 'touch';
     const touchStatus = isInteractive
-      ? (w >= TOUCH_MIN_PX && h >= TOUCH_MIN_PX ? 'touch >=44px PASS' : 'touch <44px FAIL')
+      ? (w >= minTarget && h >= minTarget
+          ? `${targetKind} >=${minTarget}px PASS`
+          : `${targetKind} <${minTarget}px FAIL`)
       : null;
     const conc = findConcentricPairForElement(el);
     const concStr = conc
@@ -447,6 +465,7 @@ export function initLoupeOverlay(options = {}) {
   }
 
   function renderTouchHitboxes(vw, vh) {
+    const minTarget = getMinTargetPx();
     const controls = document.querySelectorAll(INTERACTIVE_SELECTOR);
     const placedTags = [];
     let total = 0;
@@ -463,7 +482,7 @@ export function initLoupeOverlay(options = {}) {
 
       const w = Math.round(rect.width);
       const h = Math.round(rect.height);
-      const fail = w < TOUCH_MIN_PX || h < TOUCH_MIN_PX;
+      const fail = w < minTarget || h < minTarget;
       total++;
       if (fail) failures++;
       items.push({ rect, w, h, fail });
@@ -471,7 +490,7 @@ export function initLoupeOverlay(options = {}) {
 
     if (!hitboxLayer || !layers.hitboxes) {
       hitboxLayer?.replaceChildren();
-      return { total, failures };
+      return { total, failures, minTarget };
     }
 
     const frag = document.createDocumentFragment();
@@ -505,7 +524,7 @@ export function initLoupeOverlay(options = {}) {
         tag.className = item.fail
           ? 'loupe-overlay-tag loupe-overlay-tag--fail'
           : 'loupe-overlay-tag loupe-overlay-tag--ok';
-        tag.textContent = item.fail ? `${item.w}×${item.h} <44` : `${item.w}×${item.h}`;
+        tag.textContent = item.fail ? `${item.w}×${item.h} <${minTarget}` : `${item.w}×${item.h}`;
         tag.style.left = `${tagLeft}px`;
         tag.style.top = `${tagTop}px`;
         frag.appendChild(tag);
@@ -514,7 +533,7 @@ export function initLoupeOverlay(options = {}) {
     }
 
     hitboxLayer.replaceChildren(frag);
-    return { total, failures };
+    return { total, failures, minTarget };
   }
 
   function renderConcentric(vw, vh) {
@@ -627,13 +646,17 @@ export function initLoupeOverlay(options = {}) {
     sep1.textContent = '·';
     sep1.setAttribute('aria-hidden', 'true');
 
-    const touchLabel = t('Touch', 'Táctil');
+    const minTarget = touchStats.minTarget || getMinTargetPx();
+    const touchLabel =
+      minTarget === DESKTOP_FINE_MIN_PX
+        ? t('Targets', 'Objetivos')
+        : t('Touch', 'Táctil');
     const touchSpan = document.createElement('span');
     touchSpan.className = touchStats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
     touchSpan.textContent =
       touchStats.failures > 0
-        ? `${touchLabel} <44px: ${touchStats.failures}`
-        : `${touchLabel} <44px: 0 ✓`;
+        ? `${touchLabel} <${minTarget}px: ${touchStats.failures}`
+        : `${touchLabel} <${minTarget}px: 0 ✓`;
 
     const sep2 = document.createElement('span');
     sep2.textContent = '·';

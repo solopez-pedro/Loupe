@@ -1,9 +1,13 @@
 /* ==========================================================================
-   Loupe v1.1.0 — Landing Page Stylesheet ("Industrial Ice-Glass & Liquid Lens")
+   Loupe v1.2.0 — Landing Page Stylesheet ("Industrial Ice-Glass & Liquid Lens")
    Single Source of Truth for Tokens: styles/loupe-tokens.css
    Shared Chrome, Header, Footer, Tech-Chip & Dynamic Pill: styles/loupe-chrome.css
    Active blur surfaces in this sheet: 4 (combined with chrome <= 6, budget <= 10)
    ========================================================================== */
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height, 68px) + 20px);
+}
 
 /* ==========================================================================
    1. Sección Hero Editorial y Banco de Materiales 3D (UI Material Bench)
@@ -1300,7 +1304,7 @@
 }
 /* loupe-ignore-end */
 
-/* Blur Surface #4 (landing.css): Estándar Loupe v1.1 (Industrial Ice-Glass) */
+/* Blur Surface #4 (landing.css): Estándar Loupe v1.2 (Industrial Ice-Glass) */
 .preview-card-display.state-loupe-good {
   background: var(--bg-surface-ice);
   backdrop-filter: var(--glass-blur);

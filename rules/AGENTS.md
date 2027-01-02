@@ -1,8 +1,8 @@
 ---
-description: Non-negotiable Loupe v1.1.0 Industrial Ice-Glass & Liquid Lens Motion, Anti-Slop UI, Spatial Studio Glass, single-DOM chrome, blur-budget, no-layout-morph-transition, concentric radii, token parity, accessibility, and project memory guardrails applied when the Loupe plugin is active.
+description: Non-negotiable Loupe v1.2.0 Complete Optical Suite & Full Liquid Glass Lab (Industrial Ice-Glass & Liquid Lens Motion), Anti-Slop UI, Spatial Studio Glass, single-DOM chrome, blur-budget, no-layout-morph-transition, concentric radii, token parity, accessibility, and project memory guardrails applied when the Loupe plugin is active.
 ---
 
-# Loupe Guardrails (Active Plugin Rules — v1.1.0)
+# Loupe Guardrails (Active Plugin Rules — v1.2.0)
 
 These non-negotiable invariants apply to all web/UI work when the Loupe plugin is enabled:
 

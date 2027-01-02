@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lab · Industrial Ice-Glass &amp; Liquid Lens · Loupe v1.1.0</title>
-  <meta name="description" content="Loupe v1.1.0 interactive lab: test 60 fps Liquid Lens &amp; Morphing UI, 4-layer Industrial Ice-Glass, single top-left lighting, concentric radii, optical centering, live WCAG 2.2 AA contrast, native micro-telemetry, and Loupe Mode." />
+  <title>Lab · Full Liquid Glass Suite &amp; Optical Precision · Loupe v1.2.0</title>
+  <meta name="description" content="Loupe v1.2.0 interactive lab: test 3 real-world Liquid Glass mini-applications (Spatial Player, Scroll Feed, Spatial Dashboard), 60 fps SDF refraction, 4-layer Industrial Ice-Glass, concentric radii, live WCAG 2.2 AA contrast, and Loupe Mode." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
   <!-- OpenGraph / Social Cards -->
-  <meta property="og:title" content="Lab · Industrial Ice-Glass &amp; Liquid Lens · Loupe v1.1.0" />
-  <meta property="og:description" content="Loupe v1.1.0 interactive demo: 60 fps Liquid Lens, 4-layer Industrial Ice-Glass, single light source, concentric radii, optical centering, WCAG 2.2 AA contrast, native CSS/SVG micro-telemetry, and Loupe Mode." />
+  <meta property="og:title" content="Lab · Full Liquid Glass Suite &amp; Optical Precision · Loupe v1.2.0" />
+  <meta property="og:description" content="Loupe v1.2.0 interactive lab: 3 real-world Liquid Glass mini-apps (Spatial Player, Scroll Feed, Spatial Dashboard), 60 fps SDF refraction, Industrial Ice-Glass, WCAG 2.2 AA contrast, native micro-telemetry, and Loupe Mode." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/showcase.html" />
 
-  <!-- Core Loupe v1.1.0 Stylesheets (single source of truth for tokens & chrome) -->
-  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.1.0" />
-  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.1.0" />
-  <link rel="stylesheet" href="styles/showcase.css?v=1.1.0" />
+  <!-- Core Loupe v1.2.0 Stylesheets (single source of truth for tokens & chrome) -->
+  <link rel="stylesheet" href="styles/loupe-tokens.css?v=1.2.0" />
+  <link rel="stylesheet" href="styles/loupe-chrome.css?v=1.2.0" />
+  <link rel="stylesheet" href="styles/showcase.css?v=1.2.0" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Loupe v1.1.0 · Industrial Ice-Glass & Liquid Lens Motion Lab",
+    "name": "Loupe v1.2.0 · Full Liquid Glass Suite & Optical Precision Lab",
     "inLanguage": ["en", "es"],
     "url": "https://solopez-pedro.github.io/Loupe/showcase.html",
-    "description": "Loupe v1.1.0 interactive lab to inspect 60 fps Liquid Lens physics, Morphing Glass Menu, Dynamic Pill, 4-layer Industrial Ice-Glass, top-left directional lighting, strict concentric radii, optical centering, WCAG 2.2 AA contrast, native micro-telemetry, and the Loupe Mode overlay.",
+    "description": "Loupe v1.2.0 interactive lab featuring 3 real-world Liquid Glass applications (Spatial Player, Scroll Feed, Spatial Dashboard), 60 fps SDF refraction, 4-layer Industrial Ice-Glass, single-source lighting, strict concentric radii, optical centering, WCAG 2.2 AA contrast, native micro-telemetry, and the Loupe Mode overlay.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Loupe",
@@ -55,7 +55,7 @@
           <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
         </svg>
         <span>Loupe</span>
-        <span class="brand-badge">v1.1.0</span>
+        <span class="brand-badge">v1.2.0</span>
       </a>
 
       <!-- Single Semantic Navigation (inline >= 880px, drawer < 880px) -->
@@ -124,10 +124,13 @@
               title="Loupe Mode (L)"
               data-i18n-title="chrome.loupeTitle"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                <circle cx="11" cy="11" r="2"></circle>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="7.5"></circle>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
               </svg>
               <span class="loupe-toggle-label" data-i18n="chrome.loupeLabel">Loupe</span>
             </button>
@@ -178,22 +181,25 @@
     <section class="section-wrapper section-centered showcase-hero" aria-labelledby="showcase-title">
       <header class="section-header-centered">
         <p class="hero-kicker">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-            <circle cx="11" cy="11" r="2"></circle>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
           </svg>
-          Loupe v1.1.0 · Industrial Ice-Glass &amp; Liquid Lens
+          Loupe v1.2.0 · Full Liquid Glass Suite &amp; Optical Lab
         </p>
-        <h1 id="showcase-title" data-i18n="lab.heroTitle">Optical Precision &amp; Liquid Lens Motion Lab</h1>
+        <h1 id="showcase-title" data-i18n="lab.heroTitle">Full Liquid Glass Suite &amp; Optical Precision Lab</h1>
         <p class="section-lead-centered" data-i18n="lab.heroLead">
-          Test Loupe v1.1.0 optical physics live: 60 fps compositor-only sliding liquid lens, morphing glass menu with exact focus return, 4-layer Industrial Ice-Glass, single-source lighting, concentric radii, and WCAG 2.2 AA contrast. Press L to toggle Loupe Mode.
+          Test Loupe v1.2.0 optical physics live across 3 real-world Liquid Glass mini-applications — Spatial Player, Scroll Feed, and Spatial Dashboard — alongside 4-layer Industrial Ice-Glass, single-source lighting, concentric radii, and WCAG 2.2 AA contrast. Press L to toggle Loupe Mode.
         </p>
       </header>
 
       <div class="showcase-toolbar">
         <nav class="showcase-jump-bar" aria-label="Lab experiments" data-i18n-aria-label="lab.jumpAria">
-          <a href="#lab-liquid-lens" class="showcase-jump-link" data-i18n="lab.jump1">1. Liquid Lens</a>
+          <a href="#lab-liquid-lens" class="showcase-jump-link" data-i18n="lab.jump1">1. Liquid Glass Suite</a>
           <a href="#lab-glass" class="showcase-jump-link" data-i18n="lab.jump2">2. Physical Glass</a>
           <a href="#lab-lighting" class="showcase-jump-link" data-i18n="lab.jump3">3. Single Light</a>
           <a href="#lab-concentric" class="showcase-jump-link" data-i18n="lab.jump4">4. Concentric</a>
@@ -213,567 +219,1260 @@
           data-i18n-aria-label="lab.loupeBtnAria"
           data-i18n-title="lab.loupeBtnTitle"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-            <circle cx="11" cy="11" r="2"></circle>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
           </svg>
           <span data-i18n="lab.loupeBtn">Loupe Mode (L)</span>
         </button>
       </div>
     </section>
 
-    <!-- Lab 1 (Flagship v1.2.0): Liquid Lens & Spatial Glass Stage -->
+    <!-- Lab 1 (Flagship v1.2.0): Full Liquid Glass Application Suite -->
     <section id="lab-liquid-lens" class="section-wrapper section-centered lab-section" aria-labelledby="lab-liquid-lens-heading">
       <header class="section-header-centered">
-        <h2 id="lab-liquid-lens-heading" data-i18n="lab1.title">1. Liquid Lens &amp; Spatial Glass Lab</h2>
+        <h2 id="lab-liquid-lens-heading" data-i18n="lab1.title">1. Full Liquid Glass Application Suite</h2>
         <p class="section-lead-centered" data-i18n="lab1.lead">
-          Interact with real-world Industrial Ice-Glass specimens: a spatial acoustic console with dynamic specular rim lighting, a draggable radial-refraction optical loupe, a FLIP morphing menu &amp; actionable command pill, and live spring impulse &amp; GPU blur-budget telemetry.
+          Interact with three real-world Liquid Glass mini-applications — Spatial Media Player, Editorial Scroll Feed, and Spatial Telemetry Dashboard — powered by 60 fps SDF optical refraction, compositor-only spring physics, and live GPU blur-budget telemetry.
         </p>
       </header>
 
-      <!-- Procedural radial biconvex SVG displacement filter (crisp fallback via --lens-blur) -->
-      <svg class="liquid-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <!-- 3-Shape Procedural SVG SDF Refraction Filters (synced via scripts/liquid-lens.js) -->
+      <svg class="loupe-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
-          <filter id="loupe-lens-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-            <feImage id="loupe-lens-disp-img" preserveAspectRatio="none" result="lensMap"></feImage>
-            <feDisplacementMap id="loupe-lens-disp-map" in="SourceGraphic" in2="lensMap" scale="8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          <filter id="loupe-refract-card" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+            <feImage id="loupe-refract-card-img" preserveAspectRatio="none" result="cardMap"></feImage>
+            <feDisplacementMap id="loupe-refract-card-map" in="SourceGraphic" in2="cardMap" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          </filter>
+          <filter id="loupe-refract-pill" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+            <feImage id="loupe-refract-pill-img" preserveAspectRatio="none" result="pillMap"></feImage>
+            <feDisplacementMap id="loupe-refract-pill-map" in="SourceGraphic" in2="pillMap" scale="8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          </filter>
+          <filter id="loupe-refract-circle" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feImage id="loupe-refract-circle-img" preserveAspectRatio="none" result="circleMap"></feImage>
+            <feDisplacementMap id="loupe-refract-circle-map" in="SourceGraphic" in2="circleMap" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
           </filter>
         </defs>
       </svg>
 
-      <div class="lab-shell">
-        <div class="liquid-lab-layout">
-          <div class="liquid-stage-header">
-            <div class="liquid-stage-chips">
-              <span class="tech-chip" data-i18n="lab1.chipGpu">60 FPS · GPU COMPOSITOR</span>
-              <span class="tech-chip" id="liquid-active-chip">MODE · CONSOLE</span>
-              <span class="tech-chip" id="liquid-blur-chip">BLUR 7/10</span>
-            </div>
-            <div class="liquid-stage-actions">
-              <div class="liquid-env-switcher" role="group" aria-label="Optical backdrop environment" data-i18n-aria-label="lab1.envAria">
-                <button type="button" class="liquid-env-btn active" data-backdrop-env="grid" aria-pressed="true" data-i18n="lab1.env.grid">Grid</button>
-                <button type="button" class="liquid-env-btn" data-backdrop-env="horizon" aria-pressed="false" data-i18n="lab1.env.horizon">Horizon</button>
-                <button type="button" class="liquid-env-btn" data-backdrop-env="type" aria-pressed="false" data-i18n="lab1.env.type">Type</button>
-              </div>
-              <button type="button" class="btn-secondary liquid-backdrop-toggle" id="btn-toggle-backdrop" aria-pressed="false">
-                Pause backdrop
+      <!-- Outer Shell: 28px radius / 12px pad -> 16px concentric inner viewport -->
+      <div class="lab-shell lg-suite-shell" id="lg-suite-shell">
+        <div class="lg-suite-layout">
+          <!-- Suite Top Bar: Sliding Liquid Lens App Switcher + Viewport Frame Toggle + GPU Chips -->
+          <div class="lg-suite-topbar">
+            <div
+              class="lg-app-switcher"
+              id="lg-app-switcher"
+              role="tablist"
+              aria-label="Liquid Glass mini-applications"
+              data-i18n-aria-label="lab1.appSwitcherAria"
+            >
+              <span class="liquid-lens-thumb" id="lg-app-switcher-thumb" data-lens-thumb aria-hidden="true"></span>
+
+              <button
+                type="button"
+                class="lg-app-tab is-active"
+                role="tab"
+                id="app-tab-player"
+                aria-controls="app-panel-player"
+                data-app-tab="player"
+                aria-selected="true"
+                tabindex="0"
+              >
+                <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9 17.5a2.5 2.5 0 1 1-1.5-2.3V6.8a1 1 0 0 1 .76-.97l10-2.5A1 1 0 0 1 19.5 4.3v10.2a2.5 2.5 0 1 1-1.5-2.3V7.6l-8.5 2.12v7.78Z"></path>
+                </svg>
+                <svg class="icon-stroke" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V6l11-2.5V15"></path>
+                  <circle cx="6.5" cy="18" r="2.5"></circle>
+                  <circle cx="17.5" cy="15" r="2.5"></circle>
+                </svg>
+                <span data-i18n="lab1.app.player">Spatial Player</span>
               </button>
+
+              <button
+                type="button"
+                class="lg-app-tab"
+                role="tab"
+                id="app-tab-feed"
+                aria-controls="app-panel-feed"
+                data-app-tab="feed"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v3h10V7H7Zm0 5v2h10v-2H7Zm0 4v2h6v-2H7Z"></path>
+                </svg>
+                <svg class="icon-stroke" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                  <line x1="8" y1="8" x2="16" y2="8"></line>
+                  <line x1="8" y1="12.5" x2="16" y2="12.5"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+                <span data-i18n="lab1.app.feed">Scroll Feed</span>
+              </button>
+
+              <button
+                type="button"
+                class="lg-app-tab"
+                role="tab"
+                id="app-tab-dashboard"
+                aria-controls="app-panel-dashboard"
+                data-app-tab="dashboard"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <svg class="icon-solid" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 4h7v7H4V4Zm9 0h7v5h-7V4ZM4 13h7v7H4v-7Zm9-2h7v9h-7v-9Z"></path>
+                </svg>
+                <svg class="icon-stroke" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13.5" y="3.5" width="7" height="5" rx="1.5"></rect>
+                  <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13.5" y="11.5" width="7" height="9" rx="1.5"></rect>
+                </svg>
+                <span data-i18n="lab1.app.dashboard">Spatial Dashboard</span>
+              </button>
+            </div>
+
+            <div class="lg-suite-toolbar-right">
+              <div class="lg-frame-toggle" role="group" aria-label="Application viewport frame size" data-i18n-aria-label="lab1.frameAria">
+                <button type="button" class="lg-frame-btn active" id="lg-frame-desktop" data-lg-frame="desktop" aria-pressed="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="4" width="19" height="13" rx="2"></rect>
+                    <line x1="8" y1="20" x2="16" y2="20"></line>
+                    <line x1="12" y1="17" x2="12" y2="20"></line>
+                  </svg>
+                  <span data-i18n="lab1.frame.desktop">Desktop</span>
+                </button>
+                <button type="button" class="lg-frame-btn" id="lg-frame-mobile" data-lg-frame="mobile" aria-pressed="false">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect>
+                    <line x1="10.5" y1="18" x2="13.5" y2="18"></line>
+                  </svg>
+                  <span data-i18n="lab1.frame.mobile">390px</span>
+                </button>
+              </div>
+
+              <div class="lg-suite-chips">
+                <span class="tech-chip" id="liquid-blur-chip">BLUR 7/10</span>
+                <span class="tech-chip" data-i18n="lab1.chipGpu">60 FPS · GPU</span>
+              </div>
             </div>
           </div>
 
-          <!-- Real Refraction Stage: 3 switchable optical environments gliding behind active glass -->
-          <div class="liquid-refraction-stage" id="liquid-refraction-stage" data-backdrop-env="grid">
-            <div class="liquid-backdrop-clip" aria-hidden="true">
-              <div class="liquid-backdrop-grid-layer"></div>
-              <div class="liquid-backdrop-track" id="liquid-backdrop-track">
-                <div class="liquid-backdrop-strip">
-                  <div class="liquid-bg-band liquid-bg-band--glacial">
-                    <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
-                    <strong class="liquid-bg-numeral">420</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap1">Calibrated stiffness</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--cobalt">
-                    <span class="liquid-bg-code">OPTIC-RIM · AA</span>
-                    <strong class="liquid-bg-numeral">17.4:1</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap2">Verified contrast</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--frost">
-                    <span class="liquid-bg-code">BLUR-BUDGET</span>
-                    <strong class="liquid-bg-numeral">&le; 10</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap3">Active surfaces</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--slate">
-                    <span class="liquid-bg-code">COMPOSITOR</span>
-                    <strong class="liquid-bg-numeral">0 ms</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap4">Reflow per frame</span>
-                  </div>
-                </div>
-                <div class="liquid-backdrop-strip">
-                  <div class="liquid-bg-band liquid-bg-band--glacial">
-                    <span class="liquid-bg-code">ICE-01 · 1.52 IOR</span>
-                    <strong class="liquid-bg-numeral">420</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap1">Calibrated stiffness</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--cobalt">
-                    <span class="liquid-bg-code">OPTIC-RIM · AA</span>
-                    <strong class="liquid-bg-numeral">17.4:1</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap2">Verified contrast</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--frost">
-                    <span class="liquid-bg-code">BLUR-BUDGET</span>
-                    <strong class="liquid-bg-numeral">&le; 10</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap3">Active surfaces</span>
-                  </div>
-                  <div class="liquid-bg-band liquid-bg-band--slate">
-                    <span class="liquid-bg-code">COMPOSITOR</span>
-                    <strong class="liquid-bg-numeral">0 ms</strong>
-                    <span class="liquid-bg-caption" data-i18n="lab1.bgCap4">Reflow per frame</span>
-                  </div>
-                </div>
-              </div>
+          <!-- Dedicated Non-Overlapping Stage Toast Slot (never overlaps app chrome; CLS = 0) -->
+          <div class="lg-toast-rail" id="lg-toast-rail">
+            <span class="lg-stage-hint" id="lg-stage-hint" data-i18n="lab1.hint.player">Spatial Player · Drag the timeline scrubber, switch views, or collapse to MiniPlayer.</span>
+            <div
+              class="loupe-dynamic-pill loupe-dynamic-pill--stage"
+              id="liquid-dynamic-pill"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <span class="loupe-dynamic-pill-dot" aria-hidden="true"></span>
+              <span data-pill-text>Active app · Spatial Player</span>
+              <button type="button" class="loupe-dynamic-pill-action" data-pill-action hidden disabled>Undo</button>
             </div>
+          </div>
 
-            <div class="liquid-stage-foreground">
-              <!-- Specimen C: Anchored Multi-State Dynamic Command Pill (CLS = 0, aria-live="polite") -->
+          <!-- Responsive App Viewport Container (Desktop 100% / Mobile 390px via @container lg-stage) -->
+          <div class="lg-app-stage-wrap">
+            <div class="lg-app-stage" id="lg-app-stage" data-frame="desktop">
+
+              <!-- ============================================================
+                   APP 1: SPATIAL MEDIA PLAYER ("Glacial Acoustics")
+                   ============================================================ -->
               <div
-                class="loupe-dynamic-pill loupe-dynamic-pill--stage"
-                id="liquid-dynamic-pill"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
+                class="lg-app-panel lg-player-app"
+                id="app-panel-player"
+                role="tabpanel"
+                aria-labelledby="app-tab-player"
+                data-view="cover"
+                data-mini="false"
+                data-playing="false"
+                data-track-theme="0"
               >
-                <span class="loupe-dynamic-pill-dot" aria-hidden="true"></span>
-                <span data-pill-text>Active view · Spatial Console</span>
-                <button type="button" class="loupe-dynamic-pill-action" data-pill-action hidden disabled>Undo</button>
-              </div>
-
-              <!-- 4 Interactive Specimen Panels (inactive panels hidden + inert -> strict blur-budget) -->
-              <div class="liquid-panels-viewport">
-                <!-- Panel 1: Spatial Console (Real-World Industrial Ice-Glass Acoustic Player) -->
-                <div
-                  class="liquid-specimen-panel"
-                  id="lens-panel-console"
-                  role="tabpanel"
-                  aria-labelledby="lens-tab-console"
-                >
-                  <article class="liquid-glass-surface liquid-console-card" id="liquid-console-card">
-                    <div class="liquid-console-top">
-                      <div class="liquid-console-art" id="console-waveform" aria-hidden="true">
-                        <span class="waveform-bar waveform-bar--1"></span>
-                        <span class="waveform-bar waveform-bar--2"></span>
-                        <span class="waveform-bar waveform-bar--3"></span>
-                        <span class="waveform-bar waveform-bar--4"></span>
-                        <span class="waveform-bar waveform-bar--5"></span>
-                        <span class="waveform-bar waveform-bar--6"></span>
-                        <span class="waveform-bar waveform-bar--7"></span>
-                      </div>
-
-                      <div class="liquid-console-meta">
-                        <div class="liquid-console-heading-row">
-                          <h3 class="liquid-console-title" id="console-track-title">Glacial Acoustics</h3>
-                          <span class="tech-chip" id="console-track-format">48kHz · 24-bit</span>
-                        </div>
-                        <p class="liquid-console-sub" id="console-track-sub">Industrial Ice-Glass · Mastering Reference 01</p>
-                        <div class="console-spatial-group" role="group" aria-label="Spatial acoustic profile" data-i18n-aria-label="lab1.console.spatialAria">
-                          <button type="button" class="console-spatial-btn active" data-spatial-mode="stereo" aria-pressed="true" data-i18n="lab1.console.stereo">Stereo</button>
-                          <button type="button" class="console-spatial-btn" data-spatial-mode="binaural" aria-pressed="false" data-i18n="lab1.console.binaural">Binaural</button>
-                          <button type="button" class="console-spatial-btn" data-spatial-mode="studio" aria-pressed="false" data-i18n="lab1.console.studio">Studio</button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="liquid-console-timeline">
-                      <label class="sr-only" for="console-seek-slider" data-i18n="lab1.console.seekLabel">Playback timeline position</label>
-                      <div class="console-progress-wrap">
-                        <div class="console-progress-track" aria-hidden="true">
-                          <span class="console-progress-fill" id="console-progress-fill"></span>
-                        </div>
-                        <input
-                          type="range"
-                          id="console-seek-slider"
-                          class="console-seek-range"
-                          min="0"
-                          max="100"
-                          value="36"
-                        />
-                      </div>
-                      <div class="console-time-row">
-                        <span id="console-time-elapsed">01:22</span>
-                        <span id="console-status-readout" data-i18n="lab1.console.paused">Paused · Optical Idle</span>
-                        <span id="console-time-total">03:48</span>
-                      </div>
-                    </div>
-
-                    <div class="liquid-console-deck">
-                      <button type="button" class="console-transport-btn" id="console-prev-btn" aria-label="Previous reference track" data-i18n-aria-label="lab1.console.prevAria">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <rect x="4" y="5" width="2.4" height="14" rx="1"></rect>
-                          <polygon points="19 5 9 12 19 19 19 5"></polygon>
-                        </svg>
-                      </button>
-                      <button type="button" class="console-play-btn" id="console-play-btn" aria-pressed="false" aria-label="Play acoustic preview" data-i18n-aria-label="lab1.console.playAria">
-                        <svg class="console-icon-play optical-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                        </svg>
-                        <svg class="console-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-                          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-                        </svg>
-                      </button>
-                      <button type="button" class="console-transport-btn" id="console-next-btn" aria-label="Next reference track" data-i18n-aria-label="lab1.console.nextAria">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <polygon points="5 5 15 12 5 19 5 5"></polygon>
-                          <rect x="17.6" y="5" width="2.4" height="14" rx="1"></rect>
-                        </svg>
-                      </button>
-                    </div>
-                  </article>
+                <!-- Full-Bleed Rich Procedural Optical Artwork Backdrop (0 blur on content layer) -->
+                <div class="lg-player-backdrop" id="player-backdrop" aria-hidden="true">
+                  <svg class="lg-player-backdrop-svg" width="960" height="580" viewBox="0 0 960 580" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <radialGradient id="lg-acoustics-glow-a" cx="22%" cy="24%" r="58%">
+                        <stop offset="0%" stop-color="var(--viz-bar-ice-start)" stop-opacity="0.82"></stop>
+                        <stop offset="52%" stop-color="var(--accent)" stop-opacity="0.46"></stop>
+                        <stop offset="100%" stop-color="var(--horizon-sky-start)" stop-opacity="0"></stop>
+                      </radialGradient>
+                      <radialGradient id="lg-acoustics-glow-b" cx="78%" cy="76%" r="56%">
+                        <stop offset="0%" stop-color="var(--success-solid)" stop-opacity="0.42"></stop>
+                        <stop offset="48%" stop-color="var(--horizon-sky-mid)" stop-opacity="0.54"></stop>
+                        <stop offset="100%" stop-color="var(--bg-main)" stop-opacity="0"></stop>
+                      </radialGradient>
+                    </defs>
+                    <rect width="960" height="580" fill="var(--horizon-sky-start)"></rect>
+                    <rect width="960" height="580" fill="url(#lg-acoustics-glow-a)"></rect>
+                    <rect width="960" height="580" fill="url(#lg-acoustics-glow-b)"></rect>
+                    <g fill="none" stroke="var(--horizon-text)" stroke-opacity="0.18" stroke-width="1.2">
+                      <circle cx="480" cy="270" r="96"></circle>
+                      <circle cx="480" cy="270" r="168"></circle>
+                      <circle cx="480" cy="270" r="244"></circle>
+                      <circle cx="480" cy="270" r="326"></circle>
+                      <path d="M 0 156 Q 240 84 480 156 T 960 156"></path>
+                      <path d="M 0 412 Q 240 484 480 412 T 960 412"></path>
+                    </g>
+                    <g fill="var(--horizon-text)" fill-opacity="0.09">
+                      <polygon points="110,96 290,42 356,220 176,274"></polygon>
+                      <polygon points="622,318 852,256 904,458 674,518"></polygon>
+                    </g>
+                  </svg>
+                  <div class="lg-player-scrim"></div>
                 </div>
 
-                <!-- Panel 2: Draggable & Keyboard-Steerable Physical Optical Loupe -->
-                <div
-                  class="liquid-specimen-panel"
-                  id="lens-panel-loupe"
-                  role="tabpanel"
-                  aria-labelledby="lens-tab-loupe"
-                  hidden
-                  inert
-                >
-                  <div class="liquid-loupe-workbench">
-                    <div class="liquid-loupe-arena" id="liquid-loupe-arena">
-                      <div class="loupe-target-field" aria-hidden="true">
-                        <div class="loupe-target-col">
-                          <span class="loupe-target-label">CONCENTRIC · R28 → R12</span>
-                          <div class="loupe-target-rings">
-                            <span class="loupe-ring-outer"><span class="loupe-ring-inner"></span></span>
-                          </div>
-                        </div>
-                        <div class="loupe-target-col">
-                          <span class="loupe-target-label">OPTICAL MICRO-TYPE</span>
-                          <span class="loupe-target-specimen">Aa 1.52</span>
-                          <span class="loupe-target-scale">12px · 16px · 24px · AA+</span>
-                        </div>
-                        <div class="loupe-target-col">
-                          <span class="loupe-target-label">CHROMATIC CALIBRATION</span>
-                          <div class="loupe-target-bars">
-                            <span></span><span></span><span></span><span></span>
-                          </div>
-                        </div>
-                      </div>
+                <!-- Floating Top Liquid Glass Pill Bar -->
+                <div class="lg-player-top-wrap">
+                  <div class="lg-glass-surface lg-glass--pill lg-player-topbar" id="player-topbar">
+                    <span class="lg-player-chip" id="player-track-chip">01 / 04 · 48kHz</span>
 
-                      <div
-                        class="liquid-glass-surface liquid-loupe-puck"
-                        id="liquid-loupe-puck"
-                        tabindex="0"
-                        role="group"
-                        aria-label="Draggable optical loupe lens — drag or use arrow keys to move, press Home to center"
-                        data-i18n-aria-label="lab1.loupe.puckAria"
-                      >
-                        <span class="loupe-puck-crosshair-x" aria-hidden="true"></span>
-                        <span class="loupe-puck-crosshair-y" aria-hidden="true"></span>
-                        <span class="loupe-puck-coords" id="loupe-puck-coords">0, 0</span>
-                      </div>
+                    <div class="lg-player-spatial-group" role="group" aria-label="Spatial audio profile" data-i18n-aria-label="lab1.player.spatialAria">
+                      <button type="button" class="lg-player-pill-btn active" data-player-spatial="stereo" aria-pressed="true" data-i18n="lab1.player.stereo">Stereo</button>
+                      <button type="button" class="lg-player-pill-btn" data-player-spatial="binaural" aria-pressed="false" data-i18n="lab1.player.binaural">Binaural</button>
+                      <button type="button" class="lg-player-pill-btn" data-player-spatial="studio" aria-pressed="false" data-i18n="lab1.player.studio">Studio</button>
                     </div>
 
-                    <div class="liquid-loupe-controls">
-                      <div class="loupe-refract-group" role="group" aria-label="SVG rim refraction displacement scale" data-i18n-aria-label="lab1.loupe.refractAria">
-                        <button type="button" class="loupe-refract-btn" data-refract-scale="4" aria-pressed="false" data-i18n="lab1.loupe.r4">Subtle 4px</button>
-                        <button type="button" class="loupe-refract-btn active" data-refract-scale="8" aria-pressed="true" data-i18n="lab1.loupe.r8">Optical 8px</button>
-                        <button type="button" class="loupe-refract-btn" data-refract-scale="12" aria-pressed="false" data-i18n="lab1.loupe.r12">Refract 12px</button>
-                      </div>
-                      <span class="loupe-telemetry-pill" id="loupe-telemetry-readout">VEL 0 · STRETCH 1.00x</span>
-                      <button type="button" class="btn-secondary loupe-center-btn" id="btn-center-loupe" data-i18n="lab1.loupe.centerBtn">Center lens</button>
+                    <div class="lg-player-top-actions">
+                      <button
+                        type="button"
+                        class="lg-player-pill-btn"
+                        id="player-view-toggle"
+                        aria-pressed="false"
+                        aria-controls="player-queue-view"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="4" y1="6" x2="20" y2="6"></line>
+                          <line x1="4" y1="12" x2="15" y2="12"></line>
+                          <line x1="4" y1="18" x2="12" y2="18"></line>
+                          <circle cx="18" cy="16" r="2.5"></circle>
+                        </svg>
+                        <span data-i18n="lab1.player.queueBtn">Lyrics &amp; Queue</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="lg-player-pill-btn"
+                        id="player-mini-toggle"
+                        aria-pressed="false"
+                        aria-label="Collapse to compact MiniPlayer"
+                        data-i18n-aria-label="lab1.player.miniAria"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                        <span data-i18n="lab1.player.miniBtn">Mini</span>
+                      </button>
                     </div>
                   </div>
                 </div>
 
-                <!-- Panel 3: Morphing Glass Menu & Multi-State Command Pill Playground -->
-                <div
-                  class="liquid-specimen-panel"
-                  id="lens-panel-morph"
-                  role="tabpanel"
-                  aria-labelledby="lens-tab-morph"
-                  hidden
-                  inert
-                >
-                  <div class="liquid-morph-workbench">
-                    <div class="morph-wb-head">
-                      <h3 class="morph-wb-title" data-i18n="lab1.morphWb.title">Archetypes 2 &amp; 3 · FLIP Morphing Menu &amp; Actionable Pill</h3>
-                      <p class="morph-wb-desc" data-i18n="lab1.morphWb.desc">
-                        Verify compositor-only FLIP clip-path expansion (zero width/height reflows), exact keyboard focus restoration to the trigger button, and multi-state Dynamic Pill actions.
-                      </p>
-                    </div>
-
-                    <div class="morph-wb-actions">
-                      <button type="button" class="btn-primary" id="btn-launch-morph" data-i18n="lab1.morphWb.openMenu">Open Morphing Menu (+)</button>
-                      <button type="button" class="btn-secondary" id="btn-trigger-action-pill" data-i18n="lab1.morphWb.actionPill">Trigger Pill with Undo</button>
-                      <button type="button" class="btn-secondary" id="btn-cycle-pill-tone" data-i18n="lab1.morphWb.cycleTone">Cycle Pill State</button>
-                    </div>
-
-                    <div class="code-readout morph-event-log" id="morph-event-log" aria-live="polite">Ready · Click "Open Morphing Menu (+)" or press Escape inside the menu to trace FLIP + exact focus return.</div>
-                  </div>
-                </div>
-
-                <!-- Panel 4: Live Spring Impulse Curve & GPU Blur-Budget Telemetry (0 extra blur) -->
-                <div
-                  class="liquid-specimen-panel"
-                  id="lens-panel-physics"
-                  role="tabpanel"
-                  aria-labelledby="lens-tab-physics"
-                  hidden
-                  inert
-                >
-                  <div class="liquid-physics-workbench">
-                    <div class="physics-curve-panel">
-                      <div class="physics-curve-head">
-                        <h3 class="morph-wb-title" data-i18n="lab1.physics.curveTitle">Spring Step Response x(t)</h3>
-                        <div class="physics-curve-chips">
-                          <span class="tech-chip" id="spring-settle-chip">SETTLE 280ms</span>
-                          <span class="tech-chip" id="spring-overshoot-chip">OVERSHOOT 1.2%</span>
-                          <span class="tech-chip" id="spring-zeta-chip">&zeta; 0.78</span>
-                        </div>
-                      </div>
-                      <svg
-                        class="spring-curve-svg"
-                        id="spring-curve-svg"
-                        viewBox="0 0 360 112"
-                        role="img"
-                        aria-label="Live spring-damper step response curve"
-                        data-i18n-aria-label="lab1.physics.svgAria"
-                      >
-                        <line class="spring-grid-line" x1="16" y1="28" x2="344" y2="28"></line>
-                        <line class="spring-grid-line spring-grid-line--base" x1="16" y1="96" x2="344" y2="96"></line>
-                        <path class="spring-curve-area" id="spring-curve-area" d="M 16 96 L 344 96 Z"></path>
-                        <path class="spring-curve-path" id="spring-curve-path" d="M 16 96 L 344 28"></path>
-                        <circle class="spring-curve-dot" id="spring-curve-dot" cx="140" cy="28" r="4"></circle>
+                <!-- Center Stage: Cover + Optical Waveform OR Inline Lyrics & Queue -->
+                <div class="lg-player-center">
+                  <!-- View A: Now Playing Cover & Live Waveform -->
+                  <div class="lg-player-cover-view" id="player-cover-view">
+                    <div class="lg-player-artwork-card" id="player-artwork-card">
+                      <svg class="lg-player-cover-svg" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="Glacial Acoustics optical cover emblem" data-i18n-aria-label="lab1.player.coverAria">
+                        <defs>
+                          <linearGradient id="lg-cover-prism" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--viz-bar-ice-start)"></stop>
+                            <stop offset="55%" stop-color="var(--accent)"></stop>
+                            <stop offset="100%" stop-color="var(--horizon-sky-start)"></stop>
+                          </linearGradient>
+                        </defs>
+                        <rect width="168" height="168" rx="14" fill="url(#lg-cover-prism)"></rect>
+                        <circle cx="84" cy="84" r="52" fill="none" stroke="var(--horizon-text)" stroke-opacity="0.72" stroke-width="1.5"></circle>
+                        <circle cx="84" cy="84" r="32" fill="none" stroke="var(--horizon-text)" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="3 4"></circle>
+                        <polygon points="84,36 126,108 42,108" fill="var(--horizon-text)" fill-opacity="0.22" stroke="var(--horizon-text)" stroke-width="1.5"></polygon>
+                        <circle cx="84" cy="84" r="6" fill="var(--horizon-text)"></circle>
                       </svg>
                     </div>
 
-                    <div class="physics-gpu-grid">
-                      <div class="physics-gpu-cell">
-                        <span class="liquid-param-key" data-i18n="lab1.physics.blurBudget">LIVE BLUR-BUDGET</span>
-                        <span class="physics-gpu-val" id="gpu-blur-meter-val">7 / 10</span>
-                        <span class="physics-gpu-sub" data-i18n="lab1.physics.blurSub">Visible backdrop-filter nodes</span>
+                    <div class="lg-player-track-info">
+                      <h3 class="lg-player-title" id="player-track-title">Glacial Acoustics</h3>
+                      <p class="lg-player-artist" id="player-track-artist">Loupe Studio · Mastering Reference 01</p>
+                      <p class="lg-player-status" id="player-status-readout" aria-live="polite" data-i18n="lab1.player.paused">Paused · Stereo Field</p>
+
+                      <!-- Live Compositor-Only Optical Waveform (scaleY only) -->
+                      <div class="lg-player-waveform" id="player-waveform" aria-hidden="true">
+                        <span class="lg-wave-bar lg-wave-bar--1"></span>
+                        <span class="lg-wave-bar lg-wave-bar--2"></span>
+                        <span class="lg-wave-bar lg-wave-bar--3"></span>
+                        <span class="lg-wave-bar lg-wave-bar--4"></span>
+                        <span class="lg-wave-bar lg-wave-bar--5"></span>
+                        <span class="lg-wave-bar lg-wave-bar--6"></span>
+                        <span class="lg-wave-bar lg-wave-bar--7"></span>
+                        <span class="lg-wave-bar lg-wave-bar--8"></span>
+                        <span class="lg-wave-bar lg-wave-bar--9"></span>
+                        <span class="lg-wave-bar lg-wave-bar--10"></span>
+                        <span class="lg-wave-bar lg-wave-bar--11"></span>
+                        <span class="lg-wave-bar lg-wave-bar--12"></span>
                       </div>
-                      <div class="physics-gpu-cell">
-                        <span class="liquid-param-key" data-i18n="lab1.physics.rafLoop">rAF COMPOSITOR</span>
-                        <span class="physics-gpu-val" id="gpu-raf-status">IDLE · 0%</span>
-                        <span class="physics-gpu-sub" data-i18n="lab1.physics.rafSub">Auto-cancels on settle</span>
+                    </div>
+                  </div>
+
+                  <!-- View B: Inline Lyrics & Up-Next Queue (hidden + inert initially) -->
+                  <div class="lg-player-queue-view" id="player-queue-view" hidden inert>
+                    <div class="lg-player-queue-sheet">
+                      <div class="lg-lyrics-col">
+                        <h3 class="lg-queue-heading" data-i18n="lab1.player.lyricsTitle">Synced Optical Notes</h3>
+                        <ul class="lg-lyrics-list" id="player-lyrics-list">
+                          <li>
+                            <button type="button" class="lg-lyric-line is-current" data-lyric-idx="0" data-lyric-pct="0.08">
+                              00:18 · Cold light strikes the top-left bevel
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-lyric-line" data-lyric-idx="1" data-lyric-pct="0.26">
+                              00:59 · Crown glass bends the horizon at 1.52 IOR
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-lyric-line" data-lyric-idx="2" data-lyric-pct="0.44">
+                              01:40 · Concentric arcs hold parallel stillness
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-lyric-line" data-lyric-idx="3" data-lyric-pct="0.64">
+                              02:26 · Zero layout reflows across the compositor thread
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-lyric-line" data-lyric-idx="4" data-lyric-pct="0.82">
+                              03:07 · Settling softly into Darkroom silence
+                            </button>
+                          </li>
+                        </ul>
                       </div>
-                      <div class="physics-gpu-cell">
-                        <span class="liquid-param-key" data-i18n="lab1.physics.stretchBound">LIVE STRETCH</span>
-                        <span class="physics-gpu-val" id="gpu-stretch-val">1.00x</span>
-                        <span class="physics-gpu-sub" data-i18n="lab1.physics.stretchSub">Hard clamp &le; 1.08x</span>
+
+                      <div class="lg-queue-col">
+                        <h3 class="lg-queue-heading" data-i18n="lab1.player.queueTitle">Up Next Queue</h3>
+                        <ul class="lg-queue-list" id="player-queue-list">
+                          <li>
+                            <button type="button" class="lg-queue-row is-active" data-player-track="0" aria-current="true">
+                              <span class="lg-queue-num">01</span>
+                              <span class="lg-queue-meta">
+                                <span class="lg-queue-name">Glacial Acoustics</span>
+                                <span class="lg-queue-sub">Loupe Studio · 48kHz</span>
+                              </span>
+                              <span class="lg-queue-dur">03:48</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-queue-row" data-player-track="1">
+                              <span class="lg-queue-num">02</span>
+                              <span class="lg-queue-meta">
+                                <span class="lg-queue-name">Optical Studio Field</span>
+                                <span class="lg-queue-sub">Crown Glass · 96kHz</span>
+                              </span>
+                              <span class="lg-queue-dur">03:14</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-queue-row" data-player-track="2">
+                              <span class="lg-queue-num">03</span>
+                              <span class="lg-queue-meta">
+                                <span class="lg-queue-name">Darkroom Acoustic Floor</span>
+                                <span class="lg-queue-sub">Compositor Ref · 48kHz</span>
+                              </span>
+                              <span class="lg-queue-dur">04:22</span>
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="lg-queue-row" data-player-track="3">
+                              <span class="lg-queue-num">04</span>
+                              <span class="lg-queue-meta">
+                                <span class="lg-queue-name">Fresnel Caustic Study</span>
+                                <span class="lg-queue-sub">Spatial Suite · 96kHz</span>
+                              </span>
+                              <span class="lg-queue-dur">02:56</span>
+                            </button>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Floating Liquid Glass Player Deck (24px / 12px -> 12px concentric; supports MiniPlayer) -->
+                <div class="lg-player-deck-wrap">
+                  <div class="lg-glass-surface lg-glass--card lg-player-deck" id="player-deck" data-mini="false">
+                    <!-- Compact MiniPlayer Summary Row (visible in MiniPlayer mode) -->
+                    <div class="lg-player-mini-meta" id="player-mini-meta">
+                      <span class="lg-player-mini-title" id="player-mini-title">Glacial Acoustics</span>
+                      <span class="lg-player-mini-sub" id="player-mini-sub">Loupe Studio · Stereo</span>
+                    </div>
+
+                    <!-- Glass-on-Touch Timeline Scrubber (wired to attachGlassScrubber) -->
+                    <div class="lg-player-scrubber-wrap" id="player-scrubber-wrap">
+                      <label class="sr-only" for="player-scrub-input" data-i18n="lab1.player.scrubLabel">Playback timeline scrubber</label>
+                      <div class="lg-scrub-track" id="player-scrub-track">
+                        <span class="lg-scrub-rail" aria-hidden="true">
+                          <span class="lg-scrub-fill" id="player-scrub-fill"></span>
+                        </span>
+                        <span class="lg-scrub-knob" id="player-scrub-knob" aria-hidden="true"></span>
+                        <input
+                          type="range"
+                          id="player-scrub-input"
+                          class="lg-scrub-input"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="36"
+                        />
+                      </div>
+                      <div class="lg-player-timecodes">
+                        <span id="player-time-elapsed">01:22</span>
+                        <span id="player-time-remaining">-02:26</span>
+                      </div>
+                    </div>
+
+                    <!-- Plain Crisp Symbols directly on Glass Deck (ZERO glass-on-glass) -->
+                    <div class="lg-player-controls-row">
+                      <button
+                        type="button"
+                        class="lg-player-icon-btn"
+                        id="player-fav-btn"
+                        aria-pressed="false"
+                        aria-label="Favorite current track"
+                        data-i18n-aria-label="lab1.player.favAria"
+                      >
+                        <svg class="icon-stroke" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"></polygon>
+                        </svg>
+                        <svg class="icon-solid" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <polygon points="12 2.6 15 8.6 21.5 9.5 16.8 14.1 17.9 20.6 12 17.5 6.1 20.6 7.2 14.1 2.5 9.5 9 8.6 12 2.6"></polygon>
+                        </svg>
+                      </button>
+
+                      <div class="lg-player-transport">
+                        <button
+                          type="button"
+                          class="lg-player-icon-btn"
+                          id="player-prev-btn"
+                          aria-label="Previous track"
+                          data-i18n-aria-label="lab1.player.prevAria"
+                        >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <rect x="4" y="5" width="2.4" height="14" rx="1"></rect>
+                            <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                          </svg>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="lg-player-play-btn"
+                          id="player-play-btn"
+                          aria-pressed="false"
+                          aria-label="Play track"
+                          data-i18n-aria-label="lab1.player.playAria"
+                        >
+                          <svg class="player-icon-play optical-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                          </svg>
+                          <svg class="player-icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                          </svg>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="lg-player-icon-btn"
+                          id="player-next-btn"
+                          aria-label="Next track"
+                          data-i18n-aria-label="lab1.player.nextAria"
+                        >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                            <rect x="17.6" y="5" width="2.4" height="14" rx="1"></rect>
+                          </svg>
+                        </button>
+                      </div>
+
+                      <!-- Vertical Pill Volume Popover -->
+                      <div class="lg-vol-anchor">
+                        <button
+                          type="button"
+                          class="lg-player-icon-btn"
+                          id="player-vol-btn"
+                          aria-expanded="false"
+                          aria-controls="player-vol-popover"
+                          aria-label="Adjust playback volume"
+                          data-i18n-aria-label="lab1.player.volAria"
+                        >
+                          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                            <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
+                          </svg>
+                        </button>
+
+                        <div
+                          class="lg-glass-surface lg-glass--pill lg-vol-popover"
+                          id="player-vol-popover"
+                          role="group"
+                          aria-label="Volume control"
+                          hidden
+                        >
+                          <output class="lg-vol-output" id="player-vol-output" for="player-vol-input">76%</output>
+                          <label class="sr-only" for="player-vol-input" data-i18n="lab1.player.volLabel">Playback volume</label>
+                          <input
+                            type="range"
+                            id="player-vol-input"
+                            class="lg-vol-range"
+                            min="0"
+                            max="100"
+                            value="76"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Specimen A (Floating Capsule Dock + Sliding Lens) + Specimen B ('+' -> Morphing Glass Menu) -->
-              <div class="liquid-dock-assembly">
-                <div
-                  class="liquid-dock-capsule"
-                  id="liquid-lens-dock"
-                  role="tablist"
-                  aria-label="Liquid Lens specimen views"
-                  data-i18n-aria-label="lab1.dockAria"
-                >
-                  <span class="liquid-lens-thumb" id="liquid-lens-thumb" data-lens-thumb aria-hidden="true"></span>
+              <!-- ============================================================
+                   APP 2: EDITORIAL SCROLL FEED ("Optical Dispatch")
+                   ============================================================ -->
+              <div
+                class="lg-app-panel lg-feed-app"
+                id="app-panel-feed"
+                role="tabpanel"
+                aria-labelledby="app-tab-feed"
+                hidden
+                inert
+              >
+                <!-- Top Scroll Edge Scrim -->
+                <div class="lg-feed-top-scrim" aria-hidden="true"></div>
 
-                  <button
-                    type="button"
-                    class="liquid-dock-tab is-active"
-                    role="tab"
-                    id="lens-tab-console"
-                    aria-controls="lens-panel-console"
-                    data-lens-tab="console"
-                    aria-selected="true"
-                    tabindex="0"
+                <!-- Floating Top Liquid Glass Category Bar -->
+                <div class="lg-feed-topbar-wrap">
+                  <div class="lg-glass-surface lg-glass--pill lg-feed-topbar" id="feed-cat-bar">
+                    <div
+                      class="lg-feed-cat-tablist"
+                      id="feed-cat-tablist"
+                      role="tablist"
+                      aria-label="Dispatch category filter"
+                      data-i18n-aria-label="lab1.feed.catAria"
+                    >
+                      <span class="lg-feed-cat-thumb" id="feed-cat-thumb" data-lens-thumb aria-hidden="true"></span>
+                      <button type="button" class="lg-feed-cat-tab is-active" role="tab" id="feed-cat-all" data-feed-cat="all" aria-selected="true" tabindex="0" data-i18n="lab1.feed.catAll">All</button>
+                      <button type="button" class="lg-feed-cat-tab" role="tab" id="feed-cat-optics" data-feed-cat="optics" aria-selected="false" tabindex="-1" data-i18n="lab1.feed.catOptics">Optics</button>
+                      <button type="button" class="lg-feed-cat-tab" role="tab" id="feed-cat-motion" data-feed-cat="motion" aria-selected="false" tabindex="-1" data-i18n="lab1.feed.catMotion">Motion</button>
+                      <button type="button" class="lg-feed-cat-tab" role="tab" id="feed-cat-spatial" data-feed-cat="spatial" aria-selected="false" tabindex="-1" data-i18n="lab1.feed.catSpatial">Spatial</button>
+                    </div>
+                    <span class="lg-feed-count" id="feed-count-readout">8 dispatches</span>
+                  </div>
+                </div>
+
+                <!-- Inline Search Popover (toggled from bottom toolbar) -->
+                <div class="lg-feed-search-panel" id="feed-search-panel" hidden>
+                  <label class="sr-only" for="feed-search-input" data-i18n="lab1.feed.searchLabel">Search optical dispatches</label>
+                  <input
+                    type="search"
+                    id="feed-search-input"
+                    class="lg-feed-search-input"
+                    placeholder="Filter dispatches by title or topic..."
+                    data-i18n-placeholder="lab1.feed.searchPlaceholder"
+                  />
+                  <button type="button" class="lg-feed-search-clear" id="feed-search-clear" aria-label="Clear search" data-i18n="lab1.feed.clearBtn">Clear</button>
+                </div>
+
+                <!-- Vertically Scrollable Editorial Stage (cards glide underneath floating glass chrome) -->
+                <div class="lg-feed-scroller" id="feed-scroller" tabindex="0" aria-label="Optical Dispatch scrollable feed" data-i18n-aria-label="lab1.feed.scrollerAria">
+                  <div class="lg-feed-grid" id="feed-cards-grid">
+                    <!-- Card 1 -->
+                    <article class="lg-feed-card" data-feed-id="1" data-feed-category="optics">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="1">
+                        <div class="lg-feed-card-art lg-art--cobalt" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--horizon-sky-start)"></rect>
+                            <circle cx="92" cy="64" r="56" fill="var(--accent)" fill-opacity="0.72"></circle>
+                            <circle cx="220" cy="54" r="44" fill="var(--viz-bar-ice-start)" fill-opacity="0.64"></circle>
+                            <line x1="20" y1="64" x2="300" y2="64" stroke="var(--horizon-text)" stroke-opacity="0.48" stroke-width="1.5"></line>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">OPTICS · 3 MIN</span>
+                          <h3 class="lg-feed-card-title">Fresnel Edge Refraction at 60 fps</h3>
+                          <p class="lg-feed-card-excerpt">Signed-distance bevel normals keep inner typography razor-sharp while bending peripheral light along glass rims.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="lg-feed-card" data-feed-id="2" data-feed-category="motion">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="2">
+                        <div class="lg-feed-card-art lg-art--glacial" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--accent)"></rect>
+                            <path d="M 0 102 C 64 98, 92 24, 152 36 C 212 48, 240 28, 320 34 L 320 128 L 0 128 Z" fill="var(--viz-bar-ice-start)" fill-opacity="0.68"></path>
+                            <path d="M 0 102 C 64 98, 92 24, 152 36 C 212 48, 240 28, 320 34" fill="none" stroke="var(--horizon-text)" stroke-width="2.5"></path>
+                            <circle cx="152" cy="36" r="6" fill="var(--horizon-text)"></circle>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">MOTION · 4 MIN</span>
+                          <h3 class="lg-feed-card-title">Interruptible Spring Physics Without Reflow</h3>
+                          <p class="lg-feed-card-excerpt">Retargeting mid-flight velocity inside a single compositor transform eliminates snap-back artifacts across touch and pointer devices.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="lg-feed-card" data-feed-id="3" data-feed-category="spatial">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="3">
+                        <div class="lg-feed-card-art lg-art--horizon" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--horizon-sky-mid)"></rect>
+                            <ellipse cx="160" cy="24" rx="140" ry="64" fill="var(--horizon-sky-glow)"></ellipse>
+                            <rect x="0" y="76" width="320" height="52" fill="var(--horizon-scrim-top)"></rect>
+                            <line x1="24" y1="76" x2="296" y2="76" stroke="var(--horizon-text)" stroke-opacity="0.55" stroke-dasharray="4 4"></line>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">SPATIAL · 3 MIN</span>
+                          <h3 class="lg-feed-card-title">Horizon Dissolve &amp; Verified AA Scrims</h3>
+                          <p class="lg-feed-card-excerpt">Continuous alpha masks dissolve atmospheric backdrops into glass plates while directional scrims lock legibility above 4.5:1.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="lg-feed-card" data-feed-id="4" data-feed-category="optics">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="4">
+                        <div class="lg-feed-card-art lg-art--rings" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--horizon-sky-start)"></rect>
+                            <rect x="44" y="14" width="232" height="100" rx="28" fill="var(--accent)" fill-opacity="0.45" stroke="var(--horizon-text)" stroke-opacity="0.65" stroke-width="1.5"></rect>
+                            <rect x="60" y="30" width="200" height="68" rx="12" fill="var(--viz-bar-ice-start)" fill-opacity="0.55" stroke="var(--horizon-text)" stroke-width="1.5"></rect>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">OPTICS · 2 MIN</span>
+                          <h3 class="lg-feed-card-title">Concentric Radii &amp; Zero-Pinch Geometry</h3>
+                          <p class="lg-feed-card-excerpt">Enforcing R_inner = max(4px, R_outer − pad) aligns every nested glass capsule and elevated container around one center.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="lg-feed-card" data-feed-id="5" data-feed-category="motion">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="5">
+                        <div class="lg-feed-card-art lg-art--scroll" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--success-solid)"></rect>
+                            <rect x="28" y="24" width="264" height="30" rx="15" fill="var(--horizon-text)" fill-opacity="0.28"></rect>
+                            <rect x="74" y="72" width="172" height="28" rx="14" fill="var(--horizon-scrim-top)" stroke="var(--horizon-text)" stroke-opacity="0.65" stroke-width="1.5"></rect>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">MOTION · 3 MIN</span>
+                          <h3 class="lg-feed-card-title">Scroll-Minimized Floating Toolbars</h3>
+                          <p class="lg-feed-card-excerpt">Hysteresis thresholds prevent jitter while collapsing floating glass docks via pure transform and clip-path on scroll down.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="lg-feed-card" data-feed-id="6" data-feed-category="spatial">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="6">
+                        <div class="lg-feed-card-art lg-art--darkroom" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--horizon-sky-start)"></rect>
+                            <polygon points="0,0 186,0 92,128 0,128" fill="var(--viz-bar-ice-start)" fill-opacity="0.35"></polygon>
+                            <circle cx="212" cy="68" r="38" fill="var(--accent)" fill-opacity="0.62" stroke="var(--horizon-text)" stroke-opacity="0.72" stroke-width="1.5"></circle>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">SPATIAL · 4 MIN</span>
+                          <h3 class="lg-feed-card-title">Single Top-Left Light Physics in Darkroom</h3>
+                          <p class="lg-feed-card-excerpt">Directional top-left specular rims and downward cast shadows convey tactile altitude without synthetic neon glow halos.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 7 -->
+                    <article class="lg-feed-card" data-feed-id="7" data-feed-category="optics">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="7">
+                        <div class="lg-feed-card-art lg-art--budget" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--accent)"></rect>
+                            <g fill="var(--horizon-text)" fill-opacity="0.32">
+                              <rect x="28" y="64" width="32" height="44" rx="6"></rect>
+                              <rect x="74" y="42" width="32" height="66" rx="6"></rect>
+                              <rect x="120" y="26" width="32" height="82" rx="6"></rect>
+                              <rect x="166" y="52" width="32" height="56" rx="6"></rect>
+                              <rect x="212" y="34" width="32" height="74" rx="6"></rect>
+                              <rect x="258" y="70" width="32" height="38" rx="6"></rect>
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">OPTICS · 3 MIN</span>
+                          <h3 class="lg-feed-card-title">Hard Blur Budgets &amp; Compositor Layers</h3>
+                          <p class="lg-feed-card-excerpt">Capping active backdrop-filter surfaces at ten per view keeps mobile GPUs locked to 60 fps while elevating floating controls.</p>
+                        </div>
+                      </button>
+                    </article>
+
+                    <!-- Card 8 -->
+                    <article class="lg-feed-card" data-feed-id="8" data-feed-category="motion">
+                      <button type="button" class="lg-feed-card-btn" data-feed-open="8">
+                        <div class="lg-feed-card-art lg-art--flip" aria-hidden="true">
+                          <svg width="320" height="128" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+                            <rect width="320" height="128" fill="var(--horizon-sky-mid)"></rect>
+                            <circle cx="72" cy="64" r="24" fill="var(--horizon-text)" fill-opacity="0.32" stroke="var(--horizon-text)" stroke-width="1.5"></circle>
+                            <line x1="108" y1="64" x2="152" y2="64" stroke="var(--horizon-text)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                            <rect x="164" y="22" width="116" height="84" rx="18" fill="var(--horizon-scrim-top)" stroke="var(--horizon-text)" stroke-opacity="0.72" stroke-width="1.5"></rect>
+                          </svg>
+                        </div>
+                        <div class="lg-feed-card-body">
+                          <span class="lg-feed-card-kicker">MOTION · 4 MIN</span>
+                          <h3 class="lg-feed-card-title">FLIP Clip-Path Morphing Menus</h3>
+                          <p class="lg-feed-card-excerpt">Expanding a circular action trigger into a contextual glass menu via inset clip-path preserves focus return and zero layout shift.</p>
+                        </div>
+                      </button>
+                    </article>
+                  </div>
+
+                  <p class="lg-feed-empty" id="feed-empty-state" hidden data-i18n="lab1.feed.empty">No dispatches match this filter yet.</p>
+                </div>
+
+                <!-- Bottom Scroll Edge Scrim -->
+                <div class="lg-feed-bottom-scrim" aria-hidden="true"></div>
+
+                <!-- Bottom Floating Liquid Glass Tab Bar + Detached Back-to-Top Orb (wired to attachScrollMinimize) -->
+                <div class="lg-feed-dock-wrap">
+                  <div
+                    class="lg-glass-surface lg-glass--pill lg-feed-bottom-bar"
+                    id="feed-bottom-bar"
+                    role="toolbar"
+                    aria-label="Dispatch feed controls"
+                    data-i18n-aria-label="lab1.feed.toolbarAria"
+                    data-minimized="false"
                   >
-                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M9 17.5a2.5 2.5 0 1 1-1.5-2.3V6.8a1 1 0 0 1 .76-.97l10-2.5A1 1 0 0 1 19.5 4.3v10.2a2.5 2.5 0 1 1-1.5-2.3V7.6l-8.5 2.12v7.78Z"></path>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M9 18V6l11-2.5V15"></path>
-                      <circle cx="6.5" cy="18" r="2.5"></circle>
-                      <circle cx="17.5" cy="15" r="2.5"></circle>
-                    </svg>
-                    <span class="liquid-dock-label" data-i18n="lab1.tab.console">Console</span>
-                  </button>
+                    <button type="button" class="lg-feed-bar-btn active" id="feed-tab-latest" data-feed-sort="latest" aria-pressed="true">
+                      <svg class="icon-solid" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                      </svg>
+                      <svg class="icon-stroke" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                      </svg>
+                      <span class="lg-feed-bar-label" data-i18n="lab1.feed.latest">Latest</span>
+                    </button>
 
+                    <button type="button" class="lg-feed-bar-btn" id="feed-tab-saved" data-feed-sort="saved" aria-pressed="false">
+                      <svg class="icon-solid" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"></path>
+                      </svg>
+                      <svg class="icon-stroke" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"></path>
+                      </svg>
+                      <span class="lg-feed-bar-label"><span data-i18n="lab1.feed.saved">Saved</span> (<span id="feed-saved-count">0</span>)</span>
+                    </button>
+
+                    <button type="button" class="lg-feed-bar-btn" id="feed-tab-search" data-feed-search-toggle aria-expanded="false" aria-controls="feed-search-panel">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                      </svg>
+                      <span class="lg-feed-bar-label" data-i18n="lab1.feed.search">Search</span>
+                    </button>
+                  </div>
+
+                  <!-- Detached Back-to-Top Glass Orb -->
                   <button
                     type="button"
-                    class="liquid-dock-tab"
-                    role="tab"
-                    id="lens-tab-loupe"
-                    aria-controls="lens-panel-loupe"
-                    data-lens-tab="loupe"
-                    aria-selected="false"
+                    class="lg-glass-surface lg-glass--circle lg-feed-orb-btn"
+                    id="feed-top-btn"
+                    data-visible="false"
+                    aria-hidden="true"
                     tabindex="-1"
+                    aria-label="Scroll feed back to top"
+                    data-i18n-aria-label="lab1.feed.topAria"
                   >
-                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M11 3a8 8 0 1 0 4.9 14.32l4.39 4.39a1 1 0 0 0 1.42-1.42l-4.39-4.39A8 8 0 0 0 11 3Zm0 11a3 3 0 1 1 3-3 3 3 0 0 1-3 3Z"></path>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15"></polyline>
                     </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7.5"></circle>
-                      <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
-                      <circle cx="11" cy="11" r="2.5"></circle>
-                    </svg>
-                    <span class="liquid-dock-label" data-i18n="lab1.tab.loupe">Loupe</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="liquid-dock-tab"
-                    role="tab"
-                    id="lens-tab-morph"
-                    aria-controls="lens-panel-morph"
-                    data-lens-tab="morph"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2.5 2.5 7.5 12 12.5l9.5-5L12 2.5Zm-9.5 9.2 9.5 5 9.5-5-1.7-.9L12 14.9l-7.8-4.1-1.7.9Zm0 4.3 9.5 5 9.5-5-1.7-.9L12 19.2l-7.8-4.1-1.7.9Z"></path>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="12 3 2.5 8 12 13 21.5 8 12 3"></polygon>
-                      <polyline points="2.5 12.5 12 17.5 21.5 12.5"></polyline>
-                      <polyline points="2.5 17 12 22 21.5 17"></polyline>
-                    </svg>
-                    <span class="liquid-dock-label" data-i18n="lab1.tab.morph">Morph</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="liquid-dock-tab"
-                    role="tab"
-                    id="lens-tab-physics"
-                    aria-controls="lens-panel-physics"
-                    data-lens-tab="physics"
-                    aria-selected="false"
-                    tabindex="-1"
-                  >
-                    <svg class="icon-solid" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M4 18h16a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1V5a1 1 0 1 1 2 0v13Zm3.3-2.3a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 0 1 1.4 0l2.1 2.1 4.5-5.2a1 1 0 1 1 1.5 1.3l-5.2 6a1 1 0 0 1-1.46.06L11.5 12.9l-2.8 2.8a1 1 0 0 1-1.4 0Z"></path>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="3 17 9 11 13 15 21 7"></polyline>
-                      <polyline points="16 7 21 7 21 12"></polyline>
-                    </svg>
-                    <span class="liquid-dock-label" data-i18n="lab1.tab.physics">Physics</span>
                   </button>
                 </div>
 
-                <!-- Specimen B: Detached Circular '+' Button -> Morphing Glass Menu (FLIP + clip-path) -->
-                <div class="liquid-morph-anchor">
-                  <button
-                    type="button"
-                    class="liquid-dock-fab"
-                    id="liquid-morph-trigger"
-                    aria-haspopup="menu"
-                    aria-expanded="false"
-                    aria-controls="liquid-morph-menu"
-                    aria-label="Open optical actions contextual menu"
-                    title="Open Morphing Glass Menu"
-                    data-i18n-aria-label="lab1.morphTriggerAria"
-                    data-i18n-title="lab1.morphTriggerTitle"
-                  >
-                    <svg class="liquid-fab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </button>
+                <!-- Inline Spatial Article Reader Overlay (no-nested-modals; returns focus to clicked card) -->
+                <div
+                  class="lg-feed-reader"
+                  id="feed-reader"
+                  role="region"
+                  aria-labelledby="feed-reader-title"
+                  hidden
+                  inert
+                >
+                  <div class="lg-feed-reader-header">
+                    <button type="button" class="lg-feed-reader-btn" id="feed-reader-close">
+                      <svg class="optical-icon-chevron-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                      <span data-i18n="lab1.feed.backBtn">Back to Feed</span>
+                    </button>
 
+                    <button type="button" class="lg-feed-reader-btn" id="feed-reader-save" aria-pressed="false">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"></path>
+                      </svg>
+                      <span id="feed-reader-save-label" data-i18n="lab1.feed.saveBtn">Save</span>
+                    </button>
+                  </div>
+
+                  <div class="lg-feed-reader-scroll">
+                    <span class="lg-feed-reader-kicker" id="feed-reader-kicker">OPTICS · 3 MIN</span>
+                    <h3 class="lg-feed-reader-title" id="feed-reader-title">Fresnel Edge Refraction at 60 fps</h3>
+                    <p class="lg-feed-reader-meta" id="feed-reader-meta">Optical Dispatch · Loupe v1.2.0 Reference</p>
+                    <p class="lg-feed-reader-body" id="feed-reader-body">
+                      Signed-distance bevel maps confine displacement exclusively to the outer optical rim while locking the interior core to neutral rgb(128,128,128) so body copy and numerals remain completely distortion-free.
+                    </p>
+                    <div class="code-readout lg-feed-reader-spec" id="feed-reader-spec">SDF core = rgb(128, 128, 128) · bevelRatio = 0.30 · blur-budget &lt;= 10</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============================================================
+                   APP 3: SPATIAL TELEMETRY DASHBOARD ("Studio Control Center")
+                   ============================================================ -->
+              <div
+                class="lg-app-panel lg-dash-app has-scrim"
+                id="app-panel-dashboard"
+                role="tabpanel"
+                aria-labelledby="app-tab-dashboard"
+                data-dash-view="overview"
+                hidden
+                inert
+              >
+                <div class="lg-dash-canvas" id="dash-loupe-bounds">
+                  <!-- Atmospheric Horizon Dissolve Top Band + Verified AA Scrim -->
+                  <div class="lg-dash-horizon">
+                    <div class="horizon-atmosphere" aria-hidden="true"></div>
+                    <div class="horizon-scrim" aria-hidden="true"></div>
+
+                    <div class="lg-dash-horizon-content">
+                      <div class="lg-dash-horizon-meta">
+                        <h3 class="lg-dash-title" data-i18n="lab1.dash.title">Studio Control Center</h3>
+                        <p class="lg-dash-sub" id="dash-horizon-sub">Glacial Optics · IOR 1.52 · Frost 20px</p>
+                      </div>
+
+                      <div class="lg-dash-horizon-actions">
+                        <span class="horizon-status-pill" id="dash-status-pill">COMPOSITOR · 60 FPS</span>
+                        <button
+                          type="button"
+                          class="lg-dash-scrim-btn"
+                          id="dash-scrim-btn"
+                          aria-pressed="true"
+                          data-i18n="lab1.dash.scrimBtn"
+                        >
+                          AA Scrim
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Crisp Non-Glass Elevated Telemetry Grid (18px / 12px -> 6px concentric) -->
+                  <div class="lg-dash-body">
+                    <!-- 3 Clickable Animated SVG Metric Rings -->
+                    <div class="lg-dash-rings-row" role="group" aria-label="Optical telemetry metric rings" data-i18n-aria-label="lab1.dash.ringsAria">
+                      <button type="button" class="lg-dash-ring-card is-selected" id="dash-ring-clarity" data-dash-metric="clarity" aria-pressed="true">
+                        <svg class="lg-ring-svg" width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+                          <circle class="lg-ring-track" cx="32" cy="32" r="25"></circle>
+                          <circle class="lg-ring-arc lg-ring-arc--clarity" id="dash-arc-clarity" cx="32" cy="32" r="25"></circle>
+                        </svg>
+                        <span class="lg-ring-meta">
+                          <strong class="lg-ring-val" id="dash-val-clarity">98%</strong>
+                          <span class="lg-ring-label" data-i18n="lab1.dash.mClarity">Optical Clarity</span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="lg-dash-ring-card" id="dash-ring-fps" data-dash-metric="fps" aria-pressed="false">
+                        <svg class="lg-ring-svg" width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+                          <circle class="lg-ring-track" cx="32" cy="32" r="25"></circle>
+                          <circle class="lg-ring-arc lg-ring-arc--fps" id="dash-arc-fps" cx="32" cy="32" r="25"></circle>
+                        </svg>
+                        <span class="lg-ring-meta">
+                          <strong class="lg-ring-val" id="dash-val-fps">60fps</strong>
+                          <span class="lg-ring-label" data-i18n="lab1.dash.mFps">Compositor</span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="lg-dash-ring-card" id="dash-ring-wcag" data-dash-metric="wcag" aria-pressed="false">
+                        <svg class="lg-ring-svg" width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+                          <circle class="lg-ring-track" cx="32" cy="32" r="25"></circle>
+                          <circle class="lg-ring-arc lg-ring-arc--wcag" id="dash-arc-wcag" cx="32" cy="32" r="25"></circle>
+                        </svg>
+                        <span class="lg-ring-meta">
+                          <strong class="lg-ring-val" id="dash-val-wcag">16.9:1</strong>
+                          <span class="lg-ring-label" data-i18n="lab1.dash.mWcag">WCAG Margin</span>
+                        </span>
+                      </button>
+                    </div>
+
+                    <!-- Inline Metric Detail Strip -->
+                    <div class="lg-dash-detail-panel" id="dash-detail-panel" aria-live="polite">
+                      <div class="lg-dash-detail-head">
+                        <strong id="dash-detail-title">Optical Clarity · 98%</strong>
+                        <span class="lg-dash-detail-formula" id="dash-detail-formula">IOR 1.52 · Frost 20px</span>
+                      </div>
+                      <p class="lg-dash-detail-desc" id="dash-detail-desc">
+                        SDF inner core locked at neutral rgb(128,128,128) keeps telemetry numerals crisp while refracting along the outer bevel.
+                      </p>
+                    </div>
+
+                    <!-- Split Row: Energy Bank Gauge & Steppers + Neutral Concentric Mini-Map -->
+                    <div class="lg-dash-split-row">
+                      <article class="lg-dash-card" id="dash-card-calibration">
+                        <div class="lg-dash-card-head">
+                          <h3 class="lg-dash-card-title" data-i18n="lab1.dash.loadTitle">Optical Load &amp; Calibration</h3>
+                          <div class="metric-bicolor">
+                            <span class="metric-bicolor-value lg-dash-load-num" id="dash-load-val">74</span>
+                            <span class="metric-bicolor-unit">%</span>
+                          </div>
+                        </div>
+
+                        <div class="progress-thin-track" aria-hidden="true">
+                          <div class="progress-thin-fill lg-dash-load-fill" id="dash-load-fill"></div>
+                        </div>
+
+                        <div class="lg-dash-steppers">
+                          <div class="lg-stepper-row">
+                            <div class="lg-stepper-info">
+                              <span class="lg-stepper-label" data-i18n="lab1.dash.iorLabel">Refraction IOR</span>
+                              <strong class="lg-stepper-val" id="dash-ior-val">1.52</strong>
+                            </div>
+                            <div class="lg-stepper-btns">
+                              <button type="button" class="lg-stepper-btn" id="dash-ior-minus" aria-label="Decrease refraction IOR">−</button>
+                              <button type="button" class="lg-stepper-btn" id="dash-ior-plus" aria-label="Increase refraction IOR">+</button>
+                            </div>
+                          </div>
+
+                          <div class="lg-stepper-row">
+                            <div class="lg-stepper-info">
+                              <span class="lg-stepper-label" data-i18n="lab1.dash.frostLabel">Optical Frost</span>
+                              <strong class="lg-stepper-val" id="dash-frost-val">20px</strong>
+                            </div>
+                            <div class="lg-stepper-btns">
+                              <button type="button" class="lg-stepper-btn" id="dash-frost-minus" aria-label="Decrease optical frost">−</button>
+                              <button type="button" class="lg-stepper-btn" id="dash-frost-plus" aria-label="Increase optical frost">+</button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="lg-dash-card lg-dash-map-card" id="dash-card-map">
+                        <div class="lg-dash-card-head">
+                          <h3 class="lg-dash-card-title" data-i18n="lab1.dash.mapTitle">Optical Sector</h3>
+                          <span class="lg-dash-sector-coords" id="dash-sector-coords">33.4°S · 70.6°W</span>
+                        </div>
+
+                        <div class="lg-dash-map-frame">
+                          <svg class="lg-dash-map-svg" width="240" height="132" viewBox="0 0 240 132" role="img" aria-label="Neutral tokenized concentric mini-map" data-i18n-aria-label="lab1.dash.mapAria">
+                            <rect width="240" height="132" fill="var(--map-land)"></rect>
+                            <path d="M 0 0 L 96 0 C 86 48 72 86 58 132 L 0 132 Z" fill="var(--map-water)"></path>
+                            <path d="M 74 132 L 138 0 M 106 132 L 182 0 M 54 66 L 240 40 M 64 98 L 240 86" stroke="var(--map-road)" stroke-width="5" fill="none"></path>
+                            <path d="M 0 36 L 240 36 M 0 84 L 240 84 M 148 0 L 148 132" stroke="var(--map-grid)" stroke-width="1" fill="none"></path>
+                            <g id="dash-map-pin-group">
+                              <circle cx="146" cy="62" r="14" fill="var(--success-surface)"></circle>
+                              <circle cx="146" cy="62" r="6" fill="var(--map-pin)"></circle>
+                            </g>
+                          </svg>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+
+                  <!-- Toggleable Draggable Optical Inspection Loupe Puck (hidden by default for strict blur-budget) -->
                   <div
-                    class="liquid-morph-menu"
-                    id="liquid-morph-menu"
-                    role="menu"
-                    aria-labelledby="liquid-morph-trigger"
+                    class="lg-glass-surface lg-glass--circle lg-dash-loupe-puck"
+                    id="dash-loupe-puck"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Draggable optical inspection loupe — drag or use arrow keys, press Home to center"
+                    data-i18n-aria-label="lab1.dash.loupeAria"
                     hidden
                   >
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="cycle-backdrop">
-                      <span data-i18n="lab1.morph.backdrop">Cycle optical backdrop</span>
-                      <span class="liquid-morph-hint">BG</span>
+                    <span class="loupe-puck-crosshair-x" aria-hidden="true"></span>
+                    <span class="loupe-puck-crosshair-y" aria-hidden="true"></span>
+                    <span class="loupe-puck-coords" id="dash-loupe-coords">0, 0</span>
+                  </div>
+                </div>
+
+                <!-- Floating Bottom Liquid Glass Control Dock + Detached '+' FAB & FLIP Morphing Glass Menu -->
+                <div class="lg-dash-dock-assembly">
+                  <div
+                    class="lg-glass-surface lg-glass--pill lg-dash-dock"
+                    id="dash-dock"
+                    role="toolbar"
+                    aria-label="Dashboard view and lens controls"
+                    data-i18n-aria-label="lab1.dash.dockAria"
+                  >
+                    <button type="button" class="lg-dash-dock-btn active" id="dash-view-overview" data-dash-view-btn="overview" aria-pressed="true">
+                      <svg class="icon-solid" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M4 4h7v7H4V4Zm9 0h7v5h-7V4ZM4 13h7v7H4v-7Zm9-2h7v9h-7v-9Z"></path>
+                      </svg>
+                      <svg class="icon-stroke" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+                        <rect x="13" y="4" width="7" height="5" rx="1.5"></rect>
+                        <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+                        <rect x="13" y="11" width="7" height="9" rx="1.5"></rect>
+                      </svg>
+                      <span data-i18n="lab1.dash.vOverview">Overview</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="export-tokens">
-                      <span data-i18n="lab1.morph.export">Export CSS tokens</span>
-                      <span class="liquid-morph-hint">CSS</span>
+
+                    <button type="button" class="lg-dash-dock-btn" id="dash-view-optics" data-dash-view-btn="optics" aria-pressed="false">
+                      <svg class="icon-solid" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8"></circle>
+                      </svg>
+                      <svg class="icon-stroke" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <span data-i18n="lab1.dash.vOptics">Optics</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="loupe-mode">
-                      <span data-i18n="lab1.morph.loupe">Toggle Loupe Mode</span>
-                      <span class="liquid-morph-hint">L</span>
+
+                    <button type="button" class="lg-dash-dock-btn" id="dash-view-sector" data-dash-view-btn="sector" aria-pressed="false">
+                      <svg class="icon-solid" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"></path>
+                      </svg>
+                      <svg class="icon-stroke" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s7-7.35 7-12a7 7 0 1 0-14 0c0 4.65 7 12 7 12Z"></path>
+                        <circle cx="12" cy="9" r="2.5"></circle>
+                      </svg>
+                      <span data-i18n="lab1.dash.vSector">Sector</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="color-scheme">
-                      <span data-i18n="lab1.morph.theme">Switch color scheme</span>
-                      <span class="liquid-morph-hint" data-i18n="lab1.morph.themeHint">Theme</span>
+
+                    <span class="lg-dock-divider" aria-hidden="true"></span>
+
+                    <button
+                      type="button"
+                      class="lg-dash-dock-btn lg-dash-loupe-btn"
+                      id="dash-loupe-toggle"
+                      aria-pressed="false"
+                      aria-controls="dash-loupe-puck"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="7.5"></circle>
+                        <line x1="12" y1="2" x2="12" y2="5"></line>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="5" y2="12"></line>
+                        <line x1="19" y1="12" x2="22" y2="12"></line>
+                        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+                      </svg>
+                      <span data-i18n="lab1.dash.lensBtn">Lens</span>
                     </button>
-                    <button type="button" class="liquid-morph-item" role="menuitem" data-action="copy-recipe">
-                      <span data-i18n="lab1.morph.recipe">Copy Liquid Lens recipe</span>
-                      <span class="liquid-morph-hint">ESM</span>
+                  </div>
+
+                  <!-- Detached '+' FAB -> Linear-Style FLIP Morphing Glass Actions Menu (20px/6px/14px concentric) -->
+                  <div class="liquid-morph-anchor">
+                    <button
+                      type="button"
+                      class="liquid-dock-fab"
+                      id="liquid-morph-trigger"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-controls="liquid-morph-menu"
+                      aria-label="Open optical actions contextual menu"
+                      title="Open Morphing Glass Menu"
+                      data-i18n-aria-label="lab1.morphTriggerAria"
+                      data-i18n-title="lab1.morphTriggerTitle"
+                    >
+                      <svg class="liquid-fab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </button>
+
+                    <div
+                      class="liquid-morph-menu"
+                      id="liquid-morph-menu"
+                      role="menu"
+                      aria-labelledby="liquid-morph-trigger"
+                      hidden
+                    >
+                      <button type="button" class="liquid-morph-item" role="menuitem" data-action="toggle-loupe-puck">
+                        <span data-i18n="lab1.morph.loupePuck">Toggle Inspection Loupe</span>
+                        <span class="liquid-morph-hint">SDF</span>
+                      </button>
+                      <button type="button" class="liquid-morph-item" role="menuitem" data-action="reset-calibration">
+                        <span data-i18n="lab1.morph.resetCal">Reset Optical Calibration</span>
+                        <span class="liquid-morph-hint">1.52</span>
+                      </button>
+                      <button type="button" class="liquid-morph-item" role="menuitem" data-action="export-tokens">
+                        <span data-i18n="lab1.morph.export">Export CSS tokens</span>
+                        <span class="liquid-morph-hint">CSS</span>
+                      </button>
+                      <button type="button" class="liquid-morph-item" role="menuitem" data-action="loupe-mode">
+                        <span data-i18n="lab1.morph.loupe">Toggle Loupe Mode</span>
+                        <span class="liquid-morph-hint">L</span>
+                      </button>
+                      <button type="button" class="liquid-morph-item" role="menuitem" data-action="color-scheme">
+                        <span data-i18n="lab1.morph.theme">Switch color scheme</span>
+                        <span class="liquid-morph-hint" data-i18n="lab1.morph.themeHint">Theme</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Collapsible Physics, Optics & GPU Telemetry Drawer -->
+          <details class="lg-calibrator-drawer" id="lg-calibrator-drawer" open>
+            <summary class="lg-calibrator-summary">
+              <span class="lg-calibrator-summary-title" data-i18n="lab1.calibratorTitle">Physics, Optics &amp; GPU Telemetry Calibrator</span>
+              <span class="lg-calibrator-summary-chips">
+                <span class="tech-chip" id="spring-settle-chip">SETTLE 280ms</span>
+                <span class="tech-chip" id="spring-overshoot-chip">OVERSHOOT 1.2%</span>
+                <span class="tech-chip tech-chip--raw" id="physics-damping-ratio">&zeta; 0.78</span>
+              </span>
+            </summary>
+
+            <div class="lg-calibrator-body">
+              <div class="lg-calibrator-row">
+                <div class="lg-calibrator-group">
+                  <span class="lab-group-label" data-i18n="lab1.calibratorPresetLabel">Spring physics profile</span>
+                  <div class="lab-segmented" role="group" aria-label="Liquid Lens spring physics profile" data-i18n-aria-label="lab1.calibratorAria">
+                    <button type="button" class="lab-seg-btn active" data-spring-preset="snappy" aria-pressed="true" data-i18n="lab1.preset.snappy">Snappy</button>
+                    <button type="button" class="lab-seg-btn" data-spring-preset="fluid" aria-pressed="false" data-i18n="lab1.preset.fluid">Fluid (Liquid)</button>
+                    <button type="button" class="lab-seg-btn" data-spring-preset="reduced" aria-pressed="false" data-i18n="lab1.preset.reduced">No Motion (Reduced)</button>
+                  </div>
+                </div>
+
+                <div class="lg-calibrator-group">
+                  <span class="lab-group-label" data-i18n="lab1.refractLabel">SDF rim refraction</span>
+                  <div class="lg-refract-row">
+                    <div class="loupe-refract-group" role="group" aria-label="SVG rim refraction displacement scale" data-i18n-aria-label="lab1.loupe.refractAria">
+                      <button type="button" class="loupe-refract-btn" data-refract-scale="4" aria-pressed="false" data-i18n="lab1.loupe.r4">4px</button>
+                      <button type="button" class="loupe-refract-btn active" data-refract-scale="8" aria-pressed="true" data-i18n="lab1.loupe.r8">8px</button>
+                      <button type="button" class="loupe-refract-btn" data-refract-scale="12" aria-pressed="false" data-i18n="lab1.loupe.r12">12px</button>
+                    </div>
+                    <button type="button" class="btn-secondary liquid-copy-params-btn" id="btn-copy-spring" data-i18n="lab1.copyParams">
+                      Copy CSS + JSON
                     </button>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- Physical Feel Calibrator (Presets + Continuous Stiffness/Damping Sliders) -->
-          <div class="liquid-calibrator">
-            <div class="liquid-calibrator-presets">
-              <div class="lab-group-label" data-i18n="lab1.calibratorTitle">Physical Feel Calibrator</div>
-              <div class="lab-segmented" role="group" aria-label="Liquid Lens spring physics profile" data-i18n-aria-label="lab1.calibratorAria">
-                <button type="button" class="lab-seg-btn active" data-spring-preset="snappy" aria-pressed="true" data-i18n="lab1.preset.snappy">Snappy</button>
-                <button type="button" class="lab-seg-btn" data-spring-preset="fluid" aria-pressed="false" data-i18n="lab1.preset.fluid">Fluid (Liquid)</button>
-                <button type="button" class="lab-seg-btn" data-spring-preset="reduced" aria-pressed="false" data-i18n="lab1.preset.reduced">No Motion (Reduced)</button>
+              <div class="lg-calibrator-grid">
+                <div class="lg-calibrator-sliders-col">
+                  <div class="calibrator-slider-field">
+                    <div class="slider-header">
+                      <label for="slider-spring-stiffness" data-i18n="lab1.sliderStiffness">Spring stiffness (k)</label>
+                      <output class="slider-value" id="val-spring-stiffness" for="slider-spring-stiffness">420</output>
+                    </div>
+                    <input type="range" id="slider-spring-stiffness" class="loupe-range" min="180" max="520" step="10" value="420" />
+                  </div>
+
+                  <div class="calibrator-slider-field">
+                    <div class="slider-header">
+                      <label for="slider-spring-damping" data-i18n="lab1.sliderDamping">Spring damping (c)</label>
+                      <output class="slider-value" id="val-spring-damping" for="slider-spring-damping">32</output>
+                    </div>
+                    <input type="range" id="slider-spring-damping" class="loupe-range" min="18" max="46" step="1" value="32" />
+                  </div>
+
+                  <div class="liquid-params-grid" id="liquid-params-readout" aria-live="polite">
+                    <div class="liquid-param-cell">
+                      <span class="liquid-param-key">stiffness</span>
+                      <span class="liquid-param-val" id="param-stiffness">420</span>
+                    </div>
+                    <div class="liquid-param-cell">
+                      <span class="liquid-param-key">damping</span>
+                      <span class="liquid-param-val" id="param-damping">32</span>
+                    </div>
+                    <div class="liquid-param-cell">
+                      <span class="liquid-param-key">IOR</span>
+                      <span class="liquid-param-val" id="param-ior">1.52</span>
+                    </div>
+                    <div class="liquid-param-cell">
+                      <span class="liquid-param-key">stretch</span>
+                      <span class="liquid-param-val" id="param-stretch">1.05x</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg-calibrator-telemetry-col">
+                  <div class="physics-curve-panel">
+                    <div class="physics-curve-head">
+                      <h3 class="lg-cal-curve-title" data-i18n="lab1.physics.curveTitle">Spring Step Response x(t)</h3>
+                    </div>
+                    <svg
+                      class="spring-curve-svg"
+                      id="spring-curve-svg"
+                      width="360"
+                      height="96"
+                      viewBox="0 0 360 112"
+                      role="img"
+                      aria-label="Live spring-damper step response curve"
+                      data-i18n-aria-label="lab1.physics.svgAria"
+                    >
+                      <line class="spring-grid-line" x1="16" y1="28" x2="344" y2="28"></line>
+                      <line class="spring-grid-line spring-grid-line--base" x1="16" y1="96" x2="344" y2="96"></line>
+                      <path class="spring-curve-area" id="spring-curve-area" d="M 16 96 L 344 96 Z"></path>
+                      <path class="spring-curve-path" id="spring-curve-path" d="M 16 96 L 344 28"></path>
+                      <circle class="spring-curve-dot" id="spring-curve-dot" cx="140" cy="28" r="4"></circle>
+                    </svg>
+                  </div>
+
+                  <div class="physics-gpu-grid">
+                    <div class="physics-gpu-cell">
+                      <span class="liquid-param-key" data-i18n="lab1.physics.blurBudget">LIVE BLUR-BUDGET</span>
+                      <span class="physics-gpu-val" id="gpu-blur-meter-val">7 / 10</span>
+                    </div>
+                    <div class="physics-gpu-cell">
+                      <span class="liquid-param-key" data-i18n="lab1.physics.rafLoop">rAF COMPOSITOR</span>
+                      <span class="physics-gpu-val" id="gpu-raf-status">IDLE · 0%</span>
+                    </div>
+                    <div class="physics-gpu-cell">
+                      <span class="liquid-param-key" data-i18n="lab1.physics.stretchBound">LIVE STRETCH</span>
+                      <span class="physics-gpu-val" id="gpu-stretch-val">1.00x</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div class="liquid-calibrator-telemetry">
-              <div class="liquid-params-grid" id="liquid-params-readout" aria-live="polite">
-                <div class="liquid-param-cell">
-                  <span class="liquid-param-key">stiffness</span>
-                  <span class="liquid-param-val" id="param-stiffness">420</span>
-                </div>
-                <div class="liquid-param-cell">
-                  <span class="liquid-param-key">damping</span>
-                  <span class="liquid-param-val" id="param-damping">32</span>
-                </div>
-                <div class="liquid-param-cell">
-                  <span class="liquid-param-key">IOR</span>
-                  <span class="liquid-param-val" id="param-ior">1.52</span>
-                </div>
-                <div class="liquid-param-cell">
-                  <span class="liquid-param-key">stretch</span>
-                  <span class="liquid-param-val" id="param-stretch">1.05x</span>
-                </div>
-              </div>
-
-              <button type="button" class="btn-secondary liquid-copy-params-btn" id="btn-copy-spring" data-i18n="lab1.copyParams">
-                Copy parameters
-              </button>
-            </div>
-
-            <div class="liquid-calibrator-sliders">
-              <div class="calibrator-slider-field">
-                <div class="slider-header">
-                  <label for="slider-spring-stiffness" data-i18n="lab1.sliderStiffness">Spring stiffness (k)</label>
-                  <output class="slider-value" id="val-spring-stiffness" for="slider-spring-stiffness">420</output>
-                </div>
-                <input type="range" id="slider-spring-stiffness" class="loupe-range" min="180" max="520" step="10" value="420" />
-              </div>
-
-              <div class="calibrator-slider-field">
-                <div class="slider-header">
-                  <label for="slider-spring-damping" data-i18n="lab1.sliderDamping">Spring damping (c)</label>
-                  <output class="slider-value" id="val-spring-damping" for="slider-spring-damping">32</output>
-                </div>
-                <input type="range" id="slider-spring-damping" class="loupe-range" min="18" max="46" step="1" value="32" />
-              </div>
-            </div>
-          </div>
+          </details>
 
           <!-- Inspect & Copy Code Drawer (0 extra blur) -->
           <details class="code-drawer">
-            <summary class="code-drawer-summary" data-i18n="lab1.codeDrawerSummary">Inspect &amp; copy Liquid Lens ESM + CSS pattern</summary>
+            <summary class="code-drawer-summary" data-i18n="lab1.codeDrawerSummary">Inspect &amp; copy Liquid Lens SDF + ESM pattern</summary>
             <div class="code-drawer-body">
               <pre class="code-readout" id="lab1-code-snippet"><code>import {
+  bindResponsiveLensFilter,
   createSlidingLens,
-  createOpticalLoupe,
-  createMorphingMenu,
-  createDynamicPill,
-  buildRadialLensMapDataUrl
+  attachGlassScrubber,
+  attachScrollMinimize,
+  createMorphingMenu
 } from './scripts/liquid-lens.js';
 
-const mapUrl = buildRadialLensMapDataUrl(128);
-document.getElementById('loupe-lens-disp-img')?.setAttribute('href', mapUrl);
+bindResponsiveLensFilter(
+  document.getElementById('player-deck'),
+  document.getElementById('loupe-refract-card'),
+  { shape: 'rect', radius: 24, scale: 10 }
+);
 
-const dock = createSlidingLens({
-  container: document.getElementById('liquid-lens-dock'),
-  lensElement: document.getElementById('liquid-lens-thumb'),
-  preset: 'snappy',
-  enableDrag: true
+attachGlassScrubber({
+  track: document.getElementById('player-scrub-track'),
+  fill: document.getElementById('player-scrub-fill'),
+  knob: document.getElementById('player-scrub-knob'),
+  input: document.getElementById('player-scrub-input')
 });</code></pre>
               <div class="code-drawer-actions">
                 <button type="button" class="handbook-copy-btn" id="btn-copy-lab1-code" data-i18n="lab1.copyCodeBtn">Copy snippet</button>
@@ -1232,7 +1931,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
               </svg>
             </span>
           </a>
-          <a href="news.html" class="btn-secondary" data-i18n="lab6.ctaNews">View v1.1.0 Changelog</a>
+          <a href="news.html" class="btn-secondary" data-i18n="lab6.ctaNews">View v1.2.0 Changelog</a>
         </div>
       </div>
     </section>
@@ -1539,7 +2238,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
             <div>
               <h3 class="handbook-explorer-title" data-i18n="lab8.explorerTitle">Offline Animation Handbook Index (208 techniques · MIT)</h3>
               <p class="handbook-explorer-sub" data-i18n="lab8.explorerSub">
-                Every technique is classified against Loupe v1.1.0 Anti-Slop, blur-budget (&lt;= 10), and no-layout-morph-transition rules.
+                Every technique is classified against Loupe v1.2.0 Anti-Slop, blur-budget (&lt;= 10), and no-layout-morph-transition rules.
               </p>
             </div>
             <a
@@ -1600,9 +2299,9 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-credits">
-        <span data-i18n-html="footer.credits.sub"><strong>Loupe v1.1.0</strong> · Maintained by <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).</span>
+        <span data-i18n-html="footer.credits.sub"><strong>Loupe v1.2.0</strong> · Maintained by <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).</span>
         <div class="footer-meta" data-i18n="footer.meta.sub">
-          Distributed under the MIT License · WCAG 2.2 AA Standards · Three.js WebGL · Industrial Ice-Glass v1.1.
+          Distributed under the MIT License · WCAG 2.2 AA Standards · Three.js WebGL · Industrial Ice-Glass v1.2.
         </div>
         <div class="footer-badge-wrap">
           <a href="https://merx.help/shield" class="footer-badge-link" target="_blank" rel="noopener noreferrer" title="AgentShield: Verified Grade A+" data-i18n-title="footer.shieldTitle">
@@ -1621,7 +2320,7 @@ box-shadow: var(--specular-rim), var(--shadow-convex);</div>
   </footer>
 
   <!-- 5. Interactive Lab Engine -->
-  <script type="module" src="scripts/showcase.js?v=1.1.0"></script>
+  <script type="module" src="scripts/showcase.js?v=1.2.0"></script>
 
 </body>
 </html>

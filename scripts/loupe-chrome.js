@@ -339,10 +339,33 @@ export function initLoupeChrome(options = {}) {
     }
   }
 
+  let activeThemeVt = null;
+  let activeThemeVtTimer = 0;
+
+  function clearThemeVtState(vtRef = null) {
+    if (vtRef && activeThemeVt !== vtRef) return;
+    if (activeThemeVtTimer) {
+      window.clearTimeout(activeThemeVtTimer);
+      activeThemeVtTimer = 0;
+    }
+    activeThemeVt = null;
+    document.documentElement.removeAttribute('data-vt-kind');
+  }
+
   function applyTheme(mode, { persist = true, notify = true, transition = false, origin = null } = {}) {
     const normalized = mode === 'light' || mode === 'dark' ? mode : 'auto';
     const prevEffective = resolveEffectiveTheme(currentTheme);
     const nextEffective = resolveEffectiveTheme(normalized);
+    const root = document.documentElement;
+
+    if (activeThemeVt) {
+      try {
+        activeThemeVt.skipTransition();
+      } catch {
+        // Ignore if previous transition already settled
+      }
+      clearThemeVtState();
+    }
 
     const canIris =
       transition &&
@@ -351,6 +374,7 @@ export function initLoupeChrome(options = {}) {
       !isReducedMotionPreferred();
 
     if (!canIris) {
+      root.removeAttribute('data-vt-kind');
       commitThemeDom(normalized, { persist, notify });
       return;
     }
@@ -358,9 +382,8 @@ export function initLoupeChrome(options = {}) {
     const { x, y } = resolveOriginPoint(origin);
     const vw = window.innerWidth || 1280;
     const vh = window.innerHeight || 800;
-    const endRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+    const endRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 32;
 
-    const root = document.documentElement;
     root.style.setProperty('--vt-x', `${Math.round(x)}px`);
     root.style.setProperty('--vt-y', `${Math.round(y)}px`);
     root.style.setProperty('--vt-r', `${Math.ceil(endRadius)}px`);
@@ -370,11 +393,13 @@ export function initLoupeChrome(options = {}) {
       const vt = document.startViewTransition(() => {
         commitThemeDom(normalized, { persist, notify });
       });
-      vt.finished.finally(() => {
-        root.removeAttribute('data-vt-kind');
-      });
+      activeThemeVt = vt;
+      activeThemeVtTimer = window.setTimeout(() => clearThemeVtState(vt), 600);
+      vt.finished
+        .catch(() => {})
+        .finally(() => clearThemeVtState(vt));
     } catch {
-      root.removeAttribute('data-vt-kind');
+      clearThemeVtState();
       commitThemeDom(normalized, { persist, notify });
     }
   }

@@ -10,7 +10,7 @@
 
   <!-- OpenGraph / Social Cards -->
   <meta property="og:title" content="Changelog · Release History · Loupe v1.2.0" />
-  <meta property="og:description" content="Loupe v1.2.0 release history: 4-panel Liquid Lens spatial console, live WCAG Glass Material Workbench, MPA View Transitions, Command Palette, site-wide Loupe Mode, MIT Animation Handbook, and WebAtelier lineage." />
+  <meta property="og:description" content="Loupe v1.2.0 release history: Full Liquid Glass 3-App Suite, live WCAG Glass Material Workbench, MPA View Transitions, Command Palette, site-wide Loupe Mode, MIT Animation Handbook, and WebAtelier lineage." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://solopez-pedro.github.io/Loupe/news.html" />
 
@@ -188,10 +188,13 @@
               <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
             </button>
             <button type="button" class="loupe-toggle-btn header-loupe-btn" data-loupe-toggle aria-pressed="false" aria-label="Toggle Loupe Mode optical inspector (shortcut L)" data-i18n-aria-label="chrome.loupeAria" title="Loupe Mode (L)" data-i18n-title="chrome.loupeTitle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                <circle cx="11" cy="11" r="2"></circle>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="7.5"></circle>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
               </svg>
               <span class="loupe-toggle-label" data-i18n="chrome.loupeLabel">Loupe</span>
             </button>
@@ -300,7 +303,7 @@
                   <button type="button" class="news-permalink-btn" data-copy-permalink="v1-2-0" data-version-label="Loupe v1.2.0" aria-label="Copy link to Loupe v1.2.0" title="Copy permalink (#v1-2-0)">#</button>
                 </div>
                 <ul class="news-changes">
-                  <li data-i18n-html="news.v120.b1"><strong>Reworked Liquid Glass Lab &amp; WCAG Material Workbench:</strong> upgrades <code>showcase.html#lab-liquid-lens</code> into a 4-panel spatial console with a draggable 1:1 optical loupe puck, radial SVG refraction, and live spring impulse curve, paired with a live WCAG 2.2 AA/AAA Glass Material Workbench in <code>#lab-glass</code>.</li>
+                  <li data-i18n-html="news.v120.b1"><strong>Full Liquid Glass 3-App Suite &amp; WCAG Material Workbench:</strong> upgrades <code>showcase.html#lab-liquid-lens</code> into a 3-app interactive Liquid Glass suite — Spatial Media Player, Editorial Scroll Feed with scroll-minimize glass chrome, and Spatial Telemetry Dashboard with 3-shape SDF optical refraction — paired with a live WCAG 2.2 AA/AAA Glass Material Workbench in <code>#lab-glass</code>.</li>
                   <li data-i18n-html="news.v120.b2"><strong>MPA CSS View Transitions &amp; Optical Iris Theme Switch:</strong> adds motion-gated cross-document transitions with a persistent glass header anchor, directional <code>pageswap</code>/<code>pagereveal</code> choreography, origin-aware <code>circle-reveal</code> theme switches, and a <code>2px</code> scroll progress hairline.</li>
                   <li data-i18n-html="news.v120.b3"><strong>Global Command Palette (<code>⌘K</code>) &amp; Site-Wide Loupe Mode (<code>L</code>):</strong> mounts a zero-dependency native <code>&lt;dialog&gt;</code> command palette searching pages, 8 labs, 208 animation techniques, and live actions, alongside an upgraded Loupe Mode HUD across all three pages.</li>
                   <li data-i18n-html="news.v120.b4"><strong>Live Custom Code Auditor &amp; Changelog Dispatch Hub:</strong> adds an interactive paste-and-audit HTML/CSS tab to <code>index.html#live-auditor</code> and transforms <code>news.html</code> with FLIP-animated filtering, <code>/</code> instant search, sticky TOC scrollspy, and permalink copy.</li>
