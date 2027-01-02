@@ -111,6 +111,44 @@
             </div>
           </div>
 
+          <div class="nav-controls-group nav-utility-actions">
+            <button
+              type="button"
+              class="cmd-trigger-btn"
+              id="cmd-palette-btn"
+              data-command-trigger="true"
+              aria-label="Open command palette (⌘K)"
+              data-i18n-aria-label="chrome.cmdAria"
+              title="Command Palette (⌘K)"
+              data-i18n-title="chrome.cmdTitle"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <span class="cmd-trigger-label" data-i18n="chrome.cmdLabel">Search</span>
+              <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              class="loupe-toggle-btn header-loupe-btn"
+              data-loupe-toggle
+              aria-pressed="false"
+              aria-label="Toggle Loupe Mode optical inspector (shortcut L)"
+              data-i18n-aria-label="chrome.loupeAria"
+              title="Loupe Mode (L)"
+              data-i18n-title="chrome.loupeTitle"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+              <span class="loupe-toggle-label" data-i18n="chrome.loupeLabel">Loupe</span>
+            </button>
+          </div>
+
           <a href="https://github.com/solopez-pedro/Loupe" class="btn-primary nav-github-cta" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
@@ -156,7 +194,7 @@
       <div class="hero-grid">
         <div class="hero-content">
           <div class="hero-tech-chips" aria-label="Loupe v1.1.0 technical specifications" data-i18n-aria-label="hero.chipsAria">
-            <span class="tech-chip"><span class="tech-chip-dot" aria-hidden="true"></span>IOR 1.52</span>
+            <span class="tech-chip tech-chip--ior" id="hero-ior-chip"><span class="tech-chip-dot" aria-hidden="true"></span><span>IOR <span id="hero-ior-value">1.52</span></span></span>
             <span class="tech-chip">WCAG 2.2 AA</span>
             <span class="tech-chip">CLS = 0</span>
             <span class="tech-chip">BLUR &le; 10</span>
@@ -307,32 +345,39 @@
       <div class="bento-grid">
         <article class="bento-card bento-card--span8 bento-card--ice">
           <div>
-            <div class="bento-icon-wrapper" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrapper" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <span class="bento-index" aria-hidden="true">01</span>
             </div>
             <h3 class="bento-title" data-i18n="arch.c1.title">Industrial Ice-Glass, Liquid Lens &amp; WordPress FSE</h3>
             <p class="bento-desc" data-i18n-html="arch.c1.desc">
-              Matte machined aluminum and <strong>cool glacial glass</strong> lit from a single top-left source, paired with three <strong>Liquid Lens</strong> archetypes running strictly on the compositor thread (<code>transform</code>, <code>clip-path</code>, and <code>opacity</code>). Three-way synced with <code>theme.json</code> v3 and the <em>Interactivity API</em>.
+              Matte machined aluminum and <strong>cool glacial glass</strong> lit from a single top-left source, paired with three <strong>Liquid Lens</strong> archetypes and the <strong>208-technique MIT Animation Handbook</strong> running strictly on the compositor thread (<code>transform</code>, <code>clip-path</code>, and <code>opacity</code>). Three-way synced with <code>theme.json</code> v3 and the <em>Interactivity API</em>.
             </p>
           </div>
           <div class="bento-chips-row">
             <span class="tech-chip" data-i18n="arch.c1.chip1">SINGLE LIGHT</span>
             <span class="tech-chip" data-i18n="arch.c1.chip2">60 FPS COMPOSITOR</span>
-            <span class="tech-chip" data-i18n="arch.c1.chip3">THEME.JSON V3</span>
+            <span class="tech-chip" data-i18n="arch.c1.chip3">208 MIT ANIMATIONS</span>
+            <span class="tech-chip" data-i18n="arch.c1.chip4">THEME.JSON V3</span>
           </div>
         </article>
 
         <article class="bento-card bento-card--span4">
           <div>
-            <div class="bento-icon-wrapper" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
-                <polyline points="17 2 12 7 7 2"></polyline>
-              </svg>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrapper" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                  <polyline points="17 2 12 7 7 2"></polyline>
+                </svg>
+              </div>
+              <span class="bento-index" aria-hidden="true">02</span>
             </div>
             <h3 class="bento-title" data-i18n="arch.c2.title">Universal Design: Mobile, Desktop &amp; TV</h3>
             <p class="bento-desc" data-i18n-html="arch.c2.desc">
@@ -346,12 +391,15 @@
 
         <article class="bento-card bento-card--span4">
           <div>
-            <div class="bento-icon-wrapper" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrapper" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <span class="bento-index" aria-hidden="true">03</span>
             </div>
             <h3 class="bento-title" data-i18n="arch.c3.title">Three.js WebGL 3D Bench &amp; GEO/LLMO</h3>
             <p class="bento-desc" data-i18n-html="arch.c3.desc">
@@ -366,10 +414,13 @@
 
         <article class="bento-card bento-card--span8">
           <div>
-            <div class="bento-icon-wrapper" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrapper" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <span class="bento-index" aria-hidden="true">04</span>
             </div>
             <h3 class="bento-title" data-i18n="arch.c4.title">Anti-Slop Guard, Concentric Radii &amp; GPU Budget</h3>
             <p class="bento-desc" data-i18n-html="arch.c4.desc">
@@ -489,6 +540,7 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="true"
+                      tabindex="0"
                       data-row-summary="Order #4821 (Valparaíso): in normal transit. Estimated delivery today at 14:20."
                       data-i18n-data-row-summary="play.unslop.goodRow1Summary"
                     >
@@ -507,6 +559,7 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="false"
+                      tabindex="-1"
                       data-row-summary="Order #4817 (Concepción): delivered today at 10:12 with signed receipt."
                       data-i18n-data-row-summary="play.unslop.goodRow2Summary"
                     >
@@ -525,6 +578,7 @@
                       type="button"
                       class="unslop-row-btn"
                       aria-pressed="false"
+                      tabindex="-1"
                       data-row-summary="Order #4809 (Antofagasta): held at route checkpoint. New delivery window tomorrow at 09:00."
                       data-i18n-data-row-summary="play.unslop.goodRow3Summary"
                     >
@@ -585,18 +639,18 @@
         </div>
 
         <p class="playground-lab-cta">
-          <span data-i18n="play.labCta">Looking for the interactive Liquid Lens, morphing menus, Loupe Mode, concentric radii, and WCAG 2.2 AA lab?</span>
-          <a href="showcase.html" class="inline-text-link" data-i18n="play.labCtaLink">Open Lab v1.1 &rarr;</a>
+          <span data-i18n="play.labCta">Looking for the 8-lab optical suite — Liquid Lens, Glass Material Workbench, Loupe Mode, WCAG 2.2 AA contrast, and the 208-technique MIT Animation Handbook (Lab 8)?</span>
+          <a href="showcase.html" class="inline-text-link" data-i18n="play.labCtaLink">Open 8-Lab Suite &rarr;</a>
         </p>
       </div>
     </section>
 
-    <!-- Section 4: Live DOM Auditor -->
+    <!-- Section 4: Live DOM & Custom Code Auditor -->
     <section id="live-auditor" class="section-wrapper section-centered" aria-labelledby="auditor-heading">
       <div class="section-header-centered">
-        <h2 id="auditor-heading" data-i18n="auditor.title">Live DOM Auditor</h2>
+        <h2 id="auditor-heading" data-i18n="auditor.title">Live DOM &amp; Custom Code Auditor</h2>
         <p class="section-lead-centered" data-i18n="auditor.lead">
-          Run the deterministic Loupe v1.1.0 engine against a template loaded with common mistakes or directly on this document's live DOM.
+          Run the deterministic Loupe v1.1.0 engine on an AI-cliché specimen, this document's live DOM, or paste your own HTML/CSS snippet to audit locally in real time.
         </p>
       </div>
 
@@ -606,19 +660,82 @@
             Audit Terminal · scripts/loupe-auditor.js · v1.1.0
           </span>
 
-          <div class="console-controls">
-            <button type="button" class="btn-secondary" id="btn-audit-bad" data-i18n="auditor.btnBad">
-              Simulate Slop Code
+          <div class="console-controls" role="group" aria-label="Auditor mode selector" data-i18n-aria-label="auditor.modeGroupAria">
+            <button type="button" class="btn-secondary console-mode-btn" id="btn-audit-bad" aria-pressed="false" data-i18n="auditor.btnBad">
+              AI Cliché
             </button>
-            <button type="button" class="btn-primary" id="btn-audit-good" data-i18n="auditor.btnGood">
-              Audit Loupe (Live)
+            <button type="button" class="btn-primary console-mode-btn" id="btn-audit-good" aria-pressed="false" data-i18n="auditor.btnGood">
+              Pure Loupe
+            </button>
+            <button type="button" class="btn-secondary console-mode-btn" id="btn-audit-custom" aria-pressed="false" data-i18n="auditor.btnCustom">
+              Paste Code
             </button>
           </div>
         </div>
 
+        <div class="custom-audit-workbench" id="custom-audit-workbench" hidden>
+          <div class="custom-audit-toolbar">
+            <label class="custom-audit-label" for="custom-audit-input" data-i18n="auditor.custom.label">
+              HTML or CSS source to audit
+            </label>
+
+            <div class="custom-audit-toolbar-actions">
+              <div class="reading-controls custom-syntax-group" role="group" aria-label="Code syntax" data-i18n-aria-label="auditor.custom.syntaxAria">
+                <button type="button" class="btn-toggle active" data-audit-syntax="html" aria-pressed="true">HTML</button>
+                <button type="button" class="btn-toggle" data-audit-syntax="css" aria-pressed="false">CSS</button>
+              </div>
+
+              <div class="custom-preset-group">
+                <button type="button" class="custom-preset-btn" id="btn-load-slop-sample" data-i18n="auditor.custom.loadSlop">
+                  Load Cliché Sample
+                </button>
+                <button type="button" class="custom-preset-btn" id="btn-load-clean-sample" data-i18n="auditor.custom.loadClean">
+                  Load Clean Sample
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <textarea
+            id="custom-audit-input"
+            class="custom-audit-textarea"
+            rows="7"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Paste HTML or CSS code here to run Loupe's deterministic Anti-Slop, GPU blur-budget, and accessibility rules live..."
+            data-i18n-placeholder="auditor.custom.placeholder"
+          ></textarea>
+
+          <div class="custom-audit-footer">
+            <div class="custom-audit-buttons">
+              <button type="button" class="btn-primary" id="btn-run-custom-audit" data-i18n="auditor.custom.runBtn">
+                Run Audit
+              </button>
+              <button type="button" class="btn-secondary" id="btn-clear-custom-audit" data-i18n="auditor.custom.clearBtn">
+                Clear
+              </button>
+            </div>
+            <span class="custom-audit-hint" id="custom-audit-status" aria-live="polite" data-i18n="auditor.custom.hint">
+              Runs isomorphic auditHtmlSource() / auditCssSource() locally — zero network calls.
+            </span>
+          </div>
+        </div>
+
+        <div class="console-report-bar" id="console-report-bar" hidden>
+          <div class="console-severity-chips" id="console-severity-chips" aria-live="polite"></div>
+          <button type="button" class="terminal-copy-btn console-copy-report-btn" id="btn-copy-audit-report">
+            <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+            </svg>
+            <span class="copy-btn-label" data-i18n="auditor.copyReport">Copy /loupe-audit Report</span>
+          </button>
+        </div>
+
         <div class="console-body" id="auditor-output" aria-live="polite">
           <p class="console-placeholder" data-i18n="auditor.placeholder">
-            Select either test above to run the deterministic audit algorithm in real time.
+            Select AI Cliché, Pure Loupe, or Paste Code above to run the deterministic audit engine in real time.
           </p>
         </div>
       </div>
@@ -681,16 +798,16 @@
 
       <div class="kpi-cards-row">
         <div class="kpi-card">
-          <span class="kpi-value accent">17.15:1</span>
+          <span class="kpi-value accent" id="kpi-contrast" data-counter-from="0" data-counter-to="17.15" data-counter-decimals="2" data-counter-suffix=":1">17.15:1</span>
           <span class="kpi-desc" data-i18n-html="quality.kpi1">Measured AAA contrast for primary ink on elevated ice glass (<code>15.64:1</code> in darkroom mode) via <code>npm run audit:wcag</code>.</span>
         </div>
         <div class="kpi-card kpi-card--ice">
-          <span class="kpi-value success">0</span>
+          <span class="kpi-value success" id="kpi-issues" data-counter-from="18" data-counter-to="0" data-counter-decimals="0">0</span>
           <span class="kpi-desc" data-i18n-html="quality.kpi2">Anti-Slop, <code>audit-concentric</code>, <code>blur-budget</code>, <code>no-layout-morph-transition</code>, or visual drift issues in the repository.</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-value accent">18</span>
-          <span class="kpi-desc" data-i18n-html="quality.kpi3">Auditable plain-Markdown reference modules and QA evaluation dimensions verified deterministically by <code>npm test</code>.</span>
+          <span class="kpi-value accent" id="kpi-modules" data-counter-from="0" data-counter-to="20" data-counter-decimals="0">20</span>
+          <span class="kpi-desc" data-i18n-html="quality.kpi3">Plain-Markdown reference modules covering <strong>18 deterministic QA dimensions</strong> and the <strong>208-technique MIT Animation Handbook</strong> (Lab 8), verified by <code>npm test</code>.</span>
         </div>
       </div>
 
@@ -751,9 +868,15 @@
               class="terminal-copy-btn"
               data-copy-kind="prompt"
               data-copy="Use /loupe to design an Industrial Ice-Glass landing page for [my project]. Start with DESIGN-SPEC.md, apply a single top-left light source, compositor-only Liquid Lens physics, blur-budget <= 10, and strict concentric radii before writing code."
-              data-i18n="prompts.copyBtn"
               data-i18n-data-copy="prompts.p1.copy"
-            >Copy Prompt</button>
+            >
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="prompts.copyBtn">Copy Prompt</span>
+            </button>
           </div>
           <div class="prompt-snippet-box" data-i18n-html="prompts.p1.box">
             "Use /loupe to design an Industrial Ice-Glass landing page for [my project]. Start with DESIGN-SPEC.md, apply a single top-left light source, compositor-only Liquid Lens physics, blur-budget &le; 10, and strict concentric radii before writing code."
@@ -768,9 +891,15 @@
               class="terminal-copy-btn"
               data-copy-kind="prompt"
               data-copy="Run /loupe-audit on [HTML file or URL]. Verify a single DOM nav, concentric radii (audit-concentric), blur-budget <= 10, zero width/height morph transitions (no-layout-morph-transition), zero inline styles, token parity, WCAG 2.2 AA contrast, and CLS = 0."
-              data-i18n="prompts.copyBtn"
               data-i18n-data-copy="prompts.p2.copy"
-            >Copy Prompt</button>
+            >
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="prompts.copyBtn">Copy Prompt</span>
+            </button>
           </div>
           <div class="prompt-snippet-box" data-i18n-html="prompts.p2.box">
             "Run /loupe-audit on [HTML file or URL]. Verify a single DOM nav, concentric radii (audit-concentric), blur-budget &le; 10, zero width/height morph transitions (no-layout-morph-transition), zero inline styles, token parity, WCAG 2.2 AA contrast, and CLS = 0."
@@ -785,9 +914,15 @@
               class="terminal-copy-btn"
               data-copy-kind="prompt"
               data-copy="With /loupe, build a Gutenberg block pattern featuring an asymmetric Bento grid (8/4 columns), Industrial Ice-Glass tokens synced to theme.json v3, concentric radii, and reactive filtering via the Interactivity API with zero page reloads."
-              data-i18n="prompts.copyBtn"
               data-i18n-data-copy="prompts.p3.copy"
-            >Copy Prompt</button>
+            >
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="prompts.copyBtn">Copy Prompt</span>
+            </button>
           </div>
           <div class="prompt-snippet-box" data-i18n-html="prompts.p3.box">
             "With /loupe, build a Gutenberg block pattern featuring an asymmetric Bento grid (8/4 columns), Industrial Ice-Glass tokens synced to theme.json v3, concentric radii, and reactive filtering via the Interactivity API with zero page reloads."
@@ -802,9 +937,15 @@
               class="terminal-copy-btn"
               data-copy-kind="prompt"
               data-copy="Use /loupe-mem to document visual decisions in docs/memory/ and close the session entry in HANDOFF.md. Apply GEO by generating llms.txt, updating sitemap.xml and robots.txt, and adding valid JSON-LD."
-              data-i18n="prompts.copyBtn"
               data-i18n-data-copy="prompts.p4.copy"
-            >Copy Prompt</button>
+            >
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="prompts.copyBtn">Copy Prompt</span>
+            </button>
           </div>
           <div class="prompt-snippet-box" data-i18n-html="prompts.p4.box">
             "Use /loupe-mem to document visual decisions in docs/memory/ and close the session entry in HANDOFF.md. Apply GEO by generating llms.txt, updating sitemap.xml and robots.txt, and adding valid JSON-LD."
@@ -827,7 +968,14 @@
           <p class="install-label" data-i18n="install.s1">1. Google Antigravity (native plugin with /loupe, /loupe-audit, /loupe-mem, hooks, and themes)</p>
           <div class="terminal-block" id="cmd-agy-plugin">
             <code>git clone https://github.com/solopez-pedro/Loupe.git &amp;&amp; agy plugin install ./Loupe</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git && agy plugin install ./Loupe" data-i18n="install.copyBtn">Copy</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git && agy plugin install ./Loupe">
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="install.copyBtn">Copy</span>
+            </button>
           </div>
         </div>
 
@@ -835,7 +983,14 @@
           <p class="install-label" data-i18n="install.s2">2. Zero-dependency multi-agent installer (Antigravity, Claude Code, Cursor, Codex, and Pi)</p>
           <div class="terminal-block" id="cmd-multi-installer">
             <code>node Loupe/scripts/install.js --target all --scope global</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="node Loupe/scripts/install.js --target all --scope global" data-i18n="install.copyBtn">Copy</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="node Loupe/scripts/install.js --target all --scope global">
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="install.copyBtn">Copy</span>
+            </button>
           </div>
         </div>
 
@@ -843,7 +998,14 @@
           <p class="install-label" data-i18n="install.s3">3. Direct installation for open agent ecosystems (~/.agents/skills/loupe)</p>
           <div class="terminal-block" id="cmd-install">
             <code>git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe" data-i18n="install.copyBtn">Copy</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="git clone https://github.com/solopez-pedro/Loupe.git ~/.agents/skills/loupe">
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="install.copyBtn">Copy</span>
+            </button>
           </div>
         </div>
 
@@ -851,7 +1013,14 @@
           <p class="install-label" data-i18n="install.s4">4. loupe-design CLI quality gates (tests, files, tokens, WCAG 2.2 AA, and Antigravity)</p>
           <div class="terminal-block" id="cmd-audit-cli">
             <code>npm test &amp;&amp; npm run audit:files &amp;&amp; npm run audit:tokens &amp;&amp; npm run audit:wcag &amp;&amp; npm run validate:antigravity</code>
-            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="npm test && npm run audit:files && npm run audit:tokens && npm run audit:wcag && npm run validate:antigravity" data-i18n="install.copyBtn">Copy</button>
+            <button type="button" class="terminal-copy-btn" data-copy-kind="command" data-copy="npm test && npm run audit:files && npm run audit:tokens && npm run audit:wcag && npm run validate:antigravity">
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-glyph" x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path class="copy-glyph" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <polyline class="check-glyph" points="4 13 9.5 18.5 20 7"></polyline>
+              </svg>
+              <span class="copy-btn-label" data-i18n="install.copyBtn">Copy</span>
+            </button>
           </div>
         </div>
       </div>

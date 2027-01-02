@@ -6,10 +6,114 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   0. Progressive Multi-Page View Transitions
+   0. Progressive Multi-Page View Transitions Level 2 & Optical Iris Theme Swap
    -------------------------------------------------------------------------- */
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@keyframes loupe-vt-out-forward {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(-14px, 0, 0); }
+}
+
+@keyframes loupe-vt-in-forward {
+  from { opacity: 0; transform: translate3d(14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes loupe-vt-out-back {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(14px, 0, 0); }
+}
+
+@keyframes loupe-vt-in-back {
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes loupe-vt-fade-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.992); }
+}
+
+@keyframes loupe-vt-fade-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes loupe-theme-iris {
+  from {
+    clip-path: circle(0px at var(--vt-x, 85%) var(--vt-y, 32px));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 85%) var(--vt-y, 32px));
+  }
+}
+
+@keyframes loupe-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+::view-transition-group(loupe-header) {
+  z-index: 100;
+  animation-duration: 0ms;
+}
+
+::view-transition-old(loupe-header),
+::view-transition-new(loupe-header) {
+  animation: none;
+}
+
+::view-transition-group(loupe-brand-mark) {
+  z-index: 101;
+  animation-duration: 240ms;
+  animation-timing-function: var(--spring-snappy);
+}
+
+::view-transition-old(loupe-page-main) {
+  animation: loupe-vt-fade-out 180ms var(--ease-loupe-out) both;
+}
+
+::view-transition-new(loupe-page-main) {
+  animation: loupe-vt-fade-in 260ms var(--spring-fluid) both;
+}
+
+html:active-view-transition-type(nav-forward)::view-transition-old(loupe-page-main) {
+  animation: loupe-vt-out-forward 180ms var(--ease-loupe-out) both;
+}
+
+html:active-view-transition-type(nav-forward)::view-transition-new(loupe-page-main) {
+  animation: loupe-vt-in-forward 260ms var(--spring-fluid) both;
+}
+
+html:active-view-transition-type(nav-back)::view-transition-old(loupe-page-main) {
+  animation: loupe-vt-out-back 180ms var(--ease-loupe-out) both;
+}
+
+html:active-view-transition-type(nav-back)::view-transition-new(loupe-page-main) {
+  animation: loupe-vt-in-back 260ms var(--spring-fluid) both;
+}
+
+html[data-vt-kind="theme-iris"]::view-transition-old(root),
+html[data-vt-kind="theme-iris"]::view-transition-old(loupe-header),
+html[data-vt-kind="theme-iris"]::view-transition-old(loupe-page-main) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vt-kind="theme-iris"]::view-transition-new(root) {
+  animation: loupe-theme-iris 320ms var(--spring-fluid) both;
+  mix-blend-mode: normal;
+  z-index: 200;
+}
+
+html[data-vt-kind="theme-iris"]::view-transition-new(loupe-header),
+html[data-vt-kind="theme-iris"]::view-transition-new(loupe-page-main) {
+  animation: none;
 }
 
 /* ==========================================================================
@@ -19,6 +123,18 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 html {
@@ -72,6 +188,10 @@ main,
 .site-footer {
   position: relative;
   z-index: 1;
+}
+
+main {
+  view-transition-name: loupe-page-main;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -157,6 +277,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 1000;
+  view-transition-name: loupe-header;
   background-color: var(--bg-overlay);
   background-image: linear-gradient(
     180deg,
@@ -166,9 +287,38 @@ code {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border-hairline);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
-  transition: background-color var(--duration-normal) ease;
+  box-shadow: var(--specular-rim);
+  transition:
+    background-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) var(--ease-loupe-out),
+    border-color var(--duration-normal) ease;
   width: 100%;
+}
+
+.site-header[data-scrolled="true"] {
+  border-bottom-color: var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+.header-scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) {
+    .header-scroll-progress {
+      animation: loupe-scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
 .header-container {
@@ -201,6 +351,7 @@ code {
   height: 24px;
   flex-shrink: 0;
   display: block;
+  view-transition-name: loupe-brand-mark;
 }
 
 .brand-badge {
@@ -227,6 +378,7 @@ code {
 .menu-toggle-btn,
 .loupe-icon-btn,
 .lang-icon-btn {
+  position: relative;
   background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-hairline-strong);
   box-shadow: var(--specular-rim), var(--shadow-convex);
@@ -256,25 +408,50 @@ code {
   line-height: 1;
 }
 
-.theme-icon-btn .icon-moon,
-.theme-icon-btn.is-dark .icon-sun {
-  display: none;
+/* Compositor-only Sun / Moon Icon Morph (MIT Handbook #91) */
+.theme-icon-btn .icon-sun,
+.theme-icon-btn .icon-moon {
+  position: absolute;
+  display: block;
+  transition:
+    transform 200ms var(--spring-snappy),
+    opacity 160ms var(--ease-loupe-out);
+  will-change: transform, opacity;
 }
 
-.theme-icon-btn .icon-sun,
+.theme-icon-btn .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-btn .icon-moon {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.72);
+  pointer-events: none;
+}
+
+.theme-icon-btn.is-dark .icon-sun {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.72);
+  pointer-events: none;
+}
+
 .theme-icon-btn.is-dark .icon-moon {
-  display: block;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .theme-icon-btn:active,
 .menu-toggle-btn:active,
 .loupe-icon-btn:active,
 .loupe-toggle-btn:active,
+.cmd-trigger-btn:active,
 .lang-icon-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.95);
 }
 
-.loupe-toggle-btn {
+.loupe-toggle-btn,
+.cmd-trigger-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -283,7 +460,7 @@ code {
   min-width: 44px;
   padding-block: 0;
   padding-inline-start: 12px;
-  padding-inline-end: 16px;
+  padding-inline-end: 14px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface-solid);
   color: var(--text-primary);
@@ -299,6 +476,27 @@ code {
     border-color var(--duration-normal) ease,
     box-shadow var(--duration-normal) ease,
     transform 140ms var(--ease-loupe-press);
+}
+
+.cmd-trigger-btn.btn-toggle {
+  flex: 0 0 auto;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .loupe-toggle-btn.is-active,
@@ -321,6 +519,8 @@ code {
 .hamburger-inner {
   display: block;
   top: 1px;
+  left: 0;
+  transform: translate3d(0, 0, 0);
 }
 
 .hamburger-inner,
@@ -330,23 +530,23 @@ code {
   background-color: var(--text-primary);
   border-radius: var(--radius-pill);
   position: absolute;
-  transition: transform 220ms var(--ease-loupe-spring), top 220ms var(--ease-loupe-spring);
+  transition: transform 220ms var(--ease-loupe-spring);
+  will-change: transform;
 }
 
 .hamburger-inner::after {
   content: "";
-  top: 8px;
+  top: 0;
   left: 0;
+  transform: translate3d(0, 8px, 0);
 }
 
 .menu-toggle-btn.is-active .hamburger-inner {
-  top: 5px;
-  transform: rotate(45deg);
+  transform: translate3d(0, 4px, 0) rotate(45deg);
 }
 
 .menu-toggle-btn.is-active .hamburger-inner::after {
-  top: 0;
-  transform: rotate(-90deg);
+  transform: translate3d(0, 0, 0) rotate(-90deg);
 }
 
 /* Single <nav id="primary-nav" class="site-nav">: dense drawer in < 880px */
@@ -370,7 +570,7 @@ code {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-8px);
+  transform: translate3d(0, -8px, 0);
   transition:
     opacity 200ms ease,
     transform 220ms var(--ease-loupe-spring),
@@ -381,7 +581,7 @@ code {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .nav-links {
@@ -413,6 +613,13 @@ code {
     box-shadow var(--duration-normal) ease;
 }
 
+.nav-link.is-active-section,
+.nav-link[aria-current="location"] {
+  color: var(--text-primary);
+  background: var(--bg-surface-recessed);
+  font-weight: 600;
+}
+
 .nav-link[aria-current="page"] {
   background: var(--control-active-bg);
   color: var(--control-active-text);
@@ -424,7 +631,8 @@ code {
 }
 
 .nav-drawer-controls,
-.nav-controls {
+.nav-controls,
+.header-controls {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -438,6 +646,12 @@ code {
 .nav-controls-group {
   display: flex;
   flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nav-utility-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
@@ -578,7 +792,8 @@ code {
   }
 
   .nav-drawer-controls,
-  .nav-controls {
+  .nav-controls,
+  .header-controls {
     flex-direction: row;
     align-items: center;
     gap: 4px;
@@ -594,6 +809,12 @@ code {
     flex-direction: row;
     align-items: center;
     gap: 0;
+  }
+
+  .nav-utility-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   .reading-controls,
@@ -614,7 +835,22 @@ code {
     font-size: 0.68rem;
   }
 
-  .loupe-toggle-btn {
+  .cmd-trigger-btn,
+  .header-loupe-btn {
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0.7rem;
+  }
+
+  .cmd-trigger-label,
+  .cmd-trigger-btn .kbd-hint,
+  .header-loupe-btn .loupe-toggle-label {
+    display: none;
+  }
+
+  .loupe-toggle-btn:not(.header-loupe-btn) {
     padding-block: 0;
     padding-inline-start: 8px;
     padding-inline-end: 12px;
@@ -663,7 +899,12 @@ code {
   }
 
   .nav-drawer-controls,
-  .nav-controls {
+  .nav-controls,
+  .header-controls {
+    gap: 6px;
+  }
+
+  .nav-utility-actions {
     gap: 6px;
   }
 
@@ -677,13 +918,13 @@ code {
   .reading-controls .btn-toggle,
   .theme-switcher .btn-toggle,
   .font-size-controls .btn-toggle {
-    min-width: 36px;
+    min-width: 32px;
     min-height: 44px;
-    padding: 0 7px;
+    padding: 0 6px;
     font-size: 0.74rem;
   }
 
-  .loupe-toggle-btn {
+  .loupe-toggle-btn:not(.header-loupe-btn) {
     padding-block: 0;
     padding-inline-start: 10px;
     padding-inline-end: 14px;
@@ -700,7 +941,7 @@ code {
 @media (min-width: 1240px) {
   .header-container {
     padding: var(--space-2) var(--space-6);
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .brand-identity,
@@ -714,31 +955,43 @@ code {
   }
 
   .nav-links {
-    gap: 4px;
+    gap: 2px;
   }
 
   .nav-link {
-    padding: 0 9px;
-    font-size: 0.84rem;
+    padding: 0 8px;
+    font-size: 0.82rem;
   }
 
   .nav-drawer-controls,
-  .nav-controls {
-    gap: var(--space-2);
+  .nav-controls,
+  .header-controls {
+    gap: 6px;
   }
 
   .reading-controls .btn-toggle,
   .theme-switcher .btn-toggle,
   .font-size-controls .btn-toggle {
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
-    padding: 0 8px;
-    font-size: 0.78rem;
+    padding: 0 7px;
+    font-size: 0.76rem;
+  }
+
+  .cmd-trigger-btn {
+    width: auto;
+    padding-inline: 10px;
+    gap: 5px;
+    font-size: 0.76rem;
+  }
+
+  .cmd-trigger-btn .kbd-hint {
+    display: inline-flex;
   }
 
   .nav-github-cta {
-    padding: 0 var(--space-4);
-    font-size: 0.84rem;
+    padding: 0 var(--space-3);
+    font-size: 0.82rem;
   }
 }
 
@@ -1038,11 +1291,48 @@ a,
   flex-shrink: 0;
 }
 
+.loupe-dynamic-pill[data-tone="success"] .loupe-dynamic-pill-dot {
+  background: var(--success-solid);
+}
+
+.loupe-dynamic-pill[data-tone="danger"] .loupe-dynamic-pill-dot {
+  background: var(--danger-solid);
+}
+
+.loupe-dynamic-pill[data-tone="warning"] .loupe-dynamic-pill-dot {
+  background: var(--warning-solid);
+}
+
 .loupe-dynamic-pill-meta {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
   opacity: 0.86;
+}
+
+.loupe-dynamic-pill-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  margin-block: -6px;
+  margin-inline-end: -10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.loupe-dynamic-pill-action:active {
+  transform: scale(0.95);
 }
 
 /* ==========================================================================
@@ -1138,8 +1428,10 @@ a,
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-2);
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.85rem;
@@ -1150,6 +1442,11 @@ a,
 /* ==========================================================================
    6. Loupe Mode — Live Optical Inspector Overlay (.loupe-overlay-*)
    ========================================================================== */
+body.loupe-inspect-picking,
+body.loupe-inspect-picking * {
+  cursor: crosshair;
+}
+
 .loupe-overlay-root {
   position: fixed;
   inset: 0;
@@ -1189,6 +1486,40 @@ a,
   border: 1px solid var(--border-hairline-strong);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Active Blur Surface Inspector */
+.loupe-overlay-blur-box {
+  position: absolute;
+  border: 1.5px dotted var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border-radius: 6px;
+}
+
+.loupe-overlay-blur-box--fail {
+  border-color: var(--danger-solid);
+  background: var(--danger-surface);
+}
+
+.loupe-overlay-blur-tag {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.loupe-overlay-blur-tag--fail {
+  background: var(--danger-solid);
+  color: var(--danger-contrast-text);
 }
 
 /* Touch Hitbox Verifier */
@@ -1269,26 +1600,37 @@ a,
   color: var(--danger-contrast-text);
 }
 
-/* Compact Floating Status Pill (Bottom-Right) */
+/* Compact Floating Status HUD (Bottom-Right, solid surface — 0 extra blur) */
 .loupe-overlay-pill {
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
   bottom: max(16px, env(safe-area-inset-bottom, 0px));
   z-index: 9510;
   pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   max-width: calc(100vw - 32px);
-  padding: 6px 8px 6px 14px;
+  padding: var(--space-2) var(--space-3);
   background: var(--bg-surface-solid);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-outer);
   box-shadow: var(--specular-rim), var(--shadow-floating);
   font-size: 0.78rem;
   line-height: 1.3;
+}
+
+.loupe-overlay-pill-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loupe-overlay-pill-row--controls {
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border-hairline);
 }
 
 .loupe-overlay-pill-brand {
@@ -1339,6 +1681,66 @@ a,
   border: 1px solid var(--border-hairline);
 }
 
+.loupe-overlay-filters {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.loupe-overlay-filter-btn,
+.loupe-overlay-inspect-btn,
+.loupe-overlay-spec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.loupe-overlay-filter-btn.is-active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: transparent;
+}
+
+.loupe-overlay-inspect-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.loupe-overlay-spec-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  justify-content: flex-start;
+  color: var(--text-primary);
+}
+
+.loupe-overlay-filter-btn:active,
+.loupe-overlay-inspect-btn:active,
+.loupe-overlay-spec-btn:active,
+.loupe-overlay-pill-close:active {
+  transform: scale(0.95);
+}
+
 .loupe-overlay-pill-close {
   display: inline-flex;
   align-items: center;
@@ -1346,6 +1748,7 @@ a,
   min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
+  margin-inline-start: auto;
   border-radius: var(--radius-pill);
   background: var(--control-active-bg);
   color: var(--control-active-text);
@@ -1358,8 +1761,241 @@ a,
     transform 140ms var(--ease-loupe-press);
 }
 
-.loupe-overlay-pill-close:active {
+/* ==========================================================================
+   6B. Global Command Palette (<dialog>, 0 extra blur, concentric radii)
+   ========================================================================== */
+dialog.loupe-cmd-dialog {
+  margin: auto;
+  padding: var(--radius-card-pad);
+  width: min(640px, calc(100vw - 24px));
+  max-height: min(78dvh, 620px);
+  border-radius: var(--radius-outer);
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--bg-surface-recessed);
+  color: var(--text-primary);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+  transition:
+    opacity 180ms var(--ease-loupe-out),
+    transform 220ms var(--spring-fluid),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+dialog.loupe-cmd-dialog::backdrop {
+  background: color-mix(in srgb, var(--control-active-bg) 42%, transparent);
+  opacity: 0;
+  transition:
+    opacity 180ms ease-out,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+dialog.loupe-cmd-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+dialog.loupe-cmd-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.loupe-cmd-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+
+  dialog.loupe-cmd-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.loupe-cmd-surface {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(min(78dvh, 620px) - (var(--radius-card-pad) * 2));
+  border-radius: var(--radius-inner);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.loupe-cmd-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface-solid);
+}
+
+.loupe-cmd-search-icon {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.loupe-cmd-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.96rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.loupe-cmd-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.loupe-cmd-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-recessed);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.loupe-cmd-close:active {
   transform: scale(0.95);
+}
+
+.loupe-cmd-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--space-4);
+  background: var(--bg-surface-recessed);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.loupe-cmd-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.loupe-cmd-list {
+  flex: 1;
+  min-height: 160px;
+  overflow-y: auto;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loupe-cmd-group-label {
+  padding: var(--space-2) var(--space-3) 4px var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.loupe-cmd-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.loupe-cmd-item.is-selected,
+.loupe-cmd-item[aria-selected="true"] {
+  background: var(--bg-surface-recessed);
+  border-color: var(--border-hairline-strong);
+}
+
+.loupe-cmd-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.loupe-cmd-item-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loupe-cmd-item-meta {
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loupe-cmd-item-kbd {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.loupe-cmd-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-tertiary);
+}
+
+.loupe-cmd-footer {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface-recessed);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1374,6 +2010,7 @@ a,
   .theme-icon-btn:hover,
   .menu-toggle-btn:hover,
   .lang-icon-btn:hover,
+  .cmd-trigger-btn:hover,
   .loupe-icon-btn:not(.is-active):hover,
   .loupe-toggle-btn:not(.is-active):hover {
     border-color: var(--border-hairline-strong);
@@ -1402,6 +2039,18 @@ a,
     transform: translateY(-1px);
   }
 
+  .loupe-overlay-filter-btn:not(.is-active):hover,
+  .loupe-overlay-inspect-btn:not(.is-active):hover,
+  .loupe-overlay-spec-btn:hover,
+  .loupe-cmd-close:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hairline-strong);
+  }
+
+  .loupe-dynamic-pill-action:hover {
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+
   .footer-links a:hover,
   .inline-text-link:hover {
     color: var(--text-primary);
@@ -1427,19 +2076,37 @@ a,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 
+  .header-scroll-progress {
+    animation: none !important;
+  }
+
+  .theme-icon-btn .icon-sun,
+  .theme-icon-btn .icon-moon,
+  .hamburger-inner,
+  .hamburger-inner::after,
+  dialog.loupe-cmd-dialog,
+  dialog.loupe-cmd-dialog::backdrop,
   .btn-primary,
   .btn-island,
   .btn-secondary,
   .btn-toggle,
+  .cmd-trigger-btn,
   .loupe-toggle-btn,
   .loupe-icon-btn,
   .lang-icon-btn,
+  .loupe-overlay-filter-btn,
+  .loupe-overlay-inspect-btn,
+  .loupe-overlay-spec-btn,
   .loupe-overlay-pill-close,
   .loupe-dynamic-pill,
+  .loupe-dynamic-pill-action,
+  .loupe-cmd-close,
   .site-nav {
     transform: none !important;
     clip-path: none !important;

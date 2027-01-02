@@ -52,9 +52,7 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--specular-rim), var(--shadow-convex);
 }
@@ -105,14 +103,27 @@
 
 @media (hover: hover) and (pointer: fine) {
   .showcase-jump-link:hover {
-    background: var(--bg-surface-elevated);
+    background: var(--bg-surface-solid);
     color: var(--text-primary);
     box-shadow: var(--specular-rim), var(--shadow-convex);
   }
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --------------------------------------------------------------------------
-   1B. Lab 1 (Insignia v1.1.0) · Liquid Lens & Morphing UI (60 fps Compositor)
+   1B. Lab 1 (Flagship v1.2.0) · Liquid Lens & Spatial Glass Stage
+   Strict blur-budget <= 7/10 in showcase.css; compositor-only animations.
    -------------------------------------------------------------------------- */
 .liquid-svg-defs {
   position: absolute;
@@ -144,6 +155,52 @@
   gap: var(--space-2);
 }
 
+.liquid-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.liquid-env-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.liquid-env-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.liquid-env-btn:active {
+  transform: scale(0.96);
+}
+
+.liquid-env-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: var(--shadow-convex);
+}
+
 .liquid-backdrop-toggle {
   min-height: 44px;
   padding: 0 var(--space-4);
@@ -156,14 +213,14 @@
   border-color: var(--control-active-bg);
 }
 
-/* Escenario de Refracción Real: padding: 0 en marco redondeado exterior para concentricidad estricta */
+/* Real Refraction Stage: 3 switchable optical environments */
 .liquid-refraction-stage {
   position: relative;
   border-radius: var(--radius-outer);
   border: 1px solid var(--border-hairline-strong);
   background: var(--bg-main);
   box-shadow: var(--shadow-concave);
-  min-height: 368px;
+  min-height: 472px;
   display: flex;
   flex-direction: column;
   overflow: visible;
@@ -177,6 +234,38 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+}
+
+.liquid-backdrop-grid-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.liquid-refraction-stage[data-backdrop-env="horizon"] .liquid-backdrop-grid-layer {
+  background-image:
+    radial-gradient(62% 55% at 20% 24%, var(--horizon-sky-glow), transparent 68%),
+    linear-gradient(180deg, var(--horizon-sky-start) 0%, var(--horizon-sky-mid) 52%, var(--bg-main) 100%);
+  background-size: 100% 100%;
+  opacity: 0.88;
+}
+
+.liquid-refraction-stage[data-backdrop-env="type"] .liquid-backdrop-grid-layer {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 23px,
+      var(--lens-refract-grid, var(--border-hairline)) 23px,
+      var(--lens-refract-grid, var(--border-hairline)) 24px
+    );
+  background-size: 100% 24px;
+  opacity: 0.95;
 }
 
 @keyframes liquid-backdrop-drift {
@@ -195,11 +284,26 @@
   align-items: stretch;
   width: max-content;
   will-change: transform;
-  animation: liquid-backdrop-drift 22s linear infinite;
+  animation: liquid-backdrop-drift 26s linear infinite;
+  z-index: 0;
 }
 
 .liquid-backdrop-track.is-paused {
   animation-play-state: paused;
+}
+
+.liquid-refraction-stage[data-backdrop-env="horizon"] .liquid-backdrop-track {
+  opacity: 0.45;
+}
+
+.liquid-refraction-stage[data-backdrop-env="type"] .liquid-bg-band {
+  background: var(--bg-surface-solid);
+  border-color: var(--border-hairline-strong);
+}
+
+.liquid-refraction-stage[data-backdrop-env="type"] .liquid-bg-numeral {
+  font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+  opacity: 0.96;
 }
 
 .liquid-backdrop-strip {
@@ -211,7 +315,7 @@
 }
 
 .liquid-bg-band {
-  width: 210px;
+  width: 220px;
   border-radius: 14px;
   padding: var(--space-5);
   border: 1px solid var(--border-hairline);
@@ -234,7 +338,7 @@
 .liquid-bg-band--cobalt {
   background: linear-gradient(
     155deg,
-    color-mix(in srgb, var(--accent) 38%, var(--bg-main)) 0%,
+    color-mix(in srgb, var(--accent) 40%, var(--bg-main)) 0%,
     color-mix(in srgb, var(--viz-bar-cool) 44%, var(--bg-surface-solid)) 100%
   );
 }
@@ -250,8 +354,8 @@
 .liquid-bg-band--slate {
   background: linear-gradient(
     155deg,
-    color-mix(in srgb, var(--text-primary) 16%, var(--bg-main)) 0%,
-    color-mix(in srgb, var(--accent) 22%, var(--bg-surface-solid)) 100%
+    color-mix(in srgb, var(--text-primary) 18%, var(--bg-main)) 0%,
+    color-mix(in srgb, var(--accent) 24%, var(--bg-surface-solid)) 100%
   );
 }
 
@@ -298,7 +402,7 @@
   }
 }
 
-/* Espécimen C: Dynamic Pill anclada dentro del escenario (CLS = 0, sin animar width/height) */
+/* Specimen C: Multi-State Dynamic Command Pill (CLS = 0, compositor-only) */
 .loupe-dynamic-pill--stage {
   position: absolute;
   top: var(--space-4);
@@ -308,11 +412,20 @@
   margin-inline: auto;
   z-index: 20;
   max-width: calc(100% - 24px);
+  padding: 4px 6px 4px 16px;
   transform: translate3d(0, -10px, 0) scale(0.94);
 }
 
 .loupe-dynamic-pill--stage.is-visible {
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+.loupe-dynamic-pill--stage[data-tone="success"] .loupe-dynamic-pill-dot {
+  background: var(--success-solid);
+}
+
+.loupe-dynamic-pill--stage[data-tone="warning"] .loupe-dynamic-pill-dot {
+  background: var(--warning-solid);
 }
 
 .loupe-dynamic-pill--stage[data-spring-preset="fluid"] {
@@ -329,36 +442,703 @@
   clip-path: inset(0 0 0 0 round 9999px);
 }
 
-.liquid-stage-readout {
+.loupe-dynamic-pill-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.loupe-dynamic-pill-action:active {
+  transform: scale(0.95);
+}
+
+/* Panels Viewport (stable min-height for CLS = 0) */
+.liquid-panels-viewport {
   width: 100%;
-  max-width: 540px;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-inner);
-  background: var(--bg-surface-elevated);
+  max-width: 680px;
+  min-height: 292px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liquid-specimen-panel {
+  width: 100%;
+  animation: liquid-panel-enter 220ms var(--spring-fluid) both;
+}
+
+@keyframes liquid-panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Shared Active Liquid Glass Surface (Blur Budget Slot 1/7 in showcase.css) */
+.liquid-glass-surface {
+  --specular-x: 22%;
+  --specular-y: 18%;
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(
+      68% 62% at var(--specular-x) var(--specular-y),
+      var(--lens-caustic-sheen, color-mix(in srgb, var(--bg-surface-elevated) 68%, transparent)) 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--bg-surface-elevated) 44%, transparent) 0%,
+      transparent 60%
+    );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-convex);
-  text-align: center;
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
+/* Panel 1: Spatial Acoustic Console (exact concentric 24px outer - 12px pad = 12px inner) */
+.liquid-console-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 24px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 12px;
 }
 
-.liquid-readout-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+.liquid-console-top {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.liquid-console-art {
+  height: 78px;
+  border-radius: 12px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 10px;
+}
+
+.waveform-bar {
+  width: 5px;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transform-origin: bottom center;
+  transform: scaleY(0.32);
+  transition: transform 200ms var(--ease-loupe-out);
+}
+
+.waveform-bar--1 { transform: scaleY(0.36); }
+.waveform-bar--2 { transform: scaleY(0.72); }
+.waveform-bar--3 { transform: scaleY(0.52); }
+.waveform-bar--4 { transform: scaleY(0.92); }
+.waveform-bar--5 { transform: scaleY(0.64); }
+.waveform-bar--6 { transform: scaleY(0.80); }
+.waveform-bar--7 { transform: scaleY(0.42); }
+
+@keyframes console-wave-pulse {
+  0%, 100% { transform: scaleY(0.26); }
+  50% { transform: scaleY(0.96); }
+}
+
+.liquid-console-art.is-playing .waveform-bar {
+  animation: console-wave-pulse 920ms var(--spring-fluid) infinite;
+}
+
+.liquid-console-art.is-playing .waveform-bar--2 { animation-delay: -180ms; animation-duration: 780ms; }
+.liquid-console-art.is-playing .waveform-bar--3 { animation-delay: -410ms; animation-duration: 1040ms; }
+.liquid-console-art.is-playing .waveform-bar--4 { animation-delay: -110ms; animation-duration: 720ms; }
+.liquid-console-art.is-playing .waveform-bar--5 { animation-delay: -560ms; animation-duration: 860ms; }
+.liquid-console-art.is-playing .waveform-bar--6 { animation-delay: -290ms; animation-duration: 940ms; }
+.liquid-console-art.is-playing .waveform-bar--7 { animation-delay: -680ms; animation-duration: 810ms; }
+
+.liquid-console-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.liquid-console-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.liquid-console-title {
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
-.liquid-readout-copy {
-  margin: 0 auto;
-  font-size: 0.86rem;
-  line-height: 1.48;
+.liquid-console-sub {
+  margin: 0;
+  font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
-/* Espécimen A + B: Floating Capsule Dock + Lente Deslizante + Botón '+' Morphing */
+.console-spatial-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.console-spatial-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-recessed);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.console-spatial-btn:active {
+  transform: scale(0.96);
+}
+
+.console-spatial-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  border-color: var(--control-active-bg);
+}
+
+.liquid-console-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.console-progress-wrap {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.console-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--progress-thin-track);
+  box-shadow: var(--shadow-concave);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.console-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--progress-thin-fill);
+  transform-origin: left center;
+  transform: scaleX(var(--console-progress, 0.36));
+  transition: transform 140ms var(--ease-loupe-out);
+}
+
+.console-seek-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 44px;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+
+.console-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-console-deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.console-transport-btn,
+.console-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-loupe-press);
+}
+
+.console-transport-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  box-shadow: var(--specular-rim);
+}
+
+.console-play-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid transparent;
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--control-active-text) 24%, transparent), var(--shadow-convex);
+}
+
+.console-transport-btn:active,
+.console-play-btn:active {
+  transform: scale(0.94);
+}
+
+/* Panel 2: Draggable Physical Optical Loupe */
+.liquid-loupe-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* Concentric: 16px outer - 10px pad = 6px inner target field */
+.liquid-loupe-arena {
+  position: relative;
+  min-height: 224px;
+  border-radius: 16px;
+  padding: 10px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--shadow-concave);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.loupe-target-field {
+  height: 100%;
+  min-height: 202px;
+  border-radius: 6px;
+  padding: var(--space-4);
+  background:
+    linear-gradient(to right, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lens-refract-grid, var(--border-hairline)) 1px, transparent 1px),
+    var(--bg-main);
+  background-size: 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .loupe-target-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}
+
+.loupe-target-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.loupe-target-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.loupe-target-specimen {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.loupe-target-scale {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.loupe-ring-outer {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  padding: 8px;
+  border: 1.5px solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loupe-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 1.5px dashed var(--text-primary);
+  display: block;
+}
+
+.loupe-target-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 14px);
+  gap: 5px;
+  align-items: end;
+  height: 52px;
+}
+
+.loupe-target-bars span {
+  display: block;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.loupe-target-bars span:nth-child(1) { height: 28px; background: var(--viz-bar-cool); }
+.loupe-target-bars span:nth-child(2) { height: 48px; background: var(--accent); }
+.loupe-target-bars span:nth-child(3) { height: 38px; background: var(--success-solid); }
+.loupe-target-bars span:nth-child(4) { height: 22px; background: var(--control-active-bg); }
+
+.liquid-loupe-puck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 132px;
+  height: 132px;
+  border-radius: var(--radius-pill);
+  cursor: grab;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  will-change: transform;
+  z-index: 4;
+  box-shadow: var(--lens-specular), var(--shadow-floating);
+}
+
+.liquid-loupe-puck.is-dragging {
+  cursor: grabbing;
+}
+
+.liquid-loupe-puck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--lens-dispersion-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.loupe-puck-crosshair-x,
+.loupe-puck-crosshair-y {
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.loupe-puck-crosshair-x {
+  width: 24px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loupe-puck-crosshair-y {
+  width: 1px;
+  height: 24px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loupe-puck-coords {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-loupe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.loupe-refract-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+}
+
+.loupe-refract-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.loupe-refract-btn.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+}
+
+.loupe-telemetry-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.loupe-center-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.8rem;
+}
+
+/* Panel 3: Morph & Pill Command Surface (0 blur; concentric 16px - 12px = 4px + 2px -> 6px) */
+.liquid-morph-workbench {
+  width: 100%;
+  border-radius: 16px;
+  padding: 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.morph-wb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.morph-wb-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.morph-wb-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.morph-wb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.morph-event-log {
+  min-height: 4.5rem;
+  font-size: 0.76rem;
+}
+
+/* Panel 4: Live Spring Impulse Curve & GPU Blur-Budget Meter (0 extra blur) */
+.liquid-physics-workbench {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.physics-curve-panel {
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-convex);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.physics-curve-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.physics-curve-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spring-curve-svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+}
+
+.spring-grid-line {
+  stroke: var(--border-hairline-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.spring-grid-line--base {
+  stroke-dasharray: none;
+  stroke: var(--border-hairline);
+}
+
+.spring-curve-area {
+  fill: var(--accent-surface);
+}
+
+.spring-curve-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spring-curve-dot {
+  fill: var(--control-active-bg);
+  stroke: var(--bg-surface-solid);
+  stroke-width: 2;
+}
+
+.physics-gpu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .physics-gpu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.physics-gpu-cell {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.physics-gpu-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.physics-gpu-sub {
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+}
+
+/* Specimen A + B: Floating Capsule Dock + Sliding Lens + '+' Morphing Button */
 .liquid-dock-assembly {
   position: relative;
   z-index: 15;
@@ -375,15 +1155,7 @@
   }
 }
 
-.liquid-dock-capsule,
-.liquid-dock-fab {
-  background: var(--bg-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
-}
-
+/* Blur Budget Slot 2/7 in showcase.css (capsule dock only; FAB uses crisp machined glass) */
 .liquid-dock-capsule {
   position: relative;
   display: inline-grid;
@@ -393,6 +1165,11 @@
   gap: 2px;
   padding: 4px;
   border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -402,15 +1179,16 @@
   cursor: grabbing;
 }
 
-/* Lente Deslizante Activo: único elemento con micro-dispersión prismática --lens-dispersion-border */
+/* Blur Budget Slot 3/7 in showcase.css (progressive SVG rim refraction via CSS custom property) */
 .liquid-lens-thumb {
+  --lens-blur-filter: var(--lens-blur);
   position: absolute;
   top: 0;
   left: 0;
   z-index: 1;
   border-radius: var(--radius-pill);
   background: var(--lens-surface);
-  backdrop-filter: var(--lens-blur);
+  backdrop-filter: var(--lens-blur-filter);
   -webkit-backdrop-filter: var(--lens-blur);
   box-shadow: var(--lens-specular), var(--shadow-convex);
   pointer-events: none;
@@ -421,7 +1199,7 @@
 
 @supports (backdrop-filter: blur(1px) url(#loupe-lens-refract)) {
   .liquid-lens-thumb {
-    backdrop-filter: var(--lens-blur) url(#loupe-lens-refract);
+    --lens-blur-filter: var(--lens-blur) url(#loupe-lens-refract);
   }
 }
 
@@ -502,7 +1280,7 @@
   display: none;
 }
 
-/* Espécimen B: Botón circular '+' y Morphing Glass Menu (FLIP transform + clip-path + opacity) */
+/* Specimen B: Circular '+' FAB (machined elevated surface, 0 extra blur) + Morphing Menu */
 .liquid-morph-anchor {
   position: relative;
   flex-shrink: 0;
@@ -517,6 +1295,9 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
   color: var(--text-primary);
   cursor: pointer;
   transition:
@@ -550,7 +1331,7 @@
   transform: rotate(45deg);
 }
 
-/* Concentricidad exacta: 20px exterior - 6px padding = 14px en cada fila */
+/* Blur Budget Slot 4/7 in showcase.css · Concentric 20px outer - 6px pad = 14px inner rows */
 .liquid-morph-menu {
   position: absolute;
   right: 0;
@@ -599,7 +1380,7 @@
   flex-shrink: 0;
 }
 
-/* Calibrador de Sensación Física */
+/* Physical Feel Calibrator (Presets + Continuous Sliders) */
 .liquid-calibrator {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -613,7 +1394,7 @@
 
 @media (min-width: 900px) {
   .liquid-calibrator {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: end;
     gap: var(--space-5);
   }
@@ -633,6 +1414,27 @@
     align-items: center;
     justify-content: space-between;
   }
+}
+
+.liquid-calibrator-sliders {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 640px) {
+  .liquid-calibrator-sliders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.calibrator-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .liquid-params-grid {
@@ -679,17 +1481,82 @@
   font-size: 0.84rem;
 }
 
+/* Progressive Inspect & Copy Code Drawer (0 extra blur) */
+.code-drawer {
+  border-radius: 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim);
+  overflow: hidden;
+}
+
+.code-drawer-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.code-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.code-drawer-summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-tertiary);
+}
+
+.code-drawer[open] .code-drawer-summary::after {
+  content: "−";
+}
+
+.code-drawer-body {
+  padding: 0 var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.code-drawer-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .liquid-dock-tab:not([aria-selected="true"]):hover {
+  .liquid-dock-tab:not([aria-selected="true"]):hover,
+  .liquid-env-btn:not(.active):hover,
+  .loupe-refract-btn:not(.active):hover,
+  .console-spatial-btn:not(.active):hover {
     color: var(--text-primary);
   }
 
   .liquid-dock-fab:not([aria-expanded="true"]):hover {
-    background: var(--bg-surface-elevated);
+    background: var(--bg-surface-solid);
     transform: translateY(-1px);
   }
 
   .liquid-morph-item:hover {
+    background: var(--bg-surface-recessed);
+  }
+
+  .console-transport-btn:hover {
+    background: var(--bg-surface-elevated);
+    transform: translateY(-1px);
+  }
+
+  .loupe-dynamic-pill-action:hover {
+    background: color-mix(in srgb, currentColor 24%, transparent);
+  }
+
+  .code-drawer-summary:hover {
     background: var(--bg-surface-recessed);
   }
 }
@@ -927,7 +1794,19 @@
   flex-shrink: 0;
 }
 
-/* Par concéntrico exacto: R_interno = max(4px, R_externo - --stage-pad) */
+.wb-sliders-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 540px) {
+  .wb-sliders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Exact concentric pair: R_inner = max(4px, R_outer - --stage-pad) */
 .glass-stage-backdrop {
   --stage-pad: 12px;
   position: relative;
@@ -951,6 +1830,22 @@
   min-height: 280px;
 }
 
+.glass-stage-backdrop[data-wb-backdrop="grid"] {
+  background-color: var(--bg-surface-solid);
+  background-image:
+    linear-gradient(to right, var(--border-hairline-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline-strong) 1px, transparent 1px),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, transparent) 0%, transparent 58%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+
+.glass-stage-backdrop[data-wb-backdrop="cobalt"] {
+  background-color: var(--horizon-sky-start);
+  background-image:
+    radial-gradient(circle at 22% 20%, var(--horizon-sky-glow) 0%, transparent 54%),
+    linear-gradient(135deg, var(--horizon-sky-start) 0%, var(--accent) 52%, var(--horizon-sky-mid) 100%);
+}
+
 @media (min-width: 768px) {
   .glass-stage-backdrop {
     --stage-pad: 16px;
@@ -958,38 +1853,46 @@
 }
 
 .glass-specimen {
+  --wb-blur: 20px;
+  --wb-alpha: 72%;
+  --wb-sheen: 62%;
   width: 100%;
-  max-width: 380px;
+  max-width: 390px;
   border-radius: max(4px, calc(var(--radius-outer) - var(--stage-pad)));
   padding: var(--space-6);
-  background-color: var(--bg-surface);
+  background-color: color-mix(in srgb, var(--bg-surface-solid) var(--wb-alpha), transparent);
   border: 1px solid transparent;
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   transition:
-    background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    backdrop-filter 220ms ease;
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
+/* Blur Budget Slot 5/7 in showcase.css */
 .glass-specimen.has-blur {
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: blur(var(--wb-blur, 20px)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--wb-blur, 20px)) saturate(165%);
 }
 
 .glass-specimen.has-refraction {
   background-image: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--bg-surface-elevated) 62%, transparent) 0%,
+    color-mix(in srgb, var(--bg-surface-elevated) var(--wb-sheen), transparent) 0%,
     transparent 64%
   );
 }
 
 .glass-specimen.is-ice {
-  background: var(--bg-surface-ice);
+  background-color: color-mix(in srgb, var(--viz-bar-ice-end) var(--wb-alpha), transparent);
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--viz-bar-ice-start) 34%, transparent) 0%,
+    color-mix(in srgb, var(--bg-surface-solid) var(--wb-sheen), transparent) 100%
+  );
 }
 
 .glass-specimen.is-flat-antipattern {
@@ -1002,7 +1905,64 @@
 }
 
 .glass-specimen.has-specular {
-  border-color: var(--border-hairline);
+  border-color: var(--border-hairline-strong);
+}
+
+.wb-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim);
+}
+
+@media (max-width: 560px) {
+  .wb-metrics-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Concentric inside 12px outer - 8px pad -> 6px (within +2px tolerance) */
+.wb-metric-item {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 6px;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-metric-val-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-export-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wb-export-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.wb-export-tabs {
+  flex: 1 1 auto;
 }
 
 .glass-specimen-meta {
@@ -1202,7 +2162,7 @@
   box-shadow: var(--specular-rim), var(--shadow-convex);
   border-radius: 28px;
   padding: 10px;
-  transition: border-radius 160ms ease, padding 160ms ease;
+  transition: border-radius 160ms ease;
 }
 
 .concentric-preview-inner {
@@ -1741,23 +2701,29 @@
   border-radius: var(--radius-pill);
   background: var(--spectrum-track);
   box-shadow: var(--shadow-concave);
+  container-type: inline-size;
 }
 
+/* Blur Budget Slot 6/7 in showcase.css · pure GPU compositor transform */
 .spectrum-glass-thumb {
-  --thumb-pos: 42%;
+  --thumb-ratio: 0.42;
   position: absolute;
   top: 50%;
-  left: clamp(7%, var(--thumb-pos), 93%);
+  left: 0;
   width: 18px;
   height: 18px;
-  transform: translate(-50%, -50%);
+  transform: translate3d(
+    calc(clamp(9px, calc(var(--thumb-ratio) * 100cqi), calc(100cqi - 9px)) - 50%),
+    -50%,
+    0
+  );
   border-radius: var(--radius-pill);
   background: var(--glass-thumb-bg);
   backdrop-filter: blur(8px) saturate(160%);
   -webkit-backdrop-filter: blur(8px) saturate(160%);
   border: 1.5px solid var(--glass-thumb-border);
   box-shadow: var(--specular-rim), var(--shadow-convex);
-  transition: left var(--duration-normal) var(--ease-loupe-spring);
+  transition: transform var(--duration-normal) var(--ease-loupe-spring);
 }
 
 .telemetry-progress-row {
@@ -1776,12 +2742,14 @@
 }
 
 .progress-thin-fill {
-  --progress-pct: 68%;
+  --progress-scale: 0.68;
   height: 100%;
-  width: var(--progress-pct);
+  width: 100%;
   border-radius: var(--radius-pill);
   background: var(--progress-thin-fill);
-  transition: width var(--duration-normal) var(--ease-loupe-spring);
+  transform-origin: left center;
+  transform: scaleX(var(--progress-scale));
+  transition: transform var(--duration-normal) var(--ease-loupe-spring);
 }
 
 /* Armonización de mini-mapa neutro (radios concéntricos 14px -> 6px -> 4px) */
@@ -1837,6 +2805,16 @@
   max-width: 100%;
 }
 
+/* Blur Budget Slot 7/7 in showcase.css (consolidated across Archetypes A & B) */
+.dock-capsule,
+.dock-bar-centered {
+  background: var(--bg-surface-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim), var(--shadow-floating);
+}
+
 .dock-capsule {
   display: inline-flex;
   align-items: center;
@@ -1844,11 +2822,6 @@
   padding: 6px;
   min-height: 56px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
 }
 
 .dock-bar-centered {
@@ -1860,11 +2833,6 @@
   max-width: 340px;
   padding: 6px var(--space-3);
   border-radius: var(--radius-outer);
-  background: var(--bg-surface-elevated);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim), var(--shadow-floating);
 }
 
 .dock-bar-centered .dock-capsule {
@@ -2483,6 +3451,7 @@
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   .showcase-jump-bar,
+  .liquid-glass-surface,
   .liquid-dock-capsule,
   .liquid-dock-fab,
   .liquid-lens-thumb,
@@ -2505,7 +3474,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liquid-backdrop-track {
+  .liquid-backdrop-track,
+  .liquid-specimen-panel,
+  .liquid-console-art.is-playing .waveform-bar {
     animation: none !important;
     transform: none !important;
   }
@@ -2513,12 +3484,20 @@
   .showcase-jump-link,
   .lab-seg-btn,
   .layer-toggle-btn,
+  .liquid-env-btn,
   .liquid-lens-thumb,
   .liquid-dock-tab,
   .liquid-dock-fab,
   .liquid-fab-icon,
   .liquid-morph-item,
   .loupe-dynamic-pill--stage,
+  .loupe-dynamic-pill-action,
+  .console-spatial-btn,
+  .console-progress-fill,
+  .console-transport-btn,
+  .console-play-btn,
+  .waveform-bar,
+  .loupe-refract-btn,
   .glass-specimen,
   .lighting-tile,
   .concentric-preview-outer,

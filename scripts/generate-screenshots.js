@@ -10,10 +10,10 @@ if (!fs.existsSync(OUT_DIR)) {
 const URL = process.argv[2] || process.env.LOUPE_URL || 'https://solopez-pedro.github.io/Loupe/';
 
 async function run() {
-  console.log(`Iniciando captura automatizada Loupe v1.0.0 con Chromium (${URL})...`);
+  console.log(`Starting automated Loupe v1.2.0 screenshot capture with Chromium (${URL})...`);
   const browser = await chromium.launch();
 
-  // 1. Escritorio (1440x900) con calidad Retina HD
+  // 1. Desktop (1440x900) Retina HD
   const contextDesktop = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 2
@@ -22,24 +22,24 @@ async function run() {
   await page.goto(URL, { waitUntil: 'networkidle' });
 
   // 01. Hero Desktop
-  console.log('Capturando: 01-hero-desktop.png');
+  console.log('Capturing: 01-hero-desktop.png');
   await page.screenshot({ path: path.join(OUT_DIR, '01-hero-desktop.png') });
 
   // 02. Technical Comparison & Verifiable Quality (#quality)
-  const calidadSection = page.locator('#quality');
-  if ((await calidadSection.count()) > 0) {
+  const qualitySection = page.locator('#quality');
+  if ((await qualitySection.count()) > 0) {
     console.log('Capturing: 02-comparativa-tecnica.png');
-    await calidadSection.screenshot({ path: path.join(OUT_DIR, '02-comparativa-tecnica.png') });
+    await qualitySection.screenshot({ path: path.join(OUT_DIR, '02-comparativa-tecnica.png') });
   }
 
   // 03. Architecture Bento Grid (#architecture)
-  const arquitecturaSection = page.locator('#architecture');
-  if ((await arquitecturaSection.count()) > 0) {
+  const architectureSection = page.locator('#architecture');
+  if ((await architectureSection.count()) > 0) {
     console.log('Capturing: 03-bento-grid-arquitectura.png');
-    await arquitecturaSection.screenshot({ path: path.join(OUT_DIR, '03-bento-grid-arquitectura.png') });
+    await architectureSection.screenshot({ path: path.join(OUT_DIR, '03-bento-grid-arquitectura.png') });
   }
 
-  // 04 & 05: Playground Interactivo (Unslopped + Comparador Anti-AI)
+  // 04 & 05: Interactive Playground (Anti-AI Comparator)
   const antiAiTabBtn = page.locator('[data-tab="tab-anti-ai"]');
   const playgroundSection = page.locator('#tab-anti-ai');
   const btnToggleBad = page.locator('#toggle-state-bad');
@@ -51,21 +51,21 @@ async function run() {
   }
 
   if ((await btnToggleBad.count()) > 0 && (await playgroundSection.count()) > 0) {
-    console.log('Capturando: 04-playground-cliche-ia.png (Estado con clichés de IA)');
+    console.log('Capturing: 04-playground-cliche-ia.png (AI clichés state)');
     await btnToggleBad.click();
     await page.waitForTimeout(300);
     await playgroundSection.screenshot({ path: path.join(OUT_DIR, '04-playground-cliche-ia.png') });
 
-    console.log('Capturando: 05-playground-loupe-puro.png (Estado curado por Loupe)');
+    console.log('Capturing: 05-playground-loupe-puro.png (Curated Loupe state)');
     await btnToggleGood.click();
     await page.waitForTimeout(300);
     await playgroundSection.screenshot({ path: path.join(OUT_DIR, '05-playground-loupe-puro.png') });
   }
 
-  // 06. Modo Lupa (Live Optical Overlay) si está disponible
+  // 06. Loupe Mode (Live Optical Overlay)
   const loupeToggleBtn = page.locator('[data-loupe-toggle]').first();
   if ((await loupeToggleBtn.count()) > 0) {
-    console.log('Capturando: 06-modo-lupa-overlay.png');
+    console.log('Capturing: 06-modo-lupa-overlay.png');
     await loupeToggleBtn.click();
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT_DIR, '06-modo-lupa-overlay.png') });
@@ -73,14 +73,14 @@ async function run() {
     await page.waitForTimeout(200);
   }
 
-  // 07. Página Completa Desktop
-  console.log('Capturando: 07-pagina-completa-desktop.png');
+  // 07. Full Page Desktop
+  console.log('Capturing: 07-pagina-completa-desktop.png');
   await page.screenshot({ path: path.join(OUT_DIR, '07-pagina-completa-desktop.png'), fullPage: true });
 
   await contextDesktop.close();
 
-  // 08. Vista Móvil (iPhone 375x812)
-  console.log('Capturando: 08-vista-movil-iphone.png');
+  // 08. Mobile View (iPhone 375x812)
+  console.log('Capturing: 08-vista-movil-iphone.png');
   const contextMobile = await browser.newContext({
     viewport: { width: 375, height: 812 },
     deviceScaleFactor: 2,
@@ -91,8 +91,8 @@ async function run() {
   await pageMobile.goto(URL, { waitUntil: 'networkidle' });
   await pageMobile.screenshot({ path: path.join(OUT_DIR, '08-vista-movil-iphone.png') });
 
-  // 09. Menú Desplegable Móvil (Single-DOM <nav> Abierto)
-  console.log('Capturando: 09-menu-drawer-movil.png');
+  // 09. Mobile Navigation Drawer (Single-DOM <nav> Open)
+  console.log('Capturing: 09-menu-drawer-movil.png');
   const menuBtn = pageMobile.locator('#menu-toggle');
   if ((await menuBtn.count()) > 0) {
     await menuBtn.click();
@@ -103,10 +103,10 @@ async function run() {
   await contextMobile.close();
   await browser.close();
 
-  console.log(`\nCapturas Loupe generadas con éxito en: ${OUT_DIR}`);
+  console.log(`\nLoupe screenshots generated cleanly in: ${OUT_DIR}`);
 }
 
 run().catch((err) => {
-  console.error('Error generando capturas:', err);
+  console.error('Error generating screenshots:', err);
   process.exit(1);
 });

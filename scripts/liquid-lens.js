@@ -109,9 +109,15 @@ export function createSlidingLens({
   enableDrag = true,
   maxStretchX,
   minSquashY,
-  onChange
+  onChange,
+  onPhysicsFrame
 } = {}) {
   let currentPreset = resolvePreset(preset);
+  let springParams = {
+    stiffness: currentPreset.stiffness,
+    damping: currentPreset.damping,
+    mass: currentPreset.mass || 1
+  };
   const boundedMaxStretchOverride = Number.isFinite(maxStretchX) ? clamp(maxStretchX, 1, 1.08) : null;
   const boundedMinSquashOverride = Number.isFinite(minSquashY) ? clamp(minSquashY, 0.94, 1) : null;
 
@@ -120,6 +126,19 @@ export function createSlidingLens({
       selectIndex() {},
       setPreset(nextKey) {
         currentPreset = resolvePreset(nextKey);
+        springParams = {
+          stiffness: currentPreset.stiffness,
+          damping: currentPreset.damping,
+          mass: currentPreset.mass || 1
+        };
+      },
+      setSpringParams(params = {}) {
+        if (Number.isFinite(params.stiffness)) springParams.stiffness = clamp(params.stiffness, 120, 600);
+        if (Number.isFinite(params.damping)) springParams.damping = clamp(params.damping, 14, 55);
+        if (Number.isFinite(params.mass)) springParams.mass = clamp(params.mass, 0.5, 2.5);
+      },
+      getSpringParams() {
+        return { ...springParams };
       },
       syncLayout() {},
       getPreset() {
@@ -233,6 +252,9 @@ export function createSlidingLens({
     vw = 0;
     vh = 0;
     applyLensTransform(currentX, currentY, currentW, currentH, 1, 1);
+    if (typeof onPhysicsFrame === 'function') {
+      onPhysicsFrame({ x: currentX, vx: 0, stretchX: 1, squashY: 1, active: false });
+    }
   }
 
   function stepSpring(now) {
@@ -251,7 +273,7 @@ export function createSlidingLens({
       : 1 / 60;
     lastFrameTime = now;
 
-    const { stiffness, damping, mass } = currentPreset;
+    const { stiffness, damping, mass } = springParams;
     const { maxStretch, minSquash } = getEffectiveBounds();
     const invMass = 1 / (mass || 1);
 
@@ -276,6 +298,10 @@ export function createSlidingLens({
     const squashY = 1 - (1 - minSquash) * normSpeed;
 
     applyLensTransform(currentX, currentY, currentW, currentH, stretchX, squashY);
+
+    if (typeof onPhysicsFrame === 'function') {
+      onPhysicsFrame({ x: currentX, vx, stretchX, squashY, active: true });
+    }
 
     const settled =
       Math.abs(targetX - currentX) < SETTLE_POS_EPS &&
@@ -405,11 +431,32 @@ export function createSlidingLens({
 
   function setPreset(presetKey) {
     currentPreset = resolvePreset(presetKey);
+    springParams = {
+      stiffness: currentPreset.stiffness,
+      damping: currentPreset.damping,
+      mass: currentPreset.mass || 1
+    };
     container.dataset.springPreset = currentPreset.id;
     lensElement.dataset.springPreset = currentPreset.id;
     if (isInstantMode()) {
       snapToTarget();
     }
+  }
+
+  function setSpringParams(params = {}) {
+    if (Number.isFinite(params.stiffness)) {
+      springParams.stiffness = clamp(params.stiffness, 120, 600);
+    }
+    if (Number.isFinite(params.damping)) {
+      springParams.damping = clamp(params.damping, 14, 55);
+    }
+    if (Number.isFinite(params.mass)) {
+      springParams.mass = clamp(params.mass, 0.5, 2.5);
+    }
+  }
+
+  function getSpringParams() {
+    return { ...springParams };
   }
 
   function findClosestIndexByCenterX(centerX) {
@@ -601,6 +648,8 @@ export function createSlidingLens({
   return {
     selectIndex,
     setPreset,
+    setSpringParams,
+    getSpringParams,
     syncLayout,
     getPreset() {
       return currentPreset;
@@ -974,6 +1023,19 @@ export function createDynamicPill(configOrElement = {}, maybeOptions = {}) {
   let hideTimer = 0;
   let pulseAnim = null;
   let destroyed = false;
+  let activeActionHandler = null;
+
+  const actionSlot = element.querySelector('[data-pill-action]');
+  function onActionClick(event) {
+    event.stopPropagation();
+    const fn = activeActionHandler;
+    if (typeof fn === 'function') {
+      fn();
+    }
+  }
+  if (actionSlot) {
+    actionSlot.addEventListener('click', onActionClick);
+  }
 
   if (!element.getAttribute('role')) element.setAttribute('role', 'status');
   if (!element.getAttribute('aria-live')) element.setAttribute('aria-live', 'polite');
@@ -991,7 +1053,7 @@ export function createDynamicPill(configOrElement = {}, maybeOptions = {}) {
     }
   }
 
-  function show(message, { tone = 'neutral', duration = defaultDuration } = {}) {
+  function show(message, { tone = 'neutral', duration = defaultDuration, actionLabel = '', onAction = null } = {}) {
     if (destroyed) return;
     clearTimer();
 
@@ -1000,6 +1062,19 @@ export function createDynamicPill(configOrElement = {}, maybeOptions = {}) {
       textSlot.textContent = String(message ?? '');
     } else {
       element.textContent = String(message ?? '');
+    }
+
+    if (actionSlot) {
+      if (actionLabel && typeof onAction === 'function') {
+        activeActionHandler = onAction;
+        actionSlot.textContent = String(actionLabel);
+        actionSlot.hidden = false;
+        actionSlot.disabled = false;
+      } else {
+        activeActionHandler = null;
+        actionSlot.hidden = true;
+        actionSlot.disabled = true;
+      }
     }
 
     element.dataset.tone = tone;
@@ -1055,6 +1130,10 @@ export function createDynamicPill(configOrElement = {}, maybeOptions = {}) {
     destroy() {
       destroyed = true;
       clearTimer();
+      activeActionHandler = null;
+      if (actionSlot) {
+        actionSlot.removeEventListener('click', onActionClick);
+      }
       if (pulseAnim) {
         try {
           pulseAnim.cancel();
@@ -1064,6 +1143,559 @@ export function createDynamicPill(configOrElement = {}, maybeOptions = {}) {
         pulseAnim = null;
       }
       element.classList.remove('is-visible');
+    }
+  };
+}
+
+/**
+ * Procedural radial biconvex lens displacement map (zero dependencies).
+ * Center ~62% stays neutral (rgb 128,128 -> zero text distortion); outer 38% bevel
+ * bends smoothly radially to simulate machined optical crown glass (IOR ~1.52).
+ */
+export function buildRadialLensMapDataUrl(size = 128) {
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+    return null;
+  }
+  const dim = clamp(Math.round(Number(size) || 128), 32, 256);
+  const canvas = document.createElement('canvas');
+  canvas.width = dim;
+  canvas.height = dim;
+  const ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const img = ctx.createImageData(dim, dim);
+  const data = img.data;
+  const half = (dim - 1) * 0.5;
+  const innerZone = 0.62;
+
+  for (let y = 0; y < dim; y++) {
+    const ny = (y - half) / half;
+    for (let x = 0; x < dim; x++) {
+      const nx = (x - half) / half;
+      const r = Math.hypot(nx, ny);
+      let dx = 0;
+      let dy = 0;
+
+      if (r > innerZone && r <= 1) {
+        const edgeT = clamp((r - innerZone) / (1 - innerZone), 0, 1);
+        // Smooth cubic bevel slope concentrated along the rounded rim
+        const mag = Math.sin(edgeT * Math.PI) * Math.pow(edgeT, 1.35);
+        dx = (nx / r) * mag;
+        dy = (ny / r) * mag;
+      }
+
+      const idx = (y * dim + x) * 4;
+      data[idx] = clamp(Math.round(128 + dx * 124), 0, 255);
+      data[idx + 1] = clamp(Math.round(128 + dy * 124), 0, 255);
+      data[idx + 2] = 128;
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  try {
+    return canvas.toDataURL('image/png');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Pure deterministic spring step-response sampler (0 -> 1) for live SVG impulse telemetry.
+ */
+export function computeSpringCurvePoints({
+  stiffness = 420,
+  damping = 32,
+  mass = 1,
+  durationSec = 0.85,
+  samples = 72
+} = {}) {
+  const safeMass = Math.max(0.2, Number(mass) || 1);
+  const safeK = Math.max(0, Number(stiffness) || 0);
+  const safeC = Math.max(0, Number(damping) || 0);
+  const count = clamp(Math.round(Number(samples) || 72), 12, 240);
+  const totalSec = clamp(Number(durationSec) || 0.85, 0.2, 2.5);
+
+  if (safeK === 0) {
+    const points = Array.from({ length: count + 1 }, (_, i) => ({
+      t: Number(((i / count) * totalSec).toFixed(4)),
+      y: 1
+    }));
+    return { points, settleMs: 0, overshootPct: 0, dampingRatio: 1 };
+  }
+
+  const dt = 1 / 240;
+  const totalSteps = Math.ceil(totalSec / dt);
+  const sampleEvery = Math.max(1, Math.floor(totalSteps / count));
+  const points = [{ t: 0, y: 0 }];
+
+  let pos = 0;
+  let vel = 0;
+  let maxPos = 0;
+  let settleMs = Math.round(totalSec * 1000);
+  let settledFrames = 0;
+  let foundSettle = false;
+
+  for (let step = 1; step <= totalSteps; step++) {
+    const accel = (safeK * (1 - pos) - safeC * vel) / safeMass;
+    vel += accel * dt;
+    pos += vel * dt;
+
+    if (pos > maxPos) maxPos = pos;
+
+    if (!foundSettle) {
+      if (Math.abs(1 - pos) < 0.008 && Math.abs(vel) < 0.05) {
+        settledFrames += 1;
+        if (settledFrames >= 6) {
+          settleMs = Math.round(step * dt * 1000);
+          foundSettle = true;
+        }
+      } else {
+        settledFrames = 0;
+      }
+    }
+
+    if (step % sampleEvery === 0 || step === totalSteps) {
+      points.push({
+        t: Number((step * dt).toFixed(4)),
+        y: Number(pos.toFixed(4))
+      });
+    }
+  }
+
+  const overshootPct = Number(Math.max(0, (maxPos - 1) * 100).toFixed(1));
+  const dampingRatio = Number((safeC / (2 * Math.sqrt(safeK * safeMass))).toFixed(2));
+  return { points, settleMs, overshootPct, dampingRatio };
+}
+
+/**
+ * Lightweight rAF-throttled pointer specular sheen tracker (zero layout reads per move).
+ * Updates `--specular-x` and `--specular-y` CSS custom properties while honoring top-left bias.
+ */
+export function attachSpecularTilt(element, { maxShift = 18 } = {}) {
+  if (!element || typeof window === 'undefined') {
+    return { destroy() {} };
+  }
+
+  const finePointer = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    : true;
+
+  let cachedRect = null;
+  let rafId = 0;
+  let pendingX = 24;
+  let pendingY = 18;
+  let destroyed = false;
+
+  function flushVars() {
+    rafId = 0;
+    if (destroyed) return;
+    element.style.setProperty('--specular-x', `${pendingX.toFixed(1)}%`);
+    element.style.setProperty('--specular-y', `${pendingY.toFixed(1)}%`);
+  }
+
+  function scheduleVars(xPct, yPct) {
+    pendingX = xPct;
+    pendingY = yPct;
+    if (!rafId) {
+      rafId = requestAnimationFrame(flushVars);
+    }
+  }
+
+  function onPointerEnter() {
+    if (destroyed || isReducedMotionPreferred()) return;
+    cachedRect = element.getBoundingClientRect();
+  }
+
+  function onPointerMove(event) {
+    if (destroyed || isReducedMotionPreferred()) return;
+    if (!cachedRect || cachedRect.width <= 0 || cachedRect.height <= 0) {
+      cachedRect = element.getBoundingClientRect();
+    }
+    const nx = clamp((event.clientX - cachedRect.left) / Math.max(1, cachedRect.width), 0, 1);
+    const ny = clamp((event.clientY - cachedRect.top) / Math.max(1, cachedRect.height), 0, 1);
+    // Keep specular bias anchored toward top-left light source
+    const xPct = 22 + (nx - 0.5) * maxShift * 2;
+    const yPct = 18 + (ny - 0.5) * maxShift * 1.4;
+    scheduleVars(clamp(xPct, 6, 78), clamp(yPct, 6, 62));
+  }
+
+  function onPointerLeave() {
+    cachedRect = null;
+    scheduleVars(22, 18);
+  }
+
+  let resizeObserver = null;
+  if (typeof ResizeObserver === 'function') {
+    resizeObserver = new ResizeObserver(() => {
+      cachedRect = null;
+    });
+    resizeObserver.observe(element);
+  }
+
+  if (finePointer) {
+    element.addEventListener('pointerenter', onPointerEnter, { passive: true });
+    element.addEventListener('pointermove', onPointerMove, { passive: true });
+    element.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  }
+
+  scheduleVars(22, 18);
+
+  return {
+    destroy() {
+      destroyed = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (finePointer) {
+        element.removeEventListener('pointerenter', onPointerEnter);
+        element.removeEventListener('pointermove', onPointerMove);
+        element.removeEventListener('pointerleave', onPointerLeave);
+      }
+      if (resizeObserver) resizeObserver.disconnect();
+    }
+  };
+}
+
+/**
+ * Interactive Draggable & Keyboard-Steerable Physical Optical Loupe Puck.
+ * 1:1 Pointer Events + velocity-bounded squash & stretch (<= 1.08 / >= 0.94) + spring settle.
+ */
+export function createOpticalLoupe({
+  stage,
+  puck,
+  preset = 'snappy',
+  onMove
+} = {}) {
+  let currentPreset = resolvePreset(preset);
+  let springParams = {
+    stiffness: currentPreset.stiffness,
+    damping: currentPreset.damping,
+    mass: currentPreset.mass || 1
+  };
+
+  if (!stage || !puck) {
+    return {
+      center() {},
+      setPosition() {},
+      setPreset(k) { currentPreset = resolvePreset(k); },
+      setSpringParams() {},
+      syncBounds() {},
+      destroy() {}
+    };
+  }
+
+  let maxX = 0;
+  let maxY = 0;
+  let puckW = 148;
+  let puckH = 148;
+  let currentX = 0;
+  let currentY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let vx = 0;
+  let vy = 0;
+
+  let rafId = 0;
+  let lastFrameTime = 0;
+  let destroyed = false;
+
+  let pointerId = null;
+  let isDragging = false;
+  let grabOffsetX = 0;
+  let grabOffsetY = 0;
+  let lastClientX = 0;
+  let lastClientY = 0;
+  let lastMoveTime = 0;
+  let stageRectCache = null;
+
+  function isInstantMode() {
+    return currentPreset.id === 'reduced' || isReducedMotionPreferred();
+  }
+
+  function getBoundsStretch() {
+    if (isInstantMode()) return { maxStretch: 1, minSquash: 1 };
+    return {
+      maxStretch: clamp(currentPreset.maxStretch || 1.05, 1, 1.08),
+      minSquash: clamp(currentPreset.minSquash || 0.96, 0.94, 1)
+    };
+  }
+
+  function cancelAnim() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastFrameTime = 0;
+  }
+
+  function applyTransform(x, y, sx = 1, sy = 1) {
+    const { maxStretch, minSquash } = getBoundsStretch();
+    const safeSx = clamp(sx, minSquash, maxStretch);
+    const safeSy = clamp(sy, minSquash, maxStretch);
+    puck.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${safeSx.toFixed(4)}, ${safeSy.toFixed(4)})`;
+
+    const normX = maxX > 0 ? x / maxX : 0.5;
+    const normY = maxY > 0 ? y / maxY : 0.5;
+    puck.style.setProperty('--specular-x', `${(18 + normX * 26).toFixed(1)}%`);
+    puck.style.setProperty('--specular-y', `${(14 + normY * 22).toFixed(1)}%`);
+
+    if (typeof onMove === 'function') {
+      onMove({
+        x: Math.round(x),
+        y: Math.round(y),
+        normX,
+        normY,
+        velocity: Math.round(Math.hypot(vx, vy)),
+        stretch: Math.max(safeSx, safeSy)
+      });
+    }
+  }
+
+  function snapToTarget() {
+    cancelAnim();
+    currentX = clamp(targetX, 0, maxX);
+    currentY = clamp(targetY, 0, maxY);
+    vx = 0;
+    vy = 0;
+    applyTransform(currentX, currentY, 1, 1);
+  }
+
+  function stepSpring(now) {
+    if (destroyed) {
+      rafId = 0;
+      return;
+    }
+    if (isInstantMode()) {
+      snapToTarget();
+      return;
+    }
+    const dt = lastFrameTime > 0
+      ? clamp((now - lastFrameTime) / 1000, 0.001, MAX_DT_SECONDS)
+      : 1 / 60;
+    lastFrameTime = now;
+
+    const { stiffness, damping, mass } = springParams;
+    const invMass = 1 / (mass || 1);
+    const ax = (stiffness * (targetX - currentX) - damping * vx) * invMass;
+    const ay = (stiffness * (targetY - currentY) - damping * vy) * invMass;
+
+    vx += ax * dt;
+    vy += ay * dt;
+    currentX = clamp(currentX + vx * dt, 0, maxX);
+    currentY = clamp(currentY + vy * dt, 0, maxY);
+
+    const { maxStretch, minSquash } = getBoundsStretch();
+    const speedX = clamp(Math.abs(vx) / 1100, 0, 1);
+    const speedY = clamp(Math.abs(vy) / 1100, 0, 1);
+    const sx = 1 + (maxStretch - 1) * speedX - (1 - minSquash) * speedY * 0.6;
+    const sy = 1 + (maxStretch - 1) * speedY - (1 - minSquash) * speedX * 0.6;
+    applyTransform(currentX, currentY, sx, sy);
+
+    const settled =
+      Math.abs(targetX - currentX) < SETTLE_POS_EPS &&
+      Math.abs(targetY - currentY) < SETTLE_POS_EPS &&
+      Math.abs(vx) < SETTLE_VEL_EPS &&
+      Math.abs(vy) < SETTLE_VEL_EPS;
+
+    if (settled) {
+      snapToTarget();
+      return;
+    }
+    rafId = requestAnimationFrame(stepSpring);
+  }
+
+  function startSpring() {
+    if (isInstantMode()) {
+      snapToTarget();
+      return;
+    }
+    if (!rafId) {
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(stepSpring);
+    }
+  }
+
+  function syncBounds({ recenter = false } = {}) {
+    if (destroyed) return;
+    const sRect = stage.getBoundingClientRect();
+    const pRect = puck.getBoundingClientRect();
+    if (sRect.width <= 0 || sRect.height <= 0) return;
+    puckW = Math.max(44, pRect.width || 148);
+    puckH = Math.max(44, pRect.height || 148);
+    maxX = Math.max(0, sRect.width - puckW);
+    maxY = Math.max(0, sRect.height - puckH);
+    if (recenter) {
+      targetX = maxX * 0.5;
+      targetY = maxY * 0.5;
+      snapToTarget();
+    } else {
+      targetX = clamp(targetX, 0, maxX);
+      targetY = clamp(targetY, 0, maxY);
+      currentX = clamp(currentX, 0, maxX);
+      currentY = clamp(currentY, 0, maxY);
+      if (!rafId && !isDragging) applyTransform(currentX, currentY, 1, 1);
+    }
+  }
+
+  function setPosition(x, y, { animate = true } = {}) {
+    targetX = clamp(Number(x) || 0, 0, maxX);
+    targetY = clamp(Number(y) || 0, 0, maxY);
+    if (!animate || isInstantMode()) {
+      snapToTarget();
+    } else {
+      startSpring();
+    }
+  }
+
+  function center({ animate = true } = {}) {
+    syncBounds();
+    setPosition(maxX * 0.5, maxY * 0.5, { animate });
+  }
+
+  function onPointerDown(event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    syncBounds();
+    stageRectCache = stage.getBoundingClientRect();
+    const pRect = puck.getBoundingClientRect();
+
+    pointerId = event.pointerId;
+    isDragging = true;
+    cancelAnim();
+    grabOffsetX = event.clientX - pRect.left;
+    grabOffsetY = event.clientY - pRect.top;
+    lastClientX = event.clientX;
+    lastClientY = event.clientY;
+    lastMoveTime = performance.now();
+    vx = 0;
+    vy = 0;
+
+    puck.classList.add('is-dragging');
+    if (typeof puck.setPointerCapture === 'function') {
+      try {
+        puck.setPointerCapture(pointerId);
+      } catch {
+        // Ignore synthetic capture failures
+      }
+    }
+  }
+
+  function onPointerMove(event) {
+    if (!isDragging || event.pointerId !== pointerId || !stageRectCache) return;
+    const now = performance.now();
+    const dt = Math.max(0.004, (now - lastMoveTime) / 1000);
+    vx = clamp((event.clientX - lastClientX) / dt, -1400, 1400);
+    vy = clamp((event.clientY - lastClientY) / dt, -1400, 1400);
+    lastClientX = event.clientX;
+    lastClientY = event.clientY;
+    lastMoveTime = now;
+
+    currentX = clamp(event.clientX - stageRectCache.left - grabOffsetX, 0, maxX);
+    currentY = clamp(event.clientY - stageRectCache.top - grabOffsetY, 0, maxY);
+    targetX = currentX;
+    targetY = currentY;
+
+    if (isInstantMode()) {
+      applyTransform(currentX, currentY, 1, 1);
+    } else {
+      const { maxStretch, minSquash } = getBoundsStretch();
+      const speedX = clamp(Math.abs(vx) / 1100, 0, 1);
+      const speedY = clamp(Math.abs(vy) / 1100, 0, 1);
+      const sx = 1 + (maxStretch - 1) * speedX - (1 - minSquash) * speedY * 0.5;
+      const sy = 1 + (maxStretch - 1) * speedY - (1 - minSquash) * speedX * 0.5;
+      applyTransform(currentX, currentY, sx, sy);
+    }
+  }
+
+  function finishDrag(event) {
+    if (!isDragging || (event && event.pointerId !== undefined && event.pointerId !== pointerId)) return;
+    isDragging = false;
+    puck.classList.remove('is-dragging');
+    if (pointerId !== null && typeof puck.releasePointerCapture === 'function') {
+      try {
+        if (puck.hasPointerCapture && puck.hasPointerCapture(pointerId)) {
+          puck.releasePointerCapture(pointerId);
+        }
+      } catch {
+        // Ignore release errors
+      }
+    }
+    pointerId = null;
+    stageRectCache = null;
+    // Project slight inertial glide within bounds
+    targetX = clamp(currentX + vx * 0.05, 0, maxX);
+    targetY = clamp(currentY + vy * 0.05, 0, maxY);
+    vx *= 0.35;
+    vy *= 0.35;
+    startSpring();
+  }
+
+  function onKeyDown(event) {
+    const step = event.shiftKey ? 28 : 14;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setPosition(targetX + step, targetY, { animate: true });
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setPosition(targetX - step, targetY, { animate: true });
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setPosition(targetX, targetY + step, { animate: true });
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setPosition(targetX, targetY - step, { animate: true });
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      center({ animate: true });
+    }
+  }
+
+  puck.addEventListener('pointerdown', onPointerDown);
+  puck.addEventListener('pointermove', onPointerMove);
+  puck.addEventListener('pointerup', finishDrag);
+  puck.addEventListener('pointercancel', finishDrag);
+  puck.addEventListener('keydown', onKeyDown);
+
+  let resizeObserver = null;
+  if (typeof ResizeObserver === 'function') {
+    resizeObserver = new ResizeObserver(() => syncBounds());
+    resizeObserver.observe(stage);
+  }
+  const unsubReduced = subscribeReducedMotion(() => {
+    if (isInstantMode()) snapToTarget();
+  });
+
+  syncBounds({ recenter: true });
+
+  return {
+    center,
+    setPosition,
+    syncBounds,
+    setPreset(nextKey) {
+      currentPreset = resolvePreset(nextKey);
+      springParams = {
+        stiffness: currentPreset.stiffness,
+        damping: currentPreset.damping,
+        mass: currentPreset.mass || 1
+      };
+      if (isInstantMode()) snapToTarget();
+    },
+    setSpringParams(params = {}) {
+      if (Number.isFinite(params.stiffness)) springParams.stiffness = clamp(params.stiffness, 120, 600);
+      if (Number.isFinite(params.damping)) springParams.damping = clamp(params.damping, 14, 55);
+      if (Number.isFinite(params.mass)) springParams.mass = clamp(params.mass, 0.5, 2.5);
+    },
+    destroy() {
+      destroyed = true;
+      cancelAnim();
+      puck.removeEventListener('pointerdown', onPointerDown);
+      puck.removeEventListener('pointermove', onPointerMove);
+      puck.removeEventListener('pointerup', finishDrag);
+      puck.removeEventListener('pointercancel', finishDrag);
+      puck.removeEventListener('keydown', onKeyDown);
+      if (resizeObserver) resizeObserver.disconnect();
+      unsubReduced();
     }
   };
 }
@@ -1083,7 +1715,8 @@ export function initLiquidLensDock(container, options = {}) {
     enableDrag: options.enableDrag !== false,
     maxStretchX: options.maxStretchX,
     minSquashY: options.minSquashY,
-    onChange: options.onChange
+    onChange: options.onChange,
+    onPhysicsFrame: options.onPhysicsFrame
   });
 }
 
