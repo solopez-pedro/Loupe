@@ -1,5 +1,5 @@
 /**
- * Loupe v1.1.0 — Spanish (ES) Translation Dictionaries
+ * Loupe v1.2.0 — Spanish (ES) Translation Dictionaries
  * Paired with English primary HTML markup via scripts/loupe-i18n.js.
  */
 
@@ -28,12 +28,19 @@ export const SHARED_ES = {
   'chrome.font.smallTitle': 'Texto compacto',
   'chrome.font.standardTitle': 'Texto estándar',
   'chrome.font.largeTitle': 'Texto amplio',
-  'footer.credits.index': '<strong>Loupe v1.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong>.',
+  'chrome.cmdAria': 'Abrir paleta de comandos (⌘K)',
+  'chrome.cmdTitle': 'Paleta de comandos (⌘K)',
+  'chrome.cmdLabel': 'Buscar',
+  'chrome.loupeAria': 'Alternar inspector óptico Modo Lupa (atajo L)',
+  'chrome.loupeTitle': 'Modo Lupa (L)',
+  'chrome.loupeLabel': 'Lupa',
+  'nav.commandAria': 'Abrir paleta de comandos (⌘K)',
+  'footer.credits.index': '<strong>Loupe v1.2.0</strong> · Mantenido por <strong>@solopez-pedro</strong>.',
   'footer.meta.index': 'Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Disciplina Anti-Slop.',
   'footer.credits.sub':
-    '<strong>Loupe v1.1.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).',
+    '<strong>Loupe v1.2.0</strong> · Mantenido por <strong>@solopez-pedro</strong> (<a href="https://github.com/solopez-pedro/Loupe" class="footer-repo-link" target="_blank" rel="noopener noreferrer">solopez-pedro/Loupe</a>).',
   'footer.meta.sub':
-    'Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Industrial Ice-Glass v1.1.',
+    'Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL · Industrial Ice-Glass v1.2.',
   'footer.shieldTitle': 'AgentShield: Grado A+ verificado',
   'footer.shieldAlt': 'Seguridad AgentShield: A+',
   'footer.link.repo': 'Repositorio GitHub',
@@ -75,10 +82,11 @@ export const INDEX_ES = {
     'Cuatro pilares coordinados que gobiernan superficies glaciales, física Liquid Lens, accesibilidad, rendimiento 3D y código verificable.',
   'arch.c1.title': 'Industrial Ice-Glass, Liquid Lens y WordPress FSE',
   'arch.c1.desc':
-    'Superficies de aluminio mecanizado mate y <strong>vidrio glacial frío</strong> iluminadas desde una única fuente arriba-izquierda, acompañadas por tres arquetipos <strong>Liquid Lens</strong> en hilo compositor (<code>transform</code>, <code>clip-path</code> y <code>opacity</code>). Sincronizado en tres vías con <code>theme.json</code> v3 e <em>Interactivity API</em>.',
+    'Superficies de aluminio mecanizado mate y <strong>vidrio glacial frío</strong> iluminadas desde una única fuente arriba-izquierda, acompañadas por tres arquetipos <strong>Liquid Lens</strong> y el <strong>MIT Animation Handbook de 208 técnicas</strong> corriendo estrictamente en hilo compositor (<code>transform</code>, <code>clip-path</code> y <code>opacity</code>). Sincronizado en tres vías con <code>theme.json</code> v3 e <em>Interactivity API</em>.',
   'arch.c1.chip1': 'LUZ ÚNICA',
   'arch.c1.chip2': '60 FPS COMPOSITOR',
-  'arch.c1.chip3': 'THEME.JSON V3',
+  'arch.c1.chip3': '208 ANIMACIONES MIT',
+  'arch.c1.chip4': 'THEME.JSON V3',
   'arch.c2.title': 'Diseño Universal: Móvil, Escritorio y TV',
   'arch.c2.desc':
     'Objetivos táctiles <code>&gt;= 44×44px</code>, altura dinámica <code>100dvh</code>, <code>safe-area-inset-*</code>, un único <code>&lt;nav&gt;</code> en el DOM bajo <code>880px</code> y foco visible a diez pies en pantallas <code>&gt;= 1920px</code>.',
@@ -136,18 +144,31 @@ export const INDEX_ES = {
     'La tipografía sólida de alto contraste, el vidrio glacial frío y el espaciado modular transmiten claridad sin decoraciones artificiales.',
   'play.antiAi.cardBtn': 'Explorar Colección →',
   'play.labCta':
-    '¿Buscas el laboratorio interactivo de Liquid Lens, menús morphing, Modo Lupa, radios concéntricos y contraste WCAG 2.2 AA?',
-  'play.labCtaLink': 'Abrir Laboratorio v1.1 →',
+    '¿Buscas la suite óptica de 8 laboratorios: Liquid Lens, Banco de Materiales Glass, Modo Lupa, contraste WCAG 2.2 AA y el MIT Animation Handbook de 208 técnicas (Lab 8)?',
+  'play.labCtaLink': 'Abrir Suite de 8 Labs →',
 
-  'auditor.title': 'Auditor DOM en Vivo',
+  'auditor.title': 'Auditor DOM y de Código en Vivo',
   'auditor.lead':
-    'Ejecuta el motor determinista de Loupe v1.1.0 sobre una plantilla con errores comunes o directamente sobre el DOM vivo de este documento.',
+    'Ejecuta el motor determinista de Loupe v1.1.0 sobre un espécimen con clichés de IA, el DOM vivo de este documento o pega tu propio fragmento HTML/CSS para auditarlo en tiempo real.',
   'auditor.regionAria': 'Consola interactiva del auditor',
   'auditor.consoleTitle': 'Terminal de Auditoría · scripts/loupe-auditor.js · v1.1.0',
-  'auditor.btnBad': 'Simular Código con Slop',
-  'auditor.btnGood': 'Auditar Loupe (En Vivo)',
+  'auditor.modeGroupAria': 'Selector de modo del auditor',
+  'auditor.btnBad': 'Cliché IA',
+  'auditor.btnGood': 'Loupe Puro',
+  'auditor.btnCustom': 'Pegar Código',
+  'auditor.custom.label': 'Código fuente HTML o CSS a auditar',
+  'auditor.custom.syntaxAria': 'Sintaxis del código',
+  'auditor.custom.loadSlop': 'Cargar Ejemplo Cliché',
+  'auditor.custom.loadClean': 'Cargar Ejemplo Limpio',
+  'auditor.custom.placeholder':
+    'Pega aquí código HTML o CSS para ejecutar en vivo las reglas deterministas Anti-Slop, blur-budget GPU y accesibilidad de Loupe...',
+  'auditor.custom.runBtn': 'Ejecutar Auditoría',
+  'auditor.custom.clearBtn': 'Limpiar',
+  'auditor.custom.hint':
+    'Ejecuta auditHtmlSource() / auditCssSource() de forma local — cero llamadas de red.',
+  'auditor.copyReport': 'Copiar Reporte /loupe-audit',
   'auditor.placeholder':
-    'Selecciona una de las dos pruebas superiores para ejecutar el algoritmo de auditoría en tiempo real.',
+    'Selecciona Cliché IA, Loupe Puro o Pegar Código arriba para ejecutar el motor determinista de auditoría en tiempo real.',
 
   'quality.title': 'Comparativa Técnica y Calidad Verificable',
   'quality.lead':
@@ -178,7 +199,7 @@ export const INDEX_ES = {
   'quality.kpi2':
     'Incidencias Anti-Slop, <code>audit-concentric</code>, <code>blur-budget</code>, <code>no-layout-morph-transition</code> o deriva en el repositorio.',
   'quality.kpi3':
-    'Módulos auditables en Markdown plano y dimensiones de evaluación cubiertas de forma determinista por <code>npm test</code>.',
+    'Módulos de referencia en Markdown plano que cubren <strong>18 dimensiones deterministas de QA</strong> y el <strong>MIT Animation Handbook de 208 técnicas</strong> (Lab 8), verificados por <code>npm test</code>.',
   'quality.dimSummary': 'Ver las 18 dimensiones de evaluación determinista',
   'quality.d01': 'Calidad Estética y Espacio Negativo',
   'quality.d02': 'Identidad Industrial Ice-Glass',
@@ -258,21 +279,59 @@ export const SHOWCASE_ES = {
   'lab.loupeBtnAria': 'Activar inspector Modo Lupa (atajo L)',
   'lab.loupeBtnTitle': 'Alternar Modo Lupa (L)',
 
-  'lab1.title': '1. Liquid Lens & Morphing UI',
+  'lab1.title': '1. Laboratorio Liquid Lens y Vidrio Espacial',
   'lab1.lead':
-    'Arrastra la cápsula con puntero, cambia pestañas con teclado o despliega el menú contextual desde el botón circular. Todo corre en el hilo compositor (transform, clip-path y opacity) sin reflows y respetando el presupuesto de desenfoque.',
+    'Interactúa con especímenes reales de Industrial Ice-Glass: consola acústica espacial con borde especular dinámico, lupa óptica arrastrable con refracción radial, menú morphing FLIP con píldora accionable y telemetría en vivo de resorte y blur-budget.',
   'lab1.chipGpu': '60 FPS · COMPOSITOR GPU',
+  'lab1.envAria': 'Entorno de fondo óptico',
+  'lab1.env.grid': 'Retícula',
+  'lab1.env.horizon': 'Horizonte',
+  'lab1.env.type': 'Tipo',
+  'lab1.console.spatialAria': 'Perfil acústico espacial',
+  'lab1.console.stereo': 'Estéreo',
+  'lab1.console.binaural': 'Binaural',
+  'lab1.console.studio': 'Estudio',
+  'lab1.console.seekLabel': 'Posición en la línea de tiempo de reproducción',
+  'lab1.console.paused': 'En pausa · Reposo óptico',
+  'lab1.console.prevAria': 'Pista de referencia anterior',
+  'lab1.console.playAria': 'Reproducir vista previa acústica',
+  'lab1.console.nextAria': 'Siguiente pista de referencia',
+  'lab1.loupe.puckAria': 'Lupa óptica arrastrable: arrastra o usa flechas para mover, pulsa Inicio para centrar',
+  'lab1.loupe.refractAria': 'Escala de desplazamiento de refracción SVG en el borde',
+  'lab1.loupe.r4': 'Sutil 4px',
+  'lab1.loupe.r8': 'Óptica 8px',
+  'lab1.loupe.r12': 'Refractar 12px',
+  'lab1.loupe.centerBtn': 'Centrar lupa',
+  'lab1.morphWb.title': 'Arquetipos 2 y 3 · Menú Morphing FLIP y Píldora Accionable',
+  'lab1.morphWb.desc':
+    'Verifica la expansión clip-path FLIP solo en compositor (cero reflows de ancho/alto), el retorno exacto de foco al botón disparador y acciones multiestado en la Píldora Dinámica.',
+  'lab1.morphWb.openMenu': 'Abrir Menú Morphing (+)',
+  'lab1.morphWb.actionPill': 'Probar Píldora con Deshacer',
+  'lab1.morphWb.cycleTone': 'Alternar Estado de Píldora',
+  'lab1.physics.curveTitle': 'Respuesta al Escalón del Resorte x(t)',
+  'lab1.physics.svgAria': 'Curva en vivo de respuesta al escalón del resorte amortiguado',
+  'lab1.physics.blurBudget': 'BLUR-BUDGET EN VIVO',
+  'lab1.physics.blurSub': 'Nodos backdrop-filter visibles',
+  'lab1.physics.rafLoop': 'COMPOSITOR rAF',
+  'lab1.physics.rafSub': 'Se cancela al asentarse',
+  'lab1.physics.stretchBound': 'ESTIRAMIENTO VIVO',
+  'lab1.physics.stretchSub': 'Límite estricto <= 1.08x',
   'lab1.bgCap1': 'Rigidez calibrada',
   'lab1.bgCap2': 'Contraste verificado',
   'lab1.bgCap3': 'Superficies activas',
   'lab1.bgCap4': 'Reflow por cuadro',
-  'lab1.dockAria': 'Destinos del dock Liquid Lens',
+  'lab1.dockAria': 'Vistas de especímenes Liquid Lens',
+  'lab1.tab.console': 'Consola',
+  'lab1.tab.loupe': 'Lupa',
+  'lab1.tab.morph': 'Morph',
+  'lab1.tab.physics': 'Física',
   'lab1.tab.summary': 'Resumen',
   'lab1.tab.layers': 'Capas',
   'lab1.tab.optics': 'Óptica',
   'lab1.tab.settings': 'Ajustes',
   'lab1.morphTriggerAria': 'Abrir menú contextual de acciones ópticas',
   'lab1.morphTriggerTitle': 'Abrir menú Morphing Glass',
+  'lab1.morph.backdrop': 'Alternar fondo óptico',
   'lab1.morph.export': 'Exportar tokens CSS',
   'lab1.morph.loupe': 'Alternar Modo Lupa',
   'lab1.morph.theme': 'Cambiar esquema de color',
@@ -283,11 +342,15 @@ export const SHOWCASE_ES = {
   'lab1.preset.snappy': 'Preciso (Snappy)',
   'lab1.preset.fluid': 'Fluido (Liquid)',
   'lab1.preset.reduced': 'Sin Movimiento (Reduced)',
+  'lab1.sliderStiffness': 'Rigidez del resorte (k)',
+  'lab1.sliderDamping': 'Amortiguación del resorte (c)',
   'lab1.copyParams': 'Copiar parámetros',
+  'lab1.codeDrawerSummary': 'Inspeccionar y copiar patrón ESM + CSS de Liquid Lens',
+  'lab1.copyCodeBtn': 'Copiar código',
 
-  'lab2.title': '2. Vidrio Físico en Cuatro Capas',
+  'lab2.title': '2. Banco de Materiales de Vidrio Óptico',
   'lab2.lead':
-    'Activa o desactiva cada capa física para comprobar por qué el vidrio Industrial Ice-Glass nunca se logra reduciendo solo la opacidad.',
+    'Alterna las 4 capas físicas obligatorias o ajusta radio de desenfoque, translucidez, borde especular y brillo interno mientras observas contraste WCAG 2.2 AA/AAA real y geometría concéntrica en vivo.',
   'lab2.variantLabel': 'Variante de superficie',
   'lab2.variantAria': 'Variante de superficie de vidrio',
   'lab2.v.neutral': 'Vidrio Neutro',
@@ -299,6 +362,21 @@ export const SHOWCASE_ES = {
   'lab2.l2': '2. Borde Especular',
   'lab2.l3': '3. Refracción Interna',
   'lab2.l4': '4. Sombra Multicapa',
+  'lab2.tuningLabel': 'Calibración óptica continua',
+  'lab2.blurSlider': 'Radio de desenfoque',
+  'lab2.alphaSlider': 'Opacidad de superficie',
+  'lab2.specularSlider': 'Borde especular',
+  'lab2.sheenSlider': 'Brillo interno',
+  'lab2.backdropLabel': 'Prueba de estrés de fondo',
+  'lab2.backdropAria': 'Selector de fondo para prueba de estrés',
+  'lab2.bg.mist': 'Niebla Glacial',
+  'lab2.bg.grid': 'Retícula Óptica',
+  'lab2.bg.cobalt': 'Cobalto Profundo',
+  'lab2.wcagPrimary': 'TINTA PRIMARIA',
+  'lab2.wcagSecondary': 'TINTA SECUNDARIA',
+  'lab2.concentricKey': 'CONCENTRICIDAD',
+  'lab2.exportAria': 'Formato de exportación de tokens',
+  'lab2.copyBtn': 'Copiar código',
   'lab2.specimenMeta': 'Superficie de muestra',
   'lab2.specimenDesc':
     'El borde especular superior-izquierdo separa el cristal del lienzo glacial mientras el texto conserva contraste WCAG AAA.',
@@ -425,14 +503,57 @@ export const SHOWCASE_ES = {
 };
 
 export const NEWS_ES = {
-  'meta.title': 'Novedades · Historial de versiones · Loupe v1.1.0',
+  'meta.title': 'Novedades · Historial de versiones · Loupe v1.2.0',
   'meta.description':
-    'Historial de versiones de Loupe v1.1.0 (Industrial Ice-Glass & Liquid Lens Motion) y genealogía histórica de WebAtelier (v2.3.0 a v3.1.0).',
+    'Historial de versiones de Loupe v1.2.0 (Complete Optical Suite, Reworked Liquid Glass Lab y Transiciones MPA) y genealogía histórica de WebAtelier (v2.3.0 a v3.1.0).',
 
   'news.kicker': 'Registro de cambios',
   'news.title': 'Novedades',
-  'news.lead': 'Lanzamiento de Loupe v1.1.0 y genealogía histórica de entregas previas, con la versión más reciente primero.',
+  'news.lead':
+    'Lanzamiento de Loupe v1.2.0 y genealogía histórica de entregas previas, con la versión más reciente primero.',
   'news.genealogy': 'Genealogía · WebAtelier',
+  'news.toolbarAria': 'Filtrar y buscar versiones',
+  'news.filterAria': 'Filtrar por ciclo de versiones',
+  'news.filter.all': 'Todas',
+  'news.filter.loupe': 'Loupe',
+  'news.filter.lineage': 'Linaje WebAtelier',
+  'news.searchLabel': 'Buscar versiones',
+  'news.searchPlaceholder': 'Filtrar versiones (pulsa /)',
+  'news.emptyTitle': 'Sin versiones coincidentes',
+  'news.emptyCopy': 'Prueba con otra palabra clave o restablece el filtro de ciclo.',
+  'news.emptyReset': 'Restablecer filtros',
+  'news.tocAria': 'Tabla de contenidos de versiones en esta página',
+  'news.tocHeading': 'Índice de versiones',
+  'news.tocLineage': 'Linaje',
+
+  'news.v120.date': '1 de enero de 2027',
+  'news.v120.title': 'Loupe v1.2.0 — Suite Óptica Completa, Laboratorio Liquid Glass Renovado y Transiciones MPA',
+  'news.v120.b1':
+    '<strong>Laboratorio Liquid Glass renovado y banco WCAG de materiales:</strong> evoluciona <code>showcase.html#lab-liquid-lens</code> en una consola espacial de 4 paneles con lupa óptica arrastrable 1:1, refracción radial SVG y curva de impulso de resorte en vivo, junto al banco de vidrio WCAG 2.2 AA/AAA en <code>#lab-glass</code>.',
+  'news.v120.b2':
+    '<strong>Transiciones MPA View Transitions y cambio de tema Optical Iris:</strong> añade transiciones entre documentos con cabecera de vidrio persistente, coreografía direccional <code>pageswap</code>/<code>pagereveal</code>, revelación circular <code>circle-reveal</code> al cambiar tema y línea de progreso óptica de <code>2px</code>.',
+  'news.v120.b3':
+    '<strong>Paleta de comandos global (<code>⌘K</code>) y Modo Lupa en todo el sitio (<code>L</code>):</strong> monta un <code>&lt;dialog&gt;</code> nativo cero-dependencias que busca páginas, 8 laboratorios, 208 técnicas de animación y acciones en vivo, junto a un HUD de Modo Lupa mejorado en las tres páginas.',
+  'news.v120.b4':
+    '<strong>Auditor de código en vivo y centro de novedades:</strong> incorpora una pestaña interactiva para pegar y auditar HTML/CSS en <code>index.html#live-auditor</code> y renueva <code>news.html</code> con filtrado FLIP, búsqueda instantánea <code>/</code>, índice fijo con scrollspy y copia de enlaces permanentes.',
+
+  'news.v112.date': '1 de enero de 2027',
+  'news.v112.title': 'Loupe v1.1.2 — Catálogo Curado MIT Animation Handbook (208 Técnicas) y Lab 8',
+  'news.v112.b1':
+    '<strong>Catálogo offline de 208 técnicas de animación (<code>scripts/animation-catalog.js</code>):</strong> indexa sin conexión las 208 técnicas del MIT Animation Handbook en 7 categorías con gobernanza Anti-Slop/WCAG (<code>75</code> aprobadas, <code>109</code> a calibrar, <code>24</code> bloqueadas con alternativas seguras), prompts EN/ES y CLI <code>npm run catalog</code>.',
+  'news.v112.b2':
+    '<strong>Primitivas calibradas en hilo compositor (<code>scripts/loupe-motion.js</code>):</strong> entrega 7 módulos ES cero-dependencias a 60 fps (<code>attachTactilePress</code>, <code>runFlipTransition</code>, <code>observeScrollReveal</code>, <code>animateCounter</code>, <code>attachSwipeDismiss</code>, <code>triggerErrorShake</code>, <code>attachCopyMorph</code>) con seguridad <code>prefers-reduced-motion</code>.',
+  'news.v112.b3':
+    '<strong>Laboratorio 8 interactivo (<code>showcase.html#lab-handbook</code>) y guía de referencia:</strong> añade un explorador sobre superficies sólidas (<code>0</code> blur extra), demos táctiles/FLIP/swipe/contador en vivo, módulo bajo demanda <code>references/animation-handbook.md</code> y pruebas ampliadas (<code>28/28</code> bloques).',
+
+  'news.v111.date': '30 de diciembre de 2026',
+  'news.v111.title': 'Loupe v1.1.1 — Arquitectura en Inglés Primario y Selector EN/ES en Vivo',
+  'news.v111.b1':
+    '<strong>Sitio y documentación nativa en inglés:</strong> redacta <code>index.html</code>, <code>showcase.html</code>, <code>news.html</code>, <code>SKILL.md</code>, archivos de memoria y los 19 módulos de referencia en inglés (<code>&lt;html lang="en"&gt;</code>) con anclas semánticas limpias.',
+  'news.v111.b2':
+    '<strong>Motor bilingüe cero-dependencias (<code>scripts/loupe-i18n.js</code> y <code>scripts/i18n-es.js</code>):</strong> traducción EN/ES con instantáneas <code>WeakMap</code> persistida en <code>loupe-lang</code> (<code>localStorage</code> y <code>?lang=en|es</code>), sincronizando el Auditor DOM en vivo, el HUD del banco 3D y todos los laboratorios.',
+  'news.v111.b3':
+    '<strong>Selector <code>EN | ES</code> en cabecera y paridad móvil:</strong> integra el control segmentado de idioma dentro del único <code>&lt;nav id="primary-nav"&gt;</code> y añade <code>#mobile-lang-btn</code> de <code>44×44px</code> bajo <code>880px</code> con cero desbordamiento horizontal en ambos idiomas.',
 
   'news.v110.date': '29 de diciembre de 2026',
   'news.v110.title': 'Loupe v1.1.0 — Industrial Ice-Glass & Liquid Lens Motion',

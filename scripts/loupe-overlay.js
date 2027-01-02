@@ -1,10 +1,12 @@
 /**
- * Loupe v1.1.0 — "Loupe Mode" Live Optical Inspector
- * Zero-dependency ESM overlay (disabled by default, CLS = 0).
- * Inspects in real time:
+ * Loupe v1.2.0 — "Loupe Mode" Live Optical Inspector (Site-Wide Singleton)
+ * Zero-dependency ESM overlay (disabled by default, CLS = 0, 0 extra backdrop-filter).
+ * Inspects in real time across all pages:
  *   1. Concentric Radii (R_inner <= max(4, R_outer - pad) + 2)
  *   2. Touch Hitboxes (< 44x44px exceptions flagged with crimson badges)
  *   3. Gestalt Vertical Alignment Hairlines
+ *   4. Active Blur Budget (backdrop-filter: blur() count vs <= 10 limit)
+ *   5. Click-to-Inspect Element Geometry Spec Copy (Inspect toggle or Alt+Click -> loupe:toast)
  * Activated via [data-loupe-toggle] click or keyboard shortcut `L` (`Esc` closes).
  */
 
@@ -12,10 +14,13 @@ import { t } from './loupe-i18n.js';
 
 const TOUCH_MIN_PX = 44;
 const CONCENTRIC_TOLERANCE_PX = 2;
+const BLUR_BUDGET_LIMIT = 10;
 const INTERACTIVE_SELECTOR =
   'button, a[href], input:not([type="hidden"]), select, summary, [role="tab"]';
 const OVERLAY_ROOT_ID = 'loupe-overlay-root';
 const OVERLAY_PILL_ID = 'loupe-overlay-pill';
+
+let activeSingleton = null;
 
 export function computeConcentricExpectation(outerRadius, padding) {
   return Math.max(4, Math.round(outerRadius - padding));
@@ -31,7 +36,9 @@ function isEditableElement(target) {
 
 function isIgnored(el) {
   if (!el || !(el instanceof Element)) return true;
-  return Boolean(el.closest('[data-loupe-ignore="true"], #loupe-overlay-root, #loupe-overlay-pill'));
+  return Boolean(
+    el.closest('[data-loupe-ignore="true"], #loupe-overlay-root, #loupe-overlay-pill, #loupe-command-dialog')
+  );
 }
 
 function parseRadiusPx(style) {
@@ -50,12 +57,19 @@ function isCircularOrPill(radius, rect) {
 function isVisibleInViewport(el, rect, vw, vh) {
   if (!rect || rect.width < 4 || rect.height < 4) return false;
   if (rect.bottom < 0 || rect.top > vh || rect.right < 0 || rect.left > vw) return false;
-  if (el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
+  if (el.hidden || el.inert || el.getAttribute('aria-hidden') === 'true') return false;
+  if (el.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
   const style = window.getComputedStyle(el);
   if (style.display === 'none' || style.visibility === 'hidden' || Number.parseFloat(style.opacity) === 0) {
     return false;
   }
   return true;
+}
+
+function hasActiveBackdropBlur(style) {
+  if (!style) return false;
+  const bf = style.backdropFilter || style.webkitBackdropFilter || '';
+  return Boolean(bf && bf !== 'none' && /\bblur\s*\(/i.test(bf));
 }
 
 function rectsOverlap(a, b, pad = 2) {
@@ -71,26 +85,99 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+function describeElementShort(el) {
+  if (!el || !(el instanceof Element)) return '';
+  const tag = el.tagName.toLowerCase();
+  const id = el.id ? `#${el.id}` : '';
+  const cls =
+    typeof el.className === 'string' && el.className.trim()
+      ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}`
+      : '';
+  return `${tag}${id || cls}`;
+}
+
+async function copySpecText(text) {
+  if (!text) return false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
+function emitSuiteToast(message, options = {}) {
+  window.dispatchEvent(
+    new CustomEvent('loupe:toast', {
+      detail: { message, ...options }
+    })
+  );
+}
+
 export function initLoupeOverlay(options = {}) {
-  const { onToggle } = options;
+  // Singleton guard: calling initLoupeOverlay() from both loupe-chrome.js and page scripts
+  // shares one clean instance without duplicating keydown handlers or overlays.
+  if (activeSingleton && !activeSingleton._isDestroyed()) {
+    if (typeof options.onToggle === 'function') {
+      activeSingleton._addToggleListener(options.onToggle);
+    }
+    activeSingleton._syncButtons();
+    return activeSingleton;
+  }
+
+  const toggleListeners = new Set();
+  if (typeof options.onToggle === 'function') {
+    toggleListeners.add(options.onToggle);
+  }
 
   let active = false;
+  let inspectClickMode = false;
   let rootEl = null;
   let axesLayer = null;
   let hitboxLayer = null;
   let concentricLayer = null;
+  let blurLayer = null;
   let pillEl = null;
   let pillStatsEl = null;
+  let pillFiltersEl = null;
+  let pillInspectBtn = null;
+  let pillSpecBtn = null;
   let resizeObserver = null;
   let rafId = 0;
   let pointerRafId = 0;
   let hoveredTarget = null;
+  let lastInspectedSpec = '';
   let destroyed = false;
 
-  const toggleButtons = Array.from(document.querySelectorAll('[data-loupe-toggle]'));
+  const layers = {
+    concentric: true,
+    hitboxes: true,
+    gestalt: true,
+    blur: true
+  };
+
+  function getToggleButtons() {
+    return Array.from(document.querySelectorAll('[data-loupe-toggle]'));
+  }
 
   function syncToggleButtons() {
-    toggleButtons.forEach((btn) => {
+    getToggleButtons().forEach((btn) => {
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
@@ -108,7 +195,6 @@ export function initLoupeOverlay(options = {}) {
         const style = window.getComputedStyle(current);
         const rInner = parseRadiusPx(style);
         if (rInner >= 8 && !isCircularOrPill(rInner, rect)) {
-          // Direct parent-child rounded pair (1:1 parity with scanVisibleConcentricPairs & audit-concentric)
           const parent = current.parentElement;
           if (parent && parent !== document.body && !isIgnored(parent)) {
             const pRect = parent.getBoundingClientRect();
@@ -142,6 +228,38 @@ export function initLoupeOverlay(options = {}) {
       steps++;
     }
     return null;
+  }
+
+  function buildElementGeometrySpec(el) {
+    if (!el || isIgnored(el)) return '';
+    const rect = el.getBoundingClientRect();
+    const style = window.getComputedStyle(el);
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    const r = Math.round(parseRadiusPx(style));
+    const padT = Math.round(Number.parseFloat(style.paddingTop) || 0);
+    const padL = Math.round(Number.parseFloat(style.paddingLeft) || 0);
+    const hasBlur = hasActiveBackdropBlur(style);
+    const isInteractive = el.matches(INTERACTIVE_SELECTOR);
+    const touchStatus = isInteractive
+      ? (w >= TOUCH_MIN_PX && h >= TOUCH_MIN_PX ? 'touch >=44px PASS' : 'touch <44px FAIL')
+      : null;
+    const conc = findConcentricPairForElement(el);
+    const concStr = conc
+      ? `concentric R_out ${conc.outerR} - pad ${conc.pad} = ${conc.expected}px (R_in ${conc.innerR}px ${conc.ok ? 'PASS' : 'FAIL'})`
+      : null;
+
+    const parts = [
+      describeElementShort(el),
+      `${w}×${h}px`,
+      `radius ${r}px`,
+      `pad ${padT}/${padL}px`,
+      hasBlur ? 'backdrop-blur' : null,
+      touchStatus,
+      concStr
+    ].filter(Boolean);
+
+    return parts.join(' · ');
   }
 
   function scanVisibleConcentricPairs(vw, vh) {
@@ -192,8 +310,75 @@ export function initLoupeOverlay(options = {}) {
     return pairs;
   }
 
+  function scanBlurBudget(vw, vh) {
+    const allNodes = document.querySelectorAll('header, nav, section, article, div, aside, dialog, span, button');
+    let totalVisible = 0;
+    const inViewport = [];
+
+    for (const el of allNodes) {
+      if (isIgnored(el)) continue;
+      if (el.hidden || el.inert || el.getAttribute('aria-hidden') === 'true') continue;
+      if (el.closest('[hidden], [inert], [aria-hidden="true"]')) continue;
+
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number.parseFloat(style.opacity) === 0) {
+        continue;
+      }
+      if (!hasActiveBackdropBlur(style)) continue;
+
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) continue;
+
+      totalVisible++;
+      if (rect.bottom >= 0 && rect.top <= vh && rect.right >= 0 && rect.left <= vw) {
+        inViewport.push({ el, rect });
+      }
+    }
+
+    return { totalVisible, inViewport };
+  }
+
+  function renderBlurLayer(vw, vh) {
+    const stats = scanBlurBudget(vw, vh);
+    if (!blurLayer) return stats;
+    if (!layers.blur) {
+      blurLayer.replaceChildren();
+      return stats;
+    }
+
+    const frag = document.createDocumentFragment();
+    stats.inViewport.forEach(({ rect }, idx) => {
+      const box = document.createElement('div');
+      box.className =
+        stats.totalVisible > BLUR_BUDGET_LIMIT
+          ? 'loupe-overlay-blur-box loupe-overlay-blur-box--fail'
+          : 'loupe-overlay-blur-box';
+      box.style.left = `${Math.round(rect.left)}px`;
+      box.style.top = `${Math.round(rect.top)}px`;
+      box.style.width = `${Math.round(rect.width)}px`;
+      box.style.height = `${Math.round(rect.height)}px`;
+
+      const tag = document.createElement('span');
+      tag.className =
+        stats.totalVisible > BLUR_BUDGET_LIMIT
+          ? 'loupe-overlay-blur-tag loupe-overlay-blur-tag--fail'
+          : 'loupe-overlay-blur-tag';
+      tag.textContent = `BLUR #${idx + 1}`;
+      box.appendChild(tag);
+      frag.appendChild(box);
+    });
+
+    blurLayer.replaceChildren(frag);
+    return stats;
+  }
+
   function renderGestaltAxes(vw, vh) {
     if (!axesLayer) return;
+    if (!layers.gestalt) {
+      axesLayer.replaceChildren();
+      return;
+    }
+
     const frag = document.createDocumentFragment();
     const rawXs = [];
 
@@ -204,7 +389,8 @@ export function initLoupeOverlay(options = {}) {
       'main .hero-grid > *',
       'main .bento-grid > *',
       'main .showcase-grid > *',
-      'main .lab-grid > *'
+      'main .lab-grid > *',
+      'main .news-timeline'
     ];
 
     const nodes = document.querySelectorAll(laneSelectors.join(', '));
@@ -261,8 +447,6 @@ export function initLoupeOverlay(options = {}) {
   }
 
   function renderTouchHitboxes(vw, vh) {
-    if (!hitboxLayer) return { total: 0, failures: 0 };
-    const frag = document.createDocumentFragment();
     const controls = document.querySelectorAll(INTERACTIVE_SELECTOR);
     const placedTags = [];
     let total = 0;
@@ -285,7 +469,12 @@ export function initLoupeOverlay(options = {}) {
       items.push({ rect, w, h, fail });
     }
 
-    // Prioritize exception tags first (Rule #6: badges for exceptions)
+    if (!hitboxLayer || !layers.hitboxes) {
+      hitboxLayer?.replaceChildren();
+      return { total, failures };
+    }
+
+    const frag = document.createDocumentFragment();
     items.sort((a, b) => Number(b.fail) - Number(a.fail));
 
     for (const item of items) {
@@ -329,25 +518,26 @@ export function initLoupeOverlay(options = {}) {
   }
 
   function renderConcentric(vw, vh) {
-    if (!concentricLayer) return { total: 0, passed: 0, failures: 0 };
-    const frag = document.createDocumentFragment();
     const pairs = scanVisibleConcentricPairs(vw, vh);
-
-    const hoveredPair = hoveredTarget ? findConcentricPairForElement(hoveredTarget) : null;
     const total = pairs.length;
     const failures = pairs.filter((p) => !p.ok).length;
     const passed = total - failures;
 
+    if (!concentricLayer || !layers.concentric) {
+      concentricLayer?.replaceChildren();
+      return { total, passed, failures };
+    }
+
+    const frag = document.createDocumentFragment();
+    const hoveredPair = hoveredTarget ? findConcentricPairForElement(hoveredTarget) : null;
     const toDisplay = [];
     const seen = new Set();
 
-    // Always show hovered/focused pair first
     if (hoveredPair) {
       toDisplay.push(hoveredPair);
       seen.add(hoveredPair.innerEl);
     }
 
-    // Always show any failing concentric pairs
     for (const pair of pairs) {
       if (!pair.ok && !seen.has(pair.innerEl)) {
         toDisplay.push(pair);
@@ -355,7 +545,6 @@ export function initLoupeOverlay(options = {}) {
       }
     }
 
-    // Show up to 2 visible passing pairs when nothing is hovered so inspection is immediate
     if (!hoveredPair && toDisplay.length < 2) {
       for (const pair of pairs) {
         if (pair.ok && !seen.has(pair.innerEl)) {
@@ -427,15 +616,16 @@ export function initLoupeOverlay(options = {}) {
       : `${label}: ${stats.passed}/${stats.total} ✓`;
   }
 
-  function updatePill(concentricStats, touchStats) {
+  function updatePill(concentricStats, touchStats, blurStats) {
     if (!pillStatsEl) return;
+
     const concSpan = document.createElement('span');
     concSpan.className = concentricStats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
     concSpan.textContent = formatConcentricText(concentricStats);
 
-    const sep = document.createElement('span');
-    sep.textContent = '·';
-    sep.setAttribute('aria-hidden', 'true');
+    const sep1 = document.createElement('span');
+    sep1.textContent = '·';
+    sep1.setAttribute('aria-hidden', 'true');
 
     const touchLabel = t('Touch', 'Táctil');
     const touchSpan = document.createElement('span');
@@ -445,7 +635,71 @@ export function initLoupeOverlay(options = {}) {
         ? `${touchLabel} <44px: ${touchStats.failures}`
         : `${touchLabel} <44px: 0 ✓`;
 
-    pillStatsEl.replaceChildren(concSpan, sep, touchSpan);
+    const sep2 = document.createElement('span');
+    sep2.textContent = '·';
+    sep2.setAttribute('aria-hidden', 'true');
+
+    const blurFail = blurStats.totalVisible > BLUR_BUDGET_LIMIT;
+    const blurSpan = document.createElement('span');
+    blurSpan.className = blurFail ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
+    blurSpan.textContent = `Blur: ${blurStats.totalVisible}/${BLUR_BUDGET_LIMIT}${blurFail ? ' !' : ' ✓'}`;
+
+    pillStatsEl.replaceChildren(concSpan, sep1, touchSpan, sep2, blurSpan);
+  }
+
+  function syncPillLabels() {
+    if (!pillEl) return;
+    pillEl.setAttribute('aria-label', t('Loupe Mode Inspector', 'Inspector Modo Lupa'));
+    const titleEl = pillEl.querySelector('.loupe-overlay-pill-title');
+    if (titleEl) titleEl.textContent = t('Loupe Mode', 'Modo Lupa');
+
+    if (pillFiltersEl) {
+      const labelMap = {
+        concentric: t('Concentric', 'Concéntricos'),
+        hitboxes: t('Hitboxes', 'Táctil'),
+        gestalt: 'Gestalt',
+        blur: 'Blur'
+      };
+      pillFiltersEl.querySelectorAll('[data-loupe-layer]').forEach((btn) => {
+        const key = btn.getAttribute('data-loupe-layer');
+        if (key && labelMap[key]) {
+          btn.textContent = labelMap[key];
+          btn.setAttribute('aria-pressed', String(Boolean(layers[key])));
+          btn.classList.toggle('is-active', Boolean(layers[key]));
+        }
+      });
+    }
+
+    if (pillInspectBtn) {
+      pillInspectBtn.textContent = inspectClickMode
+        ? t('Inspect: ON', 'Inspección: ON')
+        : t('Inspect Click', 'Clic Inspección');
+      pillInspectBtn.setAttribute('aria-pressed', String(inspectClickMode));
+      pillInspectBtn.classList.toggle('is-active', inspectClickMode);
+      pillInspectBtn.setAttribute(
+        'title',
+        t(
+          'Click any element to copy its geometry spec (or Alt+Click anytime)',
+          'Haz clic en cualquier elemento para copiar su geometría (o Alt+Clic en cualquier momento)'
+        )
+      );
+    }
+
+    if (pillSpecBtn) {
+      pillSpecBtn.setAttribute(
+        'title',
+        t('Copy hovered element geometry spec', 'Copiar geometría del elemento bajo el cursor')
+      );
+      if (!lastInspectedSpec) {
+        pillSpecBtn.textContent = t('Hover / Alt+Click to copy spec', 'Pasa el cursor / Alt+Clic para copiar');
+      }
+    }
+
+    const closeEl = pillEl.querySelector('.loupe-overlay-pill-close');
+    if (closeEl) {
+      closeEl.textContent = t('Close', 'Cerrar');
+      closeEl.setAttribute('aria-label', t('Close Loupe Mode', 'Cerrar Modo Lupa'));
+    }
   }
 
   function refresh() {
@@ -455,17 +709,9 @@ export function initLoupeOverlay(options = {}) {
     renderGestaltAxes(vw, vh);
     const touchStats = renderTouchHitboxes(vw, vh);
     const concentricStats = renderConcentric(vw, vh);
-    updatePill(concentricStats, touchStats);
-    if (pillEl) {
-      pillEl.setAttribute('aria-label', t('Loupe Mode Inspector', 'Inspector Modo Lupa'));
-      const titleEl = pillEl.querySelector('.loupe-overlay-pill-title');
-      if (titleEl) titleEl.textContent = t('Loupe Mode', 'Modo Lupa');
-      const closeEl = pillEl.querySelector('.loupe-overlay-pill-close');
-      if (closeEl) {
-        closeEl.textContent = t('Close', 'Cerrar');
-        closeEl.setAttribute('aria-label', t('Close Loupe Mode', 'Cerrar Modo Lupa'));
-      }
-    }
+    const blurStats = renderBlurLayer(vw, vh);
+    updatePill(concentricStats, touchStats, blurStats);
+    syncPillLabels();
   }
 
   function scheduleRefresh() {
@@ -474,6 +720,22 @@ export function initLoupeOverlay(options = {}) {
       rafId = 0;
       refresh();
     });
+  }
+
+  async function inspectAndCopyElement(el) {
+    const spec = buildElementGeometrySpec(el);
+    if (!spec) return;
+    lastInspectedSpec = spec;
+    if (pillSpecBtn) {
+      pillSpecBtn.textContent = spec.length > 56 ? `${spec.slice(0, 53)}...` : spec;
+    }
+    const ok = await copySpecText(spec);
+    emitSuiteToast(
+      ok
+        ? t(`Spec copied · ${spec}`, `Geometría copiada · ${spec}`)
+        : spec,
+      { tone: ok ? 'success' : 'neutral', duration: 3200 }
+    );
   }
 
   function handlePointerMove(event) {
@@ -488,14 +750,29 @@ export function initLoupeOverlay(options = {}) {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const stats = renderConcentric(vw, vh);
-        // Keep touch stats lightweight on hover; update concentric HUD immediately
         if (pillStatsEl && pillStatsEl.firstChild) {
           pillStatsEl.firstChild.className =
             stats.failures > 0 ? 'loupe-overlay-stat-fail' : 'loupe-overlay-stat-ok';
           pillStatsEl.firstChild.textContent = formatConcentricText(stats);
         }
+        if (hoveredTarget && pillSpecBtn) {
+          const spec = buildElementGeometrySpec(hoveredTarget);
+          lastInspectedSpec = spec;
+          pillSpecBtn.textContent = spec.length > 56 ? `${spec.slice(0, 53)}...` : spec;
+        }
       }
     });
+  }
+
+  function handleDocumentClickCapture(event) {
+    if (!active) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || isIgnored(target)) return;
+    if (!inspectClickMode && !event.altKey) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    inspectAndCopyElement(target);
   }
 
   function handleFocusIn(event) {
@@ -503,6 +780,13 @@ export function initLoupeOverlay(options = {}) {
     const target = event.target instanceof Element ? event.target : null;
     if (target && !isIgnored(target)) {
       hoveredTarget = target;
+      const spec = buildElementGeometrySpec(target);
+      if (spec) {
+        lastInspectedSpec = spec;
+        if (pillSpecBtn) {
+          pillSpecBtn.textContent = spec.length > 56 ? `${spec.slice(0, 53)}...` : spec;
+        }
+      }
       scheduleRefresh();
     }
   }
@@ -517,13 +801,16 @@ export function initLoupeOverlay(options = {}) {
     axesLayer = document.createElement('div');
     axesLayer.className = 'loupe-overlay-layer';
 
+    blurLayer = document.createElement('div');
+    blurLayer.className = 'loupe-overlay-layer';
+
     hitboxLayer = document.createElement('div');
     hitboxLayer.className = 'loupe-overlay-layer';
 
     concentricLayer = document.createElement('div');
     concentricLayer.className = 'loupe-overlay-layer';
 
-    rootEl.append(axesLayer, hitboxLayer, concentricLayer);
+    rootEl.append(axesLayer, blurLayer, hitboxLayer, concentricLayer);
     document.body.appendChild(rootEl);
 
     pillEl = document.createElement('div');
@@ -532,6 +819,9 @@ export function initLoupeOverlay(options = {}) {
     pillEl.setAttribute('data-loupe-ignore', 'true');
     pillEl.setAttribute('role', 'region');
     pillEl.setAttribute('aria-label', t('Loupe Mode Inspector', 'Inspector Modo Lupa'));
+
+    const topRow = document.createElement('div');
+    topRow.className = 'loupe-overlay-pill-row';
 
     const brand = document.createElement('span');
     brand.className = 'loupe-overlay-pill-brand';
@@ -558,15 +848,72 @@ export function initLoupeOverlay(options = {}) {
     closeBtn.textContent = t('Close', 'Cerrar');
     closeBtn.addEventListener('click', () => disable());
 
-    pillEl.append(brand, pillStatsEl, kbd, closeBtn);
+    topRow.append(brand, pillStatsEl, kbd, closeBtn);
+
+    const controlsRow = document.createElement('div');
+    controlsRow.className = 'loupe-overlay-pill-row loupe-overlay-pill-row--controls';
+
+    pillFiltersEl = document.createElement('div');
+    pillFiltersEl.className = 'loupe-overlay-filters';
+    pillFiltersEl.setAttribute('role', 'group');
+    pillFiltersEl.setAttribute('aria-label', t('Inspector layers', 'Capas del inspector'));
+
+    ['concentric', 'hitboxes', 'gestalt', 'blur'].forEach((layerKey) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'loupe-overlay-filter-btn is-active';
+      btn.setAttribute('data-loupe-layer', layerKey);
+      btn.setAttribute('aria-pressed', 'true');
+      btn.addEventListener('click', () => {
+        layers[layerKey] = !layers[layerKey];
+        btn.setAttribute('aria-pressed', String(layers[layerKey]));
+        btn.classList.toggle('is-active', layers[layerKey]);
+        refresh();
+      });
+      pillFiltersEl.appendChild(btn);
+    });
+
+    pillInspectBtn = document.createElement('button');
+    pillInspectBtn.type = 'button';
+    pillInspectBtn.className = 'loupe-overlay-inspect-btn';
+    pillInspectBtn.setAttribute('aria-pressed', 'false');
+    pillInspectBtn.addEventListener('click', () => {
+      inspectClickMode = !inspectClickMode;
+      document.body.classList.toggle('loupe-inspect-picking', inspectClickMode);
+      syncPillLabels();
+      emitSuiteToast(
+        inspectClickMode
+          ? t('Click any element to copy its geometry spec', 'Haz clic en cualquier elemento para copiar su geometría')
+          : t('Inspect click mode off', 'Modo clic de inspección desactivado')
+      );
+    });
+
+    pillSpecBtn = document.createElement('button');
+    pillSpecBtn.type = 'button';
+    pillSpecBtn.className = 'loupe-overlay-spec-btn';
+    pillSpecBtn.addEventListener('click', async () => {
+      if (!lastInspectedSpec) return;
+      const ok = await copySpecText(lastInspectedSpec);
+      if (ok) {
+        emitSuiteToast(
+          t(`Spec copied · ${lastInspectedSpec}`, `Geometría copiada · ${lastInspectedSpec}`),
+          { tone: 'success' }
+        );
+      }
+    });
+
+    controlsRow.append(pillFiltersEl, pillInspectBtn, pillSpecBtn);
+    pillEl.append(topRow, controlsRow);
     document.body.appendChild(pillEl);
   }
 
   function unmountOverlayDom() {
+    document.body.classList.remove('loupe-inspect-picking');
     if (rootEl) {
       rootEl.remove();
       rootEl = null;
       axesLayer = null;
+      blurLayer = null;
       hitboxLayer = null;
       concentricLayer = null;
     }
@@ -574,13 +921,18 @@ export function initLoupeOverlay(options = {}) {
       pillEl.remove();
       pillEl = null;
       pillStatsEl = null;
+      pillFiltersEl = null;
+      pillInspectBtn = null;
+      pillSpecBtn = null;
     }
   }
 
   function enable() {
     if (destroyed || active) return;
     active = true;
+    inspectClickMode = false;
     hoveredTarget = null;
+    lastInspectedSpec = '';
     mountOverlayDom();
     syncToggleButtons();
 
@@ -588,6 +940,7 @@ export function initLoupeOverlay(options = {}) {
     window.addEventListener('resize', scheduleRefresh, { passive: true });
     window.addEventListener('loupe:langchange', scheduleRefresh);
     document.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('click', handleDocumentClickCapture, true);
     document.addEventListener('focusin', handleFocusIn);
 
     if (typeof ResizeObserver === 'function') {
@@ -596,13 +949,15 @@ export function initLoupeOverlay(options = {}) {
     }
 
     refresh();
-    if (typeof onToggle === 'function') onToggle(true);
+    toggleListeners.forEach((fn) => fn(true));
   }
 
   function disable() {
     if (!active) return;
     active = false;
+    inspectClickMode = false;
     hoveredTarget = null;
+    lastInspectedSpec = '';
 
     if (rafId) {
       window.cancelAnimationFrame(rafId);
@@ -617,6 +972,7 @@ export function initLoupeOverlay(options = {}) {
     window.removeEventListener('resize', scheduleRefresh);
     window.removeEventListener('loupe:langchange', scheduleRefresh);
     document.removeEventListener('pointermove', handlePointerMove);
+    document.removeEventListener('click', handleDocumentClickCapture, true);
     document.removeEventListener('focusin', handleFocusIn);
 
     if (resizeObserver) {
@@ -626,7 +982,7 @@ export function initLoupeOverlay(options = {}) {
 
     unmountOverlayDom();
     syncToggleButtons();
-    if (typeof onToggle === 'function') onToggle(false);
+    toggleListeners.forEach((fn) => fn(false));
   }
 
   function toggle() {
@@ -638,12 +994,19 @@ export function initLoupeOverlay(options = {}) {
     return active;
   }
 
-  function handleToggleClick() {
+  function handleDelegatedToggleClick(event) {
+    if (destroyed) return;
+    const btn = event.target instanceof Element ? event.target.closest('[data-loupe-toggle]') : null;
+    if (!btn) return;
+    event.preventDefault();
     toggle();
   }
 
   function handleKeyDown(event) {
     if (destroyed) return;
+    const cmdOpen = Boolean(document.getElementById('loupe-command-dialog')?.open);
+    if (cmdOpen) return;
+
     if (event.key === 'Escape' && active) {
       if (document.body.classList.contains('drawer-open')) return;
       event.preventDefault();
@@ -663,9 +1026,7 @@ export function initLoupeOverlay(options = {}) {
     }
   }
 
-  toggleButtons.forEach((btn) => {
-    btn.addEventListener('click', handleToggleClick);
-  });
+  document.addEventListener('click', handleDelegatedToggleClick);
   document.addEventListener('keydown', handleKeyDown);
   syncToggleButtons();
 
@@ -673,18 +1034,26 @@ export function initLoupeOverlay(options = {}) {
     if (destroyed) return;
     disable();
     destroyed = true;
-    toggleButtons.forEach((btn) => {
-      btn.removeEventListener('click', handleToggleClick);
-    });
+    toggleListeners.clear();
+    document.removeEventListener('click', handleDelegatedToggleClick);
     document.removeEventListener('keydown', handleKeyDown);
+    if (activeSingleton === instance) {
+      activeSingleton = null;
+    }
   }
 
-  return {
+  const instance = {
     toggle,
     enable,
     disable,
     isActive: () => active,
     refresh,
-    destroy
+    destroy,
+    _isDestroyed: () => destroyed,
+    _addToggleListener: (fn) => toggleListeners.add(fn),
+    _syncButtons: syncToggleButtons
   };
+
+  activeSingleton = instance;
+  return instance;
 }

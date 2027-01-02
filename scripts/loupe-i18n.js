@@ -70,11 +70,39 @@ function rememberAttr(el, attrName) {
 const ATTR_BINDINGS = [
   { dataAttr: 'data-i18n-title', targetAttr: 'title' },
   { dataAttr: 'data-i18n-aria-label', targetAttr: 'aria-label' },
+  { dataAttr: 'data-i18n-aria', targetAttr: 'aria-label' },
+  { dataAttr: 'data-i18n-placeholder', targetAttr: 'placeholder' },
   { dataAttr: 'data-i18n-alt', targetAttr: 'alt' },
   { dataAttr: 'data-i18n-data-copy', targetAttr: 'data-copy' },
   { dataAttr: 'data-i18n-data-row-summary', targetAttr: 'data-row-summary' },
   { dataAttr: 'data-i18n-data-label', targetAttr: 'data-label' }
 ];
+
+function isReducedMotionPreferred() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function animateLanguageSettle() {
+  if (isReducedMotionPreferred()) return;
+  const mainEl = document.querySelector('main');
+  if (!mainEl || typeof mainEl.animate !== 'function') return;
+  try {
+    mainEl.animate(
+      [{ opacity: 0.78 }, { opacity: 1 }],
+      {
+        duration: 120,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'none'
+      }
+    );
+  } catch {
+    // Ignore animation errors in unsupported environments
+  }
+}
 
 function applyDomTranslations(lang) {
   const isEs = lang === 'es';
@@ -167,6 +195,7 @@ export function t(enText, esText) {
 
 export function setLang(lang, { persist = true, notify = true } = {}) {
   const normalized = normalizeLang(lang);
+  const changed = normalized !== currentLang;
   currentLang = normalized;
 
   if (persist) {
@@ -174,6 +203,10 @@ export function setLang(lang, { persist = true, notify = true } = {}) {
   }
 
   applyDomTranslations(normalized);
+
+  if (notify && changed) {
+    animateLanguageSettle();
+  }
 
   if (notify) {
     window.dispatchEvent(

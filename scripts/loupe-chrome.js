@@ -1,20 +1,34 @@
 /**
- * Loupe v1.1.0 ("Industrial Ice-Glass & Liquid Lens Motion") — Shared Single-DOM Site Chrome
- * Centralizes responsive single-<nav> drawer (< 880px), focus trap + inert,
- * dynamic --header-height measurement, persistent theme, font-size & language
- * state via localStorage (loupe-theme / loupe-font / loupe-lang), synchronized
- * aria-pressed, dynamic sun/moon icon, EN/ES switcher, and CustomEvents
- * `loupe:themechange` and `loupe:langchange`.
+ * Loupe v1.2.0 ("Complete Optical Suite") — Shared Single-DOM Site Chrome
+ * Centralizes:
+ *   - Responsive single-<nav> drawer (< 880px), focus trap + inert, dynamic --header-height
+ *   - Persistent theme, font-size & EN/ES i18n (loupe-theme / loupe-font / loupe-lang)
+ *   - MPA CSS View Transitions Level 2 directional coordination (pageswap / pagereveal)
+ *   - Optical Iris (circle-reveal) same-document View Transition on user theme toggles
+ *   - Scroll-linked 2px optical progress hairline & [data-scrolled="true"] elevation deference
+ *   - Site-wide Loupe Mode (L), Global Command Palette (⌘K / Ctrl+K / ?), and unified
+ *     Dynamic Pill toast singleton (`showSuiteToast` + `loupe:toast` CustomEvent)
  */
 
 import { initLoupeI18n, getLang, setLang, t } from './loupe-i18n.js';
 import { SHARED_ES } from './i18n-es.js';
+import { initLoupeOverlay } from './loupe-overlay.js';
+import { initCommandPalette } from './loupe-command.js';
+import { createDynamicPill } from './liquid-lens.js';
 
 const STORAGE_THEME_KEY = 'loupe-theme';
 const STORAGE_FONT_KEY = 'loupe-font';
 const DESKTOP_BREAKPOINT = 880;
+const SUITE_PILL_ID = 'loupe-suite-pill';
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+let suitePillEl = null;
+let suitePillCtrl = null;
+let suitePillActionBtn = null;
+let activePillActionHandler = null;
+let toastListenerBound = false;
+let mpaListenersBound = false;
 
 function readStorage(key, fallback) {
   try {
@@ -33,6 +47,14 @@ function writeStorage(key, value) {
   }
 }
 
+function isReducedMotionPreferred() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 export function resolveEffectiveTheme(mode) {
   if (mode === 'dark' || mode === 'light') return mode;
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -40,11 +62,156 @@ export function resolveEffectiveTheme(mode) {
     : 'light';
 }
 
+function getPageRank(urlLike) {
+  try {
+    const url = new URL(urlLike, window.location.href);
+    const file = (url.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (file === 'showcase.html') return 1;
+    if (file === 'news.html') return 2;
+    return 0;
+  } catch {
+    return 0;
+  }
+}
+
+function initMpaViewTransitionTypes() {
+  if (mpaListenersBound || typeof window === 'undefined') return;
+  mpaListenersBound = true;
+
+  window.addEventListener('pageswap', (event) => {
+    if (!event || !event.viewTransition || isReducedMotionPreferred()) return;
+    const destUrl = event.activation?.entry?.url;
+    if (!destUrl) return;
+    const fromRank = getPageRank(window.location.href);
+    const toRank = getPageRank(destUrl);
+    const direction = toRank < fromRank ? 'nav-back' : 'nav-forward';
+    try {
+      event.viewTransition.types?.add(direction);
+    } catch {
+      // Ignore if types API is unsupported
+    }
+  });
+
+  window.addEventListener('pagereveal', (event) => {
+    if (!event || !event.viewTransition || isReducedMotionPreferred()) return;
+    const fromUrl = window.navigation?.activation?.from?.url;
+    if (!fromUrl) return;
+    const fromRank = getPageRank(fromUrl);
+    const toRank = getPageRank(window.location.href);
+    const direction = toRank < fromRank ? 'nav-back' : 'nav-forward';
+    try {
+      event.viewTransition.types?.add(direction);
+    } catch {
+      // Ignore if types API is unsupported
+    }
+  });
+}
+
+function ensureSuitePill() {
+  if (suitePillCtrl && suitePillEl && document.body.contains(suitePillEl)) {
+    return suitePillCtrl;
+  }
+
+  let el = document.getElementById(SUITE_PILL_ID);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = SUITE_PILL_ID;
+    el.className = 'loupe-dynamic-pill loupe-suite-pill';
+    el.setAttribute('data-loupe-ignore', 'true');
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.setAttribute('aria-atomic', 'true');
+
+    const dot = document.createElement('span');
+    dot.className = 'loupe-dynamic-pill-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'loupe-dynamic-pill-text';
+    textSpan.setAttribute('data-pill-text', '');
+
+    suitePillActionBtn = document.createElement('button');
+    suitePillActionBtn.type = 'button';
+    suitePillActionBtn.className = 'loupe-dynamic-pill-action';
+    suitePillActionBtn.hidden = true;
+    suitePillActionBtn.addEventListener('click', () => {
+      const fn = activePillActionHandler;
+      activePillActionHandler = null;
+      if (suitePillActionBtn) suitePillActionBtn.hidden = true;
+      suitePillCtrl?.hide();
+      if (typeof fn === 'function') fn();
+    });
+
+    el.append(dot, textSpan, suitePillActionBtn);
+    document.body.appendChild(el);
+  } else {
+    suitePillActionBtn = el.querySelector('.loupe-dynamic-pill-action');
+  }
+
+  suitePillEl = el;
+  suitePillCtrl = createDynamicPill({
+    element: el,
+    preset: 'snappy',
+    defaultDuration: 2800
+  });
+  return suitePillCtrl;
+}
+
+/**
+ * Displays the unified site-wide Dynamic Pill toast (CLS = 0, 0 extra blur).
+ */
+export function showSuiteToast(message, options = {}) {
+  if (!message || typeof document === 'undefined' || !document.body) return;
+  const ctrl = ensureSuitePill();
+  const { tone = 'neutral', duration = 2800, actionLabel = '', onAction = null } = options;
+
+  if (suitePillActionBtn) {
+    if (actionLabel && typeof onAction === 'function') {
+      activePillActionHandler = onAction;
+      suitePillActionBtn.textContent = String(actionLabel);
+      suitePillActionBtn.hidden = false;
+    } else {
+      activePillActionHandler = null;
+      suitePillActionBtn.hidden = true;
+    }
+  }
+
+  ctrl.show(String(message), { tone, duration });
+}
+
+function bindGlobalToastListener() {
+  if (toastListenerBound || typeof window === 'undefined') return;
+  toastListenerBound = true;
+  window.addEventListener('loupe:toast', (event) => {
+    const detail = event?.detail;
+    if (!detail || !detail.message) return;
+    showSuiteToast(detail.message, detail);
+  });
+}
+
+function resolveOriginPoint(origin) {
+  const vw = window.innerWidth || 1280;
+  const vh = window.innerHeight || 800;
+
+  if (origin && typeof origin.clientX === 'number' && typeof origin.clientY === 'number' && (origin.clientX > 0 || origin.clientY > 0)) {
+    return { x: origin.clientX, y: origin.clientY };
+  }
+  if (origin instanceof Element) {
+    const rect = origin.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    }
+  }
+  return { x: vw * 0.85, y: 32 };
+}
+
 export function initLoupeChrome(options = {}) {
   const { onThemeChange, onFontChange, onLangChange, pageI18n = {} } = options;
 
   // Initialize bilingual i18n first (EN primary, ES toggle)
   initLoupeI18n({ ...SHARED_ES, ...pageI18n });
+  initMpaViewTransitionTypes();
+  bindGlobalToastListener();
 
   const header = document.getElementById('site-header') || document.querySelector('.site-header');
   const nav = document.getElementById('primary-nav') || document.querySelector('.site-nav');
@@ -59,9 +226,57 @@ export function initLoupeChrome(options = {}) {
   let currentFont = readStorage(STORAGE_FONT_KEY, 'standard');
   let drawerOpen = false;
 
+  // Prepare mobile sun/moon SVGs for smooth compositor icon morph
+  if (mobileThemeBtn) {
+    mobileThemeBtn.querySelector('.icon-sun')?.removeAttribute('hidden');
+    mobileThemeBtn.querySelector('.icon-moon')?.removeAttribute('hidden');
+  }
+
   // --------------------------------------------------------------------------
-  // 1. Dynamic --header-height (no hardcoded drift on A+ or safe-area)
+  // 1. Dynamic --header-height + Scroll Progress Hairline & Elevation Deference
   // --------------------------------------------------------------------------
+  let progressBarEl = null;
+  if (header) {
+    progressBarEl = header.querySelector('.header-scroll-progress');
+    if (!progressBarEl) {
+      progressBarEl = document.createElement('span');
+      progressBarEl.className = 'header-scroll-progress';
+      progressBarEl.setAttribute('aria-hidden', 'true');
+      header.appendChild(progressBarEl);
+    }
+  }
+
+  const supportsScrollTimeline =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline: scroll(root)');
+
+  let scrollRafId = 0;
+
+  function syncScrollState() {
+    scrollRafId = 0;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (header) {
+      header.dataset.scrolled = scrollY > 8 ? 'true' : 'false';
+    }
+    if (progressBarEl && !supportsScrollTimeline) {
+      const docHeight = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const ratio = Math.max(0, Math.min(1, scrollY / docHeight));
+      progressBarEl.style.setProperty('--scroll-progress', ratio.toFixed(4));
+    }
+  }
+
+  function onScroll() {
+    if (scrollRafId) return;
+    scrollRafId = window.requestAnimationFrame(syncScrollState);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  syncScrollState();
+
   function syncHeaderHeight() {
     if (!header) return;
     const height = Math.ceil(header.getBoundingClientRect().height);
@@ -71,16 +286,12 @@ export function initLoupeChrome(options = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 2. Persistent Theme + Synchronized aria-pressed + Dynamic Sun/Moon Icon
+  // 2. Persistent Theme + Optical Iris Transition + Synchronized Icon Morph
   // --------------------------------------------------------------------------
   function updateMobileThemeIcon(effective) {
     if (!mobileThemeBtn) return;
     const isDark = effective === 'dark';
-    const sunIcon = mobileThemeBtn.querySelector('.icon-sun');
-    const moonIcon = mobileThemeBtn.querySelector('.icon-moon');
     mobileThemeBtn.classList.toggle('is-dark', isDark);
-    if (sunIcon) sunIcon.toggleAttribute('hidden', isDark);
-    if (moonIcon) moonIcon.toggleAttribute('hidden', !isDark);
     mobileThemeBtn.setAttribute('aria-pressed', String(isDark));
     const label = isDark
       ? t('Switch to light mode', 'Cambiar a modo claro')
@@ -97,8 +308,7 @@ export function initLoupeChrome(options = {}) {
     menuToggle.setAttribute('aria-label', label);
   }
 
-  function applyTheme(mode, { persist = true, notify = true } = {}) {
-    const normalized = mode === 'light' || mode === 'dark' ? mode : 'auto';
+  function commitThemeDom(normalized, { persist, notify }) {
     currentTheme = normalized;
 
     if (normalized === 'auto') {
@@ -129,16 +339,62 @@ export function initLoupeChrome(options = {}) {
     }
   }
 
+  function applyTheme(mode, { persist = true, notify = true, transition = false, origin = null } = {}) {
+    const normalized = mode === 'light' || mode === 'dark' ? mode : 'auto';
+    const prevEffective = resolveEffectiveTheme(currentTheme);
+    const nextEffective = resolveEffectiveTheme(normalized);
+
+    const canIris =
+      transition &&
+      prevEffective !== nextEffective &&
+      typeof document.startViewTransition === 'function' &&
+      !isReducedMotionPreferred();
+
+    if (!canIris) {
+      commitThemeDom(normalized, { persist, notify });
+      return;
+    }
+
+    const { x, y } = resolveOriginPoint(origin);
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const endRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+
+    const root = document.documentElement;
+    root.style.setProperty('--vt-x', `${Math.round(x)}px`);
+    root.style.setProperty('--vt-y', `${Math.round(y)}px`);
+    root.style.setProperty('--vt-r', `${Math.ceil(endRadius)}px`);
+    root.setAttribute('data-vt-kind', 'theme-iris');
+
+    try {
+      const vt = document.startViewTransition(() => {
+        commitThemeDom(normalized, { persist, notify });
+      });
+      vt.finished.finally(() => {
+        root.removeAttribute('data-vt-kind');
+      });
+    } catch {
+      root.removeAttribute('data-vt-kind');
+      commitThemeDom(normalized, { persist, notify });
+    }
+  }
+
   themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.getAttribute('data-set-theme') || 'auto');
+    btn.addEventListener('click', (event) => {
+      applyTheme(btn.getAttribute('data-set-theme') || 'auto', {
+        transition: true,
+        origin: event?.clientX || event?.clientY ? event : btn
+      });
     });
   });
 
   if (mobileThemeBtn) {
-    mobileThemeBtn.addEventListener('click', () => {
+    mobileThemeBtn.addEventListener('click', (event) => {
       const effective = resolveEffectiveTheme(currentTheme);
-      applyTheme(effective === 'dark' ? 'light' : 'dark');
+      applyTheme(effective === 'dark' ? 'light' : 'dark', {
+        transition: true,
+        origin: event?.clientX || event?.clientY ? event : mobileThemeBtn
+      });
     });
   }
 
@@ -207,7 +463,6 @@ export function initLoupeChrome(options = {}) {
     const navItems = Array.from(nav.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
       (el) => !el.hidden && el.offsetParent !== null
     );
-    // Match actual DOM order: <nav id="primary-nav"> appears before #menu-toggle
     return menuToggle ? [...navItems, menuToggle] : navItems;
   }
 
@@ -347,11 +602,26 @@ export function initLoupeChrome(options = {}) {
 
   desktopQuery.addEventListener('change', syncNavInertState);
   window.addEventListener('resize', syncHeaderHeight, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
 
-  // Apply persisted state immediately without flicker
-  applyTheme(currentTheme, { persist: false, notify: false });
+  // Apply persisted state immediately without flicker or transition
+  applyTheme(currentTheme, { persist: false, notify: false, transition: false });
   applyFontSize(currentFont, { persist: false, notify: false });
   syncNavInertState();
+
+  // --------------------------------------------------------------------------
+  // 5. Site-Wide Loupe Mode (L) & Global Command Palette (⌘K / Ctrl+K / ?)
+  // --------------------------------------------------------------------------
+  const loupeOverlay = initLoupeOverlay();
+  const commandPalette = initCommandPalette({
+    onBeforeOpen: () => {
+      if (drawerOpen) closeDrawer({ restoreFocus: false });
+    },
+    onSetTheme: (mode, opts = {}) => applyTheme(mode, { persist: true, notify: true, ...opts }),
+    onSetFont: (size) => applyFontSize(size, { persist: true, notify: true }),
+    onSetLang: (lang) => setLang(lang, { persist: true, notify: true }),
+    onToggleLoupe: () => loupeOverlay.toggle()
+  });
 
   return {
     applyTheme,
@@ -359,6 +629,9 @@ export function initLoupeChrome(options = {}) {
     setLang,
     getLang,
     closeDrawer,
+    showToast: showSuiteToast,
+    loupeOverlay,
+    commandPalette,
     getTheme: () => currentTheme,
     getEffectiveTheme: () => resolveEffectiveTheme(currentTheme),
     getFontSize: () => currentFont
